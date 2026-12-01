@@ -136,7 +136,7 @@ Evento: 15–17 de diciembre de 2026 · Híbrido (Zoom + Slack + Miro)
 </tr>
 <tr>
 <td><a href="16-del-microscopio-al-modelo.html">16-del-microscopio-al-modelo.md</a></td>
-<td><strong>Del microscopio al modelo</strong> (investigación del grupo, 16 pág.): cómo se aplica ML a imágenes de microscopía con <strong>4 réplicas de proyectos 2025 sobre datos reales</strong> — AFM-SPARK, NanORange sin Gemini, denoising STEM y DINOv2/MASK-ViT — más el método en 7 pasos, la arquitectura base y la regla de los modelos generativos (PDF original en <code>docs/Del_microscopio_al_modelo.pdf</code>)</td>
+<td><strong>Del microscopio al modelo</strong> (investigación del grupo, 16 pág.): cómo se aplica ML a imágenes de microscopía con <strong>4 réplicas de proyectos 2025 sobre datos reales</strong> — AFM-SPARK, NanORange sin Gemini, denoising STEM y DINOv2/MASK-ViT — más el método en 7 pasos, la arquitectura base y la regla de los modelos generativos. Ilustrado con <strong>17 figuras</strong> extraídas del PDF (16 PNG en <code>docs/assets/pdf/figs/</code>, incluidas las 4 miniaturas de portada); PDF original en <code>docs/Del_microscopio_al_modelo.pdf</code></td>
 </tr>
 <tr>
 <td><a href="17-enlaces-de-interes.html">17-enlaces-de-interes.md</a></td>
@@ -157,7 +157,8 @@ Evento: 15–17 de diciembre de 2026 · Híbrido (Zoom + Slack + Miro)
 │   └── twinspec-unity/
 ├── RONIN/                    # 🥉 3er lugar ($2,000) — github.com/msunda17/RONIN
 ├── beat_rl_stem/             # 🔨 Nuestro proyecto: baseline reproducido + parser LLM + pipeline SINDy vivo
-├── web/                      # 🌐 Sitio web estático con esta documentación (web/build.py → index.html)
+├── web/                      # 🌐 Sitio web estático con esta documentación (web/build.py → HTML; web/publish.sh → GitHub Pages)
+├── .site-repo/               # 📦 clon de trabajo del sitio publicado (github.com/fznumber/rl-stem-web; ignorado por git)
 └── docs/                     # esta documentación
 </code></pre>
 <h2 id="resumen-ejecutivo-tldr">⚡ Resumen ejecutivo (TL;DR)</h2>
@@ -195,9 +196,10 @@ Evento: 15–17 de diciembre de 2026 · Híbrido (Zoom + Slack + Miro)
 <li>[x] <strong>Repo final listo para publicar</strong>: <code>LICENSE</code> (MIT) + <code>requirements.txt</code> raíz + <code>.gitignore</code> (excluye <code>.venv/</code> y frames intermedios de la demo)</li>
 <li>[x] <strong>Página web interactiva</strong> (<code>web/demo.html</code>, 24 nov): el dashboard de la demo reproducible en el navegador — play/pausa, scrub por paso, 0,5×–8×, salto a rescates/replans/2-pasos, panel de detalle de guardas, <code>#t=60&amp;play</code> como enlace profundo; assets sincronizados por <code>web/build.py</code> (<code>docs/13</code> §7)</li>
 <li>[x] <strong>Comparación exclusiva con H-051</strong> (<code>docs/14</code>, 24 nov): nuestra versión del problema que ganó en 2025 — misma tarea, entorno y semillas; qué completamos respecto a RL_STEM, números cabeza a cabeza (PPO 0–1% · experto 89% · híbrido 95%), rúbrica y límites honestos → insumo directo del video (#2, #5) y del doc de 2 páginas</li>
-<li>[x] <strong>Copiloto conversacional (Fase 1)</strong> (<code>docs/15</code>, 29 nov): chat en el navegador sobre el bucle existente — <code>beat_rl_stem/copilot_server.py</code> sirve <code>web/</code> + <code>/api/chat</code>, 6 herramientas, VLM local <code>gemma4:latest</code> (3-13 s), traza y rónchigram en vivo en <code>web/copilot.html</code>; el reproductor sin chat sigue en <code>web/demo.html</code> (motor compartido en <code>assets/demo.js</code>); sin modificar <code>agents.py</code></li>
-<li>[x] <strong>Investigación del grupo «Del microscopio al modelo»</strong> (<code>docs/16</code>, 1 dic): 4 réplicas de proyectos 2025 sobre datos reales + método en 7 pasos, convertida a página del sitio en el grupo <strong>Investigación</strong> (PDF original en <code>docs/Del_microscopio_al_modelo.pdf</code>)</li>
+<li>[x] <strong>Copiloto conversacional (Fase 1)</strong> (<code>docs/15</code>, 29 nov): chat en el navegador sobre el bucle existente — <code>beat_rl_stem/copilot_server.py</code> sirve <code>web/</code> + <code>/api/chat</code>, 6 herramientas, VLM local <code>gemma4:latest</code> (3-13 s), traza y rónchigram en vivo en <code>web/copilot.html</code>; el reproductor sin chat sigue en <code>web/demo.html</code> (motor compartido en <code>assets/demo.js</code>); sin modificar <code>agents.py</code>. <strong>⚠️ Deshabilitado en el sitio publicado</strong> (1 dic): necesita servidor local + Ollama → <code>publish.sh</code> lo excluye (404 online); en la web solo queda la doc <code>15</code></li>
+<li>[x] <strong>Investigación del grupo «Del microscopio al modelo»</strong> (<code>docs/16</code>, 1 dic): 4 réplicas de proyectos 2025 sobre datos reales + método en 7 pasos, convertida a página del sitio en el grupo <strong>Investigación</strong> (PDF original en <code>docs/Del_microscopio_al_modelo.pdf</code>) e ilustrada con <strong>17 figuras</strong> extraídas del PDF (cuadrícula AFM, tira de 7 etapas de NanORange, gráfica de la trampa del PSNR, 4 estados STEM + región de test con FFT, mapa DINOv2 y las 4 miniaturas de portada) en <code>docs/assets/pdf/figs/</code></li>
 <li>[x] <strong>Sub-sección «Enlaces de interés»</strong> (<code>docs/17</code>, 1 dic): 5 enlaces sugeridos por el equipo (myScope, playlist de image processing, Veritasium, charla NanORange original, sesión de Perplexity con retos/métricas/equipo), cada uno con descripción y conexión con los docs → página del sitio en el grupo <strong>Investigación</strong></li>
+<li>[x] <strong>Sitio publicado en GitHub Pages</strong> (1 dic): <a href="https://fznumber.github.io/rl-stem-web/">https://fznumber.github.io/rl-stem-web/</a> — 19 páginas, menú por grupos, buscador Ctrl+K y tema claro/oscuro; se publica con <code>web/publish.sh</code> (build → <code>.site-repo</code> → push). El <strong>botón 🧬 «Anatomía de un paso»</strong> se retiró de la barra superior por redundante: se llega a <code>demo.html#anatomia</code> con <strong>🎬 Demo interactiva</strong></li>
 <li>[ ] Resolver un reto de práctica de ediciones anteriores</li>
 </ul>
 <nav class="pager">
