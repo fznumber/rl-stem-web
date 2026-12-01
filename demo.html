@@ -13,6 +13,8 @@
   <h1>🎬 Demo interactiva · <span style="color:var(--vlm)">pipeline completo</span></h1>
   <span class="sub">rónchigram → VLM → twin → guardas → meta · datos reales, no simulación</span>
   <span class="spacer"></span>
+  <a href="#anatomia" title="Cómo se pasa de un paso al siguiente">🧬 Anatomía</a>
+  <a href="copilot.html" title="Chat en vivo con el agente (página aparte)">🤖 Copiloto</a>
   <a href="index.html" style="text-decoration:none">← documentación</a>
   <span class="badge" id="badge">EJECUTANDO</span>
 </header>
@@ -106,6 +108,96 @@
   </section>
 
 </div>
+
+<!-- ===== ANATOMÍA DE UN PASO ===== -->
+<style>
+  .anat{margin-top:24px;padding-top:4px;border-top:1px solid var(--grid)}
+  .anat h2{font-size:1.05rem;margin:16px 0 4px;color:var(--fg)}
+  .anat h2::before{content:"# ";color:var(--vlm);font-weight:700}
+  .anat p{margin:8px 0;color:var(--dim);font-size:.88rem;line-height:1.6;max-width:78ch}
+  .anat p b{color:var(--fg)}
+  .anat ol{margin:10px 0 4px;padding:0;list-style:none;counter-reset:ap;max-width:96ch}
+  .anat ol li{counter-increment:ap;position:relative;padding:8px 0 8px 36px;
+    font-size:.88rem;line-height:1.55;color:#c9d6e8;
+    border-bottom:1px dashed var(--grid)}
+  .anat ol li::before{content:counter(ap);position:absolute;left:0;top:9px;
+    width:22px;height:22px;border-radius:50%;background:rgba(77,208,225,.14);
+    color:var(--vlm);font-size:.74rem;font-weight:700;
+    display:flex;align-items:center;justify-content:center}
+  .anat ol li b{color:var(--fg)}
+  .anat ol li code{background:#21262d;padding:1px 5px;border-radius:4px;
+    font-size:.8rem;color:#ffd479}
+  .anat .tag{display:inline-block;font-size:.68rem;padding:1px 8px;border-radius:999px;
+    background:rgba(77,208,225,.14);color:var(--vlm);margin-left:6px;white-space:nowrap}
+  .anat .tag.warn{background:rgba(230,126,34,.16);color:#ffb37a}
+  .anat table{border-collapse:collapse;margin:14px 0 6px;font-size:.86rem;max-width:96ch;width:100%}
+  .anat th,.anat td{border:1px solid var(--grid);padding:7px 10px;text-align:left;
+    vertical-align:top;color:#c9d6e8;line-height:1.5}
+  .anat th{background:#161b22;color:var(--fg);font-weight:600;font-size:.8rem}
+  .anat td:first-child{white-space:nowrap;color:var(--vlm);font-family:"SF Mono",monospace;font-size:.8rem}
+  .anat .note{font-size:.82rem;color:var(--dim);border-left:2px solid var(--vlm);
+    padding-left:10px;max-width:80ch}
+</style>
+
+<section class="anat" id="anatomia">
+  <h2>Anatomía de un paso: cómo se pasa de t a t+1</h2>
+  <p>Los 169 pasos de este episodio no son 169 cosas distintas: son <b>169 repeticiones de un
+    mismo ciclo de 8 fases</b>. Este es exactamente el orden en que el agente ejecuta cada paso
+    (<code>agents.py</code> · <code>HybridAgent.act</code>, <code>predict.py</code> ·
+    <code>score_state</code>, <code>CorrectorPlayEnv_clean.py</code> · <code>step()</code>):</p>
+  <ol>
+    <li><b>Replanificación</b> — el VLM sólo se le pregunta cuando <code>t % 60 == 0</code>, cuando
+      el plan se agota o (con retroceso exponencial) cuando ha fallado seguido; devuelve un
+      <i>orden de pernos</i> que gobierna los 60 pasos siguientes. Aquí, 3 llamadas: t=0, 60, 120.
+      <span class="tag">3 VLM</span></li>
+    <li><b>Foco</b> — el experto trabaja el perno actual (<code>focus</code>) y sólo lo cambia
+      cuando ese perno ya cae en la banda objetivo <i>o</i> deja de ser mejorable. Todo lo demás
+      espera su turno: ése es el truco de la eficiencia.</li>
+    <li><b>Modo de acción</b> — <b>FOCO</b>: sólo C3/C1, movimientos baratos — 104 pasos en esta
+      traza · <b>LIBRE</b>: los 7 pernos, movimientos caros — 65 pasos.</li>
+    <li><b>Puntuar + guardas</b> — el twin predice <code>Σ|v|</code> y <code>máx|v|</code> de las
+      <b>18 acciones</b> de la tabla (8 botones de % + 5 pasos de C3 + 5 de C1) y elige la mejor en
+      orden lexicográfico <code>(máx, Σ)</code>. Dos guardas filtran antes de decidir: <i>death</i>
+      (no cruzar el límite 5000) y <i>margen</i> (predicho + 2σ ≤ 5000). Si una acción viola la
+      guarda, hay <b>veto</b> y el experto toma el relevo — aquí, 426 vetos en 66 pasos.
+      <span class="tag warn">426 vetos</span></li>
+    <li><b>Rescate</b> — si <i>todas</i> las candidatas están vetadas, no se queda quieto: elige la
+      menos dañina (<code>argmin Σ|v|</code>). Ocurrió 1 vez, en t=0 (el episodio nace con
+      Σ=7044 > 5000). <span class="tag warn">1 rescate</span></li>
+    <li><b>Look-ahead de 2 pasos</b> — en 6 pasos críticos (t=57, 78, 135, 149, 150, 152) no basta
+      mirar un paso: el twin evalúa parejas de acciones y se queda con la secuencia ganadora, para
+      escapar del acople S3↔C3. <span class="tag">6 depth‑2</span></li>
+    <li><b>Predicción del twin</b> — para la acción elegida se calculan los valores exactos que
+      <i>va a producir</i> el paso: Σ, máx y el perno resultante. Son <b>predicciones, no lecturas</b>
+      de la imagen; el sensor real llega recién en la fase 8. En la gráfica son los ◆.</li>
+    <li><b>Entorno e instrumentación</b> — <code>env.step()</code> aplica el movimiento al
+      microposicionador, inyecta el ruido del paso (con acoplamientos entre pernos) y devuelve el
+      rónchigram + 5 sensores reales; se mide el <i>dwell</i> y los contadores, y el reloj pasa a
+      <b>t+1</b>. <span class="tag">t → t+1</span></li>
+  </ol>
+
+  <table>
+    <tr><th>Fase</th><th>Qué verías en la traza de arriba</th></tr>
+    <tr><td>1 · replan</td><td>la línea cian <b>REPLAN VLM</b> del tray y el rótulo
+      <i>↳ VLM re-planifica con ESTA imagen</i> sobre el rónchigram (t=0, 60, 120)</td></tr>
+    <tr><td>2 · foco</td><td>el chip <b>ORDEN VLM →</b> (los pernos priorizados) y
+      las columnas encendidas del log: sólo se mueve el perno foco</td></tr>
+    <tr><td>3 · FOCO/LIBRE</td><td>las columnas encendidas del log: en FOCO sólo se
+      mueven C3/C1 (104 pasos), en LIBRE las 7 (65)</td></tr>
+    <tr><td>4 · guardas</td><td>los <b>puntos naranja</b> del tray: esos pasos salieron de
+      <code>fallback</code> (el experto), no del plan; el resumen cuenta 426</td></tr>
+    <tr><td>5 · rescate</td><td>la <b>estrella magenta</b>, sólo en t=0</td></tr>
+    <tr><td>6 · look-ahead</td><td>las <b>flechas verdes</b> en t=57, 78, 135, 149, 150, 152</td></tr>
+    <tr><td>7 · predicción</td><td>los <b>◆</b> sobre cada barra de perno: lo que el twin anticipó
+      <i>antes</i> de que la columna cambie</td></tr>
+    <tr><td>8 · entorno</td><td>el rónchigram del paso, los 5 sensores de <code>detail</code> y,
+      en el copiloto, la traza viva ◉ con su dwell real</td></tr>
+  </table>
+
+  <p class="note">Nada de esto lee los pernos de la imagen: el <b>twin</b> predice y el
+    <b>entorno</b> (muestra sintética, <code>ronchigram.py:110</code>) responde con el sensor real
+    al final del ciclo. · Ver también <code>docs/13</code> §7 y <code>docs/15</code> §3.</p>
+</section>
 
 <div class="foot" id="foot">
   Cada paso es una ejecución real del agente <b>hybrid-vlm</b> con el VLM local

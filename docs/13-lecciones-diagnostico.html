@@ -19,6 +19,7 @@
   </a>
   <span class="spacer"></span>
   <a class="icon-btn" href="../demo.html" title="Reproductor interactivo del episodio 15">🎬 <span class="label">Demo interactiva</span></a>
+  <a class="icon-btn" href="../demo.html#anatomia" title="Las 8 fases de cada uno de los 169 pasos">🧬 <span class="label">Anatomía de un paso</span></a>
   <button class="icon-btn search-btn" id="search-button">
     🔍 <span class="label">Buscar en la documentación</span> <kbd>Ctrl K</kbd>
   </button>
@@ -374,6 +375,14 @@ error del twin). Enlaces profundos: <code>demo.html#t=60</code> (ir al paso) y
   3 s), saltos de eventos, velocidad 4×, fin con badge <code>META ALCANZADA</code>, sin
   errores de consola.</li>
 <li>Regenerar: <code>python demo_episode.py --ep 15</code> → <code>cd ../web &amp;&amp; python build.py</code>.</li>
+<li><strong>Anatomía de un paso</strong> (29 nov, <code>demo.html#anatomia</code>, también en <code>copilot.html</code>):
+  sección al pie de ambas páginas que explica cómo se pasa de <code>t</code> a <code>t+1</code> en los
+  169 pasos —las 8 fases del ciclo (<code>HybridAgent.act</code>: replan <code>t%60==0</code> → foco →
+  FOCO/LIBRE → puntuar las 18 acciones con guardas/veto → rescate → look-ahead
+  2 pasos → predicción del twin → <code>env.step</code> + instrumentación → <code>t+1</code>)— y una
+  tabla que relaciona cada fase con el elemento de la UI que la muestra (línea
+  cian del tray, puntos naranja de veto, estrella de rescate, flechas de
+  look-ahead, ◆ de predicción). Enlazable desde la topbar (🧬) de todo el sitio.</li>
 </ul>
 <h2 id="8-proximos-pasos-con-timebox">8. Próximos pasos (con timebox)</h2>
 <ul>

@@ -180,7 +180,12 @@ def page_head(title: str, base: str, desc: str = "") -> str:
 """
 
 
-def topbar(base: str) -> str:
+def topbar(base: str, anat: bool = True) -> str:
+    # La portada no lleva el atajo 🧬: su tarjeta de demo ya conduce a demo.html,
+    # que es donde vive la sección (redundante sólo ahí).
+    anat_btn = (f'  <a class="icon-btn" href="{base}demo.html#anatomia" '
+                f'title="Las 8 fases de cada uno de los 169 pasos">'
+                f'🧬 <span class="label">Anatomía de un paso</span></a>\n') if anat else ""
     return f"""<header class="topbar">
   <button class="icon-btn hamburger" id="hamburger" aria-label="Menú">☰</button>
   <a class="brand" href="{base}index.html">
@@ -189,7 +194,7 @@ def topbar(base: str) -> str:
   </a>
   <span class="spacer"></span>
   <a class="icon-btn" href="{base}demo.html" title="Reproductor interactivo del episodio 15">🎬 <span class="label">Demo interactiva</span></a>
-  <button class="icon-btn search-btn" id="search-button">
+{anat_btn}  <button class="icon-btn search-btn" id="search-button">
     🔍 <span class="label">Buscar en la documentación</span> <kbd>Ctrl K</kbd>
   </button>
   <button class="icon-btn" id="theme-toggle" aria-label="Cambiar tema">🌙</button>
@@ -323,7 +328,7 @@ def build_index(entries_meta: list) -> str:
     page = page_head("RL_STEM++ · Documentación — ML for Microscopy Hackathon 3", base,
                      "Documentación en español del proyecto RL_STEM++: competición, "
                      "auditoría a RL_STEM y benchmark de agentes LLM/VLM.")
-    page += topbar(base)
+    page += topbar(base, anat=False)
     page += '<div class="layout">\n'
     page += sidebar(base, "portada") + "\n"
     page += '<div style="flex:1;min-width:0">\n'

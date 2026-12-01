@@ -19,6 +19,7 @@
   </a>
   <span class="spacer"></span>
   <a class="icon-btn" href="../demo.html" title="Reproductor interactivo del episodio 15">🎬 <span class="label">Demo interactiva</span></a>
+  <a class="icon-btn" href="../demo.html#anatomia" title="Las 8 fases de cada uno de los 169 pasos">🧬 <span class="label">Anatomía de un paso</span></a>
   <button class="icon-btn search-btn" id="search-button">
     🔍 <span class="label">Buscar en la documentación</span> <kbd>Ctrl K</kbd>
   </button>
@@ -107,6 +108,10 @@ web/copilot.html                   beat_rl_stem/copilot_server.py  gemma4:latest
 </tr>
 </tbody>
 </table></div>
+<p>Ambas páginas incluyen al pie la sección <strong>🧬 Anatomía de un paso</strong>
+(<code>demo.html#anatomia</code>): las 8 fases que repiten los 169 pasos y su correspondencia
+con la UI. Sirve de "cómo funciona por dentro" para quien llega a la demo
+(<code>docs/13</code> §7).</p>
 <h2 id="2-arranque">2. Arranque</h2>
 <pre><code class="language-bash"># terminal 1: Ollama (si no está corriendo)
 ollama serve                      # modelo por defecto: gemma4:latest

@@ -44,8 +44,8 @@ cd web
 | `assets/app.js` | tema, menú móvil, scrollspy, buscador, copiar código |
 | `assets/search-index.js` | generado: entradas {url, title, crumb, heads, body} |
 | `assets/figs/` | figuras del benchmark copiadas de `beat_rl_stem/figures/` |
-| `demo.html` | reproductor puro de la traza grabada (ep15), sin chat |
-| `copilot.html` | demo + panel COPILOTO (requiere `copilot_server.py`) |
+| `demo.html` | reproductor puro de la traza grabada (ep15), sin chat; al pie, **Anatomía de un paso** (`#anatomia`: las 8 fases de cada uno de los 169) |
+| `copilot.html` | demo + panel COPILOTO (requiere `copilot_server.py`); comparte la sección `#anatomia` |
 | `assets/demo.css` · `assets/demo.js` | motor compartido (estilos, gráficos, `loadTrace`) |
 | `assets/copilot.css` · `assets/copilot.js` | estilos y lógica del chat (sólo `copilot.html`) |
 | `assets/demo/` | traza ep15 (`trace.js`) + frames, sincronizados por `build.py` |
