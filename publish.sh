@@ -17,8 +17,12 @@ REPO="../.site-repo"
 rsync -a --delete \
       --exclude='__pycache__' --exclude='*.pyc' \
       --exclude='.git' --exclude='.nojekyll' \
+      --exclude='copilot.html' --exclude='assets/copilot.css' --exclude='assets/copilot.js' \
       ./ "$REPO"/
 touch "$REPO/.nojekyll"                    # sin Jekyll: GitHub sirve los archivos tal cual
+# el copiloto solo funciona en local (servidor + Ollama): fuera del sitio publicado
+# (rsync --exclude no borra copias ya subidas → rm explícito)
+rm -f "$REPO/copilot.html" "$REPO/assets/copilot.css" "$REPO/assets/copilot.js"
 
 cd "$REPO"
 git add -A

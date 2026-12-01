@@ -189,7 +189,6 @@ def topbar(base: str) -> str:
   </a>
   <span class="spacer"></span>
   <a class="icon-btn" href="{base}demo.html" title="Reproductor interactivo del episodio 15">🎬 <span class="label">Demo interactiva</span></a>
-  <a class="icon-btn" href="{base}copilot.html" title="Copiloto conversacional (servidor local)">🤖 <span class="label">Copiloto</span></a>
   <button class="icon-btn search-btn" id="search-button">
     🔍 <span class="label">Buscar en la documentación</span> <kbd>Ctrl K</kbd>
   </button>
@@ -355,13 +354,13 @@ def build_index(entries_meta: list) -> str:
   <strong>169 pasos de datos reales</strong>, sin simulación en el navegador.</div>
 </a>
 
-<a href="copilot.html" style="display:block;margin:-14px 0 28px;padding:18px 22px;border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:12px;text-decoration:none;background:var(--bg-soft,rgba(13,148,136,.06))">
-  <div style="font-size:1.05rem;font-weight:700">🤖 Copiloto conversacional · Fase 1</div>
-  <div style="opacity:.85;margin-top:4px">Habla con el agente en lenguaje natural desde el
-  navegador: «corre 10 pasos», «¿por qué subió A2?». Seis herramientas, VLM local
-  (<code>gemma4:latest</code>, 3-13 s) y traza + rónchigram <strong>en vivo</strong> mientras
-  el bucle corre de verdad. Requiere el servidor local (<code>docs/15</code>).</div>
-</a>
+<div style="display:block;margin:-14px 0 28px;padding:18px 22px;border:1px solid var(--border);border-left:4px solid var(--fg-faint,rgba(120,130,140,.5));border-radius:12px;background:var(--bg-soft)">
+  <div style="font-size:1.05rem;font-weight:700">🤖 Copiloto conversacional · solo en local</div>
+  <div style="opacity:.85;margin-top:4px">El chat sobre el bucle de corrección <strong>no está
+  disponible en el sitio publicado</strong>: necesita <code>copilot_server.py</code> + Ollama
+  corriendo en tu máquina. Documentación y forma de ejecutarlo en
+  <a href="docs/15-copiloto-conversacional.html">15 · Copiloto conversacional</a>.</div>
+</div>
 """
     n_docs = len(ORDER) - 1   # sin la portada
     page += f'<div class="section-title">Documentación · {n_docs} documentos</div>\n'
