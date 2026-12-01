@@ -63,6 +63,9 @@ META = {
     "15-copiloto-conversacional": dict(num="15", title="Copiloto conversacional", group="proy",
                        desc="Interfaz de chat sobre el bucle de corrección: 6 herramientas, Ollama local qwen3-vl:8b, rónchigram en vivo y los límites honestos (el estado lo da el twin, no la imagen).",
                        badge=("Fase 1 · demo", "teal")),
+    "16-del-microscopio-al-modelo": dict(num="16", title="Del microscopio al modelo", group="equipo",
+                       desc="Investigación del grupo: cómo se aplica ML a imágenes de microscopía en 4 réplicas de proyectos 2025 sobre datos reales (AFM-SPARK, NanORange sin Gemini, denoising STEM y DINOv2/MASK-ViT).",
+                       badge=("Investigación del equipo", "blue")),
     "01-competicion": dict(num="01", title="La competición", group="inv",
                       desc="Parámetros oficiales: fechas, reglas, premios, rúbrica, formato de entrega y ambigüedades.",
                       badge=("Investigación", "teal")),
@@ -101,7 +104,8 @@ ORDER = ["README",
          "08-fase3-agentes", "09-plantilla-entrega",
          "12-el-problema-exacto", "13-lecciones-diagnostico",
          "14-comparativa-solucion-vs-competencia",
-         "15-copiloto-conversacional"]
+         "15-copiloto-conversacional",
+         "16-del-microscopio-al-modelo"]
 
 GROUPS = [
     ("Portada", ["README"]),
@@ -115,6 +119,7 @@ GROUPS = [
                    "13-lecciones-diagnostico",
                    "14-comparativa-solucion-vs-competencia",
                    "15-copiloto-conversacional"]),
+    ("Equipo", ["16-del-microscopio-al-modelo"]),
 ]
 
 FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' "
@@ -438,6 +443,13 @@ def main() -> None:
         src = FIGS_SRC / name
         if src.exists():
             shutil.copy2(src, figs_dst / name)
+
+    # PDFs sueltos de docs/ → web/docs/assets/pdf/ (descargas enlazadas desde md)
+    pdfs_dst = OUT / "docs" / "assets" / "pdf"
+    pdfs_dst.mkdir(parents=True, exist_ok=True)
+    for pdf in sorted(DOCS.glob("*.pdf")):
+        shutil.copy2(pdf, pdfs_dst / pdf.name)
+        print(f"  docs/assets/pdf/{pdf.name} ({pdf.stat().st_size // 1024} KB)")
 
     # assets de los documentos (docs/assets → web/docs/assets, espejo para que
     # las rutas relativas "assets/..." funcionen igual en el repo y en el sitio)

@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>16 · Del microscopio al modelo — RL_STEM++</title>
+<meta name="description" content="Investigación del grupo: cómo se aplica ML a imágenes de microscopía en 4 réplicas de proyectos 2025 sobre datos reales (AFM-SPARK, NanORange sin Gemini, denoising STEM y DINOv2/MASK-ViT).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d9488'/%3E%3Ctext x='16' y='22' font-size='16' font-family='monospace' font-weight='bold' fill='white' text-anchor='middle'%3ER%2C%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css?v=1795545977">
+<script>(function(){try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+<script>window.__BASE__="../";</script>
+<header class="topbar">
+  <button class="icon-btn hamburger" id="hamburger" aria-label="Menú">☰</button>
+  <a class="brand" href="../index.html">
+    <span class="logo">R</span>
+    <span>RL_STEM<span style="color:var(--accent)">++</span> <span class="sub">· documentación</span></span>
+  </a>
+  <span class="spacer"></span>
+  <a class="icon-btn" href="../demo.html" title="Reproductor interactivo del episodio 15">🎬 <span class="label">Demo interactiva</span></a>
+  <a class="icon-btn" href="../copilot.html" title="Copiloto conversacional (servidor local)">🤖 <span class="label">Copiloto</span></a>
+  <button class="icon-btn search-btn" id="search-button">
+    🔍 <span class="label">Buscar en la documentación</span> <kbd>Ctrl K</kbd>
+  </button>
+  <button class="icon-btn" id="theme-toggle" aria-label="Cambiar tema">🌙</button>
+</header>
+<div class="sidebar-backdrop"></div>
+<div class="layout">
+<nav class="sidebar">
+<div class="group">Portada</div>
+<a href="../docs/index.html"><span class="num">⌂</span><span>Índice</span></a>
+<div class="group">Curso</div>
+<a href="../docs/00-conceptos-microscopia.html"><span class="num">00</span><span>Conceptos de microscopía</span></a>
+<a href="../docs/10-glosario-acronimos.html"><span class="num">10</span><span>Glosario de acrónimos</span></a>
+<div class="group">Investigación</div>
+<a href="../docs/01-competicion.html"><span class="num">01</span><span>La competición</span></a>
+<a href="../docs/02-ganadores-2024-2025.html"><span class="num">02</span><span>Ganadores 2024-2025</span></a>
+<a href="../docs/03-analisis-proyectos.html"><span class="num">03</span><span>Análisis del podio 2025</span></a>
+<a href="../docs/04-patrones-y-estrategia.html"><span class="num">04</span><span>Patrones y estrategia</span></a>
+<a href="../docs/05-recursos-y-preparacion.html"><span class="num">05</span><span>Recursos y preparación</span></a>
+<a href="../docs/06-questions-slack.html"><span class="num">06</span><span>Cuestionario Slack</span></a>
+<a href="../docs/11-vanguardia-digital-twins-2026.html"><span class="num">11</span><span>Vanguardia 2026: digital twins</span></a>
+<div class="group">RL_STEM++</div>
+<a href="../docs/07-auditoria-sindy-rl-stem.html"><span class="num">07</span><span>Auditoría SINDy a RL_STEM</span></a>
+<a href="../docs/08-fase3-agentes.html"><span class="num">08</span><span>Benchmark de agentes</span></a>
+<a href="../docs/09-plantilla-entrega.html"><span class="num">09</span><span>Plantilla de entrega</span></a>
+<a href="../docs/12-el-problema-exacto.html"><span class="num">12</span><span>El problema exacto</span></a>
+<a href="../docs/13-lecciones-diagnostico.html"><span class="num">13</span><span>Diagnóstico: techo y guardas</span></a>
+<a href="../docs/14-comparativa-solucion-vs-competencia.html"><span class="num">14</span><span>Nosotros vs. H-051</span></a>
+<a href="../docs/15-copiloto-conversacional.html"><span class="num">15</span><span>Copiloto conversacional</span></a>
+<div class="group">Equipo</div>
+<a href="../docs/16-del-microscopio-al-modelo.html" class="active"><span class="num">16</span><span>Del microscopio al modelo</span></a>
+</nav>
+<div class="main"><article class="prose">
+<div class="doc-meta"><span class="badge blue">Investigación del equipo</span><span>docs/16-del-microscopio-al-modelo.md</span><span>·</span><span>ML for Microscopy Hackathon 3</span></div>
+<h1 id="del-microscopio-al-modelo">Del microscopio al modelo</h1>
+<blockquote>
+<p><strong>ML for Microscopy Hackathon 3 · 15–17 dic 2026 · Equipo sede UMSS, Cochabamba</strong>
+Investigación de 16 páginas · <a href="assets/pdf/Del_microscopio_al_modelo.pdf">descargar el PDF original (con figuras)</a></p>
+</blockquote>
+<p>Cómo se aplica <em>machine learning</em> a imágenes de microscopía, explicado con
+<strong>cuatro réplicas de proyectos 2025 sobre datos reales</strong>.</p>
+<p>Un microscopio no saca fotos: <strong>mide</strong>. Cada píxel es una medición física (una
+altura en nanómetros, un número de electrones contados) tomada uno tras otro, con
+ruido y con artefactos propios del instrumento. El <em>machine learning</em> sirve para
+cuatro cosas: limpiar el ruido, completar lo que no se midió, reconocer
+partículas, defectos o fases, y medir tamaños, posiciones y distribuciones.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Si vienes de química</th>
+<th>Si vienes de software</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Piensa en cada modelo como un <strong>método analítico</strong> que hay que validar: blanco, estándares, réplicas, límite de detección. Cada sección trae una analogía con RMN, DRX o curvas de calibración.</td>
+<td>Piensa en cada experimento como un <strong>sistema con tests</strong>. El riesgo número uno es que el test pase por la razón equivocada: fuga de datos, una métrica fácil de engañar o un <em>mock</em> demasiado parecido al código.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="resumen-las-cuatro-replicas">Resumen: las cuatro réplicas</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Réplica</th>
+<th>¿Se puede…?</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>01</strong></td>
+<td>Superresolución <strong>AFM-SPARK</strong></td>
+<td>…escanear rápido y reconstruir el detalle?</td>
+<td><strong>Sí</strong>, si el modelo se ajusta con unos pocos parches medidos lento de la misma muestra. Unas <strong>3× más rápido</strong>.</td>
+</tr>
+<tr>
+<td><strong>02</strong></td>
+<td><strong>NanORange</strong> sin Gemini</td>
+<td>…hace falta IA generativa para contar vesículas?</td>
+<td><strong>No.</strong> Con visión por computador clásica salen <strong>288 vesículas</strong>, de forma estable y auditable.</td>
+</tr>
+<tr>
+<td><strong>03</strong></td>
+<td><strong>Denoising STEM</strong></td>
+<td>…una red recupera los átomos con muy poca dosis?</td>
+<td><strong>No.</strong> Todas suben el PSNR y borran la red atómica: <strong>la métrica engaña</strong>.</td>
+</tr>
+<tr>
+<td><strong>04</strong></td>
+<td><strong>DINOv2</strong> y <strong>MASK-ViT</strong></td>
+<td>…DINOv2 reconoce materiales sin etiquetas?</td>
+<td><strong>En parte (83 %).</strong> El truco central del proyecto <strong>empeora</strong> el resultado.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="con-que-datos-se-trabajo">Con qué datos se trabajó</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Dato</th>
+<th>Cantidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Escaneos AFM reales (PMN-PT, PbTiO₃, PZT)</td>
+<td><strong>16</strong></td>
+</tr>
+<tr>
+<td>Micrografías cryo-TEM de vesículas</td>
+<td><strong>2</strong></td>
+</tr>
+<tr>
+<td>Exposiciones HAADF de grafeno</td>
+<td><strong>20</strong></td>
+</tr>
+<tr>
+<td>GPUs</td>
+<td><strong>0</strong> — todo corre en un PC normal</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="el-proceso-en-7-pasos">El proceso en 7 pasos</h2>
+<p>«Un modelo se entrena con pares de entrada y respuesta correcta» es cierto, pero
+en microscopía cada paso tiene una trampa. Este es el orden que seguimos en los
+cuatro experimentos.</p>
+<ol>
+<li><strong>Entender qué mide el instrumento</strong> — Qué es un píxel, en qué unidades está y
+   de dónde viene el ruido. En AFM, una punta que palpa la superficie controlada
+   por un lazo PID. En STEM, electrones contados en un detector.</li>
+<li><strong>Leer los datos con sus metadatos</strong> — Los archivos <code>.h5</code> (formato
+   sidpy/pyNSID) traen la imagen junto con el tamaño de píxel, el voltaje y los
+   canales. Sin eso no hay unidades físicas.</li>
+<li><strong>Construir entrada y referencia sin hacer trampa</strong> — La referencia debe ser
+   independiente de la entrada: un escaneo lento, o el promedio de otras
+   exposiciones. Si se simula la entrada con el mismo programa con el que se
+   evalúa, el resultado sale inflado.</li>
+<li><strong>Medir primero con métodos clásicos</strong> — Interpolación, filtros, umbrales. Es
+   el blanco del experimento: si la red no supera a un filtro de dos líneas, no
+   aporta.</li>
+<li><strong>Elegir el modelo según cuántos datos hay</strong> — Con decenas de imágenes, los
+   modelos grandes y genéricos fallan. Funcionan los modelos pequeños, el ajuste
+   a cada imagen y los métodos que no necesitan respuesta correcta.</li>
+<li><strong>Evaluar en unidades físicas y en datos no vistos</strong> — Nanómetros, conteos, red
+   atómica conservada. Probar en zonas o imágenes que el modelo nunca vio.</li>
+<li><strong>Reportar también lo que falló</strong> — El jurado premia entender el dominio y el
+   significado físico. Una tabla con controles y limitaciones convence más que una
+   figura bonita.</li>
+</ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Analogía química</th>
+<th>Analogía de software</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Es la validación de un método analítico: blanco (paso 4), estándares independientes (paso 3), selectividad y exactitud en la matriz real (paso 6), informe con límites (paso 7).</td>
+<td>Pasos 3 y 6 = <strong>no testear con los mismos fixtures</strong> que usaste para desarrollar. Paso 4 = tener una implementación de referencia. Paso 6 = medir la propiedad que importa, no un <em>proxy</em> fácil de engañar.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="01-superresolucion-afm">01 · Superresolución AFM</h2>
+<p><strong>Réplica a AFM-SPARK (2025) · 16 escaneos AFM reales · PyTorch, SciPy, DTMicroscope</strong></p>
+<p>Un AFM recorre la muestra línea por línea con una punta. Una imagen buena de
+256×256 tarda minutos. Si se escanea 8 veces más rápido y con 4 veces menos
+líneas, sale una imagen de 64×64 deformada: el control no alcanza a seguir el
+relieve. La pregunta es si un modelo puede devolver el detalle.</p>
+<h3 id="la-idea-de-spark-en-grande">La idea de SPARK, en grande</h3>
+<ol>
+<li><strong>Escaneo rápido</strong> — Toda la muestra, en baja resolución (64×64).</li>
+<li><strong>20 parches lentos</strong> — Solo 20 de 64 cuadros, elegidos para ser lo más
+   distintos entre sí.</li>
+<li><strong>Entrenar con esos 20</strong> — Pares de parche rápido y parche lento de la misma
+   muestra.</li>
+<li><strong>Aplicar al resto</strong> — El modelo corrige los 44 cuadros que no se midieron
+   lento.</li>
+</ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Arquitectura del original</th>
+<th>Nuestra versión simplificada</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Un U-Net pequeño (2 niveles) que recibe la imagen actual, la imagen rápida y un número <em>t</em> entre 0 y 1. <strong>No predice la imagen final</strong>: predice hacia dónde moverla (<em>flow matching</em>) — se parte de la imagen rápida y se avanza en pasos hasta la lenta. Pérdidas extra de gradiente y bordes para que no quede borrosa.</td>
+<td>U-Net de un solo paso (sin flow), que corre en CPU en unos 11 minutos. Escaneo rápido generado con el gemelo digital DTMicroscope, con su control PID real, a partir del escaneo lento. Evaluación <strong>solo en los 44 cuadros</strong> que el modelo nunca vio en lento.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="resultados">Resultados</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Método</th>
+<th>PSNR (dB)</th>
+<th>Error (nm)</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Interpolación bicúbica</td>
+<td>20,4</td>
+<td>13,1</td>
+<td>Rellena entre puntos medidos</td>
+</tr>
+<tr>
+<td>U-Net genérico</td>
+<td>19,8</td>
+<td>18,2</td>
+<td>Entrenado con otras 12 muestras: inventa textura</td>
+</tr>
+<tr>
+<td>Control: bicúbica + ajuste lineal</td>
+<td>24,8</td>
+<td>8,2</td>
+<td>Solo corrige un desplazamiento de altura de 4–9 nm</td>
+</tr>
+<tr>
+<td>SPARK desde cero</td>
+<td>30,9</td>
+<td>5,2</td>
+<td>Solo los 20 parches de la misma muestra</td>
+</tr>
+<tr>
+<td><strong>SPARK-lite</strong></td>
+<td><strong>33,8</strong></td>
+<td><strong>3,9</strong></td>
+<td>U-Net genérico ajustado con los 20 parches</td>
+</tr>
+</tbody>
+</table></div>
+<p>Cuatro muestras de test: escaneo lento real, entrada rápida, bicúbica, U-Net
+genérico, SPARK-lite (cuadros cian = parches medidos lento) y error en nm.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Analogía química</th>
+<th>Analogía de software</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Es una <strong>curva de calibración</strong>: se miden con precisión unos pocos estándares (los 20 parches lentos) y con eso se cuantifica toda la muestra. Un modelo «genérico» sería usar la curva de otro equipo, con otra matriz: falla.</td>
+<td>El modelo genérico es un sistema entrenado con datos de otros clientes. SPARK es un <strong>ajuste por cliente</strong> con muy pocos ejemplos suyos. <strong>Ojo:</strong> el tiempo real ahorrado es unas 3×, no 32×, porque los parches lentos también cuestan.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="02-nanorange-desarmado">02 · NanORange, desarmado</h2>
+<p><strong>Premio de patrocinador Theia Scientific + DENS (2025) · 2 micrografías cryo-TEM reales · scikit-image, SciPy, NumPy</strong></p>
+<p>NanORange cuenta y mide vesículas (esferas de lípidos) en imágenes de
+microscopía electrónica criogénica. Leímos su código: los pasos de «inteligencia
+artificial» son llamadas a Gemini en modo edición de imagen. Le mandan la foto
+con una instrucción y guardan la imagen que devuelve. Su propio código <strong>no
+aplica ningún filtro</strong>: la imagen «limpia» de su paper es la que pinta Gemini.</p>
+<p><strong>La tubería, paso a paso:</strong> <em>tiles</em> (parte la imagen) → instrucción a Gemini
+(«fondo negro puro, bordes blancos») → umbral de Otsu (blanco y negro) →
+instrucción a Gemini («colorea cada partícula, máximo 10 colores») → KMeans (una
+máscara por color) → ajuste de círculo y elipse → CSV. El original separa en dos
+columnas qué hace <strong>Gemini</strong> (generativo, no determinista) y qué hace <strong>su
+código</strong>.</p>
+<h3 id="nuestra-version-el-mismo-resultado-sin-pintar-nada">Nuestra versión: el mismo resultado sin pintar nada</h3>
+<p>Cada paso que hacía Gemini se reemplaza por un algoritmo clásico con nombre y
+apellido. La región es de 400×400 píxeles de la imagen real <code>Fusion-G-87</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Paso</th>
+<th>En palabras simples</th>
+<th>Algoritmo / librería</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Realce</strong></td>
+<td>Iguala la iluminación y quita ruido sin borrar bordes</td>
+<td><code>scipy.ndimage.gaussian_filter</code>, <code>skimage.restoration.denoise_nl_means</code>, <code>exposure.equalize_adapthist</code></td>
+</tr>
+<tr>
+<td><strong>Membranas</strong></td>
+<td>Una membrana es una línea fina oscura: se busca esa forma, no un nivel de gris</td>
+<td><code>skimage.filters.sato</code>, <code>apply_hysteresis_threshold</code></td>
+</tr>
+<tr>
+<td><strong>Separar vesículas</strong></td>
+<td>Se reduce cada membrana a una línea de 1 píxel y se corta donde dos se cruzan</td>
+<td><code>morphology.skeletonize</code> + poda propia</td>
+</tr>
+<tr>
+<td><strong>Agrupar arcos</strong></td>
+<td>Cada arco propone un círculo; se juntan los arcos que caen sobre el mismo círculo y se reajusta</td>
+<td>Ajuste de Kasa (<code>numpy.linalg.lstsq</code>), consenso tipo RANSAC</td>
+</tr>
+<tr>
+<td><strong>Colorear</strong></td>
+<td>Vesículas que se tocan reciben colores distintos: es un problema clásico de grafos</td>
+<td>Coloreo greedy de Welsh-Powell</td>
+</tr>
+<tr>
+<td><strong>Clasificar</strong></td>
+<td>Una vesícula es un anillo; una partícula densa es un disco muy oscuro (≥ 6 veces el ruido)</td>
+<td>Contraste interior vs. exterior en unidades de σ</td>
+</tr>
+<tr>
+<td><strong>Comparación</strong></td>
+<td>El método clásico que el paper critica</td>
+<td><code>skimage.transform.hough_circle</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="resultados_1">Resultados</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Métrica</th>
+<th>NanORange-lite (nuestro)</th>
+<th>Hough clásico</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Detección</td>
+<td><strong>288 y 91 vesículas</strong> en las dos imágenes; también las grandes, de hasta 240 px</td>
+<td>Mediana de 12 px: <strong>siempre el radio mínimo</strong>, detecta la textura del hielo, no vesículas</td>
+</tr>
+<tr>
+<td>Tiempo</td>
+<td>Unos <strong>5 s por imagen</strong></td>
+<td>—</td>
+</tr>
+<tr>
+<td>Estabilidad (parámetros ±20 %)</td>
+<td><strong>±4 %</strong> de variación en el diámetro mediano</td>
+<td><strong>±25 %</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Por qué ganó igual:</strong> producto completo (chat, interfaz web, exportación,
+revisión humana); el premio es de una empresa de software de microscopía, no uno
+de los tres principales; resuelve un problema real y tedioso.</p>
+<p><strong>Qué le falta:</strong> no reporta ninguna métrica cuantitativa; no es reproducible (la
+misma imagen puede dar bordes distintos, e incluso membranas inventadas); cuesta
+dinero por imagen y depende de una API cerrada.</p>
+<h2 id="03-denoising-stem">03 · Denoising STEM</h2>
+<p><strong>Emula a H-006 (2025) · 20 exposiciones HAADF reales de grafeno · PyTorch, SciPy, h5py</strong></p>
+<p>Un microscopio STEM barre un haz de electrones de un ángstrom sobre la muestra y
+cuenta cuántos electrones se dispersan en cada punto. Más átomos pesados, más
+señal. El problema es que los electrones dañan la muestra: en grafeno pueden
+arrancar átomos y abrir agujeros. Por eso se trabaja con poca dosis, y con poca
+dosis la imagen es casi puro ruido.</p>
+<h3 id="que-datos-tenemos">Qué datos tenemos</h3>
+<p>La misma zona de grafeno (15 nm de lado, 0,015 nm por píxel) se registró 20 veces
+seguidas. Cada exposición sola es ruido. El promedio de las 20 empieza a mostrar
+la red hexagonal de carbono.</p>
+<blockquote>
+<p><strong>Hallazgo:</strong> el archivo no guardaba las 20 exposiciones, sino el promedio
+acumulado (1, 1–2, 1–3…). Lo detectamos porque dos «frames» seguidos se parecían
+demasiado (correlación 0,71 = √½), y recuperamos las 20 exposiciones
+independientes <strong>por resta</strong>.</p>
+</blockquote>
+<h3 id="el-experimento">El experimento</h3>
+<p><strong>1 exposición</strong> (muy ruidosa) → filtro o red neuronal → comparar con el promedio
+de otras 10 exposiciones, que el método nunca vio → medir <strong>PSNR</strong> y <strong>cuánta
+red atómica sobrevive</strong>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Cómo aprende</th>
+<th>PSNR (dB)</th>
+<th>Red atómica conservada</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sin procesar</td>
+<td>—</td>
+<td>14,6</td>
+<td>100 % (enterrada en ruido)</td>
+</tr>
+<tr>
+<td>Desenfoque gaussiano σ = 8 px</td>
+<td>Sin aprendizaje; σ elegido por el mejor PSNR</td>
+<td>25,6</td>
+<td><strong>0 %</strong></td>
+</tr>
+<tr>
+<td>NL-means</td>
+<td>Sin aprendizaje; promedia zonas parecidas</td>
+<td>25,0</td>
+<td>14 %</td>
+</tr>
+<tr>
+<td>U-Net supervisado</td>
+<td>Exposición → promedio de 10</td>
+<td>25,3</td>
+<td>12 %</td>
+</tr>
+<tr>
+<td>U-Net + pérdida FFT (como H-006)</td>
+<td>Igual, más una pérdida en el espectro</td>
+<td>25,2</td>
+<td>8 %</td>
+</tr>
+<tr>
+<td>U-Net Noise2Noise</td>
+<td>Exposición → otra exposición ruidosa</td>
+<td>25,0</td>
+<td><strong>19 %</strong></td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Analogía química</th>
+<th>Analogía de software</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Es <strong>acumular barridos en RMN</strong>: con N barridos la señal/ruido mejora √N. Aquí 1 barrido es la entrada y el promedio de otros 10 es la referencia. La FFT de la imagen funciona como un difractograma: los 6 puntos son los «picos de Bragg» del grafeno a 0,213 nm. Si desaparecen, se perdió la estructura cristalina.</td>
+<td><strong>Noise2Noise</strong> entrena a predecir una medición ruidosa a partir de otra. Como el ruido de ambas es independiente, en promedio lo único que la red puede aprender es la señal común. No necesita imagen limpia, y nunca la hay.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="la-trampa-del-psnr-con-los-datos-reales">La trampa del PSNR, con los datos reales</h3>
+<p>Mientras más se desenfoca, más sube el PSNR, porque la imagen se parece más al
+promedio en las zonas grandes. Pero la red atómica, que es lo que interesa,
+desaparece.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Σ (px)</th>
+<th>Σ (nm)</th>
+<th>PSNR (dB)</th>
+<th>Red conservada</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0,000</td>
+<td>14,6</td>
+<td>100 %</td>
+</tr>
+<tr>
+<td>0,5</td>
+<td>0,007</td>
+<td>17,8</td>
+<td>100 %</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0,015</td>
+<td>22,3</td>
+<td>100 %</td>
+</tr>
+<tr>
+<td>1,5</td>
+<td>0,022</td>
+<td>23,6</td>
+<td>90 %</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0,030</td>
+<td>24,2</td>
+<td>76 %</td>
+</tr>
+<tr>
+<td>3</td>
+<td>0,045</td>
+<td>24,8</td>
+<td>47 %</td>
+</tr>
+<tr>
+<td>4</td>
+<td>0,060</td>
+<td>25,1</td>
+<td>24 %</td>
+</tr>
+<tr>
+<td>5</td>
+<td>0,075</td>
+<td>25,3</td>
+<td>10 %</td>
+</tr>
+<tr>
+<td>6</td>
+<td>0,090</td>
+<td>25,4</td>
+<td>4 %</td>
+</tr>
+<tr>
+<td>8</td>
+<td>0,120</td>
+<td>25,6</td>
+<td><strong>0 %</strong></td>
+</tr>
+<tr>
+<td>10</td>
+<td>0,150</td>
+<td>25,6</td>
+<td><strong>0 %</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Región de test de 1,9 nm: una exposición → σ 2 px (24,2 dB, red 76 %) → σ 8 px
+(25,6 dB, red 0 %) → promedio de 20 exposiciones. En la FFT, los puntos de la
+referencia desaparecen en todos los métodos.</p>
+<blockquote>
+<p><strong>Conclusión:</strong> con una sola exposición <strong>no hay suficiente información</strong> para
+ver átomos, y ninguna red la inventa sin alucinar. El PSNR solo no sirve como
+métrica: hay que medir la propiedad física. El camino prometedor es usar las 20
+exposiciones juntas y decirle al modelo <strong>cuánta dosis tiene</strong>.</p>
+</blockquote>
+<h2 id="04-dinov2-y-mask-vit">04 · DINOv2 y MASK-ViT</h2>
+<p><strong>Réplica a MASK-ViT, H-009 (2025) · 304 recortes de 19 escaneos AFM/STM + HAADF · PyTorch, DINOv2 (Meta), scikit-learn</strong></p>
+<p>DINOv2 es una red de visión preentrenada por Meta con millones de imágenes, sin
+etiquetas. Divide la imagen en cuadritos de 14×14 píxeles y convierte cada uno en
+un vector de 384 números que describe su textura. MASK-ViT propuso usar esos
+vectores para reconocer rasgos en microscopía sin anotar nada.</p>
+<p><strong>El flujo:</strong> imagen (escaneo AFM o STM) → DINOv2 congelado (256 vectores, uno
+por cuadrito) → el truco de MASK-ViT (quedarse con los 32 vectores «más
+intensos» y promediarlos) → agrupar (imágenes con vectores parecidos = mismo
+material).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Su truco empeora</strong></td>
+<td><strong>75 % vs 83 %</strong> de exactitud al reconocer la familia del material: con los 32 vectores elegidos, frente a promediar todos.</td>
+</tr>
+<tr>
+<td><strong>Fuga de datos</strong></td>
+<td><strong>90 % vs 75 %</strong>: si se mezclan recortes de una misma imagen entre entrenamiento y prueba, la exactitud se infla 15 puntos.</td>
+</tr>
+<tr>
+<td><strong>Mapa por cuadrito</strong></td>
+<td><strong>ARI 0,48</strong> sin etiquetas: separa grafeno, contaminación y agujeros. Un umbral de intensidad lo hace mejor (<strong>0,67</strong>).</td>
+</tr>
+</tbody>
+</table></div>
+<p>Lo que el original no hizo: usar los vectores como <strong>mapa</strong> — imagen real,
+referencia física (agujero / grafeno / contaminación), los vectores proyectados a
+color, agrupación en 3 clases e intensidad de cada vector.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Analogía química</th>
+<th>Analogía de software</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Es como la región de huella digital de un espectro IR: identifica bien <strong>qué tipo de material</strong> es por su textura, pero no sirve para cuantificar. Para una propiedad de intensidad (más masa, más señal), una medida directa gana.</td>
+<td>Son <em>embeddings</em>, como en búsqueda semántica de texto. El error de evaluación es clásico: si hay fragmentos del mismo documento en el índice y en las consultas de prueba, el sistema parece mejor de lo que es.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="05-arquitectura-base">05 · Arquitectura base</h2>
+<p>Una sola caja de herramientas que se reconfigura según el reto del 14 de
+diciembre. Cada pieza viene de algo que aprendimos en los experimentos.</p>
+<p><strong>Flujo:</strong> archivo <code>.h5</code> + metadatos (dosis, velocidad, nm/píxel) → <strong>ingesta
+física</strong> (unidades, nivelado, ruido de conteo) → <strong>tres lectores en paralelo</strong>
+(DINOv2 para textura, convolucional para intensidad exacta, secuencial tipo Mamba
+línea a línea y en el tiempo) → <strong>fusión</strong> (los metadatos ajustan todo vía
+cross-attention) → <strong>U-Net de salida</strong> (limpiar · segmentar · completar · medir)
+→ <strong>verificación</strong> (gemelo digital + incertidumbre + métricas físicas).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Pieza</th>
+<th>Para qué</th>
+<th>Por qué (evidencia)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DINOv2 congelado</td>
+<td>Reconocer texturas sin etiquetas</td>
+<td>Exp. 04: separa grafeno y contaminación sin anotar</td>
+</tr>
+<tr>
+<td>Lector convolucional</td>
+<td>No perder la intensidad exacta</td>
+<td>Exp. 04: para intensidad, un umbral gana a DINO</td>
+</tr>
+<tr>
+<td>Lector secuencial (Mamba)</td>
+<td>El microscopio mide línea a línea y en el tiempo</td>
+<td>Exp. 01: el control PID actúa a lo largo de cada línea; exp. 03: 20 exposiciones</td>
+</tr>
+<tr>
+<td>Metadatos como entrada</td>
+<td>Que el modelo sepa la dosis o la velocidad</td>
+<td>Exp. 03: las redes no aprovechan una dosis que no vieron</td>
+</tr>
+<tr>
+<td>Modos de entrenamiento</td>
+<td>Supervisado, Noise2Noise, ajuste por muestra</td>
+<td>Exp. 01 (ajuste por muestra) y exp. 03 (Noise2Noise conserva más red)</td>
+</tr>
+<tr>
+<td>Verificación física</td>
+<td>La salida, pasada por el simulador, debe reproducir lo medido</td>
+<td>El gemelo DTMicroscope ya simula punta, PID y sonda</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="06-y-los-modelos-generativos">06 · ¿Y los modelos generativos?</h2>
+<p>Los modelos de difusión y <em>flow matching</em> (la familia de Flux, Qwen-Image, Wan o
+LTX) generan imágenes muy convincentes. Aquí lo convincente no basta: <strong>cada
+píxel inventado es un error de medición</strong>. Aun así, SPARK ya usa <em>flow matching</em>
+y funciona, porque respeta cuatro condiciones.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Cuándo <strong>sí</strong></th>
+<th>Cuándo <strong>no</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Parte de la medición, no de ruido aleatorio, y solo aprende la corrección.</td>
+<td>Modelos entrenados con fotografía: traen texturas que no existen en la muestra.</td>
+</tr>
+<tr>
+<td>En cada paso se verifica que el resultado, pasado por el simulador, reproduzca lo medido.</td>
+<td>Edición por instrucción de texto sin control físico, como NanORange.</td>
+</tr>
+<tr>
+<td>Se genera varias veces y la variación entre muestras se entrega como mapa de «dónde no confiar».</td>
+<td>Validar solo con métricas de «parecido» (PSNR, métricas perceptuales).</td>
+</tr>
+<tr>
+<td>Se valida con una métrica física en zonas no vistas.</td>
+<td>Modelos de miles de millones de parámetros: no caben en el hardware ni en las 72 horas.</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Regla del equipo:</strong> un modelo generativo entra solo con <strong>anclaje a la
+medición</strong>, un <strong>mapa de incertidumbre</strong> y una <strong>métrica física en datos no
+vistos</strong>.</p>
+</blockquote>
+<h2 id="07-para-mostrar-en-la-reunion">07 · Para mostrar en la reunión</h2>
+<ol>
+<li><strong>Una exposición contra el promedio de 20.</strong> Abrir las imágenes de grafeno:
+   con una sola no se ve nada; con 20 aparece la red. Explica el ruido de conteo
+   sin fórmulas.</li>
+<li><strong>Correr NanORange-lite en vivo (5 s).</strong>
+   <code>python experiments/02_nanorange_lite/pipeline.py</code> y abrir
+   <code>out/Fusion-G-87_overlay.png</code>. Comparar con Hough en la misma figura.</li>
+<li><strong>La tira de 7 etapas.</strong> Recorrer de la imagen original al resultado: cada
+   paso es un algoritmo con nombre, nada se pinta.</li>
+<li><strong>El deslizador del PSNR.</strong> Mover el desenfoque y ver cómo el número mejora
+   mientras la red atómica desaparece. Es la lección más importante para el
+   jurado.</li>
+<li><strong>La tabla de SPARK.</strong> El modelo genérico pierde contra la interpolación; el
+   ajustado con 20 parches gana por 13 dB. Pocos datos, pero de la misma muestra.</li>
+</ol>
+<h2 id="glosario">Glosario</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Término</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>GT (ground truth)</strong></td>
+<td>La respuesta correcta con la que se compara el modelo. En microscopía casi nunca es perfecta.</td>
+</tr>
+<tr>
+<td><strong>PSNR (dB)</strong></td>
+<td>Parecido píxel a píxel entre dos imágenes. Más es mejor, pero no mide física.</td>
+</tr>
+<tr>
+<td><strong>Ruido de Poisson</strong></td>
+<td>El ruido de contar partículas: con N electrones, la incertidumbre es √N.</td>
+</tr>
+<tr>
+<td><strong>U-Net</strong></td>
+<td>Red neuronal que entra imagen y sale imagen, con atajos que preservan los detalles finos.</td>
+</tr>
+<tr>
+<td><strong>Flow matching</strong></td>
+<td>Modelo que aprende a mover una imagen paso a paso hacia otra (de rápida a lenta en SPARK).</td>
+</tr>
+<tr>
+<td><strong>Noise2Noise</strong></td>
+<td>Entrenar con dos mediciones ruidosas de lo mismo, sin imagen limpia.</td>
+</tr>
+<tr>
+<td><strong>Embedding</strong></td>
+<td>Un vector de números que resume el contenido de un trozo de imagen.</td>
+</tr>
+<tr>
+<td><strong>FFT</strong></td>
+<td>Espectro de frecuencias espaciales. En una imagen atómica se parece a un patrón de difracción.</td>
+</tr>
+<tr>
+<td><strong>Gemelo digital</strong></td>
+<td>Simulador del microscopio (DTMicroscope) que reproduce sus artefactos: punta, PID, sonda.</td>
+</tr>
+<tr>
+<td><strong>Fuga de datos</strong></td>
+<td>Cuando información del test se cuela en el entrenamiento y el resultado sale inflado.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="codigo-y-datos">Código y datos</h2>
+<ul>
+<li><strong>Código y resultados:</strong> <code>experiments/01_afm_spark_lite</code>,
+  <code>02_nanorange_lite</code>, <code>03_stem_denoise</code>, <code>04_dino_patches</code>. Cada carpeta tiene
+  un README con resultados, limitaciones y comando para reproducir.</li>
+<li><strong>Datos:</strong> DTMicroscope (pycroscopy, licencia MIT), serie HAADF <code>graphene_4</code>
+  del Drive público de DTMicroscope, micrografías del repositorio NanORange
+  (MIT).</li>
+<li><strong>Aviso:</strong> todos los números salen de esos datos; pocas muestras y una sola
+  semilla, así que son <strong>indicativos</strong>.</li>
+</ul>
+<nav class="pager">
+<a href="../docs/15-copiloto-conversacional.html"><span class="dir">← Anterior</span><br><span class="ttl">Copiloto conversacional</span></a>
+</nav>
+</article>
+<aside class="toc"><div class="toc-title">En esta página</div>
+<a class="lvl2" href="#resumen-las-cuatro-replicas">Resumen: las cuatro réplicas</a>
+<a class="lvl3" href="#con-que-datos-se-trabajo">Con qué datos se trabajó</a>
+<a class="lvl2" href="#el-proceso-en-7-pasos">El proceso en 7 pasos</a>
+<a class="lvl2" href="#01-superresolucion-afm">01 · Superresolución AFM</a>
+<a class="lvl3" href="#la-idea-de-spark-en-grande">La idea de SPARK, en grande</a>
+<a class="lvl3" href="#resultados">Resultados</a>
+<a class="lvl2" href="#02-nanorange-desarmado">02 · NanORange, desarmado</a>
+<a class="lvl3" href="#nuestra-version-el-mismo-resultado-sin-pintar-nada">Nuestra versión: el mismo resultado sin pintar nada</a>
+<a class="lvl3" href="#resultados_1">Resultados</a>
+<a class="lvl2" href="#03-denoising-stem">03 · Denoising STEM</a>
+<a class="lvl3" href="#que-datos-tenemos">Qué datos tenemos</a>
+<a class="lvl3" href="#el-experimento">El experimento</a>
+<a class="lvl3" href="#la-trampa-del-psnr-con-los-datos-reales">La trampa del PSNR, con los datos reales</a>
+<a class="lvl2" href="#04-dinov2-y-mask-vit">04 · DINOv2 y MASK-ViT</a>
+<a class="lvl2" href="#05-arquitectura-base">05 · Arquitectura base</a>
+<a class="lvl2" href="#06-y-los-modelos-generativos">06 · ¿Y los modelos generativos?</a>
+<a class="lvl2" href="#07-para-mostrar-en-la-reunion">07 · Para mostrar en la reunión</a>
+<a class="lvl2" href="#glosario">Glosario</a>
+<a class="lvl2" href="#codigo-y-datos">Código y datos</a>
+</aside>
+</div></div>
+<div class="search-overlay" id="search-overlay">
+  <div class="search-panel">
+    <input id="search-input" type="search" placeholder="Buscar conceptos, resultados, comandos…" autocomplete="off">
+    <div class="search-results" id="search-results"></div>
+    <div class="search-hint"><span><kbd>↵</kbd> abrir</span><span><kbd>↑</kbd><kbd>↓</kbd> navegar</span><span><kbd>Esc</kbd> cerrar</span></div>
+  </div>
+</div>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

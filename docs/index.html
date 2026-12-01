@@ -49,6 +49,8 @@
 <a href="../docs/13-lecciones-diagnostico.html"><span class="num">13</span><span>Diagnóstico: techo y guardas</span></a>
 <a href="../docs/14-comparativa-solucion-vs-competencia.html"><span class="num">14</span><span>Nosotros vs. H-051</span></a>
 <a href="../docs/15-copiloto-conversacional.html"><span class="num">15</span><span>Copiloto conversacional</span></a>
+<div class="group">Equipo</div>
+<a href="../docs/16-del-microscopio-al-modelo.html"><span class="num">16</span><span>Del microscopio al modelo</span></a>
 </nav>
 <div class="main"><article class="prose">
 <div class="doc-meta"><span class="badge gray">Guía</span><span>docs/README.md</span><span>·</span><span>ML for Microscopy Hackathon 3</span></div>
@@ -133,6 +135,10 @@ Evento: 15–17 de diciembre de 2026 · Híbrido (Zoom + Slack + Miro)
 <td><a href="15-copiloto-conversacional.html">15-copiloto-conversacional.md</a></td>
 <td><strong>Copiloto conversacional (Fase 1)</strong>: chat en el navegador sobre el bucle de corrección ya validado — servidor local (<code>copilot_server.py</code>), 6 herramientas, Ollama <code>qwen3-vl:8b</code>, rónchigram y traza en vivo, botones instantáneos sin VLM y los límites honestos (el estado lo da el twin, no la imagen)</td>
 </tr>
+<tr>
+<td><a href="16-del-microscopio-al-modelo.html">16-del-microscopio-al-modelo.md</a></td>
+<td><strong>Del microscopio al modelo</strong> (investigación del grupo, 16 pág.): cómo se aplica ML a imágenes de microscopía con <strong>4 réplicas de proyectos 2025 sobre datos reales</strong> — AFM-SPARK, NanORange sin Gemini, denoising STEM y DINOv2/MASK-ViT — más el método en 7 pasos, la arquitectura base y la regla de los modelos generativos (PDF original en <code>docs/Del_microscopio_al_modelo.pdf</code>)</td>
+</tr>
 </tbody>
 </table></div>
 <h2 id="repos-clonados-localmente">🗂️ Repos clonados localmente</h2>
@@ -187,6 +193,7 @@ Evento: 15–17 de diciembre de 2026 · Híbrido (Zoom + Slack + Miro)
 <li>[x] <strong>Página web interactiva</strong> (<code>web/demo.html</code>, 24 nov): el dashboard de la demo reproducible en el navegador — play/pausa, scrub por paso, 0,5×–8×, salto a rescates/replans/2-pasos, panel de detalle de guardas, <code>#t=60&amp;play</code> como enlace profundo; assets sincronizados por <code>web/build.py</code> (<code>docs/13</code> §7)</li>
 <li>[x] <strong>Comparación exclusiva con H-051</strong> (<code>docs/14</code>, 24 nov): nuestra versión del problema que ganó en 2025 — misma tarea, entorno y semillas; qué completamos respecto a RL_STEM, números cabeza a cabeza (PPO 0–1% · experto 89% · híbrido 95%), rúbrica y límites honestos → insumo directo del video (#2, #5) y del doc de 2 páginas</li>
 <li>[x] <strong>Copiloto conversacional (Fase 1)</strong> (<code>docs/15</code>, 29 nov): chat en el navegador sobre el bucle existente — <code>beat_rl_stem/copilot_server.py</code> sirve <code>web/</code> + <code>/api/chat</code>, 6 herramientas, VLM local <code>gemma4:latest</code> (3-13 s), traza y rónchigram en vivo en <code>web/copilot.html</code>; el reproductor sin chat sigue en <code>web/demo.html</code> (motor compartido en <code>assets/demo.js</code>); sin modificar <code>agents.py</code></li>
+<li>[x] <strong>Investigación del grupo «Del microscopio al modelo»</strong> (<code>docs/16</code>, 1 dic): 4 réplicas de proyectos 2025 sobre datos reales + método en 7 pasos, convertida a página del sitio en el grupo <strong>Equipo</strong> (PDF original en <code>docs/Del_microscopio_al_modelo.pdf</code>)</li>
 <li>[ ] Resolver un reto de práctica de ediciones anteriores</li>
 </ul>
 <nav class="pager">
