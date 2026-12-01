@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>05 · Recursos y preparación — RL_STEM++</title>
+<meta name="description" content="Digital twins, datasets, curso exprés de microscopía para devs y plan de preparación.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d9488'/%3E%3Ctext x='16' y='22' font-size='16' font-family='monospace' font-weight='bold' fill='white' text-anchor='middle'%3ER%2C%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css?v=1795545977">
+<script>(function(){try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+<script>window.__BASE__="../";</script>
+<header class="topbar">
+  <button class="icon-btn hamburger" id="hamburger" aria-label="Menú">☰</button>
+  <a class="brand" href="../index.html">
+    <span class="logo">R</span>
+    <span>RL_STEM<span style="color:var(--accent)">++</span> <span class="sub">· documentación</span></span>
+  </a>
+  <span class="spacer"></span>
+  <a class="icon-btn" href="../demo.html" title="Reproductor interactivo del episodio 15">🎬 <span class="label">Demo interactiva</span></a>
+  <a class="icon-btn" href="../copilot.html" title="Copiloto conversacional (servidor local)">🤖 <span class="label">Copiloto</span></a>
+  <button class="icon-btn search-btn" id="search-button">
+    🔍 <span class="label">Buscar en la documentación</span> <kbd>Ctrl K</kbd>
+  </button>
+  <button class="icon-btn" id="theme-toggle" aria-label="Cambiar tema">🌙</button>
+</header>
+<div class="sidebar-backdrop"></div>
+<div class="layout">
+<nav class="sidebar">
+<div class="group">Portada</div>
+<a href="../docs/index.html"><span class="num">⌂</span><span>Índice</span></a>
+<div class="group">Curso</div>
+<a href="../docs/00-conceptos-microscopia.html"><span class="num">00</span><span>Conceptos de microscopía</span></a>
+<a href="../docs/10-glosario-acronimos.html"><span class="num">10</span><span>Glosario de acrónimos</span></a>
+<div class="group">Investigación</div>
+<a href="../docs/01-competicion.html"><span class="num">01</span><span>La competición</span></a>
+<a href="../docs/02-ganadores-2024-2025.html"><span class="num">02</span><span>Ganadores 2024-2025</span></a>
+<a href="../docs/03-analisis-proyectos.html"><span class="num">03</span><span>Análisis del podio 2025</span></a>
+<a href="../docs/04-patrones-y-estrategia.html"><span class="num">04</span><span>Patrones y estrategia</span></a>
+<a href="../docs/05-recursos-y-preparacion.html" class="active"><span class="num">05</span><span>Recursos y preparación</span></a>
+<a href="../docs/06-questions-slack.html"><span class="num">06</span><span>Cuestionario Slack</span></a>
+<a href="../docs/11-vanguardia-digital-twins-2026.html"><span class="num">11</span><span>Vanguardia 2026: digital twins</span></a>
+<div class="group">RL_STEM++</div>
+<a href="../docs/07-auditoria-sindy-rl-stem.html"><span class="num">07</span><span>Auditoría SINDy a RL_STEM</span></a>
+<a href="../docs/08-fase3-agentes.html"><span class="num">08</span><span>Benchmark de agentes</span></a>
+<a href="../docs/09-plantilla-entrega.html"><span class="num">09</span><span>Plantilla de entrega</span></a>
+<a href="../docs/12-el-problema-exacto.html"><span class="num">12</span><span>El problema exacto</span></a>
+<a href="../docs/13-lecciones-diagnostico.html"><span class="num">13</span><span>Diagnóstico: techo y guardas</span></a>
+<a href="../docs/14-comparativa-solucion-vs-competencia.html"><span class="num">14</span><span>Nosotros vs. H-051</span></a>
+<a href="../docs/15-copiloto-conversacional.html"><span class="num">15</span><span>Copiloto conversacional</span></a>
+</nav>
+<div class="main"><article class="prose">
+<div class="doc-meta"><span class="badge teal">Investigación</span><span>docs/05-recursos-y-preparacion.md</span><span>·</span><span>ML for Microscopy Hackathon 3</span></div>
+<h1 id="05-recursos-y-preparacion">05 — Recursos y Preparación</h1>
+<h2 id="1-microscopia-expres-para-desarrolladores-lo-esencial">1. Microscopía exprés para desarrolladores (lo esencial)</h2>
+<h3 id="el-problema-fundamental">El problema fundamental</h3>
+<p>Ver más pequeño exige más energía (fotones/electrones), pero más energía <strong>daña la muestra</strong>. El trade-off <em>dosis vs resolución</em> es el "no-free-lunch" que la IA intenta romper.</p>
+<h3 id="familias-de-tecnicas-que-importan-en-este-hackathon">Familias de técnicas que importan en este hackathon</h3>
+<p><strong>Microscopía electrónica (EM):</strong></p>
+<pre><code>SEM  → barre la superficie → imágenes tipo &quot;paisaje&quot; 3D
+TEM  → electrones atraviesan la muestra → proyección interna 2D
+STEM → TEM con haz focalizado que barre píxel a píxel
+</code></pre>
+<ul>
+<li><strong>HAADF-STEM</strong>: cada punto brillante ≈ un átomo (los pesados brillan más). Imagen donde cada píxel es casi un átomo.</li>
+<li><strong>4D-STEM</strong>: en cada píxel del barrido guarda un patrón de difracción completo → datacube (H×W×difracción 2D). Big data puro.</li>
+<li><strong>EDS/EELS</strong>: composición química punto a punto (¿qué elemento es ese átomo?).</li>
+</ul>
+<p><strong>Scanning Probe (SPM/AFM/STM):</strong> una punta física de nm toca la superficie y mide fuerzas → mapa de topografía. Muy lento (minutos por imagen) → por eso dominan los proyectos de "scan inteligente". Es el dominio de casa del organizador (Kalinin).</p>
+<p><strong>Difracción/espectroscopía:</strong>
+- <strong>EBSD</strong>: patrones de Kikuchi → orientación cristalina píxel a píxel (metalografía). Tiene "confidence index" por píxel.
+- <strong>GIWAXS/XRD/RHEED</strong>: patrones de difracción = huella dactilar estructural. Sin imagen "de forma".
+- <strong>Ronchigram</strong>: patrón de convergencia en STEM que distorsionan las aberraciones de lente → base del auto-alineado.</p>
+<h3 id="lenguaje-de-aberraciones-aparece-en-rl_stem-y-ronin">Lenguaje de aberraciones (aparece en RL_STEM y RONIN)</h3>
+<p><code>C1/C10</code> defocus · <code>A1/C12</code> astigmatismo 2-fold · <code>B2/C21</code> coma axial · <code>A2/C23</code> astigmatismo 3-fold · <code>C3/C30</code> esférico 3er orden. La expansión polar χ(θ,φ) con factor <code>2π/λ</code> (λ relativista) es la función de aberración estándar.</p>
+<h3 id="conceptos-analogos-para-devs">Conceptos análogos para devs</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Concepto</th>
+<th>Analogía</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SNR</td>
+<td>señal enterrada en ruido; separar sin inventar</td>
+</tr>
+<tr>
+<td>Dosis</td>
+<td>presupuesto de daño: poca dosis = imagen casi ininterpretable</td>
+</tr>
+<tr>
+<td>Artefactos</td>
+<td>bugs de hardware: drift térmico, distorsión de barrido, astigmatismo</td>
+</tr>
+<tr>
+<td>Digital twin</td>
+<td>simulador del microscopio: genera datos sintéticos realistas sin instrumento de $5M</td>
+</tr>
+<tr>
+<td>Anotación escasa</td>
+<td>nadie etiqueta átomos a mano → self-supervised, synthetic data</td>
+</tr>
+<tr>
+<td>Adaptive sampling</td>
+<td>decidir dónde escanear el siguiente píxel (active learning físico)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="los-6-patrones-de-aplicacion-de-ml-observados-en-88-entregas">Los 6 patrones de aplicación de ML (observados en 88 entregas)</h3>
+<ol>
+<li>Denoising / super-resolución (U-Net, diffusion, Noise2Self)</li>
+<li>Segmentación / detección de defectos (YOLO, SAM, U-Net)</li>
+<li>Clustering no supervisado de difracción (autoencoders + HDBSCAN)</li>
+<li>Control adaptativo del instrumento (active learning, Bayesian optimization, RL)</li>
+<li><strong>Agentes LLM / MCP / RAG</strong> ⭐ (nuestro terreno)</li>
+<li>Digital twins acoplados a agentes</li>
+</ol>
+<h2 id="2-digital-twins-y-datasets-oficiales">2. Digital twins y datasets oficiales</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Recurso</th>
+<th>Link</th>
+<th>Notas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DTMicroscope</strong> (UTK/pycroscopy)</td>
+<td>github.com/pycroscopy/DTMicroscope</td>
+<td>El estándar del evento. Notebooks en <code>/notebooks</code>. Datos reales en <code>/data</code>. API Python. ⚠ <strong>Código congelado desde 2025-12-17</strong> (ver <a href="11-vanguardia-digital-twins-2026.html"><code>11-vanguardia-digital-twins-2026.md</code></a>)</td>
+</tr>
+<tr>
+<td>TEM/STEM twin (Northwestern)</td>
+<td>advanced-em.github.io/TEM-view</td>
+<td>"Seeing with Electrons" + guías de procedimientos</td>
+</tr>
+<tr>
+<td>EDMORE Playground (Humboldt)</td>
+<td>ben-mengz.github.io/EDMORE</td>
+<td>Exclusivo hackathon 3: twins + agentes + automatización (en desarrollo)</td>
+</tr>
+<tr>
+<td>Datasets hackathon</td>
+<td>github.com/pycroscopy/DTMicroscope/tree/main/data</td>
+<td>STEM crudo + metadata</td>
+</tr>
+<tr>
+<td>Datos usados 2025 (vistos en entregas)</td>
+<td>foam stability, MoWSSe Janus 2D, CdTe/SrTiO₃, NMC811, 4D-STEM, EBSD In718</td>
+<td>Mismos retos tienden a repetirse</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3-plan-de-preparacion-hoy-11-nov-14-dic-33-dias">3. Plan de preparación (hoy 11 nov → 14 dic: ~33 días)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Semana</th>
+<th>Objetivo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>11–17 nov</td>
+<td>Enviar cuestionario Slack · Ejecutar notebooks DTMicroscope end-to-end · Ver video "Understanding Digital Twins in Microscopy" (página resources)</td>
+</tr>
+<tr>
+<td>18–24 nov</td>
+<td>Leer 5–8 entregas 2025 afines (H-016, H-025, H-042, H-048, H-051, H-055) · Prototipo agente↔twin (MCP/VLM) sobre DTMicroscope</td>
+</tr>
+<tr>
+<td>25 nov – 1 dic</td>
+<td>Infraestructura: plantilla repo (seeds, tests, baselines, README), harness de evaluación, storyboard de entrega</td>
+</tr>
+<tr>
+<td>2–8 dic</td>
+<td>Práctica: resolver un reto tipo de ediciones anteriores end-to-end en 1 día simulado</td>
+</tr>
+<tr>
+<td>9–13 dic</td>
+<td>pulir demo + mentoría en Slack · Equipo listo · Confirmar cómputo (Colab GPU)</td>
+</tr>
+<tr>
+<td><strong>14 dic</strong></td>
+<td>Leer pool en Miro → elegir reto → mapear a infraestructura existente</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="4-lecturas-y-materiales">4. Lecturas y materiales</h2>
+<ul>
+<li>FAQ completa: kaliningroup.github.io/mic_hackathon_3/faq/</li>
+<li>Organizer Q&amp;A (rubrica, retos, recursos): kaliningroup.github.io/mic_hackathon_3/organizer-qa/</li>
+<li>Artículo de Kalinin sobre Python científico: medium.com/@sergei2vk/the-new-language-of-science-how-to-learn-python-effectively-c8ce51012a64</li>
+<li>Video "Understanding Digital Twins in Microscopy" (Richard Liu) — página Resources</li>
+<li>Video "¿Puedes seguir haciendo ZOOM para siempre?" (Veritasium en español): youtube.com/watch?v=yk22DX-9dYo — límites de zoom/difracción y resolución atómica (embebido en el doc 00 §1)</li>
+<li>Guías de alineación TEM: advanced-em.github.io/TEM-view/docs/guides/</li>
+<li>Resumen evento 2025 (70+ proyectos): kaliningroup.github.io/mic_hackathon_2/summary/</li>
+</ul>
+<h2 id="5-dependencias-tipicas-del-stack-del-hackathon">5. Dependencias típicas del stack del hackathon</h2>
+<pre><code>numpy, scipy, pandas, matplotlib, scikit-learn
+torch (+torchvision), stable-baselines3, sb3-contrib, gymnasium
+pysindy (symbolic regression), h5py, tifffile, opencv
+streamlit/gradio/ipywidgets (demos), wandb (tracking)
+LLM/agentes: transformers, qwen-vl-utils / fastmcp / Anthropic SDK
+</code></pre>
+<nav class="pager">
+<a href="../docs/04-patrones-y-estrategia.html"><span class="dir">← Anterior</span><br><span class="ttl">Patrones y estrategia</span></a>
+<a class="next" href="../docs/06-questions-slack.html"><span class="dir">Siguiente →</span><br><span class="ttl">Cuestionario Slack</span></a>
+</nav>
+</article>
+<aside class="toc"><div class="toc-title">En esta página</div>
+<a class="lvl2" href="#1-microscopia-expres-para-desarrolladores-lo-esencial">1. Microscopía exprés para desarrolladores (lo esencial)</a>
+<a class="lvl3" href="#el-problema-fundamental">El problema fundamental</a>
+<a class="lvl3" href="#familias-de-tecnicas-que-importan-en-este-hackathon">Familias de técnicas que importan en este hackathon</a>
+<a class="lvl3" href="#lenguaje-de-aberraciones-aparece-en-rl_stem-y-ronin">Lenguaje de aberraciones (aparece en RL_STEM y RONIN)</a>
+<a class="lvl3" href="#conceptos-analogos-para-devs">Conceptos análogos para devs</a>
+<a class="lvl3" href="#los-6-patrones-de-aplicacion-de-ml-observados-en-88-entregas">Los 6 patrones de aplicación de ML (observados en 88 entregas)</a>
+<a class="lvl2" href="#2-digital-twins-y-datasets-oficiales">2. Digital twins y datasets oficiales</a>
+<a class="lvl2" href="#3-plan-de-preparacion-hoy-11-nov-14-dic-33-dias">3. Plan de preparación (hoy 11 nov → 14 dic: ~33 días)</a>
+<a class="lvl2" href="#4-lecturas-y-materiales">4. Lecturas y materiales</a>
+<a class="lvl2" href="#5-dependencias-tipicas-del-stack-del-hackathon">5. Dependencias típicas del stack del hackathon</a>
+</aside>
+</div></div>
+<div class="search-overlay" id="search-overlay">
+  <div class="search-panel">
+    <input id="search-input" type="search" placeholder="Buscar conceptos, resultados, comandos…" autocomplete="off">
+    <div class="search-results" id="search-results"></div>
+    <div class="search-hint"><span><kbd>↵</kbd> abrir</span><span><kbd>↑</kbd><kbd>↓</kbd> navegar</span><span><kbd>Esc</kbd> cerrar</span></div>
+  </div>
+</div>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

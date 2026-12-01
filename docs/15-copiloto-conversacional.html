@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>15 · Copiloto conversacional — RL_STEM++</title>
+<meta name="description" content="Interfaz de chat sobre el bucle de corrección: 6 herramientas, Ollama local qwen3-vl:8b, rónchigram en vivo y los límites honestos (el estado lo da el twin, no la imagen).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d9488'/%3E%3Ctext x='16' y='22' font-size='16' font-family='monospace' font-weight='bold' fill='white' text-anchor='middle'%3ER%2C%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css?v=1795545977">
+<script>(function(){try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+<script>window.__BASE__="../";</script>
+<header class="topbar">
+  <button class="icon-btn hamburger" id="hamburger" aria-label="Menú">☰</button>
+  <a class="brand" href="../index.html">
+    <span class="logo">R</span>
+    <span>RL_STEM<span style="color:var(--accent)">++</span> <span class="sub">· documentación</span></span>
+  </a>
+  <span class="spacer"></span>
+  <a class="icon-btn" href="../demo.html" title="Reproductor interactivo del episodio 15">🎬 <span class="label">Demo interactiva</span></a>
+  <a class="icon-btn" href="../copilot.html" title="Copiloto conversacional (servidor local)">🤖 <span class="label">Copiloto</span></a>
+  <button class="icon-btn search-btn" id="search-button">
+    🔍 <span class="label">Buscar en la documentación</span> <kbd>Ctrl K</kbd>
+  </button>
+  <button class="icon-btn" id="theme-toggle" aria-label="Cambiar tema">🌙</button>
+</header>
+<div class="sidebar-backdrop"></div>
+<div class="layout">
+<nav class="sidebar">
+<div class="group">Portada</div>
+<a href="../docs/index.html"><span class="num">⌂</span><span>Índice</span></a>
+<div class="group">Curso</div>
+<a href="../docs/00-conceptos-microscopia.html"><span class="num">00</span><span>Conceptos de microscopía</span></a>
+<a href="../docs/10-glosario-acronimos.html"><span class="num">10</span><span>Glosario de acrónimos</span></a>
+<div class="group">Investigación</div>
+<a href="../docs/01-competicion.html"><span class="num">01</span><span>La competición</span></a>
+<a href="../docs/02-ganadores-2024-2025.html"><span class="num">02</span><span>Ganadores 2024-2025</span></a>
+<a href="../docs/03-analisis-proyectos.html"><span class="num">03</span><span>Análisis del podio 2025</span></a>
+<a href="../docs/04-patrones-y-estrategia.html"><span class="num">04</span><span>Patrones y estrategia</span></a>
+<a href="../docs/05-recursos-y-preparacion.html"><span class="num">05</span><span>Recursos y preparación</span></a>
+<a href="../docs/06-questions-slack.html"><span class="num">06</span><span>Cuestionario Slack</span></a>
+<a href="../docs/11-vanguardia-digital-twins-2026.html"><span class="num">11</span><span>Vanguardia 2026: digital twins</span></a>
+<div class="group">RL_STEM++</div>
+<a href="../docs/07-auditoria-sindy-rl-stem.html"><span class="num">07</span><span>Auditoría SINDy a RL_STEM</span></a>
+<a href="../docs/08-fase3-agentes.html"><span class="num">08</span><span>Benchmark de agentes</span></a>
+<a href="../docs/09-plantilla-entrega.html"><span class="num">09</span><span>Plantilla de entrega</span></a>
+<a href="../docs/12-el-problema-exacto.html"><span class="num">12</span><span>El problema exacto</span></a>
+<a href="../docs/13-lecciones-diagnostico.html"><span class="num">13</span><span>Diagnóstico: techo y guardas</span></a>
+<a href="../docs/14-comparativa-solucion-vs-competencia.html"><span class="num">14</span><span>Nosotros vs. H-051</span></a>
+<a href="../docs/15-copiloto-conversacional.html" class="active"><span class="num">15</span><span>Copiloto conversacional</span></a>
+</nav>
+<div class="main"><article class="prose">
+<div class="doc-meta"><span class="badge teal">Fase 1 · demo</span><span>docs/15-copiloto-conversacional.md</span><span>·</span><span>ML for Microscopy Hackathon 3</span></div>
+<h1 id="15-copiloto-conversacional-del-operador">15 · Copiloto conversacional del operador</h1>
+<blockquote>
+<p><strong>Objetivo:</strong> que el operador pueda <em>hablar</em> con el sistema —«¿en qué estado
+estamos?», «corre 10 pasos», «aplica A2 −50%»— y recibir explicaciones en
+lenguaje humano mientras ve el rónchigram, los pernos y la trayectoria
+actualizarse en vivo.</p>
+<p><strong>Aviso de alcance:</strong> esto <strong>no</strong> cambia el agente (<code>agents.py</code> no se toca) ni
+añade ninguna capacidad de percepción nueva. Es una capa conversacional sobre
+el bucle de corrección ya validado, con los mismos límites honestos que el
+resto del proyecto (§4).</p>
+</blockquote>
+<hr />
+<h2 id="1-que-es">1. Qué es</h2>
+<p>Un servidor local que sirve la web del proyecto y expone un endpoint de chat
+contra <strong>Ollama</strong> (por defecto <code>gemma4:latest</code>, local en la RTX 3060; se cambia
+con <code>--model</code> o <code>COPILOT_MODEL</code>). El VLM recibe la imagen del
+rónchigram <em>y</em> el estado del twin, decide qué herramienta ejecutar, el servidor
+la ejecuta contra el entorno real y devuelve la traza resultante para que la
+página la reproduzca.</p>
+<pre><code>NAVEGADOR                          SERVIDOR LOCAL                 OLLAMA
+web/copilot.html                   beat_rl_stem/copilot_server.py  gemma4:latest
+┌─────────────┐  POST /api/chat   ┌──────────────────────┐        ┌──────────┐
+│ panel chat  │ ────────────────► │ sesión en memoria:   │ ─────► │ visión + │
+│ + rónchigram│ ◄──────────────── │  · CorrectorPlayEnv  │        │ texto    │
+│   en vivo   │  texto + traza    │  · HybridAgent       │        └──────────┘
+└─────────────┘                   │  · 6 herramientas    │
+                                  └──────────┬───────────┘
+                                             ▼
+                                  ronchigram.py (render) · predict.py (twin)
+                                  agents.py  ← SE IMPORTA, NO SE MODIFICA
+</code></pre>
+<p>Las <strong>dos páginas</strong> comparten el motor (<code>web/assets/demo.js</code> + <code>demo.css</code>):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Página</th>
+<th>Qué es</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>web/demo.html</code></td>
+<td>sólo <strong>reproducción</strong> de la traza grabada (ep15): el artefacto de entrega, determinista, sin chat ni modo vivo</td>
+</tr>
+<tr>
+<td><code>web/copilot.html</code></td>
+<td>demo + <strong>panel COPILOTO</strong>: al actuar, la traza grabada se sustituye por la sesión viva</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="2-arranque">2. Arranque</h2>
+<pre><code class="language-bash"># terminal 1: Ollama (si no está corriendo)
+ollama serve                      # modelo por defecto: gemma4:latest
+
+# terminal 2: el copiloto
+cd beat_rl_stem
+OPENAI_BASE_URL=http://localhost:11434/v1 OPENAI_API_KEY=ollama \
+  ../.venv/bin/python copilot_server.py --port 8766 --ep 15
+#   modelo alternativo: --model qwen3-vl:8b   (o COPILOT_MODEL=...)
+#   más criterio (lento, sólo texto): --model &quot;hf.co/huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF:UD-Q3_K_XL&quot; --max-tokens 8000
+</code></pre>
+<p>Abrir <strong><a href="http://127.0.0.1:8766/copilot.html">http://127.0.0.1:8766/copilot.html</a></strong> → panel <strong>COPILOTO</strong> al final de
+la página. (<code>http://127.0.0.1:8766/demo.html</code> es el reproductor puro, sin chat.)</p>
+<p>Si abres <code>web/copilot.html</code> con <code>file://</code> (sin servidor) la página funciona igual,
+pero en <strong>modo traza grabada (ep15)</strong> y el panel avisa de cómo arrancar el
+servidor.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Endpoint</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET /api/state</code></td>
+<td>estado JSON (7 pernos, Σ|v|, máx, ¿meta?)</td>
+</tr>
+<tr>
+<td><code>GET /api/trace</code></td>
+<td>traza completa de la sesión</td>
+</tr>
+<tr>
+<td><code>GET /api/frame/tNNN.png</code></td>
+<td>frame del rónchigram en el paso <em>t</em></td>
+</tr>
+<tr>
+<td><code>POST /api/chat</code></td>
+<td>mensaje → VLM decide herramienta → respuesta</td>
+</tr>
+<tr>
+<td><code>POST /api/action</code></td>
+<td>ejecuta una herramienta <strong>sin</strong> pasar por el VLM</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3-las-6-herramientas">3. Las 6 herramientas</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Herramienta</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ver_estado</code></td>
+<td>lee los 7 pernos, Σ|v|, máx y qué falta para la meta</td>
+</tr>
+<tr>
+<td><code>ver_ronchigram</code></td>
+<td>devuelve el patrón actual (PNG) para que lo vea el operador</td>
+</tr>
+<tr>
+<td><code>explicar_paso</code></td>
+<td>por qué se eligió la última acción: predicción del twin vs. real, guardas, veto, look-ahead</td>
+</tr>
+<tr>
+<td><code>aplicar_accion</code></td>
+<td>aplica <strong>un</strong> botón de la tabla (60 acciones) y muestra el delta</td>
+</tr>
+<tr>
+<td><code>correr_agente</code></td>
+<td>ejecuta <em>n</em> pasos con <code>hybrid-vlm</code> (máx 20 por llamada)</td>
+</tr>
+<tr>
+<td><code>reset</code></td>
+<td>episodio nuevo con semilla <em>ep</em></td>
+</tr>
+</tbody>
+</table></div>
+<p>El protocolo es <strong>JSON estricto</strong> (el mismo patrón de reintentos que usa
+<code>_replan</code> en <code>agents.py</code>): el VLM responde <code>{"herramienta": ..., "texto": ...}</code>
+y, si el parse falla, se cae a <code>responder</code> sin ejecutar nada. Los botones
+rápidos del panel (<code>▶ Correr 5 pasos</code>, <code>↺ Reset</code>…) van por <code>/api/action</code> y son
+<strong>instantáneos</strong>: no dependen del VLM.</p>
+<h2 id="4-limites-declarados-igual-que-en-el-resto-del-proyecto">4. Límites declarados (igual que en el resto del proyecto)</h2>
+<p>El prompt del sistema lo impone y la interfaz lo repite:</p>
+<ol>
+<li><strong>El estado lo da el modelo físico, no la imagen.</strong> El VLM <em>comenta</em> el
+   patrón, pero <strong>no estima pernos</strong> a partir de él: en el benchmark los
+   coeficientes son estado observable; en un microscopio real no lo serían.
+   Estimarlos desde el patrón es trabajo futuro (Fase 2, ver §5).</li>
+<li><strong>La meta es "7 pernos con |v| &lt; 50 nm".</strong> El benchmark <strong>no evalúa la
+   calidad de una imagen de muestra</strong>: el env sólo produce el rónchigram.</li>
+<li><strong>La muestra es sintética</strong> (<code>ronchigram.py::regenerate_specimen</code>: ruido
+   bloqueado con seed). No se analiza material real.</li>
+<li><strong>No es un controlador automático.</strong> El copiloto explica y propone; cada
+   acción pasa por las mismas guardas que el agente (µerte a Σ|v| &gt; 5000).</li>
+</ol>
+<h2 id="5-rendimiento-y-decisiones-de-diseno">5. Rendimiento y decisiones de diseño</h2>
+<ul>
+<li><strong>Latencia (medida, 29 nov 2026)</strong> — mismo prompt del copiloto, <code>temperature=0</code>:</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Modelo</th>
+<th>Sin imagen</th>
+<th>Con imagen</th>
+<th>Notas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>gemma4:latest</code></strong> (8B, Q4)</td>
+<td><strong>3-13 s</strong> · 226-555 tok</td>
+<td><strong>7-12 s</strong> · 445 tok</td>
+<td><strong>por defecto</strong>; visión OK, JSON correcto</td>
+</tr>
+<tr>
+<td><code>qwen3-vl:8b</code> (8B)</td>
+<td>40-90 s · 1975 tok</td>
+<td>51-151 s · 3021 tok</td>
+<td>razona mucho antes de responder</td>
+</tr>
+<tr>
+<td><code>qwen3.5:9b</code> (9,7B)</td>
+<td>87-92 s · 4593 tok</td>
+<td>—</td>
+<td>sin visión; <code>think:false</code> no reduce el gasto</td>
+</tr>
+<tr>
+<td><code>qwen3.5:4b</code> (4,7B)</td>
+<td>172 s · 4556 tok</td>
+<td>—</td>
+<td>sin visión; el más lento</td>
+</tr>
+<tr>
+<td><code>Huihui-Qwen3.8-27B</code> (Q3_K_L)</td>
+<td><strong>270-276 s</strong> · 1625 tok</td>
+<td>⚠ <strong>sí tiene <code>vision</code></strong> (comprobado: describe imágenes), pero con el prompt del copiloto no contesta en 560 s</td>
+<td><strong>cabe</strong>: 9,9 GB VRAM + ~6 GB RAM (offload, 30 GB total); mejor criterio, pero lento</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Sobre el 27B</strong> (medido 30 nov): corre en este equipo — Ollama lo reparte
+  9,9 GB en VRAM + ~6 GB en RAM, así que <em>no</em> hace falta que quepa entero en
+  la RTX 3060 — pero cuesta ~4,5 min por turno de texto. <strong>Sí soporta
+  imágenes</strong> (<code>capabilities: [... "vision"]</code>; describe correctamente un PNG
+  de prueba), sólo que con el prompt grande del copiloto el razonamiento se
+  come el presupuesto: 4000 tok → <code>finish=length</code> vacío a 695 s, y
+  <code>think:false</code> + 8000 tok → timeout a 560 s. <code>think:false</code> <strong>no</strong> reduce su
+  razonamiento (270 s / 1625 tok = igual que con <code>think</code> activo).
+  Úsese sólo para preguntas de texto, con <code>--max-tokens 8000</code> y paciencia.</p>
+<p><strong>Video: ninguno de los modelos lo soporta.</strong> La API de Ollama (<code>/api/chat</code>)
+  sólo admite <code>content</code>, <code>images</code> y <code>tool_calls</code> — no hay campo de video (el
+  <code>video_count</code> del template de Qwen es código heredado que Ollama no usa:
+  probado con Huihui-27B, <code>qwen3-vl:8b</code> y <code>gemma4</code>, los tres responden <em>"no
+  veo ningún video adjunto"</em>). Si algún día llega un vídeo, la vía es
+  extraer frames con <code>ffmpeg</code> (instalado) y pasarlos como <code>images</code>.</p>
+<p>El "3000 tokens" que parecía poco <strong>no era el límite de la respuesta sino el
+  razonamiento previo</strong> de <code>qwen3-vl:8b</code>: se comía el presupuesto y la
+  respuesta salía vacía (<code>finish=length</code>). Por eso:
+  - <code>max_tokens=3000</code> (y reintento a <code>8000</code>) en <code>copilot_server.py</code>; con 700
+    el modelo devolvía <strong>contenido vacío</strong> (bug comprobado);
+  - el <strong>modelo por defecto es <code>gemma4:latest</code></strong>: razona ~500 tokens y basta;
+    se cambia con <code>--model</code> si se quiere más criterio (<code>qwen3-vl:8b</code>, o el
+    27B sólo para texto — ver arriba); <code>--max-tokens</code> fija el presupuesto
+    inicial (el reintento lo duplica);
+  - los <strong>botones rápidos no pasan por el VLM</strong> (instantáneos);
+  - el panel muestra "pensando…" con el modelo y el rango de tiempo medido.
+- <strong>Una sesión en memoria:</strong> el env, el agente y la traza viven en el proceso;
+  no hay persistencia. <code>reset</code> empieza de cero; recargar la página vuelve a la
+  traza grabada (ep15).
+- <strong>Traza reutilizable:</strong> la sesión graba en el <strong>mismo formato</strong> que
+  <code>demo_episode.run_traced</code>, así que <code>copilot.html</code> la renderiza con el mismo
+  motor que <code>demo.html</code> (<code>assets/demo.js</code> → <code>loadTrace(traza, live)</code>):
+  trayectoria, pernos, log, leyenda y tooltips funcionan igual con datos en
+  vivo.
+- <strong>Concurrencia:</strong> un <code>threading.Lock</code> por sesión; no hay dos operaciones
+  simultáneas.</p>
+<h2 id="6-siguiente-paso-hoja-de-ruta">6. Siguiente paso (hoja de ruta)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Fase</th>
+<th>Qué añade</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1 · Copiloto conversacional</strong></td>
+<td>chat + herramientas sobre el bucle existente</td>
+<td><strong>este documento</strong></td>
+</tr>
+<tr>
+<td>2 · Diagnóstico desde la imagen</td>
+<td>el VLM estima la aberración dominante y se <strong>valida contra el estado real</strong> (métrica de acierto)</td>
+<td>pendiente</td>
+</tr>
+<tr>
+<td>3 · Meta visual explícita</td>
+<td>definición formal de "la imagen que necesita el operador"</td>
+<td>pendiente</td>
+</tr>
+<tr>
+<td>4 · Instrumento real vía MCP</td>
+<td><code>agente → MCP → twin</code> (<code>asyncroscopy</code>, <code>EDMORE</code>)</td>
+<td>ver <code>docs/11</code> §6.6</td>
+</tr>
+</tbody>
+</table></div>
+<p>La <strong>Fase 2</strong> es la que convierte la limitación del §4.1 en un experimento
+medible: el benchmark <em>sí</em> tiene el estado real, así que se puede puntuar cuánto
+acierta el VLM leyendo el patrón. Está justificada por el caveat de <code>docs/11</code>
+§6.4 (STEMGym: los VLM pierden contra CNNs en percepción de tarea; n=20).</p>
+<hr />
+<p><strong>Archivos:</strong> <code>beat_rl_stem/copilot_server.py</code> (servidor), <code>web/copilot.html</code>
+(panel COPILOTO) y <code>web/demo.html</code> (reproductor puro); el motor compartido está
+en <code>web/assets/demo.js</code> + <code>demo.css</code>, el del chat en <code>assets/copilot.js</code> +
+<code>copilot.css</code>. Regenerar el sitio: <code>.venv/bin/python web/build.py</code>.</p>
+<nav class="pager">
+<a href="../docs/14-comparativa-solucion-vs-competencia.html"><span class="dir">← Anterior</span><br><span class="ttl">Nosotros vs. H-051</span></a>
+</nav>
+</article>
+<aside class="toc"><div class="toc-title">En esta página</div>
+<a class="lvl2" href="#1-que-es">1. Qué es</a>
+<a class="lvl2" href="#2-arranque">2. Arranque</a>
+<a class="lvl2" href="#3-las-6-herramientas">3. Las 6 herramientas</a>
+<a class="lvl2" href="#4-limites-declarados-igual-que-en-el-resto-del-proyecto">4. Límites declarados (igual que en el resto del proyecto)</a>
+<a class="lvl2" href="#5-rendimiento-y-decisiones-de-diseno">5. Rendimiento y decisiones de diseño</a>
+<a class="lvl2" href="#6-siguiente-paso-hoja-de-ruta">6. Siguiente paso (hoja de ruta)</a>
+</aside>
+</div></div>
+<div class="search-overlay" id="search-overlay">
+  <div class="search-panel">
+    <input id="search-input" type="search" placeholder="Buscar conceptos, resultados, comandos…" autocomplete="off">
+    <div class="search-results" id="search-results"></div>
+    <div class="search-hint"><span><kbd>↵</kbd> abrir</span><span><kbd>↑</kbd><kbd>↓</kbd> navegar</span><span><kbd>Esc</kbd> cerrar</span></div>
+  </div>
+</div>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

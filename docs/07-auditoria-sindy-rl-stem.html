@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>07 · Auditoría SINDy a RL_STEM — RL_STEM++</title>
+<meta name="description" content="Cadena SINDy restaurada del historial git, bug de signo en el twin (peor que persistencia), reproducción a 1e-8.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d9488'/%3E%3Ctext x='16' y='22' font-size='16' font-family='monospace' font-weight='bold' fill='white' text-anchor='middle'%3ER%2C%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css?v=1795545977">
+<script>(function(){try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+<script>window.__BASE__="../";</script>
+<header class="topbar">
+  <button class="icon-btn hamburger" id="hamburger" aria-label="Menú">☰</button>
+  <a class="brand" href="../index.html">
+    <span class="logo">R</span>
+    <span>RL_STEM<span style="color:var(--accent)">++</span> <span class="sub">· documentación</span></span>
+  </a>
+  <span class="spacer"></span>
+  <a class="icon-btn" href="../demo.html" title="Reproductor interactivo del episodio 15">🎬 <span class="label">Demo interactiva</span></a>
+  <a class="icon-btn" href="../copilot.html" title="Copiloto conversacional (servidor local)">🤖 <span class="label">Copiloto</span></a>
+  <button class="icon-btn search-btn" id="search-button">
+    🔍 <span class="label">Buscar en la documentación</span> <kbd>Ctrl K</kbd>
+  </button>
+  <button class="icon-btn" id="theme-toggle" aria-label="Cambiar tema">🌙</button>
+</header>
+<div class="sidebar-backdrop"></div>
+<div class="layout">
+<nav class="sidebar">
+<div class="group">Portada</div>
+<a href="../docs/index.html"><span class="num">⌂</span><span>Índice</span></a>
+<div class="group">Curso</div>
+<a href="../docs/00-conceptos-microscopia.html"><span class="num">00</span><span>Conceptos de microscopía</span></a>
+<a href="../docs/10-glosario-acronimos.html"><span class="num">10</span><span>Glosario de acrónimos</span></a>
+<div class="group">Investigación</div>
+<a href="../docs/01-competicion.html"><span class="num">01</span><span>La competición</span></a>
+<a href="../docs/02-ganadores-2024-2025.html"><span class="num">02</span><span>Ganadores 2024-2025</span></a>
+<a href="../docs/03-analisis-proyectos.html"><span class="num">03</span><span>Análisis del podio 2025</span></a>
+<a href="../docs/04-patrones-y-estrategia.html"><span class="num">04</span><span>Patrones y estrategia</span></a>
+<a href="../docs/05-recursos-y-preparacion.html"><span class="num">05</span><span>Recursos y preparación</span></a>
+<a href="../docs/06-questions-slack.html"><span class="num">06</span><span>Cuestionario Slack</span></a>
+<a href="../docs/11-vanguardia-digital-twins-2026.html"><span class="num">11</span><span>Vanguardia 2026: digital twins</span></a>
+<div class="group">RL_STEM++</div>
+<a href="../docs/07-auditoria-sindy-rl-stem.html" class="active"><span class="num">07</span><span>Auditoría SINDy a RL_STEM</span></a>
+<a href="../docs/08-fase3-agentes.html"><span class="num">08</span><span>Benchmark de agentes</span></a>
+<a href="../docs/09-plantilla-entrega.html"><span class="num">09</span><span>Plantilla de entrega</span></a>
+<a href="../docs/12-el-problema-exacto.html"><span class="num">12</span><span>El problema exacto</span></a>
+<a href="../docs/13-lecciones-diagnostico.html"><span class="num">13</span><span>Diagnóstico: techo y guardas</span></a>
+<a href="../docs/14-comparativa-solucion-vs-competencia.html"><span class="num">14</span><span>Nosotros vs. H-051</span></a>
+<a href="../docs/15-copiloto-conversacional.html"><span class="num">15</span><span>Copiloto conversacional</span></a>
+</nav>
+<div class="main"><article class="prose">
+<div class="doc-meta"><span class="badge amber">Auditoría</span><span>docs/07-auditoria-sindy-rl-stem.md</span><span>·</span><span>ML for Microscopy Hackathon 3</span></div>
+<h1 id="auditoria-tecnica-de-rl_stem-1er-puesto-cadena-sindy-restaurada-y-bug-de-signo">Auditoría técnica de RL_STEM (1er puesto): cadena SINDy restaurada y bug de signo</h1>
+<blockquote>
+<p>Fecha: 2026-11-11 · Repo: <code>RL_STEM/</code> · Código de validación: <code>beat_rl_stem/sindy_pipeline.py</code>
+y <code>RL_STEM/recovered_sr/</code> (código <strong>borrado</strong> recuperado del historial git).</p>
+</blockquote>
+<h2 id="resumen-ejecutivo">Resumen ejecutivo</h2>
+<p>RL_STEM (1er puesto) declara "symbolic regression (SINDy)" como módulo 2 de su digital
+twin, pero:</p>
+<ol>
+<li><strong>El código SINDy fue borrado</strong> en el commit <code>746cdb8</code> ("Cleanup RL and SR research
+   files"), junto con los <strong>CSVs experimentales reales</strong>. Lo restauramos con
+   <code>git show 746cdb8^:result/SR/...</code> → 3 scripts + <code>A1_actions.csv</code> (528 filas) +
+   <code>C1_actions.csv</code> (1.914 filas).</li>
+<li><strong>La implementación del env tiene un bug de signo</strong>: el modelo SINDy predice
+   <code>A1_after = f(A1, s)</code>, pero el env aplica <code>delta = -f</code> (es decir <code>A1_new = A1 - f</code>)
+   en vez de <code>delta = f - A1</code>. Sobre los datos reales, esa implementación explica
+   <strong>menos varianza que no hacer nada</strong> (persistencia).</li>
+<li><strong>Reproducción exacta</strong>: los 3 scripts originales (parcheados solo por la API de
+   pysindy 2.1) reproducen los coeficientes hardcodeados en el env a ~1e-8.</li>
+</ol>
+<h2 id="cadena-completa-restaurada">Cadena completa restaurada</h2>
+<pre><code>logs experimentales reales (borrados)          A1_actions.csv, C1_actions.csv
+        │  sr_sindy_v2_A1_complete.py (borrado)
+        ▼
+ecuación SINDy publicada/hardcodeada           +1.323260·A1 −0.009184·A1² −1.927399·A1·s
+        │                                      +9.359637·s² +1.323260·|A1| −3.482047·√|A1|
+        ▼
+hardcoding en CorrectorPlayEnv (delta = −f)    ←¡signo invertido respecto al modelo!
+</code></pre>
+<h2 id="experimento-a-reproduccion-csvs-reales">Experimento A — Reproducción (CSVs reales)</h2>
+<p>Refit con la misma configuración (STLSQ threshold=5, library polinómica grado 2 +
+<code>|·|</code> + <code>√|·|</code>, split 80/20, seed 10, n=515):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Término</th>
+<th style="text-align: right;">Publicado</th>
+<th style="text-align: right;">Refit</th>
+<th style="text-align: right;">Error abs.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1</td>
+<td style="text-align: right;">+1.323260</td>
+<td style="text-align: right;">+1.323260</td>
+<td style="text-align: right;">1.4e-08</td>
+</tr>
+<tr>
+<td>A1²</td>
+<td style="text-align: right;">−0.009184</td>
+<td style="text-align: right;">−0.009184</td>
+<td style="text-align: right;">3.0e-08</td>
+</tr>
+<tr>
+<td>A1·strength</td>
+<td style="text-align: right;">−1.927399</td>
+<td style="text-align: right;">−1.927399</td>
+<td style="text-align: right;">4.1e-07</td>
+</tr>
+<tr>
+<td>strength²</td>
+<td style="text-align: right;">+9.359637</td>
+<td style="text-align: right;">+9.359637</td>
+<td style="text-align: right;">8.4e-08</td>
+</tr>
+<tr>
+<td>|A1|</td>
+<td style="text-align: right;">+1.323260</td>
+<td style="text-align: right;">+1.323260</td>
+<td style="text-align: right;">1.4e-08</td>
+</tr>
+<tr>
+<td>√|A1|</td>
+<td style="text-align: right;">−3.482047</td>
+<td style="text-align: right;">−3.482047</td>
+<td style="text-align: right;">3.0e-07</td>
+</tr>
+<tr>
+<td><strong>(A1+|A1|) colineal</strong></td>
+<td style="text-align: right;"><strong>+2.646520</strong></td>
+<td style="text-align: right;"><strong>+2.646520</strong></td>
+<td style="text-align: right;"><strong>2.8e-08</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>R²_test = 0.710 · R²_full = 0.675 (idéntico a su publicación).</p>
+<p>C1 (<code>sr_sindy_v2_A1_complete_C1.py</code>, n=495): <code>C1' = +1.114694·C1 −0.548122·C1·s −0.001768·C1³</code>,
+R²_test = 0.835. También reproduce el hardcodeado.</p>
+<p>Nota: A1 ≥ 0 por construcción ⇒ <code>A1</code> y <code>|A1|</code> son colineales; se comparan agrupados.</p>
+<h2 id="experimento-b-pipeline-vivo-logs-llm_parser-sindy">Experimento B — Pipeline vivo (logs → llm_parser → SINDy)</h2>
+<p>Pipeline completo sobre 290 acciones A1 extraídas de <code>operator_logs.txt</code>
+(2.323 bloques generados con el formato exacto de <code>Play_UI_v4</code> y parseados por
+<code>llm_parser.py</code>):</p>
+<ul>
+<li>El env aplica <code>A1_new = abs(A1 − f)</code>: <strong>56/290 filas están reflejadas</strong> por el
+  clamp. Se detectan con un EM iterativo (fit → <code>f_pred &gt; A1</code> ⇒ flip → refit);
+  <strong>56/56 detectadas</strong> (100% de acuerdo con la verdad del generador).</li>
+<li>Resultado: R² = 1.0000; coeficientes principales recuperados a ≤1.5e-3
+  (A1+|A1|: +2.646383 vs +2.646520; strength²: 9.35369 vs 9.359637).</li>
+<li>Los términos residuales de <code>strength</code> (≤1.7e-2) son artefacto de colinealidad:
+  el clamp <code>abs()</code> censura casi todas las filas con s&lt;0 (solo 5 limpias).</li>
+</ul>
+<p>Conclusión: <strong>el módulo que RL_STEM prometió pero nunca entregó funciona</strong> y
+recupera exactamente la dinámica que su env implementa — incluido su bug.</p>
+<h2 id="experimento-c-auditoria-el-env-coincide-con-los-datos-reales">Experimento C — Auditoría: ¿el env coincide con los datos reales?</h2>
+<p>Predicción de <code>A1_after</code> sobre los 515 registros reales:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Modelo</th>
+<th style="text-align: right;">R²</th>
+<th style="text-align: right;">RMSE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Modelo SINDy (<code>A1_new = f</code>)</td>
+<td style="text-align: right;"><strong>+0.675</strong></td>
+<td style="text-align: right;">4.83</td>
+</tr>
+<tr>
+<td>Persistencia (<code>A1_new = A1</code>)</td>
+<td style="text-align: right;">+0.376</td>
+<td style="text-align: right;">6.70</td>
+</tr>
+<tr>
+<td><strong>Implementación del env (<code>A1_new = A1 − f</code>)</strong></td>
+<td style="text-align: right;"><strong>+0.241</strong></td>
+<td style="text-align: right;">7.38</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>La respuesta de A1 hardcodeada en el env de RL_STEM es peor que no hacer nada.</strong>
+El modelo implica <code>delta = f − A1</code>; el env aplica <code>delta = −f</code> (línea ~286 de
+<code>CorrectorPlayEnv</code>) y además clampa con <code>abs()</code>, creando las filas reflejadas.</p>
+<h2 id="impacto-para-rl_stem">Impacto para "RL_STEM++"</h2>
+<ul>
+<li><strong>Twins digitales físicamente incorrectos</strong>: el 1er puesto entrena RL sobre un env
+  cuya componente simbólica contradice sus propios datos experimentales. Un twin
+  corregido (signo bien, <code>abs()</code> documentado) cambia la tarea que el agente aprende.</li>
+<li><strong>Reproducibilidad = 0 en su entrega</strong>: código y datos solo existían en el historial
+  git; nosotros los restauramos y ejecutamos end-to-end.</li>
+<li><strong>Baseline débil</strong>: PPO de RL_STEM reproduce a 0% success con 1M y 5M pasos
+  (mejora 95.9–98.8% la desviación vs. aleatorio, pero nunca resuelve la tarea).</li>
+</ul>
+<h2 id="como-reproducir">Cómo reproducir</h2>
+<pre><code class="language-bash"># 1. Recuperar artefactos borrados (ya hecha → RL_STEM/recovered_sr/)
+git show 746cdb8^:result/SR/sr_sindy_v2_A1_complete.py
+
+# 2. Reproducir (pysindy 2.1: feature_names va a fit(), t posicional)
+cd RL_STEM/recovered_sr &amp;&amp; MPLBACKEND=Agg ../../.venv/bin/python sr_sindy_v2_A1_complete.py
+
+# 3. Pipeline completo A+B+C
+cd beat_rl_stem &amp;&amp; ../.venv/bin/python sindy_pipeline.py   # → sindy_results.json
+</code></pre>
+<nav class="pager">
+<a href="../docs/11-vanguardia-digital-twins-2026.html"><span class="dir">← Anterior</span><br><span class="ttl">Vanguardia 2026: digital twins</span></a>
+<a class="next" href="../docs/08-fase3-agentes.html"><span class="dir">Siguiente →</span><br><span class="ttl">Benchmark de agentes</span></a>
+</nav>
+</article>
+<aside class="toc"><div class="toc-title">En esta página</div>
+<a class="lvl2" href="#resumen-ejecutivo">Resumen ejecutivo</a>
+<a class="lvl2" href="#cadena-completa-restaurada">Cadena completa restaurada</a>
+<a class="lvl2" href="#experimento-a-reproduccion-csvs-reales">Experimento A — Reproducción (CSVs reales)</a>
+<a class="lvl2" href="#experimento-b-pipeline-vivo-logs-llm_parser-sindy">Experimento B — Pipeline vivo (logs → llm_parser → SINDy)</a>
+<a class="lvl2" href="#experimento-c-auditoria-el-env-coincide-con-los-datos-reales">Experimento C — Auditoría: ¿el env coincide con los datos reales?</a>
+<a class="lvl2" href="#impacto-para-rl_stem">Impacto para "RL_STEM++"</a>
+<a class="lvl2" href="#como-reproducir">Cómo reproducir</a>
+</aside>
+</div></div>
+<div class="search-overlay" id="search-overlay">
+  <div class="search-panel">
+    <input id="search-input" type="search" placeholder="Buscar conceptos, resultados, comandos…" autocomplete="off">
+    <div class="search-results" id="search-results"></div>
+    <div class="search-hint"><span><kbd>↵</kbd> abrir</span><span><kbd>↑</kbd><kbd>↓</kbd> navegar</span><span><kbd>Esc</kbd> cerrar</span></div>
+  </div>
+</div>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

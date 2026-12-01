@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RL_STEM++ · Documentación — ML for Microscopy Hackathon 3</title>
+<meta name="description" content="Documentación en español del proyecto RL_STEM++: competición, auditoría a RL_STEM y benchmark de agentes LLM/VLM.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d9488'/%3E%3Ctext x='16' y='22' font-size='16' font-family='monospace' font-weight='bold' fill='white' text-anchor='middle'%3ER%2C%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css?v=1795545977">
+<script>(function(){try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+<script>window.__BASE__="";</script>
+<header class="topbar">
+  <button class="icon-btn hamburger" id="hamburger" aria-label="Menú">☰</button>
+  <a class="brand" href="index.html">
+    <span class="logo">R</span>
+    <span>RL_STEM<span style="color:var(--accent)">++</span> <span class="sub">· documentación</span></span>
+  </a>
+  <span class="spacer"></span>
+  <a class="icon-btn" href="demo.html" title="Reproductor interactivo del episodio 15">🎬 <span class="label">Demo interactiva</span></a>
+  <a class="icon-btn" href="copilot.html" title="Copiloto conversacional (servidor local)">🤖 <span class="label">Copiloto</span></a>
+  <button class="icon-btn search-btn" id="search-button">
+    🔍 <span class="label">Buscar en la documentación</span> <kbd>Ctrl K</kbd>
+  </button>
+  <button class="icon-btn" id="theme-toggle" aria-label="Cambiar tema">🌙</button>
+</header>
+<div class="sidebar-backdrop"></div>
+<div class="layout">
+<nav class="sidebar">
+<div class="group">Portada</div>
+<a href="docs/index.html"><span class="num">⌂</span><span>Índice</span></a>
+<div class="group">Curso</div>
+<a href="docs/00-conceptos-microscopia.html"><span class="num">00</span><span>Conceptos de microscopía</span></a>
+<a href="docs/10-glosario-acronimos.html"><span class="num">10</span><span>Glosario de acrónimos</span></a>
+<div class="group">Investigación</div>
+<a href="docs/01-competicion.html"><span class="num">01</span><span>La competición</span></a>
+<a href="docs/02-ganadores-2024-2025.html"><span class="num">02</span><span>Ganadores 2024-2025</span></a>
+<a href="docs/03-analisis-proyectos.html"><span class="num">03</span><span>Análisis del podio 2025</span></a>
+<a href="docs/04-patrones-y-estrategia.html"><span class="num">04</span><span>Patrones y estrategia</span></a>
+<a href="docs/05-recursos-y-preparacion.html"><span class="num">05</span><span>Recursos y preparación</span></a>
+<a href="docs/06-questions-slack.html"><span class="num">06</span><span>Cuestionario Slack</span></a>
+<a href="docs/11-vanguardia-digital-twins-2026.html"><span class="num">11</span><span>Vanguardia 2026: digital twins</span></a>
+<div class="group">RL_STEM++</div>
+<a href="docs/07-auditoria-sindy-rl-stem.html"><span class="num">07</span><span>Auditoría SINDy a RL_STEM</span></a>
+<a href="docs/08-fase3-agentes.html"><span class="num">08</span><span>Benchmark de agentes</span></a>
+<a href="docs/09-plantilla-entrega.html"><span class="num">09</span><span>Plantilla de entrega</span></a>
+<a href="docs/12-el-problema-exacto.html"><span class="num">12</span><span>El problema exacto</span></a>
+<a href="docs/13-lecciones-diagnostico.html"><span class="num">13</span><span>Diagnóstico: techo y guardas</span></a>
+<a href="docs/14-comparativa-solucion-vs-competencia.html"><span class="num">14</span><span>Nosotros vs. H-051</span></a>
+<a href="docs/15-copiloto-conversacional.html"><span class="num">15</span><span>Copiloto conversacional</span></a>
+</nav>
+<div style="flex:1;min-width:0">
+
+<section class="hero">
+  <span class="kicker">🔬 ML for Microscopy Hackathon 3 · 15-17 dic 2026</span>
+  <h1>Entender y <span class="grad">superar a RL_STEM</span>,<br>un concepto a la vez</h1>
+  <p class="sub">Documentación completa del proyecto de práctica: de las reglas de la
+  competición y el análisis del podio 2025, a la auditoría técnica del ganador y el
+  benchmark de nuestro sistema de agentes con observación física. Todo en español,
+  todo open-source.</p>
+</section>
+
+<div class="scoreboard">
+  <div class="stat"><div class="v bad">1%</div><div class="k">PPO de RL_STEM (5M pasos)</div><div class="n">éxito sobre 100 episodios</div></div>
+  <div class="stat"><div class="v bad">0%</div><div class="k">LLM / VLM puros</div><div class="n">ni con interlock de seguridad</div></div>
+  <div class="stat"><div class="v good">95%</div><div class="k">Híbrido VLM + twin</div><div class="n">con rónchigram como observación</div></div>
+  <div class="stat"><div class="v">0.00e+00</div><div class="k">Twin digital validado</div><div class="n">error máximo vs env (bit a bit)</div></div>
+</div>
+
+<a href="demo.html" style="display:block;margin:20px 0 28px;padding:18px 22px;border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:12px;text-decoration:none;background:var(--bg-soft,rgba(13,148,136,.06))">
+  <div style="font-size:1.05rem;font-weight:700">🎬 Demo interactiva del pipeline · episodio 15</div>
+  <div style="opacity:.85;margin-top:4px">El mismo dashboard del video, pero navegable paso a paso:
+  rónchigram → orden del VLM → predicción del twin → vetos de las guardas → meta.
+  Play/pausa, scrubbing, velocidad y salto directo a rescates, vetos y escapes S3↔C3.
+  <strong>169 pasos de datos reales</strong>, sin simulación en el navegador.</div>
+</a>
+
+<a href="copilot.html" style="display:block;margin:-14px 0 28px;padding:18px 22px;border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:12px;text-decoration:none;background:var(--bg-soft,rgba(13,148,136,.06))">
+  <div style="font-size:1.05rem;font-weight:700">🤖 Copiloto conversacional · Fase 1</div>
+  <div style="opacity:.85;margin-top:4px">Habla con el agente en lenguaje natural desde el
+  navegador: «corre 10 pasos», «¿por qué subió A2?». Seis herramientas, VLM local
+  (<code>gemma4:latest</code>, 3-13 s) y traza + rónchigram <strong>en vivo</strong> mientras
+  el bucle corre de verdad. Requiere el servidor local (<code>docs/15</code>).</div>
+</a>
+<div class="section-title">Documentación · 16 documentos</div>
+<div class="cards">
+<a class="card" href="docs/00-conceptos-microscopia.html">
+  <span class="badge blue">Curso</span>
+  <span class="num">00</span>
+  <h3>Conceptos de microscopía</h3>
+  <p>Curso mínimo en español: electrones, SEM/TEM/STEM, aberraciones de los 7 pernos, corrector, rónchigram, unidades y vocabulario del reto.</p>
+</a>
+<a class="card" href="docs/10-glosario-acronimos.html">
+  <span class="badge blue">Glosario</span>
+  <span class="num">10</span>
+  <h3>Glosario de acrónimos</h3>
+  <p>Todos los acrónimos de la documentación en una línea: STEM, HAADF, EELS, los 7 pernos, PPO/VLM/SINDy, métricas, unidades y licencias.</p>
+</a>
+<a class="card" href="docs/01-competicion.html">
+  <span class="badge teal">Investigación</span>
+  <span class="num">01</span>
+  <h3>La competición</h3>
+  <p>Parámetros oficiales: fechas, reglas, premios, rúbrica, formato de entrega y ambigüedades.</p>
+</a>
+<a class="card" href="docs/02-ganadores-2024-2025.html">
+  <span class="badge teal">Investigación</span>
+  <span class="num">02</span>
+  <h3>Ganadores 2024-2025</h3>
+  <p>Listado completo de proyectos ganadores de ambas ediciones, con sus repositorios.</p>
+</a>
+<a class="card" href="docs/03-analisis-proyectos.html">
+  <span class="badge teal">Investigación</span>
+  <span class="num">03</span>
+  <h3>Análisis del podio 2025</h3>
+  <p>Análisis técnico profundo de los 4 proyectos del podio de 2025.</p>
+</a>
+<a class="card" href="docs/04-patrones-y-estrategia.html">
+  <span class="badge teal">Investigación</span>
+  <span class="num">04</span>
+  <h3>Patrones y estrategia</h3>
+  <p>Patrones emergentes, qué premia el jurado, implicaciones estratégicas e ideas de proyecto.</p>
+</a>
+<a class="card" href="docs/05-recursos-y-preparacion.html">
+  <span class="badge teal">Investigación</span>
+  <span class="num">05</span>
+  <h3>Recursos y preparación</h3>
+  <p>Digital twins, datasets, curso exprés de microscopía para devs y plan de preparación.</p>
+</a>
+<a class="card" href="docs/06-questions-slack.html">
+  <span class="badge blue">EN</span>
+  <span class="num">06</span>
+  <h3>Cuestionario Slack</h3>
+  <p>Preguntas para los organizadores (en inglés) y preguntas abiertas de la competición.</p>
+</a>
+<a class="card" href="docs/11-vanguardia-digital-twins-2026.html">
+  <span class="badge teal">Búsqueda 13-nov</span>
+  <span class="num">11</span>
+  <h3>Vanguardia 2026: digital twins</h3>
+  <p>Búsqueda profunda a 13 nov 2026: DTMicroscope congelado, sucesores asyncroscopy/EDMORE, twins acoplados, MOBO y agentes — qué implica para nosotros.</p>
+</a>
+<a class="card" href="docs/07-auditoria-sindy-rl-stem.html">
+  <span class="badge amber">Auditoría</span>
+  <span class="num">07</span>
+  <h3>Auditoría SINDy a RL_STEM</h3>
+  <p>Cadena SINDy restaurada del historial git, bug de signo en el twin (peor que persistencia), reproducción a 1e-8.</p>
+</a>
+<a class="card" href="docs/08-fase3-agentes.html">
+  <span class="badge green">Resultados 95%</span>
+  <span class="num">08</span>
+  <h3>Benchmark de agentes</h3>
+  <p>Harness con seeds fijos, twin bit a bit, rónchigram, agentes LLM/VLM/híbridos y ablations.</p>
+</a>
+<a class="card" href="docs/09-plantilla-entrega.html">
+  <span class="badge red">Entrega</span>
+  <span class="num">09</span>
+  <h3>Plantilla de entrega</h3>
+  <p>Storyboard del video de 2 min, estructura del doc de 2 páginas y mapeo a la rúbrica.</p>
+</a>
+<a class="card" href="docs/12-el-problema-exacto.html">
+  <span class="badge amber">Spec + forense</span>
+  <span class="num">12</span>
+  <h3>El problema exacto</h3>
+  <p>Especificación verificada del CorrectorPlayEnv, la trampa de la explosión (45/100 episodios) y el forense de repos RL_STEM (cadena de fidelidad).</p>
+</a>
+<a class="card" href="docs/13-lecciones-diagnostico.html">
+  <span class="badge green">Fase 0+1 · 89%</span>
+  <span class="num">13</span>
+  <h3>Diagnóstico: techo y guardas</h3>
+  <p>Techo teórico 90%, taxonomía de las 20 muertes del experto, pipeline local con Ollama, guardas 80→87→89% y la demo grabada del pipeline completo (ep15).</p>
+</a>
+<a class="card" href="docs/14-comparativa-solucion-vs-competencia.html">
+  <span class="badge amber">H-051 · mismo problema</span>
+  <span class="num">14</span>
+  <h3>Nosotros vs. H-051</h3>
+  <p>Nuestra versión del problema ganador de 2025: comparación exclusiva RL_STEM++ vs. H-051 (RL_STEM), mismo entorno y baseline, con números, rúbrica y límites.</p>
+</a>
+<a class="card" href="docs/15-copiloto-conversacional.html">
+  <span class="badge teal">Fase 1 · demo</span>
+  <span class="num">15</span>
+  <h3>Copiloto conversacional</h3>
+  <p>Interfaz de chat sobre el bucle de corrección: 6 herramientas, Ollama local qwen3-vl:8b, rónchigram en vivo y los límites honestos (el estado lo da el twin, no la imagen).</p>
+</a>
+</div>
+
+<div class="band"><div class="band-inner">
+  <div>
+    <h2>Resultados del benchmark</h2>
+    <p>El baseline del ganador <strong>no resuelve la tarea con su propia
+    configuración</strong> (0-1%). El LLM solo tampoco converge. Nuestro sistema
+    híbrido — que <em>ve</em> el rónchigram real — alcanza <strong>95%</strong>
+    sobre 20 episodios con semillas fijas (IC 95%: 76-99%).</p>
+    <pre><code># baselines locales (9 segundos)
+python evaluate_agents.py --agents random,expert,ppo1m,ppo5m --n 100
+
+# agentes LLM/VLM (endpoint OpenAI-compatible)
+python evaluate_agents.py --agents llm,vlm,hybrid,hybrid-vlm --n-llm 20</code></pre>
+    <p style="margin-top:14px">→ Detalle y ablations en
+    <a href="docs/08-fase3-agentes.html">08 · Benchmark de agentes</a></p>
+  </div>
+  <div>
+    <img src="assets/figs/success_rates.png" alt="Tasa de éxito por agente con IC 95% de Wilson">
+    <div class="cap">Tasa de éxito por agente · IC 95% de Wilson</div>
+  </div>
+</div></div>
+<footer class="site">
+  <span>Generado desde <code>docs/</code> con <code>web/build.py</code> · sin dependencias de ejecución · <strong>Equipo Tiksi</strong> <span style="opacity:.75">(quechua: base, origen, fundamento)</span></span>
+  <span>ML for Microscopy Hackathon 3 · diciembre 2026</span>
+</footer>
+</div></div>
+<div class="search-overlay" id="search-overlay">
+  <div class="search-panel">
+    <input id="search-input" type="search" placeholder="Buscar conceptos, resultados, comandos…" autocomplete="off">
+    <div class="search-results" id="search-results"></div>
+    <div class="search-hint"><span><kbd>↵</kbd> abrir</span><span><kbd>↑</kbd><kbd>↓</kbd> navegar</span><span><kbd>Esc</kbd> cerrar</span></div>
+  </div>
+</div>
+<script src="assets/glossary.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

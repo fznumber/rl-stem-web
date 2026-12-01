@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11 · Vanguardia 2026: digital twins — RL_STEM++</title>
+<meta name="description" content="Búsqueda profunda a 13 nov 2026: DTMicroscope congelado, sucesores asyncroscopy/EDMORE, twins acoplados, MOBO y agentes — qué implica para nosotros.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d9488'/%3E%3Ctext x='16' y='22' font-size='16' font-family='monospace' font-weight='bold' fill='white' text-anchor='middle'%3ER%2C%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css?v=1795545977">
+<script>(function(){try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+<script>window.__BASE__="../";</script>
+<header class="topbar">
+  <button class="icon-btn hamburger" id="hamburger" aria-label="Menú">☰</button>
+  <a class="brand" href="../index.html">
+    <span class="logo">R</span>
+    <span>RL_STEM<span style="color:var(--accent)">++</span> <span class="sub">· documentación</span></span>
+  </a>
+  <span class="spacer"></span>
+  <a class="icon-btn" href="../demo.html" title="Reproductor interactivo del episodio 15">🎬 <span class="label">Demo interactiva</span></a>
+  <a class="icon-btn" href="../copilot.html" title="Copiloto conversacional (servidor local)">🤖 <span class="label">Copiloto</span></a>
+  <button class="icon-btn search-btn" id="search-button">
+    🔍 <span class="label">Buscar en la documentación</span> <kbd>Ctrl K</kbd>
+  </button>
+  <button class="icon-btn" id="theme-toggle" aria-label="Cambiar tema">🌙</button>
+</header>
+<div class="sidebar-backdrop"></div>
+<div class="layout">
+<nav class="sidebar">
+<div class="group">Portada</div>
+<a href="../docs/index.html"><span class="num">⌂</span><span>Índice</span></a>
+<div class="group">Curso</div>
+<a href="../docs/00-conceptos-microscopia.html"><span class="num">00</span><span>Conceptos de microscopía</span></a>
+<a href="../docs/10-glosario-acronimos.html"><span class="num">10</span><span>Glosario de acrónimos</span></a>
+<div class="group">Investigación</div>
+<a href="../docs/01-competicion.html"><span class="num">01</span><span>La competición</span></a>
+<a href="../docs/02-ganadores-2024-2025.html"><span class="num">02</span><span>Ganadores 2024-2025</span></a>
+<a href="../docs/03-analisis-proyectos.html"><span class="num">03</span><span>Análisis del podio 2025</span></a>
+<a href="../docs/04-patrones-y-estrategia.html"><span class="num">04</span><span>Patrones y estrategia</span></a>
+<a href="../docs/05-recursos-y-preparacion.html"><span class="num">05</span><span>Recursos y preparación</span></a>
+<a href="../docs/06-questions-slack.html"><span class="num">06</span><span>Cuestionario Slack</span></a>
+<a href="../docs/11-vanguardia-digital-twins-2026.html" class="active"><span class="num">11</span><span>Vanguardia 2026: digital twins</span></a>
+<div class="group">RL_STEM++</div>
+<a href="../docs/07-auditoria-sindy-rl-stem.html"><span class="num">07</span><span>Auditoría SINDy a RL_STEM</span></a>
+<a href="../docs/08-fase3-agentes.html"><span class="num">08</span><span>Benchmark de agentes</span></a>
+<a href="../docs/09-plantilla-entrega.html"><span class="num">09</span><span>Plantilla de entrega</span></a>
+<a href="../docs/12-el-problema-exacto.html"><span class="num">12</span><span>El problema exacto</span></a>
+<a href="../docs/13-lecciones-diagnostico.html"><span class="num">13</span><span>Diagnóstico: techo y guardas</span></a>
+<a href="../docs/14-comparativa-solucion-vs-competencia.html"><span class="num">14</span><span>Nosotros vs. H-051</span></a>
+<a href="../docs/15-copiloto-conversacional.html"><span class="num">15</span><span>Copiloto conversacional</span></a>
+</nav>
+<div class="main"><article class="prose">
+<div class="doc-meta"><span class="badge teal">Búsqueda 13-nov</span><span>docs/11-vanguardia-digital-twins-2026.md</span><span>·</span><span>ML for Microscopy Hackathon 3</span></div>
+<h1 id="11-vanguardia-digital-twins-y-tecnicas-emergentes-13-nov-2026">11 — Vanguardia: digital twins y técnicas emergentes (13 nov 2026)</h1>
+<blockquote>
+<p><strong>Metodología.</strong> Búsqueda profunda ejecutada el <strong>13 de noviembre de 2026</strong> con
+<code>webfetch</code> (la herramienta <code>websearch</code> estaba caída → HTTP 402): DuckDuckGo HTML,
+<strong>GitHub API</strong> (repos, commits, issues, forks), <strong>arXiv</strong> (interfaz HTML de
+búsqueda) y páginas oficiales. Cada afirmación lleva <strong>fecha y URL</strong>.</p>
+<p><strong>Nota de enfoque:</strong> los recursos de la página del hackathon se tratan solo como
+<em>logística</em> — este documento mide la frontera técnica en <strong>papers y código activo</strong>,
+que es donde de verdad se juega la barra.</p>
+</blockquote>
+<hr />
+<h2 id="1-veredicto">1. Veredicto</h2>
+<ol>
+<li><strong>DTMicroscope no evolucionó: está congelado desde 2025-12-17</strong> (último push,
+   PR abierto sin merge, <strong>ningún fork tocado en 2026</strong>), pero <strong>sigue siendo el
+   simulador oficial</strong> del hackathon 3.</li>
+<li><strong>Nadie lo "reemplaza": se le acopla tecnología encima.</strong> Suscesores directos
+   en el mismo ecosistema: <code>asyncroscopy</code> (push <strong>2026-11-06</strong>: control PyTango +
+   twin + servidor <strong>MCP</strong> para agentes IA) y <code>EDMORE</code> (push <strong>2026-11-12</strong>:
+   twin de un Talos F200X + app de escritorio con agente).</li>
+<li><strong>Los digital twins no están siendo sustituidos por otra técnica</strong> — en la
+   literatura 2026 se <em>estocasticizan</em> (surrogates con varianza), se <em>acoplan</em>
+   (twin de muestra + twin de instrumento con incertidumbre) y se <em>integran con
+   agentes</em>.</li>
+<li><strong>La técnica que manda hoy para nuestro problema</strong> (corrección de aberraciones)
+   es <strong>MOBO con física</strong> — optimización bayesiana multi-objetivo con frentes de
+   Pareto (enero 2026, del propio grupo organizador), <strong>no RL ni LLM puros</strong>.</li>
+<li><strong>La convergencia de la frontera es exactamente nuestra arquitectura</strong>:
+   agente (LLM/VLM) para la <em>intención</em> + twin determinista para la <em>ejecución
+   verificable</em> + optimización con incertidumbre como siguiente paso.</li>
+</ol>
+<h2 id="2-estado-de-dtmicroscope-evidencia-dura">2. Estado de DTMicroscope (evidencia dura)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Dato</th>
+<th>Valor</th>
+<th>Fuente (13 nov 2026)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Último push de código</td>
+<td><strong>2025-12-17</strong> — commit <em>"Better, Revised Notebook for spectral loop fitting"</em></td>
+<td>GitHub API <code>/commits</code></td>
+</tr>
+<tr>
+<td>Pull requests</td>
+<td><strong>#39 abierto desde 2025-12-17</strong> (≈11 meses sin merge)</td>
+<td>GitHub API <code>/issues</code></td>
+</tr>
+<tr>
+<td>Forks</td>
+<td>10 — <strong>ninguno con actividad en 2026</strong>: el más reciente (<code>neogyk</code>, creado 2026-01-01) muestra <code>pushed=2025-12-17</code></td>
+<td>GitHub API <code>/forks</code></td>
+</tr>
+<tr>
+<td>README</td>
+<td>2 líneas (<code># DTMicroscope</code> / <code>Digital Twin Microscope</code>)</td>
+<td><code>raw.githubusercontent.com</code></td>
+</tr>
+<tr>
+<td>Popularidad</td>
+<td>31 ★ · 12 forks · MIT</td>
+<td>GitHub API</td>
+</tr>
+<tr>
+<td>¿Sigue "oficial"?</td>
+<td><strong>Sí</strong>: la página <em>Digital Twin Systems</em> del hackathon 3 lo lista primero como <em>"our Microscope simulator"</em></td>
+<td><a href="https://kaliningroup.github.io/mic_hackathon_3/digital_twins/">kaliningroup.github.io/mic_hackathon_3/digital_twins/</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Lectura:</strong> no hay evolución ni reemplazo — hay <strong>estancamiento con relevancia
+institucional</strong>. Es el dataset/simulador de referencia del evento, pero su código
+no se mueve desde la edición pasada.</p>
+<h2 id="3-el-ecosistema-que-lo-rodea-logistica-no-frontera">3. El ecosistema que lo rodea (logística, no frontera)</h2>
+<p>Esto sirve para <strong>enchufarse</strong> en diciembre, no como referencia técnica:</p>
+<h3 id="pycroscopyasyncroscopy-el-sucesor-de-facto"><code>pycroscopy/asyncroscopy</code> — el sucesor de facto</h3>
+<ul>
+<li><strong>Creado 2025-10-28 · último push 2026-11-06 · MIT · 10 ★ · 11 forks · 15 issues abiertos</strong>
+  → https://github.com/pycroscopy/asyncroscopy · docs: https://pycroscopy.github.io/asyncroscopy/</li>
+<li>Framework de control <strong>asíncrono con PyTango</strong>, hardware-agnóstico (instrumentos
+  = clases abstractas → mismas APIs para hardware real y twins).</li>
+<li><strong><code>configs/DigitalTwin.yaml</code></strong>: twin simulado listo sin hardware; twins abTEM
+  (multislice tilt/difracción); el servidor Twisted antiguo quedó en <code>twisted-legacy</code>
+  — <em>el trabajo que murió en DTMicroscope vivió acá</em>.</li>
+<li><strong>Servidor MCP para agentes IA</strong> + extra <code>agent</code> (LangChain/OpenAI) y
+  <code>localagent</code> (HuggingFace) — notebook <code>11_Test_AI_Agent.ipynb</code>.</li>
+</ul>
+<h3 id="ben-mengzedmore-el-twin-exclusivo-del-hackathon-3"><code>ben-mengz/EDMORE</code> — el twin "exclusivo" del hackathon 3</h3>
+<ul>
+<li><strong>Creado 2026-02-27 · último push 2026-11-12 (¡ayer!) · Apache-2.0 · Python · 5 ★</strong>
+  → https://github.com/ben-mengz/EDMORE · app: https://ben-mengz.github.io/EDMORE/</li>
+<li>Equipo: Meng Zhao, Anton Gladyshev, Sherjeel Shabih, Christoph T. Koch (Humboldt
+  Berlín). Lema: <em>"Practice on a twin. Then use the real thing."</em></li>
+<li>Twin de un <strong>Talos F200X</strong> que responde las mismas llamadas AutoScript que el
+  microscopio real → mismo camino de código para twin y hardware.</li>
+<li>Herramientas <strong>MCP</strong> (<code>mcp__tem_twin__get_defocus</code>), agente <em>"DeepSeek Harness"</em>,
+  plugins Cordis, wiki con citas. Estado declarado: probado en macOS/Apple Silicon,
+  <strong>aún sin microscopio real</strong>.</li>
+</ul>
+<h3 id="otros">Otros</h3>
+<ul>
+<li><strong>TEM-view</strong> (Roberto dos Reis, Northwestern): twin TEM con guías de alineación →
+  https://advanced-em.github.io/TEM-view/</li>
+<li><strong>Beyond Hackathon</strong>: los organizadores ofrecen instrumentos STEM/SPM <strong>reales</strong>
+  controlados por Python para continuar proyectos (UTK, ORNL, EPFL) →
+  https://kaliningroup.github.io/mic_hackathon_3/beyond-hackathon/</li>
+</ul>
+<h2 id="4-la-investigacion-2026-los-twins-no-mueren-evolucionan">4. La investigación 2026: los twins no mueren, evolucionan</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Fecha</th>
+<th>Paper</th>
+<th>Qué cambia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>2026-07-06</strong></td>
+<td><strong>Coupled Digital Twins for Predictive and Autonomous Microscopy</strong> — Liu, <strong>Slautin</strong>, …, <strong>Kalinin</strong> (organizador) · <a href="https://arxiv.org/abs/2607.05758">arXiv:2607.05758</a></td>
+<td><strong>Twin acoplado</strong>: twin de <em>muestra</em> + twin de <em>instrumento</em> que estiman <strong>resultado, incertidumbre y riesgo</strong> de cada acción candidata antes de ejecutarla. "De optimización en lazo cerrado a toma de decisiones abierta".</td>
+</tr>
+<tr>
+<td>2026-07-31 (v2 2026-09-22)</td>
+<td><strong>A versatile generalized digital twin for Electron Microscopy</strong> — Pfeifer, Lupini, Hoglund (ORNL) · <a href="https://arxiv.org/abs/2607.29411">arXiv:2607.29411</a></td>
+<td>Twin que simula la trayectoria del haz por <strong>todo</strong> el microscopio + calibración; declaración explícita: base para <em>"automated microscopy and AI/ML integration"</em>.</td>
+</tr>
+<tr>
+<td>2026-09-20</td>
+<td>MGRD — diffusion para forecasting de morfología de neuritas · <a href="https://arxiv.org/abs/2609.23990">arXiv:2609.23990</a></td>
+<td>Los twins deterministas evolucionan a <strong>surrogates estocásticos</strong> (diffusion): pronóstico + varianza, no un solo número.</td>
+</tr>
+<tr>
+<td>2026-03-19</td>
+<td>VAE-EM — calibración STEM con gap sim-to-real · <a href="https://arxiv.org/abs/2603.16549">arXiv:2603.16549</a></td>
+<td>Ataca el <strong>gap de realidad</strong> del twin: VAE entrenado en simulación + expectation-maximization en un STEM real → <strong>2× menos error</strong> que lo existente.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="5-la-frontera-real-agentes-optimizacion-con-fisica">5. La frontera real: agentes + optimización con física</h2>
+<h3 id="51-agentes-en-el-lazo-del-instrumento">5.1 Agentes en el lazo del instrumento</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Fecha</th>
+<th>Paper</th>
+<th>Qué importa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>2026-09-23</strong></td>
+<td><strong>quailbot</strong> — LLM dentro del lazo de un STM real (acondicionamiento de punta autónomo tras aprendizaje con experto) · <a href="https://arxiv.org/abs/2609.27302">arXiv:2609.27302</a></td>
+<td>Detecta <strong>nuestro problema del β oculto</strong>: "estados experimentales <strong>ocultos/no modelados</strong> e incertidumbre en el resultado de las acciones" como frontera real del agentic.</td>
+</tr>
+<tr>
+<td><strong>2026-09-03</strong></td>
+<td><strong>Hierarchical automation… agentic orchestration and algorithmic control</strong> — Slautin … <strong>Kalinin</strong> · <a href="https://arxiv.org/abs/2609.04015">arXiv:2609.04015</a></td>
+<td>Arquitectura jerárquica: <strong>los agentes interpretan la intención; los algoritmos deterministas hacen análisis, validación y ejecución verificable</strong>. Es <em>exactamente</em> nuestro diseño híbrido (VLM planifica → twin lookahead ejecuta).</td>
+</tr>
+<tr>
+<td>2026-06-28</td>
+<td><strong>STEMGym</strong> — benchmark Gymnasium, 15 mundos STEM con presupuesto de dosis · <a href="https://arxiv.org/abs/2606.29592">arXiv:2606.29592</a></td>
+<td>Hallazgo incómodo: <strong>el pipeline de percepción pesa más que el navegante</strong>; los <strong>VLM pierden ≈13× frente a CNNs</strong> de tarea específica → acotar claims del VLM.</td>
+</tr>
+<tr>
+<td>2026-02-16</td>
+<td><strong>EAA</strong> — agentes VLM con ecosistema <strong>MCP</strong> para workflows de microscopía · <a href="https://arxiv.org/abs/2602.15294">arXiv:2602.15294</a></td>
+<td><strong>MCP</strong> como estándar de facto para herramientas de instrumento.</td>
+</tr>
+<tr>
+<td>2025-12 → 2026</td>
+<td><strong>TEM Agent</strong> (automatización de adquisición con LLM, sin entrenar en dominio) · <a href="https://doi.org/10.1038/s41524-026-02103-z">doi:10.1038/s41524-026-02103-z</a> · <strong>Thinking microscopes: agentic AI and future of EM</strong> · <a href="https://doi.org/10.1038/s41524-026-02077-y">doi:10.1038/s41524-026-02077-y</a> · AILA (AFM+LLM) · <a href="https://arxiv.org/abs/2501.10385">arXiv:2501.10385</a></td>
+<td>La ola "agentic" en microscopía es transversal (TEM, AFM, STM) — no es moda de un solo grupo.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="52-sota-para-correccion-de-aberraciones-nuestro-problema-exacto">5.2 SOTA para corrección de aberraciones (nuestro problema exacto)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Fecha</th>
+<th>Paper</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>2026-01-26</strong></td>
+<td><strong>Towards Self-Optimizing Electron Microscope: Physics-Aware Multi-Objective Bayesian Optimization</strong> — Pratiush, Houston, Liu, Duscher, <strong>Kalinin</strong> (UTK) · <a href="https://arxiv.org/abs/2601.18972">arXiv:2601.18972</a></td>
+<td><strong>El estado del arte actual para este benchmark</strong>: MOBO con <strong>Gaussian Process</strong> sobre el paisaje de aberraciones, <strong>recompensas definidas por el usuario con motivación física</strong> (p. ej. objetivos de simetría) y <strong>frentes de Pareto</strong> en vez de un escalar único. Diagnostica nuestro punto débil: <code>-tanh(Σ|v|/5000)</code> es la forma <em>anticuada</em> de puntuar.</td>
+</tr>
+<tr>
+<td>2024-12-29 (v2 2025-01-24)</td>
+<td><strong>Emittance Minimization for Aberration Correction II: Physics-informed Bayesian Optimization</strong> — Ma et al. (Cornell) · <a href="https://arxiv.org/abs/2412.20356">arXiv:2412.20356</a></td>
+<td><strong>CNN</strong> predice la emisión del haz <strong>desde un solo rónchigram</strong> + optimización bayesiana → supera a Nelder-Mead clásico. La Parte I es la red entrenada sobre rónchigrams: <strong>el hermano directo de nuestro <code>ronchigram.py</code></strong>.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="6-implicaciones-para-nuestra-posicion">6. Implicaciones para nuestra posición</h2>
+<ol>
+<li><strong>"Digital twin" sigue siendo la palabra correcta</strong>: es el vocabulario nativo
+   del evento (página oficial dedicada) y el tema de los papers 2026 del propio
+   organizador. No estamos desactualizados.</li>
+<li><strong>Nuestro híbrido VLM+twin coincide con la arquitectura que Kalinin publica
+   en sep 2026</strong> (arXiv:2609.04015: agente = intención, algoritmo = ejecución
+   verificable). Podemos citarlo como marco — validación externa del diseño.</li>
+<li><strong>MOBO entra en el roadmap</strong> (arXiv:2601.18972): para el microscopio <em>real</em>
+   con observación de imagen, MOBO+Pareto es el SOTA; en nuestro env (acciones
+   discretas, dinámica conocida, sin imagen) el <strong>lookahead con twin</strong> gana.
+   Declararlo como siguiente paso es honestidad intelectual, no una concesión.</li>
+<li><strong>Acotar claims del VLM</strong>: STEMGym (arXiv:2606.29592) muestra que los VLM
+   pierden contra CNNs en percepción de tarea. Nuestro claim correcto: <em>el VLM
+   aporta visión donde no hay modelo, el twin aporta control</em> — con el caveat
+   de n=20 ya anotado en <code>08-fase3-agentes.md</code>.</li>
+<li><strong>El β oculto es problema de frontera, no casualidad de nuestro env</strong>:
+   quailbot (arXiv:2609.27302) lo nombra explícitamente como límite del agentic
+   autónomo. Nuestra defensa (twin con parámetros ocultos + lookahead robusto)
+   ataca el punto que el campo considera abierto.</li>
+<li><strong>Puente MCP al futuro</strong>: <code>asyncroscopy</code> y <code>EDMORE</code> ya exponen instrumentos y
+   twins por <strong>MCP</strong>. Si en diciembre sale un reto con instrumento real, el
+   camino <code>agente → MCP → twin</code> está estandarizado — nuestro <code>agents.py</code> encaja
+   con esa interfaz sin reescritura.</li>
+</ol>
+<h2 id="7-fuentes-consultadas-2026-11-13">7. Fuentes (consultadas 2026-11-13)</h2>
+<p><strong>Repositorios (GitHub API):</strong>
+- https://github.com/pycroscopy/DTMicroscope · <code>/commits</code> · <code>/issues</code> · <code>/forks</code>
+- https://github.com/pycroscopy/asyncroscopy · https://pycroscopy.github.io/asyncroscopy/
+- https://github.com/ben-mengz/EDMORE · https://ben-mengz.github.io/EDMORE/
+- https://github.com/pycroscopy/repos?sort=pushed (org pycroscopy)
+- https://advanced-em.github.io/TEM-view/</p>
+<p><strong>Páginas del evento (solo logística):</strong>
+- https://kaliningroup.github.io/mic_hackathon_3/digital_twins/
+- https://kaliningroup.github.io/mic_hackathon_3/beyond-hackathon/</p>
+<p><strong>Papers (arXiv / DOI):</strong> 2607.05758 · 2607.29411 · 2609.23990 · 2603.16549 ·
+2609.27302 · 2609.04015 · 2606.29592 · 2602.15294 · 2601.18972 · 2412.20356 ·
+2501.10385 · doi:10.1038/s41524-026-02103-z · doi:10.1038/s41524-026-02077-y</p>
+<nav class="pager">
+<a href="../docs/06-questions-slack.html"><span class="dir">← Anterior</span><br><span class="ttl">Cuestionario Slack</span></a>
+<a class="next" href="../docs/07-auditoria-sindy-rl-stem.html"><span class="dir">Siguiente →</span><br><span class="ttl">Auditoría SINDy a RL_STEM</span></a>
+</nav>
+</article>
+<aside class="toc"><div class="toc-title">En esta página</div>
+<a class="lvl2" href="#1-veredicto">1. Veredicto</a>
+<a class="lvl2" href="#2-estado-de-dtmicroscope-evidencia-dura">2. Estado de DTMicroscope (evidencia dura)</a>
+<a class="lvl2" href="#3-el-ecosistema-que-lo-rodea-logistica-no-frontera">3. El ecosistema que lo rodea (logística, no frontera)</a>
+<a class="lvl3" href="#pycroscopyasyncroscopy-el-sucesor-de-facto">pycroscopy/asyncroscopy — el sucesor de facto</a>
+<a class="lvl3" href="#ben-mengzedmore-el-twin-exclusivo-del-hackathon-3">ben-mengz/EDMORE — el twin "exclusivo" del hackathon 3</a>
+<a class="lvl3" href="#otros">Otros</a>
+<a class="lvl2" href="#4-la-investigacion-2026-los-twins-no-mueren-evolucionan">4. La investigación 2026: los twins no mueren, evolucionan</a>
+<a class="lvl2" href="#5-la-frontera-real-agentes-optimizacion-con-fisica">5. La frontera real: agentes + optimización con física</a>
+<a class="lvl3" href="#51-agentes-en-el-lazo-del-instrumento">5.1 Agentes en el lazo del instrumento</a>
+<a class="lvl3" href="#52-sota-para-correccion-de-aberraciones-nuestro-problema-exacto">5.2 SOTA para corrección de aberraciones (nuestro problema exacto)</a>
+<a class="lvl2" href="#6-implicaciones-para-nuestra-posicion">6. Implicaciones para nuestra posición</a>
+<a class="lvl2" href="#7-fuentes-consultadas-2026-11-13">7. Fuentes (consultadas 2026-11-13)</a>
+</aside>
+</div></div>
+<div class="search-overlay" id="search-overlay">
+  <div class="search-panel">
+    <input id="search-input" type="search" placeholder="Buscar conceptos, resultados, comandos…" autocomplete="off">
+    <div class="search-results" id="search-results"></div>
+    <div class="search-hint"><span><kbd>↵</kbd> abrir</span><span><kbd>↑</kbd><kbd>↓</kbd> navegar</span><span><kbd>Esc</kbd> cerrar</span></div>
+  </div>
+</div>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

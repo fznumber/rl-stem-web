@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo interactiva · ep15 · RL_STEM++</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d9488'/%3E%3Ctext x='16' y='22' font-size='16' font-family='monospace' font-weight='bold' fill='white' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/demo.css">
+</head>
+<body>
+
+<header class="tb">
+  <h1>🎬 Demo interactiva · <span style="color:var(--vlm)">pipeline completo</span></h1>
+  <span class="sub">rónchigram → VLM → twin → guardas → meta · datos reales, no simulación</span>
+  <span class="spacer"></span>
+  <a href="copilot.html" title="Copiloto conversacional (servidor local)">🤖 Copiloto</a>
+  <a href="index.html" style="text-decoration:none">← documentación</a>
+  <span class="badge" id="badge">EJECUTANDO</span>
+</header>
+
+<div class="meta" id="meta">cargando traza…</div>
+
+<div class="ctl">
+  <button id="btnStart" title="Ir al principio (Home)">⏮</button>
+  <button id="btnPrev" title="Paso anterior (←)">◀</button>
+  <button id="btnPlay" class="primary" title="Play/Pausa (Espacio)">▶ Play</button>
+  <button id="btnNext" title="Siguiente paso (→)">▶</button>
+  <button id="btnEnd" title="Ir al final (End)">⏭</button>
+  <span class="mono" id="tlabel" style="color:var(--dim);font-size:.82rem">t=000</span>
+  <input type="range" id="seek" min="0" max="0" value="0" step="1" title="Scrubbing por paso">
+  <label>velocidad
+    <select id="speed">
+      <option value="0.5">0,5×</option>
+      <option value="1" selected>1×</option>
+      <option value="2">2×</option>
+      <option value="4">4×</option>
+      <option value="8">8×</option>
+    </select>
+  </label>
+  <label><input type="checkbox" id="pred" checked> ◆ predicción del twin</label>
+  <button id="btnEvent" title="Saltar al siguiente evento (E)">Evento ▷</button>
+</div>
+
+<div class="evt" id="events"></div>
+
+<div class="grid">
+  <section class="panel pA">
+    <h2 id="ronTitle">RÓNCHIGRAMA · lo que ve el VLM</h2>
+    <div class="ron">
+      <img id="ron" alt="rónchigram del paso">
+      <div class="cap" id="ronCap">acción: —</div>
+      <div class="replan" id="ronReplan" style="display:none">↳ VLM re-planifica con ESTA imagen</div>
+    </div>
+    <div class="detail" id="detail"></div>
+  </section>
+
+  <section class="panel pB">
+    <h2>PERNOS · barra = valor real · ◆ = predicción del twin · banda verde = meta |v|&lt;50</h2>
+    <div class="chips" id="chips"><span class="lbl">ORDEN VLM →</span></div>
+    <svg id="knobs" viewBox="0 0 760 300" preserveAspectRatio="xMidYMid meet"
+         style="width:100%;height:auto"></svg>
+  </section>
+
+  <section class="panel pC">
+    <h2>TRAYECTORIA · el twin predice cada acción y las guardas vetoan la que cruzaría el límite · clic para navegar</h2>
+    <div class="trajwrap">
+      <canvas id="traj" height="360"></canvas>
+      <div class="ttip" id="trajTip" hidden></div>
+    </div>
+    <div class="legend">
+      <div class="it"><span class="gl gl-line"></span><span><b>azul · total Σ|v|</b> —
+        suma de los 7 coeficientes; es la métrica que vigila la guarda de muerte
+        (línea roja). Empieza en 7.044 y termina en 155.</span></div>
+      <div class="it"><span class="gl gl-max"></span><span><b>naranja · máximo max|v|</b> —
+        el peor coeficiente del estado; para ganar debe bajar de la línea verde (50).
+        Empieza en 2.932 y termina en 42.</span></div>
+      <div class="it"><span class="gl gl-death"></span><span><b>rojo discontinuo · límite
+        de muerte 5000</b> (<code>max_deviation</code>): si el total la cruza, el
+        episodio fracasa. En esta traza sólo se toca al nacer.</span></div>
+      <div class="it"><span class="gl gl-goal"></span><span><b>verde discontinuo · meta
+        |v|&lt;50</b>: umbral de éxito por coeficiente; los 7 deben quedar dentro.</span></div>
+      <div class="it"><span class="gl gl-veto"></span><span><b>punto naranja · VETO</b> —
+        paso en que la guarda de muerte descartó candidatas (p. ej. 23 de 68 puntuadas
+        en t=017) porque su total predicho cruzaría el 5000. Sólo se descartan; el
+        estado real nunca pasa de 5000. 426 vetos en 66 pasos.</span></div>
+      <div class="it"><span class="gl gl-vlm"></span><span><b>línea cian · REPLAN VLM</b> —
+        el VLM local relee el rónchigram y reordena el foco: llamadas en t=0, 60 y 120.</span></div>
+      <div class="it"><span class="gl gl-resc"></span><span><b>estrella magenta · RESCATE</b> —
+        ninguna acción sobrevivía a la guarda (el episodio nace con Σ|v|=7.044 &gt; 5.000),
+        así que el twin elige la que más reduce el total. 1 vez, en t=0.</span></div>
+      <div class="it"><span class="gl gl-d2"></span><span><b>flecha verde · LOOK-AHEAD
+        de 2 pasos</b> — el twin evalúa parejas de acciones para escapar del acoplamiento
+        S3↔C3. 6 pasos: t=57, 78, 135, 149, 150, 152.</span></div>
+      <div class="it"><span class="gl gl-cur"></span><span><b>punto blanco · paso
+        actual</b> — sincronizado con el rónchigram, los pernos y el log; la línea
+        vertical marca su posición en el tiempo.</span></div>
+      <div class="it"><span class="gl gl-done"></span><span><b>caja verde · META</b> —
+        recuadro final al terminar: total 7.044 → 155, máximo 2.932 → 42 en 169 pasos.</span></div>
+    </div>
+  </section>
+
+  <section class="panel pD">
+    <h2 style="text-align:left;background:var(--dim);color:var(--bg);display:inline-block;
+      padding:3px 10px;border-radius:6px"> LOG · demo_episode.py (datos reales)</h2>
+    <div class="log" id="log"></div>
+    <div class="logfoot" id="logfoot"></div>
+  </section>
+
+</div>
+
+<div class="foot" id="foot">
+  Cada paso es una ejecución real del agente <b>hybrid-vlm</b> con el VLM local
+  <code>qwen3-vl:8b</code> (Ollama, <code>temperature=0</code>): 169 pasos, 426 vetos,
+  1 rescate en t=0 (nace con Σ|v|=7044, sobre el límite 5000), 6 look-aheads de 2 pasos
+  que escapan al acople S3↔C3 y 3 replans del VLM. La página reproduce esa misma traza
+  con el mismo <i>dwell</i> que el vídeo <code>demo/ep15_demo.mp4</code> (0,3 s/paso;
+  +1,35 s por replan, +0,6 rescate, +0,4 depth-2). Regenerar:
+  <code>python demo_episode.py --ep 15</code> → <code>python demo_render.py --ep 15</code>
+  · más en <code>docs/13</code> §7.
+</div>
+
+<script src="assets/demo/trace.js"></script>
+<script src="assets/demo.js"></script>
+</body>
+</html>

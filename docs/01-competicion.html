@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>01 · La competición — RL_STEM++</title>
+<meta name="description" content="Parámetros oficiales: fechas, reglas, premios, rúbrica, formato de entrega y ambigüedades.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d9488'/%3E%3Ctext x='16' y='22' font-size='16' font-family='monospace' font-weight='bold' fill='white' text-anchor='middle'%3ER%2C%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css?v=1795545977">
+<script>(function(){try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+<script>window.__BASE__="../";</script>
+<header class="topbar">
+  <button class="icon-btn hamburger" id="hamburger" aria-label="Menú">☰</button>
+  <a class="brand" href="../index.html">
+    <span class="logo">R</span>
+    <span>RL_STEM<span style="color:var(--accent)">++</span> <span class="sub">· documentación</span></span>
+  </a>
+  <span class="spacer"></span>
+  <a class="icon-btn" href="../demo.html" title="Reproductor interactivo del episodio 15">🎬 <span class="label">Demo interactiva</span></a>
+  <a class="icon-btn" href="../copilot.html" title="Copiloto conversacional (servidor local)">🤖 <span class="label">Copiloto</span></a>
+  <button class="icon-btn search-btn" id="search-button">
+    🔍 <span class="label">Buscar en la documentación</span> <kbd>Ctrl K</kbd>
+  </button>
+  <button class="icon-btn" id="theme-toggle" aria-label="Cambiar tema">🌙</button>
+</header>
+<div class="sidebar-backdrop"></div>
+<div class="layout">
+<nav class="sidebar">
+<div class="group">Portada</div>
+<a href="../docs/index.html"><span class="num">⌂</span><span>Índice</span></a>
+<div class="group">Curso</div>
+<a href="../docs/00-conceptos-microscopia.html"><span class="num">00</span><span>Conceptos de microscopía</span></a>
+<a href="../docs/10-glosario-acronimos.html"><span class="num">10</span><span>Glosario de acrónimos</span></a>
+<div class="group">Investigación</div>
+<a href="../docs/01-competicion.html" class="active"><span class="num">01</span><span>La competición</span></a>
+<a href="../docs/02-ganadores-2024-2025.html"><span class="num">02</span><span>Ganadores 2024-2025</span></a>
+<a href="../docs/03-analisis-proyectos.html"><span class="num">03</span><span>Análisis del podio 2025</span></a>
+<a href="../docs/04-patrones-y-estrategia.html"><span class="num">04</span><span>Patrones y estrategia</span></a>
+<a href="../docs/05-recursos-y-preparacion.html"><span class="num">05</span><span>Recursos y preparación</span></a>
+<a href="../docs/06-questions-slack.html"><span class="num">06</span><span>Cuestionario Slack</span></a>
+<a href="../docs/11-vanguardia-digital-twins-2026.html"><span class="num">11</span><span>Vanguardia 2026: digital twins</span></a>
+<div class="group">RL_STEM++</div>
+<a href="../docs/07-auditoria-sindy-rl-stem.html"><span class="num">07</span><span>Auditoría SINDy a RL_STEM</span></a>
+<a href="../docs/08-fase3-agentes.html"><span class="num">08</span><span>Benchmark de agentes</span></a>
+<a href="../docs/09-plantilla-entrega.html"><span class="num">09</span><span>Plantilla de entrega</span></a>
+<a href="../docs/12-el-problema-exacto.html"><span class="num">12</span><span>El problema exacto</span></a>
+<a href="../docs/13-lecciones-diagnostico.html"><span class="num">13</span><span>Diagnóstico: techo y guardas</span></a>
+<a href="../docs/14-comparativa-solucion-vs-competencia.html"><span class="num">14</span><span>Nosotros vs. H-051</span></a>
+<a href="../docs/15-copiloto-conversacional.html"><span class="num">15</span><span>Copiloto conversacional</span></a>
+</nav>
+<div class="main"><article class="prose">
+<div class="doc-meta"><span class="badge teal">Investigación</span><span>docs/01-competicion.md</span><span>·</span><span>ML for Microscopy Hackathon 3</span></div>
+<h1 id="01-parametros-de-la-competicion">01 — Parámetros de la Competición</h1>
+<blockquote>
+<p>Fuentes oficiales: kaliningroup.github.io/mic_hackathon_3 (index, faq, organizer-qa, awards)
++ agenda y submission de la edición 2025 (formato confirmado).</p>
+</blockquote>
+<h2 id="1-datos-del-evento">1. Datos del evento</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nombre</td>
+<td>Machine Learning for Microscopy Hackathon 3</td>
+</tr>
+<tr>
+<td>Fechas</td>
+<td><strong>15–17 de diciembre de 2026</strong> (3 días)</td>
+</tr>
+<tr>
+<td>Formato</td>
+<td>Híbrido: Zoom (charlas) + Slack + Miro (colaboración)</td>
+</tr>
+<tr>
+<td>Organizador principal</td>
+<td>Sergei V. Kalinin (UTK) — sergei2@utk.edu</td>
+</tr>
+<tr>
+<td>Registro</td>
+<td>https://kaliningroup.github.io/mic_hackathon_3/registration/ (presencial cerró 6 dic; general cierra 13 dic)</td>
+</tr>
+<tr>
+<td>Slack</td>
+<td>https://join.slack.com/t/mic-hackathon/shared_invite/zt-4eca4foub-usW~xHx4PHcQcZC3aDvVvQ</td>
+</tr>
+<tr>
+<td>Costo</td>
+<td>Gratis · Sin travel grants · Sin visas</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="2-cronologia">2. Cronología</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Fecha</th>
+<th>Hito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hasta 13 dic</td>
+<td>Registro + formación de equipos</td>
+</tr>
+<tr>
+<td><strong>14 dic</strong></td>
+<td><strong>Liberación de retos en Miro Board</strong> (confidencial hasta entonces, por equidad)</td>
+</tr>
+<tr>
+<td>15 dic</td>
+<td>Sesión de apertura + inicio del hackathon</td>
+</tr>
+<tr>
+<td>15–16 dic</td>
+<td>Trabajo con mentores (Slack/Zoom 9:00–17:00 EST)</td>
+</tr>
+<tr>
+<td><strong>17 dic</strong></td>
+<td>Presentaciones finales + entrega (11:59 PM EST según ediciones previas)</td>
+</tr>
+<tr>
+<td>18 dic – ene 2027</td>
+<td>Evaluación por el jurado</td>
+</tr>
+<tr>
+<td>Ene 2027</td>
+<td>Anuncio de ganadores</td>
+</tr>
+<tr>
+<td>2027</td>
+<td>Escritura de paper + integración open source</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3-reglas-y-requisitos">3. Reglas y requisitos</h2>
+<ul>
+<li><strong>Todo open source</strong>: código, datos y resultados deben ser completamente abiertos (<em>"a core principle of this event"</em> — FAQ).</li>
+<li><strong>No se proveen GPUs ni créditos de nube</strong>: los retos están diseñados para Colab/Kaggle free tier. (2025 dio $5K de créditos Mat3ra al ganador; "exploring sponsorships" para 2026).</li>
+<li><strong>Python básico basta</strong>; se emparejan expertos de dominio con coders. Se permiten equipos de una sola persona.</li>
+<li><strong>Datasets</strong>: microscopía (óptica, MS, scanning probe), modelos computacionales/digital twins, datos de publicaciones previas (si el flujo queda open). Datasets grandes se reducen para Colab. <strong>✅ Confirmado (11 nov 2026): los equipos son bienvenidos a usar sus propios datasets.</strong></li>
+<li><strong>Equipos mixtos recomendados</strong> (ML + microscopía + física + código).</li>
+</ul>
+<h2 id="4-retos-como-funcionan">4. Retos: cómo funcionan</h2>
+<blockquote>
+<p><em>"All problems are kept confidential and revealed to participants exactly one day before the event begins."</em> (Organizer Q&amp;A)</p>
+</blockquote>
+<ul>
+<li>Los retos/datasets los envían organizadores, sponsors y comunidad <strong>hasta 2 semanas antes</strong>.</li>
+<li>Se publican en un <strong>Miro Board</strong> el 14 dic; los equipos se auto-organizan alrededor de problemas concretos.</li>
+<li>Evidencia 2025: varios equipos trabajaron el <strong>mismo dataset</strong> (foam stability ×3, MoWSSe ×2, CdTe/SrTiO₃ ×2, NMC811) → el pool es compartido y se elige de él.</li>
+<li><strong>✅ Resuelto (11 nov 2026)</strong>: los organizadores <strong>prefieren que se trabaje sobre los problemas propuestos</strong> — el rationale es evitar que proyectos con trabajo previo se presenten como proyectos del hackathon → <strong>pool del Miro (14 dic) es el camino</strong>; nuestra infraestructura de práctica se lleva al reto que se elija (ver 06-questions-slack.md).</li>
+</ul>
+<h2 id="5-evaluacion">5. Evaluación ⭐</h2>
+<blockquote>
+<p><em>"Submissions are judged by a multi-person panel using a <strong>non-disclosed rubric</strong> focused on <strong>domain understanding, physical significance, and solution robustness</strong>."</em> (Organizer Q&amp;A)</p>
+</blockquote>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Eje declarado</th>
+<th>Lectura práctica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Domain understanding</strong></td>
+<td>Hablar el idioma de la microscopía; precisión conceptual; metadatos/provenance</td>
+</tr>
+<tr>
+<td><strong>Physical significance</strong></td>
+<td>Resolver un dolor real de la técnica (tiempo de microscopio, dosis, resolución, autonomía)</td>
+</tr>
+<tr>
+<td><strong>Solution robustness</strong></td>
+<td>Robustez de la solución (RL_STEM literalmente entrenó con domain randomization)</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>✅ Confirmado por los organizadores (11 nov 2026)</strong>: <em>"The simpler solution with strong domain knowledge would generally be valued higher"</em> — la <strong>solución simple con fuerte conocimiento de dominio pesa más que el ML sofisticado con débil conexión de dominio</strong>. Los LLMs están permitidos, pero hay que <em>entender</em> el problema; se prima además robustez, significado y <strong>potencial de desarrollo futuro</strong> (hoja de ruta).</p>
+</blockquote>
+<p><strong>Lo que NO aparece en la rubrica</strong>: novedad del ML, calidad de código, tests, reproducibilidad, métricas de accuracy. Los 4 proyectos analizados del podio tienen deuda de código grave y aun así ganaron (ver 03/04).</p>
+<p><strong>Premios de sponsors</strong>: <em>"Some sponsors may choose winners independently, while others committed to follow jury recommendations."</em> → premios temáticos paralelos al jurado.</p>
+<h2 id="6-premios-2026-25000-declarados">6. Premios 2026 (&gt; $25,000 declarados)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Sponsor</th>
+<th>Premio</th>
+<th>Categoría</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Renaissance Philanthropy</td>
+<td>$5,000</td>
+<td>TBA (en 2025 fue Overall Winner $7,000)</td>
+</tr>
+<tr>
+<td>Covalent Metrology</td>
+<td>$5,000</td>
+<td>Covalent Award (2025: 2° $3K / 3° $2K)</td>
+</tr>
+<tr>
+<td>NTT DATA</td>
+<td>$5,000</td>
+<td>TBA</td>
+</tr>
+<tr>
+<td>Nanosurf</td>
+<td>$3,000</td>
+<td>Nanosurf Award</td>
+</tr>
+<tr>
+<td>Park Systems</td>
+<td>$3,000</td>
+<td>Park Innovation Award</td>
+</tr>
+<tr>
+<td>Oxford Instruments–Asylum</td>
+<td>$1,500</td>
+<td>Best AFM/SPM Project</td>
+</tr>
+<tr>
+<td>Zurich Instruments</td>
+<td>$1,000</td>
+<td>Cross-Correlative Measurements &amp; Control</td>
+</tr>
+<tr>
+<td>JEOL USA</td>
+<td>$1,000</td>
+<td>TBA</td>
+</tr>
+<tr>
+<td>DECTRIS</td>
+<td>$1,000</td>
+<td>DECTRIS Award</td>
+</tr>
+<tr>
+<td>Theia Scientific</td>
+<td>$1,000</td>
+<td>TBA</td>
+</tr>
+<tr>
+<td>Anthropic</td>
+<td><strong>TBA</strong></td>
+<td><strong>TBA — vigilante: probable premio GenAI/LLM</strong></td>
+</tr>
+<tr>
+<td>Constructor Labs, Quantum Design, Waviks, DENS, Hitachi</td>
+<td>TBA</td>
+<td>TBA</td>
+</tr>
+<tr>
+<td>UIUC</td>
+<td>$500</td>
+<td>Best local team</td>
+</tr>
+<tr>
+<td>COMMAT (Elsevier) / Hitachi Canada</td>
+<td>TBA</td>
+<td>Canada Regional Winner / Runner-up</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="7-formato-de-entrega-confirmado-por-2025">7. Formato de entrega (confirmado por 2025)</h2>
+<p>Entrega final (11:59 PM EST del día 3):</p>
+<ol>
+<li><strong>Video ~2 minutos</strong> (YouTube público o similar) del proyecto</li>
+<li><strong>Documento de 2 páginas máximo</strong> (Google Docs preferido) — write-up</li>
+<li><strong>Código</strong> — link a GitHub (preferido) o carpeta compartida</li>
+<li>En 2025 además: post en el canal <code>#submissions</code> de Slack + voto popular de posters</li>
+</ol>
+<h2 id="8-ambiguedades-por-resolver-cuestionario-en-06">8. Ambigüedades por resolver (→ cuestionario en 06)</h2>
+<p><strong>✅ Resueltas (11 nov 2026):</strong>
+1. ~~¿Tema propio permitido o solo pool del Miro?~~ → <strong>Pool preferido</strong> (evitar trabajo previo).
+2. ~~Peso relativo de los 3 ejes~~ → <strong>Simple + dominio fuerte &gt; ML sofisticado</strong>; LLM permitido si se entiende; + robustez, significado y potencial futuro.
+3. ~~Categoría del premio Anthropic~~ → <strong>TBA</strong> aún; se anunciará con los sponsors.</p>
+<p><strong>Pendientes:</strong>
+4. Créditos de cómputo confirmados para 2026.
+5. Límite de tamaño de equipo / altas posteriores al 14 dic.
+6. Preparar infraestructura previa al 14 dic: ¿permitido? (repo, boilerplate, twins).</p>
+<nav class="pager">
+<a href="../docs/10-glosario-acronimos.html"><span class="dir">← Anterior</span><br><span class="ttl">Glosario de acrónimos</span></a>
+<a class="next" href="../docs/02-ganadores-2024-2025.html"><span class="dir">Siguiente →</span><br><span class="ttl">Ganadores 2024-2025</span></a>
+</nav>
+</article>
+<aside class="toc"><div class="toc-title">En esta página</div>
+<a class="lvl2" href="#1-datos-del-evento">1. Datos del evento</a>
+<a class="lvl2" href="#2-cronologia">2. Cronología</a>
+<a class="lvl2" href="#3-reglas-y-requisitos">3. Reglas y requisitos</a>
+<a class="lvl2" href="#4-retos-como-funcionan">4. Retos: cómo funcionan</a>
+<a class="lvl2" href="#5-evaluacion">5. Evaluación ⭐</a>
+<a class="lvl2" href="#6-premios-2026-25000-declarados">6. Premios 2026 (&gt; $25,000 declarados)</a>
+<a class="lvl2" href="#7-formato-de-entrega-confirmado-por-2025">7. Formato de entrega (confirmado por 2025)</a>
+<a class="lvl2" href="#8-ambiguedades-por-resolver-cuestionario-en-06">8. Ambigüedades por resolver (→ cuestionario en 06)</a>
+</aside>
+</div></div>
+<div class="search-overlay" id="search-overlay">
+  <div class="search-panel">
+    <input id="search-input" type="search" placeholder="Buscar conceptos, resultados, comandos…" autocomplete="off">
+    <div class="search-results" id="search-results"></div>
+    <div class="search-hint"><span><kbd>↵</kbd> abrir</span><span><kbd>↑</kbd><kbd>↓</kbd> navegar</span><span><kbd>Esc</kbd> cerrar</span></div>
+  </div>
+</div>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

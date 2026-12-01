@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>03 · Análisis del podio 2025 — RL_STEM++</title>
+<meta name="description" content="Análisis técnico profundo de los 4 proyectos del podio de 2025.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d9488'/%3E%3Ctext x='16' y='22' font-size='16' font-family='monospace' font-weight='bold' fill='white' text-anchor='middle'%3ER%2C%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css?v=1795545977">
+<script>(function(){try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+<script>window.__BASE__="../";</script>
+<header class="topbar">
+  <button class="icon-btn hamburger" id="hamburger" aria-label="Menú">☰</button>
+  <a class="brand" href="../index.html">
+    <span class="logo">R</span>
+    <span>RL_STEM<span style="color:var(--accent)">++</span> <span class="sub">· documentación</span></span>
+  </a>
+  <span class="spacer"></span>
+  <a class="icon-btn" href="../demo.html" title="Reproductor interactivo del episodio 15">🎬 <span class="label">Demo interactiva</span></a>
+  <a class="icon-btn" href="../copilot.html" title="Copiloto conversacional (servidor local)">🤖 <span class="label">Copiloto</span></a>
+  <button class="icon-btn search-btn" id="search-button">
+    🔍 <span class="label">Buscar en la documentación</span> <kbd>Ctrl K</kbd>
+  </button>
+  <button class="icon-btn" id="theme-toggle" aria-label="Cambiar tema">🌙</button>
+</header>
+<div class="sidebar-backdrop"></div>
+<div class="layout">
+<nav class="sidebar">
+<div class="group">Portada</div>
+<a href="../docs/index.html"><span class="num">⌂</span><span>Índice</span></a>
+<div class="group">Curso</div>
+<a href="../docs/00-conceptos-microscopia.html"><span class="num">00</span><span>Conceptos de microscopía</span></a>
+<a href="../docs/10-glosario-acronimos.html"><span class="num">10</span><span>Glosario de acrónimos</span></a>
+<div class="group">Investigación</div>
+<a href="../docs/01-competicion.html"><span class="num">01</span><span>La competición</span></a>
+<a href="../docs/02-ganadores-2024-2025.html"><span class="num">02</span><span>Ganadores 2024-2025</span></a>
+<a href="../docs/03-analisis-proyectos.html" class="active"><span class="num">03</span><span>Análisis del podio 2025</span></a>
+<a href="../docs/04-patrones-y-estrategia.html"><span class="num">04</span><span>Patrones y estrategia</span></a>
+<a href="../docs/05-recursos-y-preparacion.html"><span class="num">05</span><span>Recursos y preparación</span></a>
+<a href="../docs/06-questions-slack.html"><span class="num">06</span><span>Cuestionario Slack</span></a>
+<a href="../docs/11-vanguardia-digital-twins-2026.html"><span class="num">11</span><span>Vanguardia 2026: digital twins</span></a>
+<div class="group">RL_STEM++</div>
+<a href="../docs/07-auditoria-sindy-rl-stem.html"><span class="num">07</span><span>Auditoría SINDy a RL_STEM</span></a>
+<a href="../docs/08-fase3-agentes.html"><span class="num">08</span><span>Benchmark de agentes</span></a>
+<a href="../docs/09-plantilla-entrega.html"><span class="num">09</span><span>Plantilla de entrega</span></a>
+<a href="../docs/12-el-problema-exacto.html"><span class="num">12</span><span>El problema exacto</span></a>
+<a href="../docs/13-lecciones-diagnostico.html"><span class="num">13</span><span>Diagnóstico: techo y guardas</span></a>
+<a href="../docs/14-comparativa-solucion-vs-competencia.html"><span class="num">14</span><span>Nosotros vs. H-051</span></a>
+<a href="../docs/15-copiloto-conversacional.html"><span class="num">15</span><span>Copiloto conversacional</span></a>
+</nav>
+<div class="main"><article class="prose">
+<div class="doc-meta"><span class="badge teal">Investigación</span><span>docs/03-analisis-proyectos.md</span><span>·</span><span>ML for Microscopy Hackathon 3</span></div>
+<h1 id="03-analisis-tecnico-de-los-proyectos-del-podio-2025">03 — Análisis Técnico de los Proyectos del Podio 2025</h1>
+<blockquote>
+<p>Metodología: lectura de código completo (subagentes de exploración + verificación directa),
+incluyendo historial git completo donde estaba disponible.</p>
+</blockquote>
+<hr />
+<h2 id="h-051-rl_stem-interpretable-digital-twins-for-autonomous-stem-aberration-correction">🥇 H-051 — RL_STEM: "Interpretable Digital Twins for Autonomous STEM Aberration Correction"</h2>
+<p><strong>Premio:</strong> Overall Winner $7,000 + $5,000 créditos Mat3ra · <strong>Equipo:</strong> Yingheng Tang, Kang'an Wang, Haozhi Sha, Juhyeok Lee, Peter Ercius (UC Berkeley/LBNL)
+<strong>Repo:</strong> https://github.com/tyh0123/RL_STEM (clonado: <code>RL_STEM/</code>)</p>
+<h3 id="problema">Problema</h3>
+<p>La corrección de aberraciones en STEM es un proceso no lineal, fuertemente acoplado y dependiente del operador: ajustar un coeficiente perturba otros → trial-and-error. Objetivo: corregir automáticamente para lograr resolución sub-ångström.</p>
+<h3 id="arquitectura-declarada-4-modulos">Arquitectura declarada (4 módulos)</h3>
+<pre><code>Logs humanos → [1. LLM Log Parsing] → [2. Symbolic Regression (SINDy)]
+                                          ↓
+             [4. RL PPO] ←──────────── [3. Corrector Digital Twin]
+</code></pre>
+<h3 id="lo-que-el-codigo-realmente-contiene">Lo que el código REALMENTE contiene</h3>
+<p><strong>Digital Twin (el corazón, presente):</strong>
+- <strong>Estado:</strong> 7 coeficientes de aberración — <code>C1</code> (defocus), <code>A1</code> (astigmatismo 2-fold), <code>A2</code>, <code>B2</code> (coma), <code>A3</code>, <code>S3</code>, <code>C3</code> (esférico). Sin imagen: vector paramétrico puro.
+- <strong>Acciones:</strong> 60 botones discretos replicando la UI de un corrector CEOS real (40 pct-button para A2/B2/A3/S3/A1 + 10 step ± C1 + 10 step ± C3).
+- <strong>Dinámica:</strong> modelo de respuesta paramétrico <strong>estocástico</strong> con domain randomization por episodio:
+  - <code>beta[k] ~ U(0.8,1.2)</code> — exponente no lineal del botón
+  - <code>sigma[k]</code> — ruido gaussiano por acotón (rango U(0,100) default)
+  - Matriz de <strong>acoplamiento sparse</strong> aleatoria (<code>couple_prob_pct=0.5</code>) o fija: 18 pares hardcodeados en training (ej. <code>'A2-B2': -1.18/5</code>, <code>'S3-A3': 0.2</code>)
+  - <code>fail_prob</code> por acción (anulado en training)
+  - Estados iniciales <code>U(init_ranges)</code> (C1 ±20, C3 ±3000, etc.)
+- <strong>Ecuaciones simbólicas hardcodeadas</strong> (C1 y A1):
+  <code>python
+  delta['C1'] = -(1.114694*C1 - 0.548122*C1*strength - 0.001768*C1**3)
+  delta['A1'] = -(1.323260*A1 - 0.009184*A1**2 - 1.927399*A1*strength
+                  + 9.359637*strength**2 + 1.323260*|A1| - 3.482047*|A1|^0.5)</code>
+- <strong>Reward:</strong> <code>-tanh(Σ|aberraciones|/5000)</code> ∈ (−1, 0]; <strong>−1000 si explota</strong> (<code>Σ|aberr| &gt; max_deviation</code>); termina cuando todos <code>|x| &lt; threshold</code> (20 env / 50 train).</p>
+<p><strong>RL (presente y sólido):</strong>
+- v4: SB3 <strong>PPO</strong>, MlpPolicy <code>[256,256]²</code>, <strong>64 envs</strong> DummyVecEnv, 1M pasos, lr 1e-4, batch 64, gamma 0.99, ent_coef 0.01, wandb. Modelos entrenados incluidos en <code>logs/</code>.
+- v5 (<code>two_steps_model_v1/</code>): <strong>sb3-contrib RecurrentPPO</strong> (LSTM 128, <code>[128,128]²</code>, 8 envs Subproc, CUDA) en <strong>dos etapas jerárquicas</strong>:
+  1. <strong>Condicionamiento C1/A1:</strong> obs <code>[C1,A1]</code>, acciones restringidas a botones C1/A1, potential-based shaping <code>−(2|C1|+2|A1|)</code>, gate <code>|C1|&lt;1.2 ∧ |A1|&lt;2.5</code> → terminal bonus 5.0.
+  2. <strong>Optimización de alto orden</strong> (A2/B2/A3/S3/C3) <strong>protegida</strong> por política C1 congelada: cada paso meta = re-condicionar C1/A1 (≤60 pasos) → aplicar <code>n_high=2</code> acciones alto-orden (acción <code>MultiDiscrete</code>). Gates físicos: A2 30, B2 30, A3 800, S3 800, C3 500.
+- Espeja el flujo real de un operador CEOS ("primero foco medible, luego alto orden"). <strong>Meta-controlador determinista embebido en <code>AlternatingHighEnv</code>, no aprendido.</strong></p>
+<p><strong>Evaluación:</strong> <code>evaluate_v4.py</code> — reward, success rate, longitud, desviación final vs <strong>solo política aleatoria</strong> (sin baseline humano). UI Tkinter que replica botones CEOS (fuente potencial de los "human logs").</p>
+<h3 id="hallazgos-criticos">Hallazgos críticos</h3>
+<ol>
+<li><strong>Módulo LLM NO EXISTE</strong> — búsqueda exhaustiva en árbol + 29 commits: cero código, cero prompts, cero APIs. Solo la mención en el README. Submódulos <code>gitrepo/STEM_AGENT_TEAM05-1</code> y <code>gitrepo/rigidRegistration</code> rotos (gitlinks sin <code>.gitmodules</code>, vacíos).</li>
+<li><strong>Código SINDy BORRADO</strong> — existió (<code>pysindy</code>, STLSQ threshold=50, librería polinómica grado 3 + |x| + √|x|) en <code>result/SR/</code>, eliminado en commit <code>746cdb8 "Cleanup RL and SR research files"</code>. Flujo original: logs humanos → CSV → SINDy → ecuaciones → <strong>copiadas a mano</strong> al env. Hoy: pegado estático sin pipeline vivo.</li>
+<li><strong><code>CorrectorPlayEnv_v4.py</code> tiene un conflicto de merge COMITEADO</strong> (<code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</code> línea 1 … <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> línea 791): dos versiones completas de la clase en un archivo → <strong>SyntaxError, todo el pipeline v4 no arranca tal cual</strong>. Forense git (13 nov 2026): las marcas entraron en el merge <strong><code>0a11159</code> (2026-02-18)</strong> y siguen en HEAD (<code>50687e2</code>, 2026-09-28) — lado <code>HEAD</code> = env antiguo inútil, lado <code>origin/main</code> = la v4 real. Detalle completo en <a href="12-el-problema-exacto.html"><code>12-el-problema-exacto.md</code></a> §5.</li>
+<li>v5 sintácticamente OK pero <code>device='cuda:0'</code> hardcodeado + ruta Mac ajena <code>/Users/haozhi/...</code>; bug de signo en acoplamiento (v5 <code>sig&gt;0 ? +factor : −factor</code>); <code>random</code> global sin sembrar.</li>
+<li><strong>Sin</strong> requirements.txt, tests, CI, LICENSE. README truncado en 33 líneas (nunca estuvo completo, verificado en todo el historial).</li>
+<li><strong>Rama <code>exp_branch1</code></strong>: <code>CorrectorExperimentEnv_v2.py</code> con conexión <strong>ZMQ real a microscopio</strong> (<code>Microscope_Client(host='192.168.0.24', port=7001)</code>, "BEACON server") + <strong><code>fastmcp</code> (MCP)</strong> + h5py — el eslabón físico que no está en main. ⭐ Muy relevante para perfil GenAI.</li>
+</ol>
+<h3 id="lecciones">Lecciones</h3>
+<ul>
+<li>Digital twin paramétrico estocástico basta para entrenar RL (no se necesita óptica real).</li>
+<li>Reward <code>-tanh</code> + explosión −1000 + gates físicos = diseño de reward competente.</li>
+<li>Dos etapas jerárquicas siguiendo el protocolo humano &gt; política monolítica.</li>
+<li>El hueco LLM que el README promete es exactamente donde un experto GenAI gana.</li>
+</ul>
+<hr />
+<h2 id="h-065-subsampling-with-mahalanobis-2-overall">🥈 H-065 — Subsampling with Mahalanobis (2° Overall)</h2>
+<p><strong>Premio:</strong> $3,000 Renaissance + $1,000 Polaron · <strong>Equipo:</strong> Belamri-Regenpied, Courtois, Calvat, Brodnik, Stinvile, Proudhon (MATEIS/INSA Lyon)
+<strong>Entrega:</strong> <code>2_lugar/Methodology.pdf</code> (5 págs) + <code>Subsampling with Maha Distance.ipynb</code> (21 celdas). Sin GitHub.</p>
+<h3 id="problema_1">Problema</h3>
+<p>EBSD adaptativo: escanear menos píxeles de una muestra metálica muestreando denso solo donde la microestructura cambia (límites de grano, dislocaciones, fases).</p>
+<h3 id="pipeline-segun-codigo">Pipeline (según código)</h3>
+<pre><code>Patrones Kikuchi (EBSD) → VAE pre-entrenada (NO incluida) → mapa latente 128-dim/píxel
+   (TIFs pre-calculados: MEANS 1-128, STD 129-256; muestra: Inconel 718 recocido)
+        │ referencia &quot;sin defectos&quot;: píxeles con Confidence Index &gt; p70
+        │ Σ = cov + εI (ε=1e-5)
+        ▼
+QUADTREE ADAPTATIVO con distancia Mahalanobis entre vecinos (Eq. 3-4 del PDF)
+   grid grueso stride=30 → gradiente en bordes del bloque → si &gt; umbral g (p25 inicial
+   del pase grueso; run real: g=8.6360) → subdividir en 4 + adquirir &quot;cruz&quot; (5 pts)
+   recursivo hasta resolución atómica
+        │ variante &quot;snake path&quot; (serpentina, orden física del beam) → video mp4
+        ▼
+Reconstrucción: NN via KDTree (tesselación de Voronoi)
+</code></pre>
+<h3 id="numeros-reales-outputs-commiteados">Números reales (outputs commiteados)</h3>
+<p>Generaciones de bloques: 1020 → 3776 → 12984 → 41288 · Umbral g=8.6360 · Título de figura muestra % de compresión.</p>
+<h3 id="hallazgos">Hallazgos</h3>
+<ul>
+<li><strong>La VAE no está en la entrega</strong> (única pieza de DL, arranca desde TIFs pre-calculados) → <strong>no reproducible</strong>.</li>
+<li>Datos no incluidos (rutas relativas <code>../EBSD_Maps/718RX/...</code>).</li>
+<li><strong>Sin baselines</strong> (random/uniform/compressed sensing), <strong>sin métricas cuantitativas</strong> (PSNR/error vs % compresión), sin conexión real al microscopio (simulación).</li>
+<li>Sin requirements/README/tests. Celdas duplicadas, <code>!open</code> macOS, celda raw sin ejecutar.</li>
+<li>El "latent space mapping" del título solo se usa para un histograma (distancia al centroide, celda 9); el control real usa distancias entre vecinos.</li>
+<li>Lo que vendió: problema caliente (tiempo de EBSD), realismo instrumental (CI real, In718 real, snake-path para el beam), <strong>PDF formal con ecuaciones numeradas + Algorithm 1</strong>, demo visual (video).</li>
+</ul>
+<hr />
+<h2 id="h-068-twinspec-digital-twin-framework-for-giwaxs-2-covalent">🥈 H-068 — TwinSpec: "Digital Twin Framework for GIWAXS" (2° Covalent)</h2>
+<p><strong>Premio:</strong> $3,000 Covalent · <strong>Autor principal:</strong> Tajah Trapier · <strong>6 repos</strong> en github.com/twinspec (clonados: <code>twinspec/</code>)
+<strong>Stack:</strong> Python + TypeScript/Next.js 15 + C#/Unity 6000.2 · ~8.200 LOC · sprint 15–19 dic 2025.</p>
+<h3 id="arquitectura-concepcional-buena">Arquitectura concepcional (buena)</h3>
+<p>Consola Next.js = <strong>source of truth</strong> (<code>InstrumentState</code>) → envía geometría a Unity (visual twin) y estado completo al backend (data twin). Regla documentada: <em>"Unity nunca genera patrones GIWAXS; el backend nunca mueve geometría"</em>. Sin feedback loop Unity→consola.</p>
+<h3 id="reality-check">Reality check</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Repo</th>
+<th>Madurez</th>
+<th>Realidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>lakehouse</td>
+<td>Demo</td>
+<td>Esquema profesional (5 tablas curadas, 3 familias de JSON, checklists 300 líneas, provenance con beamline real: 15 keV, λ=0,827 Å, detector 747 mm). <strong>Pero:</strong> 1 solo paper digitalizado (Tang 2022, P(NDI2OD-T2), Australian Synchrotron), 1 mapa 2D usable (37.827 pts = <strong>luminancia de figura de paper</strong>, no cuentas de detector), 8 cortes 1D de los cuales 3 planos y truncados a 1/3 del eje q, 4/5 tablas vacías, feature store <strong>0 bytes</strong>, rutas Windows <code>\</code> rotas en Linux</td>
+</tr>
+<tr>
+<td>data-twin</td>
+<td>Demo</td>
+<td>437 LOC. La "simulación" = <strong>binning CSV → grid 512² + normalización por cuantiles</strong>. <strong>Cero física</strong> (grep Debye/form factor/FFT/Scherrer/Lorentz = 0 hits). <code>extract_linecut</code> = stub de 12 líneas; <code>retrieve_priors</code> apunta a JSON inexistente. Honestidad: warning <code>DIGITIZATION_CAVEAT</code> automático</td>
+</tr>
+<tr>
+<td>featureml</td>
+<td>Demo</td>
+<td>PCA(2) + kNN fuerza bruta sobre <strong>5 features × 8 muestras</strong>. ROI's hardcodeadas ancladas a picos del paper (<code>I_ratio_010_100</code> = razón π–π/lamelar). Sin entrenamiento. Outputs committeados <strong>obsoletos y no consumidos por nadie</strong></td>
+</tr>
+<tr>
+<td><strong>console</strong></td>
+<td><strong>Working</strong></td>
+<td>El único end-to-end real: Zustand + persistencia, orquestación con debounce/abort/hash anti-bucle, RDKit WASM (render SVG de moléculas), canvas con colormap Turbo. <strong>Pero</strong> reimplementa el data-twin en TypeScript (<code>/api/simulate/route.ts</code> 339 líneas) → el paquete Python no lo invoca nadie; Mode B "cheminformatics" = heurístico de keywords (<code>lower.includes("ndi")</code>); Unity = <strong>PNG placeholder</strong> de 301 KB</td>
+</tr>
+<tr>
+<td>unity</td>
+<td>Scaffold</td>
+<td><strong>Sin build WebGL, sin un solo modelo 3D</strong> (0 .fbx/.glb) — escena = cubo+cilindro+2 quads. <code>WebGLBridge</code> no está en escena; 8/11 scripts sin cablear (<code>detectorMapper: {fileID: 0}</code>). Bug: <code>RigController.Update()</code> pisa todo estado con oscilación hardcodeada cada frame. Cinemática <code>ApplyImmediate</code> correcta. README excelente con "How to verify claims (for judges)"</td>
+</tr>
+<tr>
+<td>web</td>
+<td>Demo</td>
+<td>Landing + docs MDX; renderer procedural propio etiquetado <em>"Not physics-accurate"</em>. Sin README ni lockfile</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="hallazgos-transversales">Hallazgos transversales</h3>
+<ul>
+<li><strong>"Physics-Aware ML" sin física ni ML entrenado</strong> — se sostiene en: unidades q correctas, ROI's sobre picos reales, warnings con vocabulario de la técnica, metadatos de haz reales.</li>
+<li>Mover controles del instrumento <strong>no cambia ni un píxel</strong> renderizado (solo métricas proxy <code>snr_proxy = exposure*frames/binning</code>).</li>
+<li>Cero LLM/agente. Sin docker-compose, CI, tests (0), LICENSE (0), README raíz.</li>
+<li>Acople entre repos por convención de filesystem (<code>../twinspec-lakehouse</code> + env var).</li>
+<li>~60% código real / ~40% andamiaje (placeholders muchos <em>etiquetados</em>).</li>
+<li>Estimación: 130–230 horas ingeniero, 1–2 personas.</li>
+</ul>
+<h3 id="lo-que-vendio">Lo que vendió</h3>
+<p>Disciplina de provenance impecable (<code>sim_id = sha256(estado)[:12]</code>), honestidad rara en hackathons (warnings que admiten limitaciones, listas "implemented/stubbed/pending"), <strong>consola UI real</strong>, y una historia arquitectónica clara que se puede narrar.</p>
+<hr />
+<h2 id="h-064-ronin-3er-lugar-covalent">🥉 H-064 — RONIN (3er lugar Covalent)</h2>
+<p><strong>Premio:</strong> $2,000 · <strong>Equipo:</strong> Sriram Sankar Manikandan Sundararaman (ASU), Aditya Raghavan (UTK)
+<strong>Repo:</strong> https://github.com/msunda17/RONIN (clonado: <code>RONIN/</code>) — 2 notebooks, <strong>1 commit</strong> ("Executable Notebooks"). Sin README/LICENSE/requirements.</p>
+<h3 id="que-contiene">Qué contiene</h3>
+<ul>
+<li><code>RonchigramAgent.ipynb</code> — 6 celdas, 527 LOC (96% del archivo son outputs de Colab L4).</li>
+<li><code>GUI_Ronchigram_com.ipynb</code> — 9 celdas, 605 LOC — <strong>no es una GUI</strong>: scraper Selenium/Xvfb de ronchigram.com que extrae 1 PNG por ejecución (celda 6 rota: llama función no definida; 1 error de Selenium commiteado; celdas 6-7 65% idénticas).</li>
+</ul>
+<h3 id="simulador-la-mejor-parte-fisica-legitima">Simulador (la mejor parte — física legítima)</h3>
+<p>Óptica de Fourier hand-rolled (~100 líneas, sin librerías de óptica):</p>
+<pre><code class="language-python">λ relativista: wl = h/√(2m₀E(1+E/2m₀c²))
+χ(θ,φ) = C10·θ²/2 + C12·θ²/2·cos2(φ−α) + C21·θ³/3·cos(φ−α)
+       + C23·θ³/3·cos3(φ−α) + C30·θ⁴/4          # expansión polar estándar
+t_k = MASK(60mrad) · exp(−iχ);  probe = FFT⁻¹(t_k);  exit = probe·q_r
+final = |FFT(exit)|² → log → CLAHE
+</code></pre>
+<p>512², 300 kV, rangos en nm (C10 ±200, C12 0–500, C21/C23 0–300, C30 ±5000).</p>
+<h3 id="modelo-y-resultados-reales-outputs-commiteados">Modelo y resultados reales (outputs commiteados)</h3>
+<ul>
+<li>ResNet18(ImageNet) + cabeza 512→256→128→5, L1 sobre targets estandarizados, Adam 1e-4, ReduceLROnPlateau. 15 épocas × 1000 batches × 16 = 240K imágenes, Colab L4, ~2h.</li>
+<li><strong>Resultados N=100:</strong></li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Param</th>
+<th>MAE (nm)</th>
+<th>R²</th>
+<th>Acc@20% rango</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C10</td>
+<td>59.5</td>
+<td>0.24</td>
+<td>72%</td>
+</tr>
+<tr>
+<td>C30</td>
+<td>2544.2</td>
+<td>0.09</td>
+<td>38%</td>
+</tr>
+<tr>
+<td>C12</td>
+<td>23.4</td>
+<td><strong>0.91</strong></td>
+<td>93% ✅</td>
+</tr>
+<tr>
+<td>C21</td>
+<td>62.1</td>
+<td>0.16</td>
+<td>55%</td>
+</tr>
+<tr>
+<td>C23</td>
+<td>68.9</td>
+<td><strong>−0.05</strong></td>
+<td>47% ❌</td>
+</tr>
+</tbody>
+</table></div>
+<p>3 de 5 coeficientes con R² ≈ 0 o negativo; "accuracy" con tolerancia del 20% del rango.</p>
+<h3 id="hallazgos-criticos_1">Hallazgos críticos</h3>
+<ol>
+<li><strong>El "Agent" NO EXISTE</strong> — cero bucle predicción→corrección→resimulación, cero RL, cero LLM. Solo un <code>print("🧠 Evaluating Agent...")</code>.</li>
+<li><strong>Import muerto de Qwen2.5-VL</strong> (<code>transformers</code>, <code>qwen-vl-utils</code> instalados e importados, jamás usados) → el plan original (VLM leyendo ronchigrams) fue abandonado. ⭐ El componente GenAI que le faltó.</li>
+<li>Desajuste train/test: train muestrea C12∈[0,300), test evalúa C12∈[0,500] (comentario <em>"Must match Cell 2"</em> incumplido) → OOD parcial.</li>
+<li>Cero seeds → irreproducible. Pesos <code>.pth</code> no commiteados ni enlazados. Test escribe JPEG y relee (compresión solo en test).</li>
+<li>1.000 imágenes generadas a disco (57s) que nadie consume; comentarios que contradicen el código ("tighter 5%" → real 20%; "1000 test images" → 100).</li>
+<li>"Physics-informed" solo en el generador — el modelo es ResNet18 vanilla + L1, sin inductive bias físico.</li>
+</ol>
+<h3 id="lo-que-vendio_1">Lo que vendió</h3>
+<p>La idea (cerrar el loop de alineación de ronchigrams con DL), el simulador propio con física correcta, y la narrativa "closed-loop autonomous alignment" — a pesar de que el loop no existe en el código.</p>
+<hr />
+<h2 id="comparativa-final-del-podio-2025">📊 Comparativa final del podio 2025</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>🥇 RL_STEM</th>
+<th>🥈 H-065</th>
+<th>🥈 TwinSpec</th>
+<th>🥉 RONIN</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Forma</td>
+<td>1 repo Python</td>
+<td>notebook + PDF</td>
+<td>6 repos multi-stack</td>
+<td>2 notebooks</td>
+</tr>
+<tr>
+<td>Física</td>
+<td>Respuesta paramétrica estocástica</td>
+<td>Mahalanobis en latente</td>
+<td><strong>Cero</strong></td>
+<td>✅ Fourier real</td>
+</tr>
+<tr>
+<td>ML serio</td>
+<td>✅ PPO/R-PPO (modelos incl.)</td>
+<td>❌ VAE externa</td>
+<td>PCA+kNN n=8</td>
+<td>ResNet18, R² débil 3/5</td>
+</tr>
+<tr>
+<td>Componente LLM/agent</td>
+<td>Declarado, <strong>ausente</strong></td>
+<td>Ni se menciona</td>
+<td>Ni se menciona</td>
+<td><strong>Import muerto</strong></td>
+</tr>
+<tr>
+<td>Resultado cuantitativo</td>
+<td>vs random baseline</td>
+<td>Ninguno</td>
+<td>Ninguno</td>
+<td>Tabla MAE/R² débil</td>
+</tr>
+<tr>
+<td>Deuda técnica</td>
+<td>Conflicto merge</td>
+<td>Sin datos/VAE</td>
+<td>Sin tests/CI/física</td>
+<td>Celda rota, 1 error comm.</td>
+</tr>
+<tr>
+<td>Docs</td>
+<td>README truncado</td>
+<td>PDF formal 5 págs</td>
+<td>READMEs excelentes</td>
+<td><strong>Cero</strong></td>
+</tr>
+<tr>
+<td>Lo que ganó</td>
+<td>Ambición + pipeline RL completo</td>
+<td>Formalismo + problema caliente</td>
+<td>Disciplina de datos + UI real</td>
+<td>Idea + simulador propio</td>
+</tr>
+</tbody>
+</table></div>
+<nav class="pager">
+<a href="../docs/02-ganadores-2024-2025.html"><span class="dir">← Anterior</span><br><span class="ttl">Ganadores 2024-2025</span></a>
+<a class="next" href="../docs/04-patrones-y-estrategia.html"><span class="dir">Siguiente →</span><br><span class="ttl">Patrones y estrategia</span></a>
+</nav>
+</article>
+<aside class="toc"><div class="toc-title">En esta página</div>
+<a class="lvl2" href="#h-051-rl_stem-interpretable-digital-twins-for-autonomous-stem-aberration-correction">🥇 H-051 — RL_STEM: "Interpretable Digital Twins for Autonomous STEM Aberration Correction"</a>
+<a class="lvl3" href="#problema">Problema</a>
+<a class="lvl3" href="#arquitectura-declarada-4-modulos">Arquitectura declarada (4 módulos)</a>
+<a class="lvl3" href="#lo-que-el-codigo-realmente-contiene">Lo que el código REALMENTE contiene</a>
+<a class="lvl3" href="#hallazgos-criticos">Hallazgos críticos</a>
+<a class="lvl3" href="#lecciones">Lecciones</a>
+<a class="lvl2" href="#h-065-subsampling-with-mahalanobis-2-overall">🥈 H-065 — Subsampling with Mahalanobis (2° Overall)</a>
+<a class="lvl3" href="#problema_1">Problema</a>
+<a class="lvl3" href="#pipeline-segun-codigo">Pipeline (según código)</a>
+<a class="lvl3" href="#numeros-reales-outputs-commiteados">Números reales (outputs commiteados)</a>
+<a class="lvl3" href="#hallazgos">Hallazgos</a>
+<a class="lvl2" href="#h-068-twinspec-digital-twin-framework-for-giwaxs-2-covalent">🥈 H-068 — TwinSpec: "Digital Twin Framework for GIWAXS" (2° Covalent)</a>
+<a class="lvl3" href="#arquitectura-concepcional-buena">Arquitectura concepcional (buena)</a>
+<a class="lvl3" href="#reality-check">Reality check</a>
+<a class="lvl3" href="#hallazgos-transversales">Hallazgos transversales</a>
+<a class="lvl3" href="#lo-que-vendio">Lo que vendió</a>
+<a class="lvl2" href="#h-064-ronin-3er-lugar-covalent">🥉 H-064 — RONIN (3er lugar Covalent)</a>
+<a class="lvl3" href="#que-contiene">Qué contiene</a>
+<a class="lvl3" href="#simulador-la-mejor-parte-fisica-legitima">Simulador (la mejor parte — física legítima)</a>
+<a class="lvl3" href="#modelo-y-resultados-reales-outputs-commiteados">Modelo y resultados reales (outputs commiteados)</a>
+<a class="lvl3" href="#hallazgos-criticos_1">Hallazgos críticos</a>
+<a class="lvl3" href="#lo-que-vendio_1">Lo que vendió</a>
+<a class="lvl2" href="#comparativa-final-del-podio-2025">📊 Comparativa final del podio 2025</a>
+</aside>
+</div></div>
+<div class="search-overlay" id="search-overlay">
+  <div class="search-panel">
+    <input id="search-input" type="search" placeholder="Buscar conceptos, resultados, comandos…" autocomplete="off">
+    <div class="search-results" id="search-results"></div>
+    <div class="search-hint"><span><kbd>↵</kbd> abrir</span><span><kbd>↑</kbd><kbd>↓</kbd> navegar</span><span><kbd>Esc</kbd> cerrar</span></div>
+  </div>
+</div>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

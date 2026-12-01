@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>13 · Diagnóstico: techo y guardas — RL_STEM++</title>
+<meta name="description" content="Techo teórico 90%, taxonomía de las 20 muertes del experto, pipeline local con Ollama, guardas 80→87→89% y la demo grabada del pipeline completo (ep15).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d9488'/%3E%3Ctext x='16' y='22' font-size='16' font-family='monospace' font-weight='bold' fill='white' text-anchor='middle'%3ER%2C%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css?v=1795545977">
+<script>(function(){try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+<script>window.__BASE__="../";</script>
+<header class="topbar">
+  <button class="icon-btn hamburger" id="hamburger" aria-label="Menú">☰</button>
+  <a class="brand" href="../index.html">
+    <span class="logo">R</span>
+    <span>RL_STEM<span style="color:var(--accent)">++</span> <span class="sub">· documentación</span></span>
+  </a>
+  <span class="spacer"></span>
+  <a class="icon-btn" href="../demo.html" title="Reproductor interactivo del episodio 15">🎬 <span class="label">Demo interactiva</span></a>
+  <a class="icon-btn" href="../copilot.html" title="Copiloto conversacional (servidor local)">🤖 <span class="label">Copiloto</span></a>
+  <button class="icon-btn search-btn" id="search-button">
+    🔍 <span class="label">Buscar en la documentación</span> <kbd>Ctrl K</kbd>
+  </button>
+  <button class="icon-btn" id="theme-toggle" aria-label="Cambiar tema">🌙</button>
+</header>
+<div class="sidebar-backdrop"></div>
+<div class="layout">
+<nav class="sidebar">
+<div class="group">Portada</div>
+<a href="../docs/index.html"><span class="num">⌂</span><span>Índice</span></a>
+<div class="group">Curso</div>
+<a href="../docs/00-conceptos-microscopia.html"><span class="num">00</span><span>Conceptos de microscopía</span></a>
+<a href="../docs/10-glosario-acronimos.html"><span class="num">10</span><span>Glosario de acrónimos</span></a>
+<div class="group">Investigación</div>
+<a href="../docs/01-competicion.html"><span class="num">01</span><span>La competición</span></a>
+<a href="../docs/02-ganadores-2024-2025.html"><span class="num">02</span><span>Ganadores 2024-2025</span></a>
+<a href="../docs/03-analisis-proyectos.html"><span class="num">03</span><span>Análisis del podio 2025</span></a>
+<a href="../docs/04-patrones-y-estrategia.html"><span class="num">04</span><span>Patrones y estrategia</span></a>
+<a href="../docs/05-recursos-y-preparacion.html"><span class="num">05</span><span>Recursos y preparación</span></a>
+<a href="../docs/06-questions-slack.html"><span class="num">06</span><span>Cuestionario Slack</span></a>
+<a href="../docs/11-vanguardia-digital-twins-2026.html"><span class="num">11</span><span>Vanguardia 2026: digital twins</span></a>
+<div class="group">RL_STEM++</div>
+<a href="../docs/07-auditoria-sindy-rl-stem.html"><span class="num">07</span><span>Auditoría SINDy a RL_STEM</span></a>
+<a href="../docs/08-fase3-agentes.html"><span class="num">08</span><span>Benchmark de agentes</span></a>
+<a href="../docs/09-plantilla-entrega.html"><span class="num">09</span><span>Plantilla de entrega</span></a>
+<a href="../docs/12-el-problema-exacto.html"><span class="num">12</span><span>El problema exacto</span></a>
+<a href="../docs/13-lecciones-diagnostico.html" class="active"><span class="num">13</span><span>Diagnóstico: techo y guardas</span></a>
+<a href="../docs/14-comparativa-solucion-vs-competencia.html"><span class="num">14</span><span>Nosotros vs. H-051</span></a>
+<a href="../docs/15-copiloto-conversacional.html"><span class="num">15</span><span>Copiloto conversacional</span></a>
+</nav>
+<div class="main"><article class="prose">
+<div class="doc-meta"><span class="badge green">Fase 0+1 · 89%</span><span>docs/13-lecciones-diagnostico.md</span><span>·</span><span>ML for Microscopy Hackathon 3</span></div>
+<h1 id="13-lecciones-de-diagnostico-techo-taxonomia-de-fallos-y-checklist-para-el-hackathon">13 — Lecciones de diagnóstico: techo, taxonomía de fallos y checklist para el hackathon</h1>
+<blockquote>
+<p><strong>Fecha</strong>: 22 nov 2026 · Todo verificado ejecutando
+<code>beat_rl_stem/diagnose_failures.py</code>
+(salida cruda: <code>beat_rl_stem/fase0_diagnostico.json</code>).
+<strong>Motivación</strong>: dejar de perseguir el "100%" como número y quedarnos con el
+<em>método</em> — el reto real se publica el 14 dic y será otro env.</p>
+</blockquote>
+<hr />
+<h2 id="1-la-leccion-madre-mide-el-techo-antes-de-optimizar">1. La lección madre: mide el TECHO antes de optimizar</h2>
+<p>Escaneamos las 60 acciones como primer paso en el env <strong>real</strong> (con ruido) para
+cada una de las 100 semillas del protocolo:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Métrica</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Episodios que nacen con Σ|v| &gt; 5000 (abismo)</td>
+<td><strong>45/100</strong></td>
+</tr>
+<tr>
+<td>De esos, <strong>sin ninguna acción superviviente</strong> al paso 1</td>
+<td><strong>10</strong></td>
+</tr>
+<tr>
+<td><strong>Techo teórico para cualquier agente</strong></td>
+<td><strong>90%</strong></td>
+</tr>
+<tr>
+<td>Episodios irrescables</td>
+<td><code>21, 22, 23, 37, 41, 61, 62, 85, 89, 92</code></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>El 100% no existe en esta suite.</strong> Diez episodios mueren en el paso 1 hagas
+lo que hagas: la mejor acción posible aun así deja Σ|v| &gt; 5000 (p. ej. ep23:
+init 8871 → mejor acción <code>S3 +20%</code> → 6616).</p>
+<p><strong>Transferible</strong>: antes de mejorar una política, calcula qué fracción del
+benchmark es <em>físicamente</em> resoluble. Un escaneo exhaustivo de acciones en el
+paso crítico cuesta minutos y evita semanas de optimización imposible.</p>
+</blockquote>
+<p><strong>Matiz metodológico (importante al comparar agentes)</strong>: la suite API de n=20
+<strong>no contiene ningún episodio irrescable</strong> (todos son ≥ 21). El 95% del
+híbrido-VLM (API) y el 90% del VLM local se midieron sobre un subconjunto donde
+sí cabe el 100%; el 80% del experto se midió sobre n=100 con techo 90%.
+<strong>Comparar porcentajes entre suites distintas es inválido</strong>: hay que reportar
+éxito <em>condicionado a episodios resolubles</em> y citar el techo.</p>
+<h2 id="2-taxonomia-de-las-20-muertes-del-experto-n100">2. Taxonomía de las 20 muertes del experto (n=100)</h2>
+<p>El experto (<code>best_action_smart</code>: greedy 1-paso + depth-2 + rescate) logra 80/100.
+Sus 20 fallos se clasifican con la traza paso a paso, comparando lo que el twin
+predecía con lo que el ruido real hizo:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Causa</th>
+<th>n</th>
+<th>Episodios</th>
+<th>¿Evitable?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A. Explota en t=1, irrescable</strong></td>
+<td>10</td>
+<td>21, 22, 23, 37, 41, 61, 62, 85, 89, 92</td>
+<td>❌ techo</td>
+</tr>
+<tr>
+<td><strong>B. Explota en t&gt;1, el twin YA predecía &gt;5000</strong></td>
+<td>7</td>
+<td>15, 27, 29, 30, 35, 36, 79</td>
+<td>✅ guarda anti-muerte</td>
+</tr>
+<tr>
+<td><strong>C. Explota en t&gt;1 por ruido</strong> (twin &lt; 5000)</td>
+<td>2</td>
+<td>47, 81</td>
+<td>✅ margen de seguridad</td>
+</tr>
+<tr>
+<td><strong>D. Timeout (200 pasos sin converger)</strong></td>
+<td>1</td>
+<td>3</td>
+<td>✅ presupuesto/prioridad</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ejemplos reales de la traza:</p>
+<pre><code>B. ep15 t=3  act=S3 -100%   pred=5365.9  real=5405.0   &lt;- el twin sabia que moria
+C. ep47 t=2  act=S3 -100%   pred=4903.5  real=5073.0   &lt;- &quot;seguro&quot; por 97, muere por ruido
+C. ep81 t=8  act=C3 +20     pred=4938.3  real=5098.4   &lt;- &quot;seguro&quot; por 62, muere por ruido
+D. ep3  t=200 act=C3 +100   pred= 329.2  real= 360.7   &lt;- nunca explota; no converge
+</code></pre>
+<p><strong>Lectura</strong>: 80% = 90 (techo) − 7 (B) − 2 (C) − 1 (D). Con guarda anti-muerte,
+margen y endgame, el objetivo realista del experto es <strong>90%</strong> (= el techo), no 100%.</p>
+<h3 id="que-arregla-cada-clase">Qué arregla cada clase</h3>
+<ul>
+<li><strong>B → guarda anti-muerte en el lookahead</strong>: el depth-2 actual elige la mejor
+  secuencia a 2 pasos <strong>sin comprobar que el primer paso no mate</strong>. Regla:
+  vetar cualquier acción cuyo <code>pred_total &gt; max_deviation</code>, salvo que ninguna
+  alternativa sobreviva (entonces: minimizar total, rama RESCUE).</li>
+<li><strong>C → margen de seguridad proporcional al ruido inyectado</strong>: en C la
+  predicción quedó a 62–97 del límite y el ruido real lo cruzó. El margen debe
+  escalar con el ruido que la acción inyecta (σ del perno × pct/100 y acoplos);
+  con ~250 de colchón ambos episodios sobrevivían.</li>
+<li><strong>D → endgame</strong>: ep3 termina con Σ|v|=360 y max=361 tras 200 pasos — no es
+  un problema de seguridad sino de <em>presupuesto</em>: el foco monótono y las
+  acciones groseras en zona de ruido impiden cerrar los 7 pernos a la vez.</li>
+</ul>
+<h2 id="3-la-apertura-casi-universal-s3-20">3. La apertura casi universal: <code>S3 +20%</code></h2>
+<p>En <strong>41 de 45</strong> episodios sobre el abismo, la mejor primera acción es <code>S3 +20%</code>;
+en 2 más, <code>A3 +100%</code>. En 10 de ellos es la <strong>única</strong> acción que sobrevive
+(de 60). Incluso en los irrescables suele ser la que más recorta.</p>
+<blockquote>
+<p><strong>Transferible</strong>: existe una "apertura de ajedrez" — recortar primero el perno
+con mayor |v|^β usando el % que no hace overshoot (β&gt;1 ⇒ +100% <em>crece</em>).
+Encontrarla por escaneo exhaustivo es trivial; encontrarla por RL cuesta
+millones de pasos (su PPO: 0-1%).</p>
+</blockquote>
+<h2 id="4-checklist-transferible-al-reto-del-14-dic">4. Checklist transferible al reto del 14 dic</h2>
+<ol>
+<li><strong>Techo primero</strong>: escaneo de acciones en el paso crítico → % resoluble.</li>
+<li><strong>Suite consciente</strong>: documentar la composición del benchmark (cuántos
+   episodios duros hay en n) antes de comparar porcentajes entre agentes.</li>
+<li><strong>Trazas con predicción vs. realidad</strong>: anotar por paso qué predecía el
+   modelo y qué hizo el ruido — convierte "muere a veces" en una tabla de causas.</li>
+<li><strong>Guarda anti-muerte</strong>: toda acción con consecuencia terminal debe pasar por
+   el twin antes de ejecutarse; el lookahead multi-paso debe comprobar el
+   primer paso, no solo el resultado final.</li>
+<li><strong>Margen ∝ ruido inyectado</strong>: la distancia al límite terminal debe medirse en
+   unidades del ruido que la propia acción introduce, no en unidades absolutas.</li>
+<li><strong>Separar fallos de seguridad (B, C) de fallos de presupuesto (D)</strong>: se
+   arreglan con herramientas distintas (guardas vs. planificación).</li>
+<li><strong>Buscar aperturas universales</strong> con escaneo exhaustivo antes de entrenar
+   nada: una buena primera acción puede valer más que toda la política.</li>
+<li><strong>Criterio de parada</strong>: cuando el fallo restante es el techo, parar y
+   documentarlo ("caso límite analizado") en vez de sobreajustar.</li>
+</ol>
+<h2 id="5-anexo-pipeline-100-local-con-ollama-22-nov-2026">5. Anexo — pipeline 100% local con Ollama (22 nov 2026)</h2>
+<p>Todo el benchmark corre ya <strong>sin API externa</strong> en una RTX 3060 12 GB
+(Ollama 0.40.16, endpoint OpenAI-compatible <code>http://localhost:11434/v1</code>):</p>
+<pre><code class="language-bash">ollama pull qwen3-vl:8b          # 6.2 GB
+cd beat_rl_stem
+OPENAI_BASE_URL=http://localhost:11434/v1 OPENAI_API_KEY=ollama \
+  MPLBACKEND=Agg ../.venv/bin/python evaluate_agents.py \
+  --agents hybrid-vlm --model qwen3-vl:8b --n-llm 20 --workers 2 \
+  --out eval_results_local.json
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Agente</th>
+<th>Modelo</th>
+<th>Resultado local</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hybrid-vlm</code></td>
+<td>qwen3-vl:8b</td>
+<td><strong>95% (19/20)</strong> = API, IC [76.4, 99.1] · 10 min · tras Fase 1 (§6)</td>
+</tr>
+<tr>
+<td><code>hybrid</code></td>
+<td>qwen3.5:9b</td>
+<td>ep12 OK, 89 pasos, 32 s (trayectoria idéntica al stub canónico)</td>
+</tr>
+<tr>
+<td><code>vlm</code></td>
+<td>qwen3-vl:8b</td>
+<td>ep0 OK, 25 pasos (2 respuestas vacías absorbidas por el fallback)</td>
+</tr>
+<tr>
+<td><code>llm</code></td>
+<td>qwen3.5:9b</td>
+<td>mismo cliente/ruta de código que <code>hybrid</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Re-ejecución tras las guardas (Fase 1)</strong>: el <code>hybrid-vlm</code> local pasó de 90% a
+<strong>95% (19/20)</strong> — su única explosión previa (ep15, clase B) <strong>desapareció</strong> y el
+único fallo restante es <strong>ep7, un timeout</strong> (clase D, el mismo tipo que ep3 del
+experto). Es decir: el híbrido hereda las guardas vía el executor del experto y
+alcanza al agente API en la misma suite.</p>
+<p><strong>Lecciones del cambio a local</strong>: (a) un VLM de 8B da órdenes tan útiles como el
+90B remoto — el cuello de botella es el <em>executor</em>, no el modelo; (b) los fallos
+del VLM local son los mismos modos ya diagnosticados (timeout por orden,
+explosión sin guarda), no errores de percepción del rónchigram; (c) la
+iteración sin cuota permite suites n=100 y ablations que con API eran caras.</p>
+<p><strong>Salvedad de reproducibilidad</strong>: ni Ollama ni la API garantizan salidas
+bit-idénticas entre ejecuciones. Los agentes stub (órdenes fijas de semilla)
+siguen siendo la referencia determinista para regresión.</p>
+<h2 id="6-fase-1-ejecutada-22-nov-2026-las-guardas-cierran-b-y-c-sin-excepcion">6. Fase 1 ejecutada (22 nov 2026): las guardas cierran B y C, sin excepción</h2>
+<p>Se implementaron las dos guardas en <code>ExpertAgent</code> (<code>agents.py</code>), activables por
+separado para la ablation, y se añadió el filtrado también al depth-2 (el primer
+paso de una secuencia ya no puede matar el episodio) y al camino de foco del
+híbrido (si ningún movimiento de foco sobrevive, delega al planificador completo):</p>
+<ul>
+<li><strong>Guarda B (<code>guard_death</code>)</strong>: veta acciones con <code>pred_total &gt; max_deviation</code>.</li>
+<li><strong>Guarda C (<code>guard_margin</code>)</strong>: exige además <code>pred_total + z·σ_inyectado ≤
+  max_deviation</code>, con <code>σ_inyectado</code> calculado por acción replicando las draws de
+  ruido del env (<code>z = 2</code>). Si ninguna acción es robusta, degrada a "superviviente"
+  y, si tampoco, a la rama RESCUE (minimizar total).</li>
+</ul>
+<p>Resultados de la ablation, n=100, semillas del protocolo
+(<code>eval_results_v2.json</code>, 3 s por suite, sin API):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Agente</th>
+<th>Guardas</th>
+<th>Éxito [IC 95%]</th>
+<th>Fallos resolubles restantes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>expert-base</code></td>
+<td>ninguna (= baseline histórico)</td>
+<td>80% [71.1, 86.7]</td>
+<td>3, 15, 27, 29, 30, 35, 36, 47, 79, 81</td>
+</tr>
+<tr>
+<td><code>expert-guard</code></td>
+<td>solo B</td>
+<td>87% [79.0, 92.2]</td>
+<td>3, 47, 81</td>
+</tr>
+<tr>
+<td><strong><code>expert</code></strong></td>
+<td><strong>B + C</strong></td>
+<td><strong>89% [81.4, 93.7]</strong></td>
+<td><strong>3</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Verificación episodio a episodio: la guarda B salva <strong>exactamente</strong> los 7
+episodios de la clase B (15, 27, 29, 30, 35, 36, 79) y la guarda C salva
+<strong>exactamente</strong> los 2 de la clase C (47, 81). Los 10 irrescables siguen
+fallando, como debe ser. <strong>La taxonomía de la Fase 0 predijo el resultado al
+episodio</strong>: el diagnóstico precedió a la cura.</p>
+<p><strong>Estado final</strong>: 89/100 = <strong>1 punto por debajo del techo teórico (90%)</strong>. El
+único fallo resoluble restante es <strong>ep3</strong> (clase D, timeout: termina con max=361
+tras 200 pasos sin explotar). Es un problema de endgame/presupuesto, no de
+seguridad — queda como caso límite documentado.</p>
+<h2 id="7-demo-del-pipeline-23-nov-2026-demoep15_demomp4">7. Demo del pipeline (23 nov 2026): <code>demo/ep15_demo.mp4</code></h2>
+<p>Clip fuente del <strong>paso 4 del storyboard</strong> (<code>docs/09</code>): el pipeline completo del
+agente en un solo plano — rónchigram → VLM → twin → guardas → meta.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Detalle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Episodio</td>
+<td><strong>ep15</strong> con <code>hybrid-vlm</code> + <code>qwen3-vl:8b</code> (local, determinista: 3 re-ejecuciones con traza idéntica, VLM <code>temperature=0</code>)</td>
+</tr>
+<tr>
+<td>Traza</td>
+<td>169 pasos · 426 vetos en 66 pasos · <strong>1 rescate en t=0</strong> (arranca con Σ|v|=7044 &gt; límite 5000) · 6 pasos depth-2 que escapan al acople S3↔C3 · 3 replans VLM (t=0/60/120) · foco 104 / libre 65</td>
+</tr>
+<tr>
+<td>Video</td>
+<td>1920×1080, 30 fps, <strong>71,5 s</strong>, 2144 frames, 10 MB, <strong>sin audio</strong> (la voz va en el video de 2 min)</td>
+</tr>
+<tr>
+<td>Salida</td>
+<td><code>beat_rl_stem/demo/ep15_demo.mp4</code> (+ <code>trace_ep15.json</code>, <code>frames_ep15/</code>, <code>render_ep15/</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Cómo se hizo</strong> (sin tocar <code>agents.py</code> ni la Fase 1 cerrada — sólo
+instrumentación <em>read-only</em> por monkeypatch sobre las instancias ya creadas):</p>
+<pre><code class="language-bash">cd beat_rl_stem
+# 1) traza el episodio: foco, orden VLM, pred vs real, tiers de guarda, vetos,
+#    rescate, depth-2, over_limit, pred_params + frame PNG por paso
+OPENAI_BASE_URL=http://localhost:11434/v1 OPENAI_API_KEY=ollama MPLBACKEND=Agg \
+  ../.venv/bin/python demo_episode.py --ep 15 --model qwen3-vl:8b
+# 2) renderiza el dashboard por paso y concatena con ffmpeg (dwell variable)
+MPLBACKEND=Agg ../.venv/bin/python demo_render.py --ep 15
+</code></pre>
+<p><code>demo_render.py</code> dibuja 4 paneles con escalas fijas entre frames: <strong>rónchigram</strong>
+(con la acción y el foco del paso), <strong>pernos</strong> (barra real + ◆ predicción del
+twin + banda verde |v|&lt;50), <strong>trayectoria</strong> (total/max con límite 5000, meta 50,
+puntos de veto, líneas VLM, anotaciones de rescate y escape) y <strong>log de
+terminal</strong> (línea en ejecución en blanco, vetos en naranja, rescatados en rosa,
+verde sólo al alcanzar la meta), más chips del orden VLM y badge de estado.</p>
+<p><strong>Dwell por paso</strong> (la aceleración es por recorte de esperas, no un factor
+fijo): base 0,30 s · +1,35 s replan VLM · +0,15 veto · +0,60 rescate ·
++0,40 depth-2 · +0,10 sobre límite · 4,0 s final → 71,5 s. Para el video de
+2 min se recorta a ~25 s (paso 4 del storyboard).</p>
+<p><strong>QC hecho</strong>: frame inicial/intermedio/final sin solapes, progresión monótona
+t=000→168, legibilidad a 720p, última línea del log en verde (las demás en su
+color de severidad).</p>
+<h3 id="pagina-web-interactiva-24-nov-2026-webdemohtml">Página web interactiva (24 nov 2026): <code>web/demo.html</code></h3>
+<p>El mismo dashboard, pero <strong>navegable</strong> en el navegador (HTML/CSS/JS puro, sin
+backend ni dependencias): play/pausa, scrubbing por paso, velocidad 0,5×–8×,
+saltos directo a eventos (rescate, 3 replans VLM, los 6 look-aheads 2-pasos,
+primer veto, meta), clic sobre la trayectoria para saltar, casilla para mostrar
+u ocultar la ◆ predicción del twin, y un panel de detalle con las cifras del
+paso (tier de guarda, candidatos puntuados/robustos, predicción vs realidad,
+error del twin). Enlaces profundos: <code>demo.html#t=60</code> (ir al paso) y
+<code>#t=60&amp;play</code> (ir y reproducir).</p>
+<ul>
+<li>Lee <code>web/assets/demo/trace.js</code> (la traza real, embebida como JS para que la
+  página funcione también con <code>file://</code>) + los 169 rónchigramas en
+  <code>web/assets/demo/frames/</code>. <strong>No simula nada</strong>: pinta exactamente los datos de
+  <code>demo_episode.py</code>.</li>
+<li><code>web/build.py</code> copia esos assets en cada build (<code>sync_demo_assets()</code>), así
+  que <code>python build.py</code> deja todo sincronizado con la traza recién grabada.</li>
+<li>Verificado con Chrome headless + Playwright: reproducción real (t=000→005 en
+  3 s), saltos de eventos, velocidad 4×, fin con badge <code>META ALCANZADA</code>, sin
+  errores de consola.</li>
+<li>Regenerar: <code>python demo_episode.py --ep 15</code> → <code>cd ../web &amp;&amp; python build.py</code>.</li>
+</ul>
+<h2 id="8-proximos-pasos-con-timebox">8. Próximos pasos (con timebox)</h2>
+<ul>
+<li>[x] <strong>Fase 1 acotada</strong>: guarda anti-muerte (B) + margen ∝ ruido (C) en
+  <code>agents.py</code>, con ablation independiente por guarda → <strong>80% → 89%</strong> (§6).</li>
+<li>[x] Re-correr el híbrido local: <strong>90% → 95% (19/20)</strong>, ep15 (clase B)
+  eliminado; solo queda ep7 (timeout, clase D) — §5.</li>
+<li>[x] <strong>Demo grabada del pipeline completo</strong>: <code>demo/ep15_demo.mp4</code> (ep15,
+  169 pasos, 71,5 s, 1080p sin audio) — clip del paso 4 del storyboard — §7.</li>
+<li>[ ] Reportar métricas <strong>condicionadas a resolubles</strong> + techo en <code>docs/08</code> y
+  en la tabla del README raíz.</li>
+<li>[ ] Timebox: lo que quede sin resolver tras esto se documenta como caso
+  límite analizado (ep3 y ep7, clase D) y se pasa a la entrega (<code>docs/09</code>).</li>
+</ul>
+<nav class="pager">
+<a href="../docs/12-el-problema-exacto.html"><span class="dir">← Anterior</span><br><span class="ttl">El problema exacto</span></a>
+<a class="next" href="../docs/14-comparativa-solucion-vs-competencia.html"><span class="dir">Siguiente →</span><br><span class="ttl">Nosotros vs. H-051</span></a>
+</nav>
+</article>
+<aside class="toc"><div class="toc-title">En esta página</div>
+<a class="lvl2" href="#1-la-leccion-madre-mide-el-techo-antes-de-optimizar">1. La lección madre: mide el TECHO antes de optimizar</a>
+<a class="lvl2" href="#2-taxonomia-de-las-20-muertes-del-experto-n100">2. Taxonomía de las 20 muertes del experto (n=100)</a>
+<a class="lvl3" href="#que-arregla-cada-clase">Qué arregla cada clase</a>
+<a class="lvl2" href="#3-la-apertura-casi-universal-s3-20">3. La apertura casi universal: S3 +20%</a>
+<a class="lvl2" href="#4-checklist-transferible-al-reto-del-14-dic">4. Checklist transferible al reto del 14 dic</a>
+<a class="lvl2" href="#5-anexo-pipeline-100-local-con-ollama-22-nov-2026">5. Anexo — pipeline 100% local con Ollama (22 nov 2026)</a>
+<a class="lvl2" href="#6-fase-1-ejecutada-22-nov-2026-las-guardas-cierran-b-y-c-sin-excepcion">6. Fase 1 ejecutada (22 nov 2026): las guardas cierran B y C, sin excepción</a>
+<a class="lvl2" href="#7-demo-del-pipeline-23-nov-2026-demoep15_demomp4">7. Demo del pipeline (23 nov 2026): demo/ep15_demo.mp4</a>
+<a class="lvl3" href="#pagina-web-interactiva-24-nov-2026-webdemohtml">Página web interactiva (24 nov 2026): web/demo.html</a>
+<a class="lvl2" href="#8-proximos-pasos-con-timebox">8. Próximos pasos (con timebox)</a>
+</aside>
+</div></div>
+<div class="search-overlay" id="search-overlay">
+  <div class="search-panel">
+    <input id="search-input" type="search" placeholder="Buscar conceptos, resultados, comandos…" autocomplete="off">
+    <div class="search-results" id="search-results"></div>
+    <div class="search-hint"><span><kbd>↵</kbd> abrir</span><span><kbd>↑</kbd><kbd>↓</kbd> navegar</span><span><kbd>Esc</kbd> cerrar</span></div>
+  </div>
+</div>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

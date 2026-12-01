@@ -1,0 +1,52 @@
+  /* copiloto conversacional (sólo copilot.html) */
+  .pE{display:flex;flex-direction:column;height:430px}
+  /* colocación en la rejilla: como este fichero va DESPUÉS de demo.css, las
+     reglas de ancho van aquí también o el @media móvil de demo.css se pierde
+     y la rejilla de 1 columna se parte en 3 (pC quedaba en 26 px) */
+  @media (min-width:1151px){ .pE{grid-column:1 / span 3;grid-row:3} }
+  @media (max-width:1150px){ .pE{grid-column:1;grid-row:auto;height:400px} }
+  .conn{display:flex;gap:8px;align-items:center;font-size:.76rem;color:var(--dim);
+    margin-bottom:8px;flex-wrap:wrap}
+  .conn .dot{width:9px;height:9px;border-radius:50%;background:var(--bad);flex:0 0 auto}
+  .conn.on .dot{background:var(--good)}
+  .conn code{background:#21262d;padding:1px 5px;border-radius:4px}
+  .msgs{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:9px;
+    padding-right:4px;min-height:120px}
+  .msg{max-width:88%;padding:8px 11px;border-radius:10px;font-size:.82rem;
+    line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+  .msg.u{align-self:flex-end;background:#1f6feb;color:#fff}
+  .msg.a{align-self:flex-start;background:var(--panel2);border:1px solid var(--grid);
+    color:var(--fg)}
+  .msg.sys{align-self:center;background:transparent;border:1px dashed var(--grid);
+    color:var(--dim);font-size:.76rem;max-width:96%;text-align:center}
+  .msg .who{display:block;font-size:.68rem;text-transform:uppercase;letter-spacing:.07em;
+    opacity:.72;margin-bottom:4px}
+  .msg .tool{display:inline-block;background:var(--vlm);color:#0d1117;font-weight:700;
+    border-radius:5px;padding:1px 7px;font-size:.7rem;margin-right:7px}
+  .msg .st{margin-top:7px;padding-top:6px;border-top:1px dashed var(--grid);
+    font-family:"SF Mono",DejaVu Sans Mono,monospace;font-size:.74rem;color:var(--dim)}
+  .msg .st b{color:var(--good)} .msg .st .bad{color:var(--bad)}
+  .msg img{width:110px;image-rendering:pixelated;border:2px solid var(--grid);
+    border-radius:5px;float:right;margin:0 0 6px 9px;background:#000}
+  .busy{align-self:flex-start;color:var(--vlm);font-size:.8rem;display:flex;
+    gap:8px;align-items:center}
+  .busy .sp{width:13px;height:13px;border:2px solid var(--vlm);
+    border-top-color:transparent;border-radius:50%;animation:spin .8s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .quick{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+  .quick button{background:#21262d;border:1px solid var(--grid);color:var(--fg);
+    border-radius:7px;padding:6px 11px;font-size:.78rem;cursor:pointer}
+  .quick button:hover{border-color:var(--vlm);color:var(--vlm)}
+  .quick button:disabled{opacity:.45;cursor:default}
+  .quick .imgon{display:flex;gap:6px;align-items:center;font-size:.76rem;
+    color:var(--dim);background:#21262d;border:1px solid var(--grid);
+    border-radius:7px;padding:6px 10px;cursor:pointer;user-select:none}
+  .quick .imgon:has(input:checked){border-color:var(--vlm);color:var(--vlm)}
+  .quick .imgon em{opacity:.65;font-style:normal}
+  .cin{display:flex;gap:8px;margin-top:9px}
+  .cin input{flex:1;background:#0d1117;border:1px solid var(--grid);color:var(--fg);
+    border-radius:8px;padding:9px 11px;font-size:.86rem;min-width:0}
+  .cin input:focus{outline:none;border-color:var(--vlm)}
+  .cin button{background:var(--vlm);color:#0d1117;border:0;border-radius:8px;
+    padding:0 17px;font-weight:700;cursor:pointer;font-size:.86rem}
+  .cin button:disabled{opacity:.5;cursor:default}

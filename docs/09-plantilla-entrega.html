@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>09 · Plantilla de entrega — RL_STEM++</title>
+<meta name="description" content="Storyboard del video de 2 min, estructura del doc de 2 páginas y mapeo a la rúbrica.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d9488'/%3E%3Ctext x='16' y='22' font-size='16' font-family='monospace' font-weight='bold' fill='white' text-anchor='middle'%3ER%2C%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css?v=1795545977">
+<script>(function(){try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+<script>window.__BASE__="../";</script>
+<header class="topbar">
+  <button class="icon-btn hamburger" id="hamburger" aria-label="Menú">☰</button>
+  <a class="brand" href="../index.html">
+    <span class="logo">R</span>
+    <span>RL_STEM<span style="color:var(--accent)">++</span> <span class="sub">· documentación</span></span>
+  </a>
+  <span class="spacer"></span>
+  <a class="icon-btn" href="../demo.html" title="Reproductor interactivo del episodio 15">🎬 <span class="label">Demo interactiva</span></a>
+  <a class="icon-btn" href="../copilot.html" title="Copiloto conversacional (servidor local)">🤖 <span class="label">Copiloto</span></a>
+  <button class="icon-btn search-btn" id="search-button">
+    🔍 <span class="label">Buscar en la documentación</span> <kbd>Ctrl K</kbd>
+  </button>
+  <button class="icon-btn" id="theme-toggle" aria-label="Cambiar tema">🌙</button>
+</header>
+<div class="sidebar-backdrop"></div>
+<div class="layout">
+<nav class="sidebar">
+<div class="group">Portada</div>
+<a href="../docs/index.html"><span class="num">⌂</span><span>Índice</span></a>
+<div class="group">Curso</div>
+<a href="../docs/00-conceptos-microscopia.html"><span class="num">00</span><span>Conceptos de microscopía</span></a>
+<a href="../docs/10-glosario-acronimos.html"><span class="num">10</span><span>Glosario de acrónimos</span></a>
+<div class="group">Investigación</div>
+<a href="../docs/01-competicion.html"><span class="num">01</span><span>La competición</span></a>
+<a href="../docs/02-ganadores-2024-2025.html"><span class="num">02</span><span>Ganadores 2024-2025</span></a>
+<a href="../docs/03-analisis-proyectos.html"><span class="num">03</span><span>Análisis del podio 2025</span></a>
+<a href="../docs/04-patrones-y-estrategia.html"><span class="num">04</span><span>Patrones y estrategia</span></a>
+<a href="../docs/05-recursos-y-preparacion.html"><span class="num">05</span><span>Recursos y preparación</span></a>
+<a href="../docs/06-questions-slack.html"><span class="num">06</span><span>Cuestionario Slack</span></a>
+<a href="../docs/11-vanguardia-digital-twins-2026.html"><span class="num">11</span><span>Vanguardia 2026: digital twins</span></a>
+<div class="group">RL_STEM++</div>
+<a href="../docs/07-auditoria-sindy-rl-stem.html"><span class="num">07</span><span>Auditoría SINDy a RL_STEM</span></a>
+<a href="../docs/08-fase3-agentes.html"><span class="num">08</span><span>Benchmark de agentes</span></a>
+<a href="../docs/09-plantilla-entrega.html" class="active"><span class="num">09</span><span>Plantilla de entrega</span></a>
+<a href="../docs/12-el-problema-exacto.html"><span class="num">12</span><span>El problema exacto</span></a>
+<a href="../docs/13-lecciones-diagnostico.html"><span class="num">13</span><span>Diagnóstico: techo y guardas</span></a>
+<a href="../docs/14-comparativa-solucion-vs-competencia.html"><span class="num">14</span><span>Nosotros vs. H-051</span></a>
+<a href="../docs/15-copiloto-conversacional.html"><span class="num">15</span><span>Copiloto conversacional</span></a>
+</nav>
+<div class="main"><article class="prose">
+<div class="doc-meta"><span class="badge red">Entrega</span><span>docs/09-plantilla-entrega.md</span><span>·</span><span>ML for Microscopy Hackathon 3</span></div>
+<h1 id="plantilla-de-entrega-video-2-min-doc-2-paginas-github">Plantilla de entrega — video 2 min + doc 2 páginas + GitHub</h1>
+<blockquote>
+<p>Formato confirmado por la edición 2025: <strong>video ~2 min + documento de 2 páginas +
+link de GitHub</strong>, límite 11:59 PM EST del día 3 (17 dic 2026).
+Rúbrica oculta con 3 ejes declarados: <strong>domain understanding · physical
+significance · solution robustness</strong> (NO premia calidad de código ni novedad de ML).</p>
+</blockquote>
+<hr />
+<h2 id="a-storyboard-del-video-200-min">A. Storyboard del video (2:00 min)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Tiempo</th>
+<th>Visual</th>
+<th>Voz (ES/EN según jury)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0:00–0:15</td>
+<td>Rónchigram animado: franjas distorsionándose → corrigiéndose</td>
+<td>"Este es el problema: 7 aberraciones acopladas en un corrector STEM. Una acción mueve otras — así de caótico es corregirlo a ciegas."</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0:15–0:35</td>
+<td>Clip de RL_STEM: su README dice "LLM module", grep del repo → vacío; SINDy borrado del historial</td>
+<td>"El ganador 2025 prometió un módulo LLM y un twin SINDy: ninguno de los dos existe en el repo. Su PPO, reproducido con su propia config, acierta el 1%."</td>
+</tr>
+<tr>
+<td>3</td>
+<td>0:35–1:00</td>
+<td>Diagrama animado de la arquitectura RL_STEM++: logs→parser→SINDy→twin→guardia; rónchigram→VLM</td>
+<td>"Nuestro sistema: SINDy restaurado de los logs del operador, twin digital validado bit a bit, y un VLM que observa el rónchigram real."</td>
+</tr>
+<tr>
+<td>4</td>
+<td>1:00–1:25</td>
+<td>Demo en vivo (clip acelerado): agente híbrido corrigiendo un episodio, contador de pasos, meta alcanzada — <strong>clip listo: <code>beat_rl_stem/demo/ep15_demo.mp4</code></strong> (1080p, 71,5 s → recortar/acelerar a 25 s)</td>
+<td>"El LLM ordena los pernos con razonamiento físico; el twin ejecuta con precisión milimétrica y veta acciones destructivas."</td>
+</tr>
+<tr>
+<td>5</td>
+<td>1:25–1:45</td>
+<td>Gráfico <code>success_rates.png</code> (barras + IC) y <code>final_max_deviation.png</code></td>
+<td>"0% random, 1% PPO 5M, 80% twin experto, ~100% híbrido — sobre 100 episodios con semillas fijas."</td>
+</tr>
+<tr>
+<td>6</td>
+<td>1:45–2:00</td>
+<td>Checklist de reproducibilidad + nombre del equipo <strong>Tiksi</strong> (quechua: «base, origen, fundamento»)</td>
+<td>"Todo open-source, semillas fijas, tests incluidos. Rúbrica: robustez, significado físico y dominio del problema."</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Reglas de oro</strong>: mostrar pantalla real (no slides) en ≥50% del tiempo; el clip de la
+demo (paso 4) es obligatorio — el jurado premia "una demo visual".</p>
+<blockquote>
+<p><strong>Clip del paso 4 ya generado</strong>: <code>beat_rl_stem/demo/ep15_demo.mp4</code> (1080p30,
+71,5 s, sin audio). El storyboard pide ~25 s acelerados → recortar el tramo
+t≈0–60 (rescate inicial + vetos + replans) o acelerar 2,5–3× con <code>ffmpeg -vf
+setpts=PTS/2.8</code>. Regeneración y QC: <code>docs/13</code> §7.</p>
+<p><strong>Versión interactiva</strong> (para el README de GitHub o como apéndice del video):
+<code>web/demo.html</code> — el mismo episodio navegable paso a paso en el navegador
+(play/pausa, scrub, saltos a eventos, <code>#t=60&amp;play</code>). <code>docs/13</code> §7.</p>
+</blockquote>
+<h2 id="b-estructura-del-doc-de-2-paginas">B. Estructura del doc de 2 páginas</h2>
+<p><strong>Página 1 — Problema y significado físico</strong>
+1. <strong>Contexto (½ pág)</strong>: corrector de aberraciones STEM, 7 coeficientes, acoplamientos
+   (tabla USER_GAMMA real), por qué un toque mueve otros pernos (física del rónchigram).
+2. <strong>Qué falla en el estado del arte (½ pág)</strong>: 4 debilidades de RL_STEM con evidencia
+   (grep del módulo LLM inexistente, SINDy borrado → <code>docs/07</code>, PPO 1%, sin tests).
+3. <strong>Nuestra contribución (1 pág)</strong>: arquitectura RL_STEM++ (diagrama) + por qué cada
+   pieza es físicamente significativa (SINDy = respuesta real del instrumento;
+   rónchigram = observación real; el interlock = seguridad de operador).</p>
+<p><strong>Página 2 — Resultados y robustez</strong>
+4. <strong>Benchmark (½ pág)</strong>: tabla con IC de Wilson, protocolo de semillas (répila del
+   <code>evaluate_v4.py</code> del propio ganador), ablations (signo de A1, depth-2, interlock).
+5. <strong>Robustez (½ pág)</strong>: tests bit a bit, determinismo, figure, cómo reproducir en 3
+   comandos, licencia open-source.</p>
+<p>Mapeo a la rúbrica (marcar en cada sección):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Eje</th>
+<th>Dónde se demuestra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Domain understanding</td>
+<td>§1 (física de acoplamientos + rónchigram), voz del video #1</td>
+</tr>
+<tr>
+<td>Physical significance</td>
+<td>§3 (SINDy de datos reales vs twin del env), ablation A1</td>
+</tr>
+<tr>
+<td>Solution robustness</td>
+<td>§4-5 (IC 100 episodios, seeds, tests, 3 comandos)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="c-checklist-previo-al-17-dic">C. Checklist previo al 17 dic</h2>
+<ul>
+<li>[ ] Elegir reto del pool (se publica 14 dic) — tema propio descartado: los organizadores prefieren trabajar sobre los problemas propuestos (11 nov 2026)</li>
+<li>[ ] Enviar <code>docs/06-questions-slack.md</code> al canal (EN) — <strong>usuario</strong></li>
+<li>[x] Cifras finales del benchmark (suite API n=20) → <code>docs/08</code> + <code>figures/</code> (hybrid-vlm 95%)</li>
+<li>[x] Grabar demo en vivo (episodio con trampa S3↔C3 para que se vea el "escape") →
+  <code>beat_rl_stem/demo/ep15_demo.mp4</code> (ep15, 169 pasos, 71,5 s, 1080p30 sin audio;
+  426 vetos, 1 rescate, 6 look-aheads depth-2 que escapan al acople S3↔C3, 3
+  replans del VLM; regenerable con <code>demo_episode.py</code> + <code>demo_render.py</code>, §7 de <code>docs/13</code>)</li>
+<li>[ ] Grabar video siguiendo el storyboard A</li>
+<li>[ ] Escribir doc 2 páginas con la estructura B</li>
+<li>[x] Repo final: README raíz + <strong>LICENSE (MIT)</strong> + <strong>requirements.txt</strong> (raíz → incluye <code>beat_rl_stem/</code>; <code>ffmpeg</code>/<code>Ollama</code> documentados como deps de sistema) — verificado: <code>pip check</code> limpio, 14/14 pins coinciden con el venv</li>
+<li>[ ] Subir a GitHub, verificar que clona limpio en una máquina nueva</li>
+</ul>
+<nav class="pager">
+<a href="../docs/08-fase3-agentes.html"><span class="dir">← Anterior</span><br><span class="ttl">Benchmark de agentes</span></a>
+<a class="next" href="../docs/12-el-problema-exacto.html"><span class="dir">Siguiente →</span><br><span class="ttl">El problema exacto</span></a>
+</nav>
+</article>
+<aside class="toc"><div class="toc-title">En esta página</div>
+<a class="lvl2" href="#a-storyboard-del-video-200-min">A. Storyboard del video (2:00 min)</a>
+<a class="lvl2" href="#b-estructura-del-doc-de-2-paginas">B. Estructura del doc de 2 páginas</a>
+<a class="lvl2" href="#c-checklist-previo-al-17-dic">C. Checklist previo al 17 dic</a>
+</aside>
+</div></div>
+<div class="search-overlay" id="search-overlay">
+  <div class="search-panel">
+    <input id="search-input" type="search" placeholder="Buscar conceptos, resultados, comandos…" autocomplete="off">
+    <div class="search-results" id="search-results"></div>
+    <div class="search-hint"><span><kbd>↵</kbd> abrir</span><span><kbd>↑</kbd><kbd>↓</kbd> navegar</span><span><kbd>Esc</kbd> cerrar</span></div>
+  </div>
+</div>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

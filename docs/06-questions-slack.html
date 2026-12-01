@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>06 · Cuestionario Slack — RL_STEM++</title>
+<meta name="description" content="Preguntas para los organizadores (en inglés) y preguntas abiertas de la competición.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d9488'/%3E%3Ctext x='16' y='22' font-size='16' font-family='monospace' font-weight='bold' fill='white' text-anchor='middle'%3ER%2C%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css?v=1795545977">
+<script>(function(){try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+<script>window.__BASE__="../";</script>
+<header class="topbar">
+  <button class="icon-btn hamburger" id="hamburger" aria-label="Menú">☰</button>
+  <a class="brand" href="../index.html">
+    <span class="logo">R</span>
+    <span>RL_STEM<span style="color:var(--accent)">++</span> <span class="sub">· documentación</span></span>
+  </a>
+  <span class="spacer"></span>
+  <a class="icon-btn" href="../demo.html" title="Reproductor interactivo del episodio 15">🎬 <span class="label">Demo interactiva</span></a>
+  <a class="icon-btn" href="../copilot.html" title="Copiloto conversacional (servidor local)">🤖 <span class="label">Copiloto</span></a>
+  <button class="icon-btn search-btn" id="search-button">
+    🔍 <span class="label">Buscar en la documentación</span> <kbd>Ctrl K</kbd>
+  </button>
+  <button class="icon-btn" id="theme-toggle" aria-label="Cambiar tema">🌙</button>
+</header>
+<div class="sidebar-backdrop"></div>
+<div class="layout">
+<nav class="sidebar">
+<div class="group">Portada</div>
+<a href="../docs/index.html"><span class="num">⌂</span><span>Índice</span></a>
+<div class="group">Curso</div>
+<a href="../docs/00-conceptos-microscopia.html"><span class="num">00</span><span>Conceptos de microscopía</span></a>
+<a href="../docs/10-glosario-acronimos.html"><span class="num">10</span><span>Glosario de acrónimos</span></a>
+<div class="group">Investigación</div>
+<a href="../docs/01-competicion.html"><span class="num">01</span><span>La competición</span></a>
+<a href="../docs/02-ganadores-2024-2025.html"><span class="num">02</span><span>Ganadores 2024-2025</span></a>
+<a href="../docs/03-analisis-proyectos.html"><span class="num">03</span><span>Análisis del podio 2025</span></a>
+<a href="../docs/04-patrones-y-estrategia.html"><span class="num">04</span><span>Patrones y estrategia</span></a>
+<a href="../docs/05-recursos-y-preparacion.html"><span class="num">05</span><span>Recursos y preparación</span></a>
+<a href="../docs/06-questions-slack.html" class="active"><span class="num">06</span><span>Cuestionario Slack</span></a>
+<a href="../docs/11-vanguardia-digital-twins-2026.html"><span class="num">11</span><span>Vanguardia 2026: digital twins</span></a>
+<div class="group">RL_STEM++</div>
+<a href="../docs/07-auditoria-sindy-rl-stem.html"><span class="num">07</span><span>Auditoría SINDy a RL_STEM</span></a>
+<a href="../docs/08-fase3-agentes.html"><span class="num">08</span><span>Benchmark de agentes</span></a>
+<a href="../docs/09-plantilla-entrega.html"><span class="num">09</span><span>Plantilla de entrega</span></a>
+<a href="../docs/12-el-problema-exacto.html"><span class="num">12</span><span>El problema exacto</span></a>
+<a href="../docs/13-lecciones-diagnostico.html"><span class="num">13</span><span>Diagnóstico: techo y guardas</span></a>
+<a href="../docs/14-comparativa-solucion-vs-competencia.html"><span class="num">14</span><span>Nosotros vs. H-051</span></a>
+<a href="../docs/15-copiloto-conversacional.html"><span class="num">15</span><span>Copiloto conversacional</span></a>
+</nav>
+<div class="main"><article class="prose">
+<div class="doc-meta"><span class="badge blue">EN</span><span>docs/06-questions-slack.md</span><span>·</span><span>ML for Microscopy Hackathon 3</span></div>
+<h1 id="06-cuestionario-para-el-slack-y-preguntas-abiertas">06 — Cuestionario para el Slack y Preguntas Abiertas</h1>
+<blockquote>
+<p>Estado: <strong>✅ parcialmente respondido (11 nov 2026)</strong> — enviadas 4/8 preguntas (scope, datasets, rúbrica, premios) · quedan pendientes 5-8 (formato, cómputo, team size, infraestructura).
+Equipo: <strong>Tiksi</strong> (quechua: «base, origen, fundamento») — ya formado, no preguntamos sobre formación de equipos.</p>
+</blockquote>
+<hr />
+<h2 id="respuestas-de-los-organizadores-11-nov-2026">✅ Respuestas de los organizadores (11 nov 2026)</h2>
+<p>Texto original de los organizadores (canal Slack, a Diego):</p>
+<blockquote>
+<p>Hi Diego,
+Thank you for the questions!</p>
+<p>In pursue a fair competition it's preferred to work on the proposed problems. It will help to avoid situations where the projects that has been in work prior to the hackathon are submitted as hackathon projects.</p>
+<p>Yes, teams are absolutely welcome to use their own datasets.</p>
+<p>The simpler solution with strong domain knowledge would generally be valued higher. The participants are welcome to use LLM models to help solve the problem, but understanding it and building a robust and meaningful solution is especially important particularly considering future development potential.</p>
+<p>The Awards details will be updates as soon as they are finalized with our sponsors. Thank you for your patience and understanding!</p>
+</blockquote>
+<h3 id="traduccion-y-implicaciones-para-nuestra-estrategia">Traducción y implicaciones para nuestra estrategia</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Pregunta</th>
+<th>Respuesta (ES)</th>
+<th>Implicación concreta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>¿Tema propio?</td>
+<td><strong>Se prefiere trabajar sobre los problemas propuestos</strong>, para evitar que proyectos con trabajo previo se presenten como proyectos del hackathon.</td>
+<td><strong>El 14 dic hay que elegir del pool (Miro Board).</strong> Nuestro RL_STEM++ es <strong>infraestructura de práctica</strong>, no la entrega: parser→SINDy→twin→rónchigram→agente es el kit reutilizable que llevamos al reto que sea. (Matiz: dicen "preferred", pero el rationale —trabajo previo— cierra la puerta a presentar nuestra práctica tal cual.)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>¿Datasets propios?</td>
+<td><strong>Sí, absolutamente bienvenidos.</strong></td>
+<td>Podemos aportar datos propios (p. ej. los logs experimentales de RL_STEM recuperados, o datasets de ediciones anteriores) además de los del reto. Amplía las opciones de fase de datos.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Peso de la rúbrica</td>
+<td><strong>La solución simple con fuerte conocimiento de dominio se valora por encima del ML sofisticado con débil conexión de dominio.</strong> LLMs permitidos, pero hay que <em>entender</em> el problema; se prima robustez + significado + <strong>potencial de desarrollo futuro</strong>.</td>
+<td><strong>Valida 100% nuestro enfoque</strong>: twin físico (SINDy), observación real (rónchigram), 95% con seeds fijos. Y añade un eje nuevo: <strong>mostrar hoja de ruta</strong> (closed-loop con instrumento real, más aberraciones, otros instrumentos) en video/doc.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Premio Anthropic</td>
+<td><strong>Sigue TBA</strong> — se anunciará al finalizar con los sponsors.</td>
+<td>Mantener la narrativa GenAI como <em>complemento</em> competitivo, no como apuesta única.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="pendiente-preguntas-5-8-de-la-version-completa">Pendiente (preguntas 5-8 de la versión completa)</h3>
+<p><code>5</code> Formato de entrega (2025 ya lo confirma: video 2 min + doc 2 pág + GitHub) ·
+<code>6</code> Créditos de cómputo (asumir free tiers Colab/Kaggle) ·
+<code>7</code> Límite de tamaño de equipo (equipo ya formado → prioridad baja) ·
+<code>8</code> Infraestructura pre-evento (el espíritu de la respuesta 1 sugiere que <em>preparar</em> infra vale; solo se penaliza <em>entregar</em> trabajo previo sin adaptar — conviene confirmarlo).</p>
+<hr />
+<h2 id="version-completa-recomendada">Versión completa (recomendada)</h2>
+<pre><code>Hi! 👋 We're team **Tiksi** (Quechua for &quot;base, origin, foundation&quot;) and we're
+getting ready for Microscopy Hackathon 3 (Dec 15–17)
+and would love to clarify a few things before the challenges are released on Dec 14.
+Thanks in advance to the organizers!
+
+1. PROJECT SCOPE
+   Will all projects need to address a problem from the Miro board pool, or is
+   there room for team-proposed topics as long as they are microscopy-related
+   and fully open-source?
+
+2. DATA
+   Can teams bring their own datasets (e.g., from previous publications), or
+   must we work exclusively with the provided challenges and digital twins?
+
+3. JUDGING RUBRIC
+   The rubric is non-disclosed, which is fine — but could you share the
+   relative weight of the three axes (domain understanding, physical
+   significance, solution robustness)? For example: would a simpler solution
+   with strong physical grounding be valued over a sophisticated ML model
+   with a weaker domain connection?
+
+4. SPONSOR AWARDS
+   The Awards page lists the Anthropic prize as TBA — could you share which
+   category it will target (e.g., best LLM/agent-based project)?
+   Also, for sponsor-selected prizes: do sponsors evaluate all submissions,
+   or only those within their category?
+
+5. SUBMISSION FORMAT
+   What exactly is due on Dec 17? (GitHub repo + demo video + short document,
+   as in 2025? Poster for the popular-opinion voting?)
+
+6. COMPUTE
+   Any confirmed GPU/cloud credits from sponsors this year (like Mat3ra's
+   $5,000 in 2025)? Or should we plan around Colab/Kaggle free tiers only?
+
+7. TEAM SIZE
+   Is there a team size limit, and can we still add members after Dec 14?
+
+8. PREPARATION
+   Until Dec 14, is it OK to prepare shared infrastructure (team repo,
+   boilerplate, digital twin experiments) without knowing the challenges?
+
+Thanks! We're really looking forward to it 🙌
+</code></pre>
+<h2 id="version-corta-canal-concurrido">Versión corta (canal concurrido)</h2>
+<pre><code>Hi! Quick questions from team Tiksi preparing for the hackathon:
+
+1. Can teams propose their own microscopy topic, or only pick from the
+   Miro board pool released Dec 14?
+
+2. Any hint on the judging rubric's three axes (domain understanding,
+   physical significance, solution robustness) — relative weights?
+
+3. What's the Anthropic award category (listed as TBA)?
+
+4. What's the exact submission format due Dec 17?
+
+5. Any GPU/cloud credits from sponsors this year?
+
+Thanks! 🙌
+</code></pre>
+<h2 id="consejos-de-publicacion">Consejos de publicación</h2>
+<ul>
+<li>Canal: <code>#organizers</code> si existe; si no <code>#general</code>.</li>
+<li>Preguntar pronto; si 2–3 días sin respuesta, ping breve a <code>@Sergei Kalinin</code>.</li>
+<li>La pregunta 1 (tema propio) es la más estratégica: define si el ángulo agente-GenAI se puede preparar desde ya o hay que adaptarse al pool.</li>
+</ul>
+<h2 id="preguntas-abiertas-internas-resueltas-con-la-respuesta-del-11-nov">Preguntas abiertas internas (✅ resueltas con la respuesta del 11 nov)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Pregunta</th>
+<th>Decisión tomada</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>¿Tema propio permitido?</td>
+<td><strong>NO (preferido el pool)</strong> → <em>rama "NO"</em>: infraestructura genérica ya construida + rápida adaptación al pool el 14 dic</td>
+</tr>
+<tr>
+<td>¿Datasets propios?</td>
+<td><strong>SÍ</strong> → podemos aportar logs/datasets propios como apoyo</td>
+</tr>
+<tr>
+<td>¿Premio Anthropic = proyecto LLM/agent?</td>
+<td>Sin dato → mantener enfoque rubrica general; narrativa GenAI como complemento</td>
+</tr>
+<tr>
+<td>¿Créditos de cómputo?</td>
+<td>Sin respuesta aún → asumir free tiers (Colab/Kaggle) y modelos ligeros</td>
+</tr>
+<tr>
+<td>¿Preparar infraestructura pre-evento?</td>
+<td>Sin respuesta explícita; el espíritu de la respuesta 1 lo permite siempre que la entrega se adapte al pool → confirmar con la pregunta 8</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="registro-de-respuestas">Registro de respuestas</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Pregunta</th>
+<th>Respuesta</th>
+<th>Fecha</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Tema propio</td>
+<td>Preferido el pool de problemas propuestos (evitar trabajo previo)</td>
+<td>11 nov 2026</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Datasets propios</td>
+<td><strong>Sí</strong>, bienvenidos</td>
+<td>11 nov 2026</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Peso rubrica</td>
+<td>Simple + dominio fuerte &gt; ML sofisticado; LLM permitido si se entiende; robustez + significado + futuro potencial</td>
+<td>11 nov 2026</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Premio Anthropic</td>
+<td>TBA — pendiente de sponsors</td>
+<td>11 nov 2026</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Formato entrega</td>
+<td>— (pendiente de enviar)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Cómputo</td>
+<td>— (pendiente de enviar)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Team size</td>
+<td>— (pendiente de enviar)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Infraestructura previa</td>
+<td>— (pendiente de enviar)</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<nav class="pager">
+<a href="../docs/05-recursos-y-preparacion.html"><span class="dir">← Anterior</span><br><span class="ttl">Recursos y preparación</span></a>
+<a class="next" href="../docs/11-vanguardia-digital-twins-2026.html"><span class="dir">Siguiente →</span><br><span class="ttl">Vanguardia 2026: digital twins</span></a>
+</nav>
+</article>
+<aside class="toc"><div class="toc-title">En esta página</div>
+<a class="lvl2" href="#respuestas-de-los-organizadores-11-nov-2026">✅ Respuestas de los organizadores (11 nov 2026)</a>
+<a class="lvl3" href="#traduccion-y-implicaciones-para-nuestra-estrategia">Traducción y implicaciones para nuestra estrategia</a>
+<a class="lvl3" href="#pendiente-preguntas-5-8-de-la-version-completa">Pendiente (preguntas 5-8 de la versión completa)</a>
+<a class="lvl2" href="#version-completa-recomendada">Versión completa (recomendada)</a>
+<a class="lvl2" href="#version-corta-canal-concurrido">Versión corta (canal concurrido)</a>
+<a class="lvl2" href="#consejos-de-publicacion">Consejos de publicación</a>
+<a class="lvl2" href="#preguntas-abiertas-internas-resueltas-con-la-respuesta-del-11-nov">Preguntas abiertas internas (✅ resueltas con la respuesta del 11 nov)</a>
+<a class="lvl2" href="#registro-de-respuestas">Registro de respuestas</a>
+</aside>
+</div></div>
+<div class="search-overlay" id="search-overlay">
+  <div class="search-panel">
+    <input id="search-input" type="search" placeholder="Buscar conceptos, resultados, comandos…" autocomplete="off">
+    <div class="search-results" id="search-results"></div>
+    <div class="search-hint"><span><kbd>↵</kbd> abrir</span><span><kbd>↑</kbd><kbd>↓</kbd> navegar</span><span><kbd>Esc</kbd> cerrar</span></div>
+  </div>
+</div>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

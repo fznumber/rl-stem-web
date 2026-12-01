@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>00 · Conceptos de microscopía — RL_STEM++</title>
+<meta name="description" content="Curso mínimo en español: electrones, SEM/TEM/STEM, aberraciones de los 7 pernos, corrector, rónchigram, unidades y vocabulario del reto.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d9488'/%3E%3Ctext x='16' y='22' font-size='16' font-family='monospace' font-weight='bold' fill='white' text-anchor='middle'%3ER%2C%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css?v=1795545977">
+<script>(function(){try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+<script>window.__BASE__="../";</script>
+<header class="topbar">
+  <button class="icon-btn hamburger" id="hamburger" aria-label="Menú">☰</button>
+  <a class="brand" href="../index.html">
+    <span class="logo">R</span>
+    <span>RL_STEM<span style="color:var(--accent)">++</span> <span class="sub">· documentación</span></span>
+  </a>
+  <span class="spacer"></span>
+  <a class="icon-btn" href="../demo.html" title="Reproductor interactivo del episodio 15">🎬 <span class="label">Demo interactiva</span></a>
+  <a class="icon-btn" href="../copilot.html" title="Copiloto conversacional (servidor local)">🤖 <span class="label">Copiloto</span></a>
+  <button class="icon-btn search-btn" id="search-button">
+    🔍 <span class="label">Buscar en la documentación</span> <kbd>Ctrl K</kbd>
+  </button>
+  <button class="icon-btn" id="theme-toggle" aria-label="Cambiar tema">🌙</button>
+</header>
+<div class="sidebar-backdrop"></div>
+<div class="layout">
+<nav class="sidebar">
+<div class="group">Portada</div>
+<a href="../docs/index.html"><span class="num">⌂</span><span>Índice</span></a>
+<div class="group">Curso</div>
+<a href="../docs/00-conceptos-microscopia.html" class="active"><span class="num">00</span><span>Conceptos de microscopía</span></a>
+<a href="../docs/10-glosario-acronimos.html"><span class="num">10</span><span>Glosario de acrónimos</span></a>
+<div class="group">Investigación</div>
+<a href="../docs/01-competicion.html"><span class="num">01</span><span>La competición</span></a>
+<a href="../docs/02-ganadores-2024-2025.html"><span class="num">02</span><span>Ganadores 2024-2025</span></a>
+<a href="../docs/03-analisis-proyectos.html"><span class="num">03</span><span>Análisis del podio 2025</span></a>
+<a href="../docs/04-patrones-y-estrategia.html"><span class="num">04</span><span>Patrones y estrategia</span></a>
+<a href="../docs/05-recursos-y-preparacion.html"><span class="num">05</span><span>Recursos y preparación</span></a>
+<a href="../docs/06-questions-slack.html"><span class="num">06</span><span>Cuestionario Slack</span></a>
+<a href="../docs/11-vanguardia-digital-twins-2026.html"><span class="num">11</span><span>Vanguardia 2026: digital twins</span></a>
+<div class="group">RL_STEM++</div>
+<a href="../docs/07-auditoria-sindy-rl-stem.html"><span class="num">07</span><span>Auditoría SINDy a RL_STEM</span></a>
+<a href="../docs/08-fase3-agentes.html"><span class="num">08</span><span>Benchmark de agentes</span></a>
+<a href="../docs/09-plantilla-entrega.html"><span class="num">09</span><span>Plantilla de entrega</span></a>
+<a href="../docs/12-el-problema-exacto.html"><span class="num">12</span><span>El problema exacto</span></a>
+<a href="../docs/13-lecciones-diagnostico.html"><span class="num">13</span><span>Diagnóstico: techo y guardas</span></a>
+<a href="../docs/14-comparativa-solucion-vs-competencia.html"><span class="num">14</span><span>Nosotros vs. H-051</span></a>
+<a href="../docs/15-copiloto-conversacional.html"><span class="num">15</span><span>Copiloto conversacional</span></a>
+</nav>
+<div class="main"><article class="prose">
+<div class="doc-meta"><span class="badge blue">Curso</span><span>docs/00-conceptos-microscopia.md</span><span>·</span><span>ML for Microscopy Hackathon 3</span></div>
+<h1 id="00-conceptos-de-microscopia-que-necesitas-para-la-hackathon">00 · Conceptos de microscopía que necesitas para la hackathon</h1>
+<blockquote>
+<p><strong>Para quién es</strong>: desarrolladores sin conocimiento previo de microscopía (como nosotros).
+<strong>Objetivo</strong>: entender el vocabulario mínimo para seguir el proyecto y afrontar el reto
+del 14 de diciembre. Lee este documento una vez antes de <code>05-recursos-y-preparacion.md</code>
+(que tiene el curso exprés más largo) y vuelve aquí como referencia rápida.</p>
+</blockquote>
+<hr />
+<h2 id="1-por-que-electrones-y-no-luz">1. Por qué electrones y no luz</h2>
+<p>Un microscopio óptico tiene un límite físico: la <strong>difracción</strong> (límite de Abbe,
+≈ λ/2). Con luz visible (λ ≈ 500 nm) no ves nada por debajo de ~200 nm, y las
+estructuras interesantes en microscopía (átomos, defectos de red, interfaces) miden
+menos de 1 nm.</p>
+<p>Los electrones también son ondas — <strong>longitud de onda de de Broglie</strong>:</p>
+<pre><code>λ = h / p          p = momento del electrón
+</code></pre>
+<p>A 200 kV, λ ≈ 2.5 <strong>picómetros</strong> (0.0025 nm). Eso elimina el límite de difracción
+práctico: la resolución la terminan marcando las <strong>aberraciones de las lentes</strong>…
+y ahí empieza todo nuestro proyecto.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Fuente</th>
+<th>Energía típica</th>
+<th>Resolución práctica</th>
+<th>Señal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Luz visible</td>
+<td>2-3 eV</td>
+<td>~200 nm</td>
+<td>fotones reflejados/transmitidos</td>
+</tr>
+<tr>
+<td>SEM</td>
+<td>1-30 kV</td>
+<td>1-10 nm</td>
+<td>electrones secundarios (superficie)</td>
+</tr>
+<tr>
+<td>TEM/STEM</td>
+<td>80-300 kV</td>
+<td>&lt; 0.1 nm (atómico)</td>
+<td>electrones transmitidos</td>
+</tr>
+</tbody>
+</table></div>
+<div class="widget" id="w-ondas">
+<div class="w-title">Animación · la misma velocidad de fase, dos mundos de longitud de onda</div>
+<div class="w-sub">Arriba la luz visible, abajo un electrón a 200 kV, dibujados con la
+misma velocidad de fase. La longitud de onda real del electrón es ~200.000 veces menor
+que la de la luz: aquí hemos comprimido su escala para que se vea la onda; a escala
+verdadera sería una <em>línea recta</em> a esta resolución — y por eso "ve" átomos.</div>
+<div class="wave-box">
+<svg viewBox="0 0 640 128" role="img" aria-label="Comparación animada de longitudes de onda: luz visible y electrón">
+  <text class="wave-row-label" x="14" y="24">Luz visible · λ ≈ 500 nm</text>
+  <g class="wave-anim">
+    <path d="M-160,58 q40,-32 80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0"
+          fill="none" stroke="#7db4ff" stroke-width="3.5"/>
+  </g>
+  <text class="wave-row-label" x="14" y="96">Electrón 200 kV · λ ≈ 0.0025 nm (escala comprimida)</text>
+  <g class="wave-anim-fast">
+    <path d="M-20,118 q5,-8 10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0"
+          fill="none" stroke="#5eead4" stroke-width="2"/>
+  </g>
+</svg>
+</div>
+</div>
+
+<figure class="video" id="v-zoom">
+  <div class="ratio">
+    <iframe src="https://www.youtube-nocookie.com/embed/yk22DX-9dYo"
+            title="¿Puedes seguir haciendo ZOOM para siempre? — Veritasium en español"
+            loading="lazy" allowfullscreen
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </div>
+  <figcaption><strong>Vídeo recomendado · «¿Puedes seguir haciendo ZOOM para siempre?»</strong>
+  (Veritasium en español) — la introducción visual perfecta para esta sección: por qué
+  "hacer zoom" tiene un límite (difracción), cómo los electrones lo superan y hasta dónde
+  se puede llegar (spoiler: hasta ver átomos). También en
+  <a href="https://www.youtube.com/watch?v=yk22DX-9dYo">YouTube</a>.</figcaption>
+</figure>
+
+<h2 id="2-sem-vs-tem-vs-stem-tres-modos-tres-imagenes">2. SEM vs TEM vs STEM — tres modos, tres imágenes</h2>
+<ul>
+<li><strong>SEM</strong> (<em>Scanning Electron Microscope</em>): el haz barre la <strong>superficie</strong>; ves
+  morfología 3D (fracturas, capas, texturas).</li>
+<li><strong>TEM</strong>: el haz atraviesa una lámina fina (~100 nm) y ves una <strong>proyección</strong>
+  interna: bordes de grano, defectos, planos atómicos.</li>
+<li><strong>STEM</strong> (<em>Scanning TEM</em>): el haz de electrones se <strong>enfoca en una sonda minúscula</strong>
+  que <strong>barre</strong> el punto a punto; en cada píxel un detector recoge la señal
+  transmitida. Ventajas clave para la hackathon:
+  1. puedes registrar <strong>varios detectores a la vez</strong> (HAADF = imagen con contraste
+     por número atómico Z, BF/DF = campo claro/oscuro);
+  2. en <strong>cada píxel</strong> puedes acoplar <strong>EELS</strong> (espectro de energía) o <strong>EDX</strong>
+     (espectro de rayos X) → composición química + imagen;
+  3. el <strong>foco de la sonda</strong> depende directamente de las aberraciones de la lente
+     objetivo → la corrección de aberraciones es <em>condición previa</em> para cualquier
+     resultado bueno.</li>
+</ul>
+<figure class="fig">
+  <img src="assets/microscopia/tem_vs_stem.jpg" alt="Diagrama de rayos comparando TEM y STEM: recíprocity óptica entre punto fuente y punto detector" loading="lazy">
+  <figcaption><strong>TEM y STEM son recíprocos.</strong> Mismo tren de lentes; lo que en
+  TEM es la fuente, en STEM es el detector (y viceversa). Por eso el STEM pone todo su
+  énfasis en <em>formar la mejor sonda</em>: ahí es donde actúan las aberraciones.
+  Imagen: Emgreenstreet vía Wikimedia Commons · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</figcaption>
+</figure>
+
+<pre><code>STEM en una línea:
+
+  haz ──► [lente condensador] ──► sonda (píxel) ──barre──► muestra
+                                                        │
+                     ┌──────────────────────────────────┤
+                     ▼                                  ▼
+              detector HAADF                    EELS / EDX (por píxel)
+              (imagen Z-contrast)               (química)
+</code></pre>
+<div class="widget" id="w-stem">
+<div class="w-title">Animación · cómo un STEM forma una imagen</div>
+<div class="w-sub">La sonda (cono de haz) barre la muestra posición a posición; cada
+posición aporta <strong>un píxel</strong> a la imagen que se va formando debajo. El
+detector HAADF (anillo) recoge los electrones dispersados a alto ángulo — su señal por
+píxel es la imagen final.</div>
+<div class="stem-stage">
+<svg viewBox="0 0 260 196" role="img" aria-label="Animación del barrido de la sonda STEM sobre la muestra">
+  <defs>
+    <pattern id="atoms" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="7" cy="7" r="2.3" fill="#8fb3e8" opacity=".8"/>
+    </pattern>
+    <pattern id="imgpix" width="7" height="7" patternUnits="userSpaceOnUse">
+      <rect width="7" height="7" fill="#0e1520"/>
+      <circle cx="3.5" cy="3.5" r="1.7" fill="#5eead4" opacity=".9"/>
+    </pattern>
+  </defs>
+
+  <text x="8" y="12" fill="#8b9bb8" font-size="5" font-family="sans-serif">columna de haz ↓ sonda</text>
+
+  <!-- haz incidente + sonda animada (grupo exterior = posición base,
+       interior = animación CSS: así translateX no pisa el translate del eje Y) -->
+  <g transform="translate(30,100)">
+   <g class="stem-probe-x">
+    <path d="M-15,-76 L15,-76 L3.5,0 L-3.5,0 Z" fill="#7db4ff" opacity=".33"/>
+    <line x1="-15" y1="-76" x2="-3.5" y2="0" stroke="#7db4ff" stroke-width="1.1" opacity=".85"/>
+    <line x1="15" y1="-76" x2="3.5" y2="0" stroke="#7db4ff" stroke-width="1.1" opacity=".85"/>
+    <circle cx="0" cy="0" r="3.6" fill="#fff"/>
+    <circle cx="0" cy="0" r="7" fill="#fff" opacity=".25"/>
+   </g>
+  </g>
+
+  <!-- muestra -->
+  <rect x="20" y="100" width="220" height="30" fill="#131b2a"/>
+  <rect x="20" y="100" width="220" height="30" fill="url(#atoms)"/>
+  <rect x="20" y="100" width="220" height="30" fill="none" stroke="#33405a" stroke-width="1"/>
+  <text x="24" y="127" fill="#8b9bb8" font-size="5" font-family="sans-serif">muestra</text>
+
+  <!-- detector HAADF (anillo dispersador) -->
+  <ellipse cx="130" cy="150" rx="52" ry="8" fill="none" stroke="#e2a94b" stroke-width="4.5" class="stem-det"/>
+  <text x="190" y="152.5" fill="#e2a94b" font-size="5" font-family="sans-serif">HAADF</text>
+
+  <!-- imagen que se va formando (1 píxel por posición) -->
+  <rect x="70" y="168" width="166" height="22" fill="url(#imgpix)" class="stem-reveal" rx="2"/>
+  <text x="6" y="177" fill="#8b9bb8" font-size="5" font-family="sans-serif">imagen =</text>
+  <text x="6" y="186" fill="#8b9bb8" font-size="5" font-family="sans-serif">1 píxel/posición</text>
+</svg>
+</div>
+<div class="w-note">Vista lateral: en un barrido real la sonda también se mueve
+"hacia/desde" la pantalla (2D). Reproducción propia del patrón con SVG/CSS — sin
+dependencias.</div>
+</div>
+
+<div class="fig-grid">
+<figure>
+  <img src="assets/microscopia/sem_superficie.jpg" alt="Micrografía SEM de la cabeza de una lombriz recién nacida con barra de escala de 200 micrómetros" loading="lazy">
+  <figcaption><strong>SEM — la superficie.</strong> Cabeza de lombriz (<em>Eisenia
+  hortensis</em>),94×, escala200 µm: pliegues, setas y textura en3D. Imagen: Hannah G
+  Watson et al. (Wake Forest Univ.) vía Wikimedia Commons · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</figcaption>
+</figure>
+<figure>
+  <img src="assets/microscopia/stem_atomico.jpg" alt="Imagen ADF-STEM de resolución atómica de TaS2 a temperatura ambiente" loading="lazy">
+  <figcaption><strong>STEM — el interior, átomo a átomo.</strong> ADF-STEM de TaS₂ a294 K
+  (cada mancha = columna de átomos). Imagen: Hovden / Sung et al., <em>Nat. Commun.</em>
+  13,413 (2022) vía Wikimedia Commons · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</figcaption>
+</figure>
+<figure>
+  <img src="assets/microscopia/stem_haadf_cnt.jpg" alt="Imagen HAADF-STEM de un nanotubo de carbono de pared única suspendido" loading="lazy">
+  <figcaption><strong>HAADF — contraste por número atómico.</strong> Nanotubo de pared
+  única suspendido (2 nm): lo brillante = átomos pesados dispersan más. Imagen:
+  Materialscientist vía Wikimedia Commons · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</figcaption>
+</figure>
+</div>
+
+<h2 id="3-aberraciones-el-problema-de-fondo">3. Aberraciones: el problema de fondo</h2>
+<p>Las lentes de un microscopio de electrones son <strong>electrostáticas o magnéticas</strong> y,
+a diferencia de las ópticas, <strong>no se pueden fabricar perfectas</strong>. Un resultado clásico
+(Scherzer,1936): cualquier lente rotacionalmente simétrica tiene <strong>aberración
+esférica positiva</strong> — no se elimina con diseño de lente, solo con elementos
+multipolares externos: <strong>el corrector de aberraciones</strong>.</p>
+<p>¿Qué es una aberración en la práctica? El haz no converge en un punto perfecto:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Aberración</th>
+<th>Efecto en la imagen</th>
+<th>"Nombre de perno"</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Desenfoque</strong> (defocus)</td>
+<td>todo pierde contraste, los bordes se difuminan</td>
+<td><strong>C1</strong></td>
+</tr>
+<tr>
+<td><strong>Astigmatismo 2 pliegues</strong></td>
+<td>el foco es distinto en horizontal y vertical: los puntos se ven como elipses</td>
+<td><strong>A1</strong></td>
+</tr>
+<tr>
+<td><strong>Coma</strong></td>
+<td>los puntos fuera del eje tienen "cola de cometa"</td>
+<td><strong>B2</strong></td>
+</tr>
+<tr>
+<td><strong>Astigmatismo 3 pliegues</strong></td>
+<td>deformación triangular del punto</td>
+<td><strong>A2</strong></td>
+</tr>
+<tr>
+<td><strong>Aberración esferica</strong> (Cs)</td>
+<td>halo alrededor de cada punto; crece rápido con el ángulo de convergencia</td>
+<td><strong>C3</strong></td>
+</tr>
+<tr>
+<td><strong>"Star"</strong> (S3)</td>
+<td>deformación en estrella de 2 lóbulos</td>
+<td><strong>S3</strong></td>
+</tr>
+<tr>
+<td><strong>Astigmatismo 4 pliegues</strong></td>
+<td>deformación cuadrada del punto</td>
+<td><strong>A3</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Estos son <strong>exactamente los 7 pernos</strong> del entorno de RL_STEM (notación de
+aberraciones de orden superior <code>Cn,m</code> del patrón US20250299903:
+C1→C10, A1→C12, B2→C21, A2→C23, C3→C30, S3→C32, A3→C34).</p>
+<div class="widget" id="w-abs">
+<div class="w-title">Widget interactivo · qué le pasa al punto</div>
+<div class="w-sub">Pulsa cada perno y mira la forma que le impone al "punto perfecto".
+Esta es la señal que luego ves en la imagen y en el rónchigram.</div>
+<div class="abs-chips">
+  <button class="abs-chip on" data-k="ideal">Ideal</button>
+  <button class="abs-chip" data-k="C1">C1</button>
+  <button class="abs-chip" data-k="A1">A1</button>
+  <button class="abs-chip" data-k="B2">B2</button>
+  <button class="abs-chip" data-k="A2">A2</button>
+  <button class="abs-chip" data-k="C3">C3</button>
+  <button class="abs-chip" data-k="S3">S3</button>
+  <button class="abs-chip" data-k="A3">A3</button>
+</div>
+<div class="abs-stage">
+  <svg viewBox="-125 -125 250 250" role="img" aria-label="Forma del punto según la aberración activa">
+    <defs>
+      <filter id="absblur" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="5"/></filter>
+      <filter id="absblurBig" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="9"/></filter>
+    </defs>
+    <g class="abs-forma on" data-k="ideal"><circle r="8.5" fill="#fff"/></g>
+    <g class="abs-forma" data-k="C1">
+      <circle r="30" fill="#fff" opacity=".8" filter="url(#absblurBig)"/>
+      <circle r="8" fill="#fff" opacity=".7"/>
+    </g>
+    <g class="abs-forma" data-k="A1">
+      <ellipse rx="36" ry="12" transform="rotate(-30)" fill="#fff" opacity=".95" filter="url(#absblur)"/>
+    </g>
+    <g class="abs-forma" data-k="B2">
+      <circle cx="-10" r="13" fill="#fff"/>
+      <path d="M-2,-6 L64,-22 L68,16 Z" fill="#fff" opacity=".7" filter="url(#absblur)"/>
+    </g>
+    <g class="abs-forma" data-k="A2">
+      <g filter="url(#absblur)" fill="#fff">
+        <circle r="15"/><circle cy="-26" r="12"/><circle cx="22" cy="15" r="12"/><circle cx="-22" cy="15" r="12"/>
+      </g>
+    </g>
+    <g class="abs-forma" data-k="C3">
+      <circle r="7.5" fill="#fff"/>
+      <circle r="34" fill="none" stroke="#fff" stroke-width="14" opacity=".22"/>
+      <circle r="68" fill="none" stroke="#fff" stroke-width="16" opacity=".1"/>
+    </g>
+    <g class="abs-forma" data-k="S3">
+      <g filter="url(#absblur)" fill="#fff">
+        <ellipse cx="-24" rx="19" ry="13"/><ellipse cx="24" rx="19" ry="13"/>
+        <rect x="-11" y="-8" width="22" height="16"/>
+      </g>
+    </g>
+    <g class="abs-forma" data-k="A3">
+      <g filter="url(#absblur)" fill="#fff">
+        <circle r="13"/><circle cy="-25" r="11"/><circle cy="25" r="11"/><circle cx="-25" r="11"/><circle cx="25" r="11"/>
+      </g>
+    </g>
+  </svg>
+  <div class="abs-label" id="abs-label"><b>Ideal</b> — lo que produciría una lente sin defectos</div>
+</div>
+<div class="w-note">Formas esquemáticas dibujadas con SVG a partir de la descripción
+clásica de cada término; la respuesta real del instrumento es continua (y por eso el
+benchmark la modela con los7 coeficientes + acoplamientos).</div>
+</div>
+
+<div class="fig-pair">
+<figure>
+  <img src="assets/microscopia/cs_diagrama.jpg" alt="Diagrama geométrico de la aberración esférica en una lente biconvexa" loading="lazy">
+  <figcaption><strong>C3, la esférica:</strong> los rayos que pasan por el borde de la
+  lente enfocan más cerca que los paraxiales → no hay un solo foco. Diagrama: Bautsch
+  vía Wikimedia Commons · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>.</figcaption>
+</figure>
+<figure>
+  <img src="assets/microscopia/cs_foco.jpg" alt="Simulación de tres cortes longitudinales a través del foco: sobre-corregido, perfecto y sub-corregido" loading="lazy">
+  <figcaption><strong>El foco real, cortado por la mitad:</strong> arriba sobre-corregido,
+  centro perfecto, abajo sub-corregido — el "punto" es una estructura extendida. Simulación:
+  Mdf vía Wikimedia Commons · <a href="https://en.wikipedia.org/wiki/Public_domain">dominio público</a>.</figcaption>
+</figure>
+</div>
+
+<p><strong>Regla mental</strong>: <em>el operador no corrige "la imagen" — corrige coeficientes con
+números</em>. La pregunta "¿cuánto de malo está?" se contesta en unidades de longitud
+(nm) y de ángulo (mrad), no en pixeles.</p>
+<h2 id="4-el-corrector-y-sus-pernos-el-juego-del-benchmark">4. El corrector y sus pernos (el "juego" del benchmark)</h2>
+<p>Un corrector tipo CEOS coloca multipolos (hexapoles, octupoles) en el camino del haz
+y expone <strong>pernos</strong> que ajustan cada coeficiente de aberración. En nuestro benchmark:</p>
+<pre><code>   estado = 7 coeficientes (C1, A1, A2, B2, A3, S3, C3)   [unidades: nm]
+        │
+        │  acción del operador: pulsar un botón (+100%, -50%, paso +20, …)
+        ▼
+   el perno cambia  ──►  pero el acoplamiento mueve OTROS pernos
+        │                 (USER_GAMMA:18 pares, p.ej. A2→A1 = -0.1244)
+        ▼
+   meta: los 7 pernos con |valor| &lt; 50 simultáneamente
+</code></pre>
+<figure class="fig">
+  <img src="assets/microscopia/stem_corrector.jpg" alt="Esquema de un STEM con corrector de aberraciones: hexapoles, transferencias y lente objetivo" loading="lazy">
+  <figcaption><strong>El corrector, en el instrumento real.</strong> STEM con corrector
+  en la columna de iluminación: dos hexapoles (Hex.1/Hex.2) + lentes de transferencia
+  (T.1–T.3) corrigen la aberración antes de la lente objetivo (OL). Estos campos
+  magnéticos compartidos son la causa física de los acoplamientos entre pernos.
+  Imagen: Materialscientist vía Wikimedia Commons · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</figcaption>
+</figure>
+
+<p>Tres propiedades físicas que conviene tener claras antes del reto:</p>
+<ol>
+<li><strong>No son independientes</strong>: mover el perno A2 arrastra a A1, B2, C1… (en el
+   instrumento real ocurre porque los multipolos comparten campos; en el benchmark
+   lo modelamos con una tabla de acoplamientos). Un toque mal pensado <strong>deshace</strong>
+   el trabajo de otro perno.</li>
+<li><strong>Respuesta no lineal</strong>: el efecto de pulsar "+100%" no es proporcional —
+   depende del valor actual (<code>|v|^β</code> con β∈(0.8,1.2)). Con β&gt;1, un +100%
+   <strong>sobrepasa el cero y hace crecer el perno</strong> (el bug clásico de nuestro piloto
+   LLM: ver <code>08-fase3-agentes.md</code>, §4).</li>
+<li><strong>Ruido</strong>: cada acción lleva ruido (σ por perno, hasta200 en C3) — el
+   instrumento no obedece al micrón.</li>
+</ol>
+<div class="widget" id="w-coup">
+<div class="w-title">Demo interactiva · los acoplamientos del propio benchmark</div>
+<div class="w-sub">Pulsa pernos (−10% / +10%) y observa cómo el cambio se <em>arrastra</em>
+a otros con los factores <code>USER_GAMMA</code> reales (18 pares de
+<code>RL_STEM/evaluate_v4.py</code>). Barra centrada en0; meta: los7 con |v| &lt; 50 nm.</div>
+  <div class="coup-rows" id="coup-rows"></div>
+  <div class="coup-btns" id="coup-btns"></div>
+  <div class="coup-status" id="coup-status"></div>
+<div class="w-note">Modelo de arrastre lineal (ΔTGT = γ·ΔSRC) para que la demo sea
+jugable; en el entorno real la respuesta es <code>|v|^β</code> y lleva ruido por acción
+(σ =1/1/100/20/100/100/200 según perno) — allí no basta con "ir rápido al cero".</div>
+</div>
+
+<h2 id="5-el-ronchigram-la-senal-fisica-del-alineamiento">5. El rónchigram: la señal física del alineamiento</h2>
+<p>El <strong>rónchigram</strong> es el patrón que se forma en el plano posterior de la lente
+objetivo cuando el haz de barrido pasa por la muestra: esencialmente una <strong>imagen de
+sombra del patrón de difracción</strong>, con franjas de interferencia.</p>
+<p>Cómo leerlo (lo mismo que hace un operador real):</p>
+<pre><code>   con aberraciones                        bien corregido
+   ─────────────────                      ─────────────────
+   franjas curvas, asimétricas,           franjas rectas/simétricas en un
+   el patrón &quot;se torce&quot; según            rango angular amplio, centro
+   qué aberración domina                 estable → sonda afilada
+   (C3 → halo radial, A1 → elipse…)
+</code></pre>
+<figure class="fig micro" id="w-ron">
+  <img src="assets/microscopia/ronchigram_correct.gif" alt="Animación en bucle de un rónchigram pasando de un estado fuertemente aberrado a la corrección perfecta" loading="lazy">
+  <figcaption><strong>Animación — mientras el corrector trabaja.</strong> Interpolación
+  desde un estado típico sin corregir (C1=350, A1=−140, A2=90, B2=−70, A3=45, S3=60,
+  C3=220 nm) hasta los cero; el patrón se "desenrulla" y las franjas se ordenan.
+  Render Fourier-optics generado con <strong>nuestro</strong>
+  <code>beat_rl_stem/ronchigram.py</code> (192×192,22 frames, sin ruido) — el mismo
+  código que alimenta al agente VLM del benchmark.</figcaption>
+</figure>
+
+<ul>
+<li>Es la señal natural para <strong>alinear el instrumento</strong>: iteras perno → miras el
+  rónchigram → iteras.</li>
+<li>Es lo que usa <strong>RONIN</strong> (3er puesto2025) con un VLM: pasar el rónchigram a un
+  modelo de visión para que decida el siguiente ajuste.</li>
+<li>Es lo que <strong>nosotros</strong> renderizamos desde los7 coeficientes
+  (<code>beat_rl_stem/ronchigram.py</code>, test5/5) y alimentamos al VLM: es la
+  <strong>observación física</strong> que falta en RL_STEM. Sin ella, el agente solo ve números.</li>
+</ul>
+<figure class="fig micro">
+  <img src="assets/microscopia/ronchigram_demo.jpg" alt="Figura de quince paneles de rónchigrams con distintas combinaciones de aberraciones" loading="lazy">
+  <figcaption><strong>Cada perno deja su firma en el rónchigram.</strong>15 paneles
+  variando A1, C3 y S3 (generado con <code>ronchigram.py</code>): misma muestra, distintas
+  aberraciones — de ahí que una VLM pueda "leer" el estado del instrumento desde la
+  imagen. Figura propia del proyecto (misma licencia que el repo).</figcaption>
+</figure>
+
+<h2 id="6-unidades-y-escalas-para-no-perderte-en-el-reto">6. Unidades y escalas (para no perderte en el reto)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Símbolo</th>
+<th>Qué</th>
+<th>Escala típica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>kV</td>
+<td>aceleración del haz (energía)</td>
+<td>60-300 kV</td>
+</tr>
+<tr>
+<td>nm</td>
+<td>aberraciones (convención del benchmark: <strong>1 unidad = 1 nm</strong>)</td>
+<td>pernos &lt;50 = meta</td>
+</tr>
+<tr>
+<td>mrad</td>
+<td>ángulo de convergencia/difracción</td>
+<td>5-50 mrad</td>
+</tr>
+<tr>
+<td>Å (0.1 nm)</td>
+<td>distancia entre átomos en red</td>
+<td>1.4-4 Å</td>
+</tr>
+<tr>
+<td>eV / keV</td>
+<td>pérdida de energía en EELS</td>
+<td>pico del zero-loss ~0-50 eV</td>
+</tr>
+<tr>
+<td>counts</td>
+<td>cuentas de detector</td>
+<td>ruido Poissoniano</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>En el benchmark, "éxito" = los7 pernos con |v| &lt;50 nm <strong>en el mismo paso</strong> y sin
+que el desvío total supere el límite de aborto (5000) — es una convención del
+entorno, no una física universal; el detalle está en <code>08-fase3-agentes.md</code> §3.</p>
+</blockquote>
+<h2 id="7-vocabulario-que-probablemente-veras-en-el-reto-del14-dic">7. Vocabulario que probablemente verás en el reto del14 dic</h2>
+<blockquote>
+<p>💡 ¿Acrónimos? El <a href="10-glosario-acronimos.html"><code>10-glosario-acronimos.md</code></a> lista
+todos los de la documentación (microscopía, ML, métricas, licencias); y en el
+sitio, cualquier término con <strong>subrayado punteado</strong> muestra su significado al
+pasar el ratón.</p>
+</blockquote>
+<p>El pool de retos se publica un día antes; estos términos cubren los temas que
+aparecieron en2024-2025 (ver <code>02-ganadores-2024-2025.md</code>):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Término</th>
+<th>Significado de una línea</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>HAADF</strong></td>
+<td>detector de campo oscuro alto ángulo; contraste por número atómico Z</td>
+</tr>
+<tr>
+<td><strong>BF / ADF</strong></td>
+<td>campo claro / campo oscuro (detectores de transmisión)</td>
+</tr>
+<tr>
+<td><strong>EELS</strong></td>
+<td>espectroscopía de pérdida de energía: composición y estados de valencia</td>
+</tr>
+<tr>
+<td><strong>EDX/EDS</strong></td>
+<td>espectroscopía de rayos X: composición elemental</td>
+</tr>
+<tr>
+<td><strong>drift</strong></td>
+<td>deriva mecánica/térmica de la muestra durante el barrido (borra la imagen)</td>
+</tr>
+<tr>
+<td><strong>dose</strong></td>
+<td>electrones por área acumulados; dosis alta daña muestras vivas</td>
+</tr>
+<tr>
+<td><strong>ptychography</strong></td>
+<td>reconstrucción de fase computacional a partir de patrón de barrido</td>
+</tr>
+<tr>
+<td><strong>frame / stack</strong></td>
+<td>imagen individual / pila de imágenes alineadas y promediadas</td>
+</tr>
+<tr>
+<td><strong>probe current</strong></td>
+<td>corriente de la sonda: controla señal vs daño</td>
+</tr>
+<tr>
+<td><strong>depth of focus</strong></td>
+<td>rango axial donde la sonda sigue afilada (depende de Cs y λ)</td>
+</tr>
+<tr>
+<td><strong>auto-align</strong></td>
+<td>rutina que ajusta pernos solo (el estado del arte que queremos superar)</td>
+</tr>
+<tr>
+<td><strong>digital twin</strong></td>
+<td>modelo del instrumento que predice su respuesta — el corazón de RL_STEM y nuestro <code>predict.py</code></td>
+</tr>
+<tr>
+<td><strong>SINDy</strong></td>
+<td>regresión simbólica: descubre ecuaciones <code>dx/dt = f(x)</code> de datos — el módulo borrado de RL_STEM que restauramos (<code>07</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="8-como-encaja-esto-con-la-rubrica">8. Cómo encaja esto con la rúbrica</h2>
+<p>La evaluación declara tres ejes: <strong>domain understanding · physical significance ·
+solution robustness</strong> (ver <code>01-competicion.md</code>, y §5 con la nota confirmada por los
+organizadores: <em>simple + dominio fuerte &gt; ML sofisticado</em>). Este documento ataca los dos
+primeros directamente:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Eje</th>
+<th>Qué espera el jurado</th>
+<th>Dónde lo demuestras</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Domain understanding</td>
+<td>usar el vocabulario correcto y entender el problema real (no solo "un entorno de RL")</td>
+<td>poder explicar el rónchigram, las aberraciones y el rol del corrector en1 minuto</td>
+</tr>
+<tr>
+<td>Physical significance</td>
+<td>que el modelo conecte con datos/instrumentos reales</td>
+<td>SINDy restaurado desde logs reales (R²=0.675) + rónchigram como observación (<code>07</code>, <code>08</code>)</td>
+</tr>
+<tr>
+<td>Solution robustness</td>
+<td>que funcione y sea reproducible</td>
+<td>benchmark100/20 episodios, seeds fijos, tests bit a bit (<code>08</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-ruta-de-lectura-sugerida">9. Ruta de lectura sugerida</h2>
+<pre><code>00 (este doc)  →  vocabulario mínimo
+  └─►05 Recursos y preparación   → curso exprés + datasets + twins
+        └─►01 La competición     → reglas, rúbrica, formato
+              └─►07 Auditoría    → qué falla en RL_STEM (física real)
+                    └─►08 Benchmark → cómo lo arreglamos y resultados
+                          └─►09 Plantilla de entrega → video + doc final
+</code></pre>
+<p><em>Documentos02-04 y06 son contexto competitivo (ganadores, patrones, preguntas
+al Slack); léelos cuando tengas el hueco.</em></p>
+<h2 id="como-reproducir-lo-de-este-documento">Cómo reproducir lo de este documento</h2>
+<pre><code class="language-bash">cd beat_rl_stem
+# ver el rónchigram que renderizamos desde los7 pernos (figura de15 paneles)
+MPLBACKEND=Agg ../.venv/bin/python ronchigram.py        # → figures/ronchigram_demo.png
+# y su test de integración con el entorno
+MPLBACKEND=Agg ../.venv/bin/python test_ronchigram_wrapper.py
+
+# regenerar el GIF de corrección (docs/assets/microscopia/ronchigram_correct.gif)
+# Nota: los frames se dejan en modo &quot;L&quot; (escala de grises) y Pillow al guardar
+# construye la paleta gris correcta. Si en su lugar haces putpalette() manual +
+# quantize(), Pillow escribe la paleta desfasada y el GIF sale con píxeles
+# coloreados (rojos/amarillos) — comprobado empíricamente.
+MPLBACKEND=Agg ../.venv/bin/python - &lt;&lt;'EOF'
+from PIL import Image
+from ronchigram import RonchigramSim, KEYS
+sim = RonchigramSim(size=192, specimen_seed=0)
+start = {&quot;C1&quot;:350.,&quot;A1&quot;:-140.,&quot;A2&quot;:90.,&quot;B2&quot;:-70.,&quot;A3&quot;:45.,&quot;S3&quot;:60.,&quot;C3&quot;:220.}
+def frame(t):
+    p = {k: start[k]*(1-t) for k in KEYS}
+    return Image.fromarray(sim.render(p)).convert(&quot;L&quot;)   # modo L, sin putpalette
+N=12; ts=[i/(N-1) for i in range(N)]
+fr=[frame(t) for t in ts]+[frame(t) for t in reversed(ts[1:-1])]
+fr[0].save(&quot;../docs/assets/microscopia/ronchigram_correct.gif&quot;, save_all=True,
+           append_images=fr[1:], duration=150, loop=0, optimize=False)
+EOF
+</code></pre>
+<h2 id="creditos-de-imagenes-y-animaciones">Créditos de imágenes y animaciones</h2>
+<p>Todo recurso embebido es abierto (el repo es <em>fully open-source</em> por regla de la
+hackathon) y todos los enlaces apuntan a la fuente original:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Archivo en <code>assets/microscopia/</code></th>
+<th>Autor</th>
+<th>Fuente (Wikimedia Commons)</th>
+<th>Licencia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sem_superficie.jpg</code></td>
+<td>Hannah G Watson, Andrew T Ashchi, Glen S Marrs, Cecil J Saunders (Wake Forest Univ.)</td>
+<td><em>Photo of earthworm head (Eisenia hortensis) taken with a scanning electron microscope</em></td>
+<td>CC BY4.0</td>
+</tr>
+<tr>
+<td><code>tem_vs_stem.jpg</code></td>
+<td>Emgreenstreet</td>
+<td><em>Schematic wiki</em> (recíprocity TEM/STEM)</td>
+<td>CC BY-SA4.0</td>
+</tr>
+<tr>
+<td><code>stem_corrector.jpg</code></td>
+<td>Materialscientist</td>
+<td><em>Stemschema1</em> (STEM + corrector de hexapoles)</td>
+<td>CC BY-SA3.0</td>
+</tr>
+<tr>
+<td><code>stem_atomico.jpg</code></td>
+<td>Hovden / Sung et al., Nat. Commun.13,413 (2022)</td>
+<td><em>Atomic resolution image of Tantalum disulfide</em></td>
+<td>CC BY-SA4.0</td>
+</tr>
+<tr>
+<td><code>stem_haadf_cnt.jpg</code></td>
+<td>Materialscientist</td>
+<td><em>CntHAADF</em> (nanotubo de pared única)</td>
+<td>CC BY-SA3.0</td>
+</tr>
+<tr>
+<td><code>cs_diagrama.jpg</code></td>
+<td>Bautsch</td>
+<td><em>Oeffnungsfehler</em> (aberración esférica, rayos)</td>
+<td>CC0</td>
+</tr>
+<tr>
+<td><code>cs_foco.jpg</code></td>
+<td>Mdf</td>
+<td><em>Spherical-aberration-slice</em> (simulación de foco)</td>
+<td>Dominio público</td>
+</tr>
+<tr>
+<td><code>ronchigram_demo.jpg</code>, <code>ronchigram_correct.gif</code></td>
+<td>Este proyecto</td>
+<td>render de <code>beat_rl_stem/ronchigram.py</code></td>
+<td>misma licencia del repo</td>
+</tr>
+<tr>
+<td>Widgets SVG/CSS/JS (ondas λ, barrido STEM, formas de aberración, acoplamientos)</td>
+<td>Este proyecto</td>
+<td>código fuente en este <code>.md</code> + <code>web/assets/style.css</code></td>
+<td>idem</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Nota de licencias</em>: las imágenes CC BY/BY-SA se reproducen <strong>sin modificación</strong> con
+atribución y enlace a la licencia en el pie de cada figura (exigencia de ambas).</p>
+<hr />
+<script>
+/* Widget §3 — formas de aberración (chips → SVG) */
+(function () {
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.abs-chip'));
+  var formas = Array.prototype.slice.call(document.querySelectorAll('.abs-forma'));
+  var lab = document.getElementById('abs-label');
+  if (!chips.length || !lab) return;
+  var TXT = {
+    ideal: ['Ideal', 'lo que produciría una lente sin defectos'],
+    C1: ['C1 · desenfoque', 'todo el campo pierde contraste y los bordes se difuminan'],
+    A1: ['A1 · astigmatismo 2 pliegues', 'el foco es distinto en horizontal y vertical: el punto se vuelve elipse'],
+    B2: ['B2 · coma', 'los puntos se estiran como una cola de cometa'],
+    A2: ['A2 · astigmatismo 3 pliegues', 'deformación triangular del punto'],
+    C3: ['C3 · aberración esférica', 'halo y anillos concéntricos alrededor del punto'],
+    S3: ['S3 · star', 'deformación en estrella de dos lóbulos'],
+    A3: ['A3 · astigmatismo 4 pliegues', 'deformación cuadrada del punto']
+  };
+  function show(k) {
+    chips.forEach(function (c) { c.classList.toggle('on', c.dataset.k === k); });
+    formas.forEach(function (g) { g.classList.toggle('on', g.dataset.k === k); });
+    var t = TXT[k] || TXT.ideal;
+    lab.innerHTML = '<b>' + t[0] + '</b> — ' + t[1];
+  }
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () { show(c.dataset.k); });
+  });
+})();
+
+/* Widget §4 — acoplamientos USER_GAMMA reales (RL_STEM/evaluate_v4.py) */
+(function () {
+  var rowsEl = document.getElementById('coup-rows');
+  var btnsEl = document.getElementById('coup-btns');
+  var statusEl = document.getElementById('coup-status');
+  if (!rowsEl) return;
+
+  var G = {
+    'C1-A1': 0.0005, 'A1-C1': 0.24,
+    'B2-A1': -0.0912, 'B2-C1': -0.182,
+    'A2-A1': -0.1244, 'A2-C1': -0.0637, 'A2-B2': -0.236,
+    'C3-C1': -0.0072, 'C3-A1': -0.0044, 'C3-A2': 0.0967,
+    'C3-B2': 0.0882, 'C3-S3': 0.345,
+    'S3-A1': -0.00325, 'S3-C1': -0.01332, 'S3-A2': -0.03885,
+    'S3-B2': -0.02885, 'S3-A3': 0.2, 'S3-C3': 0.23
+  };
+  var KEYS = ['C1', 'A1', 'A2', 'B2', 'A3', 'S3', 'C3'];
+  var VIS = { C1: 60, A1: 150, A2: 500, B2: 500, A3: 3000, S3: 3000, C3: 3000 };
+  var INIT = { C1: 6, A1: -24, A2: 135, B2: -85, A3: 260, S3: 410, C3: -560 };
+  var v = {}, moves = 0, TOL = 50;
+  KEYS.forEach(function (k) { v[k] = INIT[k]; });
+
+  KEYS.forEach(function (k) {
+    var row = document.createElement('div');
+    row.className = 'coup-row'; row.dataset.k = k;
+    row.innerHTML = '<span class="coup-name">' + k + '</span>' +
+      '<span class="coup-bar"><span class="coup-zero"></span><span class="coup-fill"></span></span>' +
+      '<span class="coup-val"></span><span class="coup-meta">✕</span>';
+    rowsEl.appendChild(row);
+
+    [-0.10, 0.10].forEach(function (f) {
+      var b = document.createElement('button');
+      b.className = 'coup-btn';
+      b.textContent = k + (f < 0 ? '  −10%' : '  +10%');
+      b.addEventListener('click', function () { nudge(k, f); });
+      btnsEl.appendChild(b);
+    });
+  });
+  var reset = document.createElement('button');
+  reset.className = 'coup-btn mini';
+  reset.textContent = '↺ reiniciar estado';
+  reset.addEventListener('click', function () {
+    KEYS.forEach(function (k) { v[k] = INIT[k]; });
+    moves = 0; paint({});
+  });
+  btnsEl.appendChild(reset);
+
+  function nudge(src, f) {
+    var base = (v[src] !== 0) ? v[src] : VIS[src] * 0.08;
+    var delta = base * f;
+    if (Math.abs(delta) < 1.5) delta = (delta < 0 ? -1 : 1) * 1.5;
+    var changed = {};
+    v[src] += delta; changed[src] = true;
+    KEYS.forEach(function (t) {
+      var g = G[src + '-' + t];
+      if (g) { v[t] += g * delta; changed[t] = true; }
+    });
+    moves++;
+    paint(changed);
+  }
+
+  function paint(changed) {
+    KEYS.forEach(function (k) {
+      var row = rowsEl.querySelector('[data-k="' + k + '"]');
+      var val = v[k];
+      var w = Math.min(50, Math.abs(val) / VIS[k] * 50);
+      var fill = row.querySelector('.coup-fill');
+      fill.style.left = (val >= 0 ? 50 : 50 - w) + '%';
+      fill.style.width = w + '%';
+      fill.classList.toggle('neg', val < 0);
+      if (changed[k]) {
+        fill.classList.remove('flash'); void fill.offsetWidth; fill.classList.add('flash');
+      }
+      row.querySelector('.coup-val').textContent =
+        (val >= 0 ? '+' : '') + val.toFixed(Math.abs(val) < 10 ? 1 : 0) + ' nm';
+      var meta = row.querySelector('.coup-meta');
+      var ok = Math.abs(val) < TOL;
+      meta.textContent = ok ? '✓' : '✕';
+      meta.classList.toggle('ok', ok);
+    });
+    var won = KEYS.every(function (k) { return Math.abs(v[k]) < TOL; });
+    statusEl.classList.toggle('won', won);
+    statusEl.innerHTML = won
+      ? '✓ ¡Meta alcanzada! Los 7 pernos con |v| &lt; 50 nm — la condición de terminación del entorno.'
+      : 'Cada pulsación arrastra a otros pernos con los 18 acoplamientos. La meta es que los 7 estén en verde.';
+    var cnt = document.createElement('span');
+    cnt.className = 'coup-count';
+    cnt.textContent = 'pulsaciones: ' + moves;
+    statusEl.appendChild(cnt);
+  }
+  paint({});
+})();
+</script>
+<nav class="pager">
+<a href="../docs/index.html"><span class="dir">← Anterior</span><br><span class="ttl">Índice</span></a>
+<a class="next" href="../docs/10-glosario-acronimos.html"><span class="dir">Siguiente →</span><br><span class="ttl">Glosario de acrónimos</span></a>
+</nav>
+</article>
+<aside class="toc"><div class="toc-title">En esta página</div>
+<a class="lvl2" href="#1-por-que-electrones-y-no-luz">1. Por qué electrones y no luz</a>
+<a class="lvl2" href="#2-sem-vs-tem-vs-stem-tres-modos-tres-imagenes">2. SEM vs TEM vs STEM — tres modos, tres imágenes</a>
+<a class="lvl2" href="#3-aberraciones-el-problema-de-fondo">3. Aberraciones: el problema de fondo</a>
+<a class="lvl2" href="#4-el-corrector-y-sus-pernos-el-juego-del-benchmark">4. El corrector y sus pernos (el "juego" del benchmark)</a>
+<a class="lvl2" href="#5-el-ronchigram-la-senal-fisica-del-alineamiento">5. El rónchigram: la señal física del alineamiento</a>
+<a class="lvl2" href="#6-unidades-y-escalas-para-no-perderte-en-el-reto">6. Unidades y escalas (para no perderte en el reto)</a>
+<a class="lvl2" href="#7-vocabulario-que-probablemente-veras-en-el-reto-del14-dic">7. Vocabulario que probablemente verás en el reto del14 dic</a>
+<a class="lvl2" href="#8-como-encaja-esto-con-la-rubrica">8. Cómo encaja esto con la rúbrica</a>
+<a class="lvl2" href="#9-ruta-de-lectura-sugerida">9. Ruta de lectura sugerida</a>
+<a class="lvl2" href="#como-reproducir-lo-de-este-documento">Cómo reproducir lo de este documento</a>
+<a class="lvl2" href="#creditos-de-imagenes-y-animaciones">Créditos de imágenes y animaciones</a>
+</aside>
+</div></div>
+<div class="search-overlay" id="search-overlay">
+  <div class="search-panel">
+    <input id="search-input" type="search" placeholder="Buscar conceptos, resultados, comandos…" autocomplete="off">
+    <div class="search-results" id="search-results"></div>
+    <div class="search-hint"><span><kbd>↵</kbd> abrir</span><span><kbd>↑</kbd><kbd>↓</kbd> navegar</span><span><kbd>Esc</kbd> cerrar</span></div>
+  </div>
+</div>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

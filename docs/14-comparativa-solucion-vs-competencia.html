@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>14 · Nosotros vs. H-051 — RL_STEM++</title>
+<meta name="description" content="Nuestra versión del problema ganador de 2025: comparación exclusiva RL_STEM++ vs. H-051 (RL_STEM), mismo entorno y baseline, con números, rúbrica y límites.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d9488'/%3E%3Ctext x='16' y='22' font-size='16' font-family='monospace' font-weight='bold' fill='white' text-anchor='middle'%3ER%2C%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css?v=1795545977">
+<script>(function(){try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+<script>window.__BASE__="../";</script>
+<header class="topbar">
+  <button class="icon-btn hamburger" id="hamburger" aria-label="Menú">☰</button>
+  <a class="brand" href="../index.html">
+    <span class="logo">R</span>
+    <span>RL_STEM<span style="color:var(--accent)">++</span> <span class="sub">· documentación</span></span>
+  </a>
+  <span class="spacer"></span>
+  <a class="icon-btn" href="../demo.html" title="Reproductor interactivo del episodio 15">🎬 <span class="label">Demo interactiva</span></a>
+  <a class="icon-btn" href="../copilot.html" title="Copiloto conversacional (servidor local)">🤖 <span class="label">Copiloto</span></a>
+  <button class="icon-btn search-btn" id="search-button">
+    🔍 <span class="label">Buscar en la documentación</span> <kbd>Ctrl K</kbd>
+  </button>
+  <button class="icon-btn" id="theme-toggle" aria-label="Cambiar tema">🌙</button>
+</header>
+<div class="sidebar-backdrop"></div>
+<div class="layout">
+<nav class="sidebar">
+<div class="group">Portada</div>
+<a href="../docs/index.html"><span class="num">⌂</span><span>Índice</span></a>
+<div class="group">Curso</div>
+<a href="../docs/00-conceptos-microscopia.html"><span class="num">00</span><span>Conceptos de microscopía</span></a>
+<a href="../docs/10-glosario-acronimos.html"><span class="num">10</span><span>Glosario de acrónimos</span></a>
+<div class="group">Investigación</div>
+<a href="../docs/01-competicion.html"><span class="num">01</span><span>La competición</span></a>
+<a href="../docs/02-ganadores-2024-2025.html"><span class="num">02</span><span>Ganadores 2024-2025</span></a>
+<a href="../docs/03-analisis-proyectos.html"><span class="num">03</span><span>Análisis del podio 2025</span></a>
+<a href="../docs/04-patrones-y-estrategia.html"><span class="num">04</span><span>Patrones y estrategia</span></a>
+<a href="../docs/05-recursos-y-preparacion.html"><span class="num">05</span><span>Recursos y preparación</span></a>
+<a href="../docs/06-questions-slack.html"><span class="num">06</span><span>Cuestionario Slack</span></a>
+<a href="../docs/11-vanguardia-digital-twins-2026.html"><span class="num">11</span><span>Vanguardia 2026: digital twins</span></a>
+<div class="group">RL_STEM++</div>
+<a href="../docs/07-auditoria-sindy-rl-stem.html"><span class="num">07</span><span>Auditoría SINDy a RL_STEM</span></a>
+<a href="../docs/08-fase3-agentes.html"><span class="num">08</span><span>Benchmark de agentes</span></a>
+<a href="../docs/09-plantilla-entrega.html"><span class="num">09</span><span>Plantilla de entrega</span></a>
+<a href="../docs/12-el-problema-exacto.html"><span class="num">12</span><span>El problema exacto</span></a>
+<a href="../docs/13-lecciones-diagnostico.html"><span class="num">13</span><span>Diagnóstico: techo y guardas</span></a>
+<a href="../docs/14-comparativa-solucion-vs-competencia.html" class="active"><span class="num">14</span><span>Nosotros vs. H-051</span></a>
+<a href="../docs/15-copiloto-conversacional.html"><span class="num">15</span><span>Copiloto conversacional</span></a>
+</nav>
+<div class="main"><article class="prose">
+<div class="doc-meta"><span class="badge amber">H-051 · mismo problema</span><span>docs/14-comparativa-solucion-vs-competencia.md</span><span>·</span><span>ML for Microscopy Hackathon 3</span></div>
+<h1 id="14-rl_stem-vs-h-051-nuestra-version-del-problema-ganador">14 — RL_STEM++ vs. H-051: nuestra versión del problema ganador</h1>
+<blockquote>
+<p><strong>Fecha</strong>: 24 nov 2026 · <strong>Alcance</strong>: comparación exclusiva con <strong>H-051 —
+RL_STEM</strong>, primer puesto absoluto de 2025.
+<strong>Hipótesis del proyecto</strong>: tomar el problema que ganó la edición anterior y
+construir nuestra propia versión, completando y midiendo el pipeline prometido.
+Fuentes: <a href="02-ganadores-2024-2025.html"><code>02</code></a>,
+<a href="03-analisis-proyectos.html"><code>03</code></a>, <a href="07-auditoria-sindy-rl-stem.html"><code>07</code></a>,
+<a href="08-fase3-agentes.html"><code>08</code></a>, <a href="12-el-problema-exacto.html"><code>12</code></a>,
+<a href="13-lecciones-diagnostico.html"><code>13</code></a> y el repo clonado de H-051 (<code>RL_STEM/</code>).
+<strong>Para qué</strong>: una página que el jurado pueda leer en 60 s y que alimenta el
+video (<code>docs/09</code> §A pasos 2 y 5) y el doc de 2 páginas (§B).</p>
+</blockquote>
+<hr />
+<h2 id="1-por-que-comparamos-unicamente-con-h-051">1. Por qué comparamos únicamente con H-051</h2>
+<p>Desde el principio, el objetivo no era buscar un problema distinto ni hacer una
+comparación general del podio: era <strong>resolver con nuestro enfoque el mismo
+problema que ganó el primer lugar en 2025</strong>.</p>
+<p>Eso hace que la comparación con H-051 sea especialmente limpia:</p>
+<ul>
+<li><strong>Misma tarea física</strong>: corrección automática de las 7 aberraciones del STEM.</li>
+<li><strong>Mismo entorno</strong>: reutilizamos el <code>CorrectorPlayEnv</code> de H-051, con
+  <code>max_steps=200</code>, <code>goal_threshold=50</code> y <code>max_deviation=5000</code>.</li>
+<li><strong>Mismas semillas por episodio</strong> dentro de cada suite de evaluación.</li>
+<li><strong>Su propio baseline</strong>: reproducimos sus PPO de 1M y 5M pasos en ese entorno.</li>
+</ul>
+<p>Por tanto, la pregunta que responde esta página es concreta: <strong>¿qué aporta
+nuestra versión sobre la solución de H-051 cuando ambas se enfrentan al mismo
+problema?</strong> El análisis del resto del podio queda como contexto histórico en
+<a href="03-analisis-proyectos.html"><code>03</code></a>, fuera de esta comparación experimental.</p>
+<p>La lectura se hace con los 3 ejes de la rúbrica —<strong>domain understanding ·
+physical significance · solution robustness</strong>— y con una pregunta verificable:
+<strong>¿resuelve la tarea?</strong></p>
+<h2 id="2-mismo-problema-dos-soluciones">2. Mismo problema, dos soluciones</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Aspecto</th>
+<th>🥇 H-051 — RL_STEM</th>
+<th><strong>RL_STEM++ — nuestra versión</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Objetivo</td>
+<td>Corrector automático de aberraciones STEM</td>
+<td><strong>El mismo problema</strong>, llevado a un loop completo y medido</td>
+</tr>
+<tr>
+<td>Observación</td>
+<td>Vector de 7 coeficientes</td>
+<td>Vector + <strong>rónchigram 128×128</strong> (2,1 ms/paso) como observación física</td>
+</tr>
+<tr>
+<td>Twin digital</td>
+<td>Modelo paramétrico con bug de signo en A1 (R²=0,241 &lt; persistencia 0,376)</td>
+<td><strong>Bit a bit con el entorno: <code>max\|pred−real\| = 0,00e+00</code></strong></td>
+</tr>
+<tr>
+<td>LLM / VLM</td>
+<td>Declarado en la arquitectura, <strong>ausente en el repo</strong></td>
+<td><code>llm</code>, <code>vlm</code>, <code>hybrid</code> y <code>hybrid-vlm</code> funcionando</td>
+</tr>
+<tr>
+<td>SINDy</td>
+<td>Pipeline borrado del repo</td>
+<td>Restaurado y auditado con datos reales: <strong>R²=0,675</strong></td>
+</tr>
+<tr>
+<td>RL / agentes</td>
+<td>PPO + RecurrentPPO</td>
+<td>Réplica de sus PPO + experto model-based + híbridos LLM/VLM</td>
+</tr>
+<tr>
+<td>Evaluación</td>
+<td>Mejora frente a baseline aleatoria</td>
+<td><strong>Éxito medido con semillas fijas, IC de Wilson, techo y ablations</strong></td>
+</tr>
+<tr>
+<td>Resultado en su entorno</td>
+<td>PPO reproducido: <strong>0% (1M) · 1% (5M)</strong></td>
+<td>Experto: <strong>89% (89/100)</strong> · híbrido VLM: <strong>95% (19/20)</strong></td>
+</tr>
+<tr>
+<td>Robustez</td>
+<td>Sin análisis del techo ni taxonomía de fallos</td>
+<td>Techo medido <strong>90%</strong>, taxonomía y guardas 80→87→89%</td>
+</tr>
+<tr>
+<td>Reproducibilidad</td>
+<td>Sin requirements/tests/CI/LICENSE; merge conflict comiteado</td>
+<td>Semillas, tests, LICENSE MIT, <code>requirements.txt</code>, ejecución 100% local</td>
+</tr>
+<tr>
+<td>Demo</td>
+<td>UI Tkinter de botones</td>
+<td><strong>Video de 71,5 s + demo web interactiva</strong> sobre una traza real</td>
+</tr>
+<tr>
+<td>Contribución central</td>
+<td>Pipeline RL ambicioso</td>
+<td><strong>Cerrar el loop: ver → predecir → vetar → corregir, y medirlo</strong></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Lectura honesta</strong>: H-051 aporta el entorno, la formulación del problema y un
+pipeline RL completo. Nuestra versión no lo sustituye por "magia de LLM":
+conserva esa base y añade la observación física, los módulos que faltaban y una
+evaluación que permite comprobar qué funciona y qué no.</p>
+</blockquote>
+<h2 id="3-que-completamos-respecto-a-h-051">3. Qué completamos respecto a H-051</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>En H-051 (evidencia)</th>
+<th>En nuestra versión</th>
+<th>Verificado en</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Módulo LLM inexistente</strong> — cero código/prompts en 29 commits; submódulos rotos</td>
+<td><code>PlannerAgent</code> + <code>HybridAgent</code>: el LLM ordena los pernos y el ejecutor del twin actúa</td>
+<td><code>docs/08</code> §4, <code>eval_results*.json</code></td>
+</tr>
+<tr>
+<td><strong>Pipeline SINDy borrado</strong> — commit "Cleanup RL and SR research files"</td>
+<td>Restaurado y auditado: R²=0,675 con datos reales frente a 0,241 de su entorno</td>
+<td><code>docs/07</code></td>
+</tr>
+<tr>
+<td><strong>Sin observación física</strong> — solo números, nunca mira el rónchigram</td>
+<td><code>ronchigram.py</code> alimenta al VLM: <strong>95% vs. 80%</strong> del mismo híbrido sin imagen</td>
+<td><code>docs/08</code> §5</td>
+</tr>
+<tr>
+<td><strong>Sin reproducibilidad</strong> — sin requirements, tests, CI ni LICENSE; merge conflict comiteado</td>
+<td>Harness con semillas, tests bit a bit, LICENSE MIT, <code>requirements.txt</code> y pipeline local con Ollama</td>
+<td><code>docs/08</code> §6, <code>docs/13</code> §5</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="4-la-comparacion-decisiva-su-codigo-su-entorno-su-configuracion">4. La comparación decisiva: su código, su entorno, su configuración</h2>
+<p>Replicamos <code>evaluate_v4.py</code> de H-051 en su <strong>entorno original</strong>. Los agentes de
+una misma suite comparten semillas por episodio; n indica el tamaño de cada suite.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Agente</th>
+<th>n</th>
+<th>Éxito [IC 95% Wilson]</th>
+<th>Qué demuestra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>random</code></td>
+<td>100</td>
+<td><strong>0%</strong> [0, 3.7]</td>
+<td>La tarea no se resuelve por azar</td>
+</tr>
+<tr>
+<td><strong>PPO H-051, 1M pasos</strong></td>
+<td>100</td>
+<td><strong>0%</strong> [0, 3.7]</td>
+<td>Su baseline con su configuración</td>
+</tr>
+<tr>
+<td><strong>PPO H-051, 5M pasos</strong></td>
+<td>100</td>
+<td><strong>1%</strong> [0.2, 5.4]</td>
+<td>Más entrenamiento no resuelve el problema</td>
+</tr>
+<tr>
+<td>LLM puro (con interlock)</td>
+<td>20</td>
+<td><strong>0%</strong> [0, 16.1]</td>
+<td>El LLM solo no converge en la aritmética fina</td>
+</tr>
+<tr>
+<td>VLM puro (con rónchigram)</td>
+<td>20</td>
+<td><strong>0%</strong> [0, 16.1]</td>
+<td>Mirar la imagen <strong>sin modelo</strong> no basta</td>
+</tr>
+<tr>
+<td>Experto twin</td>
+<td>100</td>
+<td><strong>80% → 89%</strong> con guardas</td>
+<td>El modelo físico y las guardas producen el salto grande</td>
+</tr>
+<tr>
+<td>Híbrido LLM+twin</td>
+<td>20</td>
+<td><strong>80%</strong> [58.4, 91.9]</td>
+<td>El LLM aporta orden y el twin ejecución</td>
+</tr>
+<tr>
+<td><strong>Híbrido VLM+twin (API)</strong> ⭐</td>
+<td>20</td>
+<td><strong>95%</strong> [76.4, 99.1]</td>
+<td><strong>+15 puntos al añadir la observación física</strong></td>
+</tr>
+<tr>
+<td><strong>Híbrido VLM+twin (local, Fase 1)</strong> ⭐</td>
+<td>20</td>
+<td><strong>90% → 95% (19/20)</strong> [76.4, 99.1]</td>
+<td>El resultado se conserva con <code>qwen3-vl:8b</code> y las nuevas guardas</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Dos matices necesarios para interpretar los números</strong>:</p>
+<ol>
+<li><strong>Techo medido, no supuesto</strong>: escaneamos las 60 acciones en el paso 1 de los
+   100 episodios → <strong>10/100 son físicamente irrescables</strong> (techo = 90%).
+   Nuestro 89% equivale a <strong>89 de 90 episodios resolubles (98,9%)</strong>; el 100% no
+   existe en esa suite.</li>
+<li><strong>Las suites no se mezclan</strong>: el 95% del híbrido se midió en suites de n=20
+   sin episodios irrescables; el 80→89% del experto, en n=100 con techo 90%.
+   Reportamos el tamaño, el IC de Wilson y el éxito condicionado a resolubles
+   (<code>docs/13</code> §1), en lugar de ordenar porcentajes incompatibles.</li>
+</ol>
+<h2 id="5-que-aporta-nuestra-version-en-la-rubrica">5. Qué aporta nuestra versión en la rúbrica</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Eje</th>
+<th>Aporte frente a H-051</th>
+<th>Dónde se verifica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Domain understanding</strong></td>
+<td>Hacemos explícitos los 7 pernos acoplados, la trampa S3↔C3, los 45/100 episodios que nacen sobre el abismo, la apertura <code>S3 +20%</code> y el efecto β&gt;1</td>
+<td><code>docs/12</code>, <code>docs/13</code> §3 · video #1</td>
+</tr>
+<tr>
+<td><strong>Physical significance</strong></td>
+<td>Twin bit a bit frente a su bug de signo; SINDy restaurado de datos reales; rónchigram como observación del instrumento; interlock como seguridad de operador</td>
+<td><code>docs/07</code>, <code>docs/08</code> §ablation · video #3</td>
+</tr>
+<tr>
+<td><strong>Solution robustness</strong></td>
+<td>Techo medido, taxonomía episodio a episodio, guardas que salvaron exactamente los fallos predichos, semillas, tests y reproducción local</td>
+<td><code>docs/13</code> §6, <code>docs/08</code> §6 · video #5 y #6</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="6-que-significa-y-que-no-significa-superar-a-h-051">6. Qué significa —y qué no significa— superar a H-051</h2>
+<ul>
+<li><strong>Sí significa</strong> resolver mejor la misma tarea simulada, con su entorno y su
+  configuración, y demostrar de dónde viene la mejora mediante ablations.</li>
+<li><strong>No significa</strong> haber validado el sistema en un microscopio real: todo corre
+  sobre el entorno de H-051. Su rama <code>exp_branch1</code> contiene la conexión ZMQ real;
+  nosotros no la utilizamos.</li>
+<li><strong>No entrenamos una nueva política RL</strong>: reutilizamos su entorno y replicamos
+  sus PPO como baseline. Nuestra contribución es el loop de decisión
+  ver→predecir→vetar→corregir y su medición.</li>
+<li><strong>No afirmamos 100%</strong>: 10 episodios de la suite n=100 son irrescables y quedan
+  2 timeouts de endgame (ep3 y ep7, clase D) documentados (<code>docs/13</code> §2 y §8).</li>
+<li><strong>n=20 para LLM/VLM</strong> frente a n=100 para los agentes locales, siempre con IC
+  de Wilson y sin equiparar directamente ambas suites.</li>
+</ul>
+<h2 id="7-como-usar-esta-comparacion-en-la-entrega">7. Cómo usar esta comparación en la entrega</h2>
+<ul>
+<li><strong>Idea central</strong>: «Tomamos el problema que ganó en 2025 y construimos nuestra
+  propia versión: completamos el loop de decisión, añadimos la observación física
+  y lo medimos en el mismo entorno. Su PPO reproduce 0–1%; nuestra versión alcanza
+  89% con el experto y 95% con el híbrido VLM».</li>
+<li><strong>Video (2 min)</strong>: paso 2 = H-051 prometió LLM y SINDy, pero esos módulos no
+  están en su repo; paso 5 = tabla de la §4 con barras e IC
+  (<code>figures/success_rates.png</code>).</li>
+<li><strong>Doc de 2 páginas</strong>: §1 (por qué H-051) + §2 (mismo problema, dos soluciones)</li>
+<li>§4 (números) + §6 (límites).</li>
+<li><strong>Si preguntan por el resto del podio</strong>: su análisis está en <code>docs/03</code>, pero la
+  comparación experimental es únicamente con H-051 porque es el proyecto cuyo
+  problema, entorno y baseline reutilizamos directamente.</li>
+</ul>
+<nav class="pager">
+<a href="../docs/13-lecciones-diagnostico.html"><span class="dir">← Anterior</span><br><span class="ttl">Diagnóstico: techo y guardas</span></a>
+<a class="next" href="../docs/15-copiloto-conversacional.html"><span class="dir">Siguiente →</span><br><span class="ttl">Copiloto conversacional</span></a>
+</nav>
+</article>
+<aside class="toc"><div class="toc-title">En esta página</div>
+<a class="lvl2" href="#1-por-que-comparamos-unicamente-con-h-051">1. Por qué comparamos únicamente con H-051</a>
+<a class="lvl2" href="#2-mismo-problema-dos-soluciones">2. Mismo problema, dos soluciones</a>
+<a class="lvl2" href="#3-que-completamos-respecto-a-h-051">3. Qué completamos respecto a H-051</a>
+<a class="lvl2" href="#4-la-comparacion-decisiva-su-codigo-su-entorno-su-configuracion">4. La comparación decisiva: su código, su entorno, su configuración</a>
+<a class="lvl2" href="#5-que-aporta-nuestra-version-en-la-rubrica">5. Qué aporta nuestra versión en la rúbrica</a>
+<a class="lvl2" href="#6-que-significa-y-que-no-significa-superar-a-h-051">6. Qué significa —y qué no significa— superar a H-051</a>
+<a class="lvl2" href="#7-como-usar-esta-comparacion-en-la-entrega">7. Cómo usar esta comparación en la entrega</a>
+</aside>
+</div></div>
+<div class="search-overlay" id="search-overlay">
+  <div class="search-panel">
+    <input id="search-input" type="search" placeholder="Buscar conceptos, resultados, comandos…" autocomplete="off">
+    <div class="search-results" id="search-results"></div>
+    <div class="search-hint"><span><kbd>↵</kbd> abrir</span><span><kbd>↑</kbd><kbd>↓</kbd> navegar</span><span><kbd>Esc</kbd> cerrar</span></div>
+  </div>
+</div>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

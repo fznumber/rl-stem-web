@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10 · Glosario de acrónimos — RL_STEM++</title>
+<meta name="description" content="Todos los acrónimos de la documentación en una línea: STEM, HAADF, EELS, los 7 pernos, PPO/VLM/SINDy, métricas, unidades y licencias.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d9488'/%3E%3Ctext x='16' y='22' font-size='16' font-family='monospace' font-weight='bold' fill='white' text-anchor='middle'%3ER%2C%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css?v=1795545977">
+<script>(function(){try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+<script>window.__BASE__="../";</script>
+<header class="topbar">
+  <button class="icon-btn hamburger" id="hamburger" aria-label="Menú">☰</button>
+  <a class="brand" href="../index.html">
+    <span class="logo">R</span>
+    <span>RL_STEM<span style="color:var(--accent)">++</span> <span class="sub">· documentación</span></span>
+  </a>
+  <span class="spacer"></span>
+  <a class="icon-btn" href="../demo.html" title="Reproductor interactivo del episodio 15">🎬 <span class="label">Demo interactiva</span></a>
+  <a class="icon-btn" href="../copilot.html" title="Copiloto conversacional (servidor local)">🤖 <span class="label">Copiloto</span></a>
+  <button class="icon-btn search-btn" id="search-button">
+    🔍 <span class="label">Buscar en la documentación</span> <kbd>Ctrl K</kbd>
+  </button>
+  <button class="icon-btn" id="theme-toggle" aria-label="Cambiar tema">🌙</button>
+</header>
+<div class="sidebar-backdrop"></div>
+<div class="layout">
+<nav class="sidebar">
+<div class="group">Portada</div>
+<a href="../docs/index.html"><span class="num">⌂</span><span>Índice</span></a>
+<div class="group">Curso</div>
+<a href="../docs/00-conceptos-microscopia.html"><span class="num">00</span><span>Conceptos de microscopía</span></a>
+<a href="../docs/10-glosario-acronimos.html" class="active"><span class="num">10</span><span>Glosario de acrónimos</span></a>
+<div class="group">Investigación</div>
+<a href="../docs/01-competicion.html"><span class="num">01</span><span>La competición</span></a>
+<a href="../docs/02-ganadores-2024-2025.html"><span class="num">02</span><span>Ganadores 2024-2025</span></a>
+<a href="../docs/03-analisis-proyectos.html"><span class="num">03</span><span>Análisis del podio 2025</span></a>
+<a href="../docs/04-patrones-y-estrategia.html"><span class="num">04</span><span>Patrones y estrategia</span></a>
+<a href="../docs/05-recursos-y-preparacion.html"><span class="num">05</span><span>Recursos y preparación</span></a>
+<a href="../docs/06-questions-slack.html"><span class="num">06</span><span>Cuestionario Slack</span></a>
+<a href="../docs/11-vanguardia-digital-twins-2026.html"><span class="num">11</span><span>Vanguardia 2026: digital twins</span></a>
+<div class="group">RL_STEM++</div>
+<a href="../docs/07-auditoria-sindy-rl-stem.html"><span class="num">07</span><span>Auditoría SINDy a RL_STEM</span></a>
+<a href="../docs/08-fase3-agentes.html"><span class="num">08</span><span>Benchmark de agentes</span></a>
+<a href="../docs/09-plantilla-entrega.html"><span class="num">09</span><span>Plantilla de entrega</span></a>
+<a href="../docs/12-el-problema-exacto.html"><span class="num">12</span><span>El problema exacto</span></a>
+<a href="../docs/13-lecciones-diagnostico.html"><span class="num">13</span><span>Diagnóstico: techo y guardas</span></a>
+<a href="../docs/14-comparativa-solucion-vs-competencia.html"><span class="num">14</span><span>Nosotros vs. H-051</span></a>
+<a href="../docs/15-copiloto-conversacional.html"><span class="num">15</span><span>Copiloto conversacional</span></a>
+</nav>
+<div class="main"><article class="prose">
+<div class="doc-meta"><span class="badge blue">Glosario</span><span>docs/10-glosario-acronimos.md</span><span>·</span><span>ML for Microscopy Hackathon 3</span></div>
+<h1 id="10-glosario-de-acronimos-y-siglas">10 · Glosario de acrónimos y siglas</h1>
+<blockquote>
+<p><strong>Para quién es</strong>: para quienes vienen del mundo del software y se pierden con
+STEM, HAADF, PPO o C3. Todos los acrónimos que aparecen en esta documentación,
+explicados en una línea, con indicación de dónde se usa cada uno.</p>
+<p>💡 <strong>Tip del sitio</strong>: mientras lees cualquier página, los términos con <strong>subrayado
+punteado</strong> tienen tooltip con su significado al pasar el ratón. Este documento es
+la referencia completa y navegable.</p>
+</blockquote>
+<hr />
+<h2 id="1-microscopia-y-tecnicas">1. Microscopía y técnicas</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Acrónimo</th>
+<th>Significado</th>
+<th>Aparece en</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SEM</strong></td>
+<td><em>Scanning Electron Microscope</em> — microscopio de electrones de <strong>barrido</strong>: barre la superficie y ves morfología 3D</td>
+<td><code>00</code>, <code>05</code></td>
+</tr>
+<tr>
+<td><strong>TEM</strong></td>
+<td><em>Transmission Electron Microscopy</em> — microscopio de electrones de <strong>transmisión</strong>: el haz atraviesa una lámina fina y ves la proyección interna</td>
+<td><code>00</code>, <code>05</code></td>
+</tr>
+<tr>
+<td><strong>STEM</strong></td>
+<td><em>Scanning Transmission Electron Microscopy</em> — TEM de <strong>barrido</strong>: el haz se enfoca en una sonda minúscula que barre la muestra punto a punto. <strong>Es el modo del reto</strong></td>
+<td><code>00</code>, <code>03</code>, <code>07</code>, <code>08</code></td>
+</tr>
+<tr>
+<td><strong>EM</strong></td>
+<td><em>Electron Microscopy</em> — microscopía electrónica (término general: TEM/SEM/STEM)</td>
+<td><code>03</code>, <code>05</code></td>
+</tr>
+<tr>
+<td><strong>HAADF</strong></td>
+<td><em>High-Angle Annular Dark Field</em> — detector anular de campo oscuro de alto ángulo: contraste por <strong>número atómico Z</strong> (los átomos pesados brillan más)</td>
+<td><code>00</code>, <code>03</code></td>
+</tr>
+<tr>
+<td><strong>ADF</strong></td>
+<td><em>Annular Dark Field</em> — detector anular de campo oscuro (familia del HAADF)</td>
+<td><code>00</code>, <code>03</code></td>
+</tr>
+<tr>
+<td><strong>BF</strong></td>
+<td><em>Bright Field</em> — campo claro: recoge el haz directo (fondo claro)</td>
+<td><code>00</code>, <code>03</code></td>
+</tr>
+<tr>
+<td><strong>DF</strong></td>
+<td><em>Dark Field</em> — campo oscuro: recoge solo los electrones dispersados (fondo oscuro)</td>
+<td><code>00</code></td>
+</tr>
+<tr>
+<td><strong>EELS</strong></td>
+<td><em>Electron Energy Loss Spectroscopy</em> — espectroscopía de pérdida de energía: composición y estados de valencia <strong>en cada píxel</strong></td>
+<td><code>00</code>, <code>05</code></td>
+</tr>
+<tr>
+<td><strong>EDX / EDS</strong></td>
+<td><em>Energy-Dispersive X-ray Spectroscopy</em> — espectroscopía de rayos X dispersivos: composición <strong>elemental</strong> por píxel (EDS = mismo nombre con otra grafía)</td>
+<td><code>00</code>, <code>05</code></td>
+</tr>
+<tr>
+<td><strong>AFM</strong></td>
+<td><em>Atomic Force Microscopy</em> — microscopio de fuerza atómica: sonda mecánica que "toca" la superficie</td>
+<td><code>02</code>, <code>05</code></td>
+</tr>
+<tr>
+<td><strong>STM</strong></td>
+<td><em>Scanning Tunneling Microscopy</em> — microscopio de efecto túnel de barrido: resolución atómica sobre superficies conductoras</td>
+<td><code>05</code></td>
+</tr>
+<tr>
+<td><strong>SPM</strong></td>
+<td><em>Scanning Probe Microscopy</em> — microscopía de sonda de barrido (familia que incluye AFM y STM)</td>
+<td><code>02</code>, <code>05</code></td>
+</tr>
+<tr>
+<td><strong>EBSD</strong></td>
+<td><em>Electron Backscatter Diffraction</em> — difracción de electrones retrodispersados: orientación de granos y textura cristalina</td>
+<td><code>02</code></td>
+</tr>
+<tr>
+<td><strong>GIWAXS</strong></td>
+<td><em>Grazing-Incidence Wide-Angle X-ray Scattering</em> — dispersión de rayos X de ángulo amplio a incidencia rasante: estructura de películas finas (dataset del proyecto TwinSpec)</td>
+<td><code>02</code>, <code>05</code></td>
+</tr>
+<tr>
+<td><strong>RHEED</strong></td>
+<td><em>Reflection High-Energy Electron Diffraction</em> — difracción de electrones en reflexión: monitoriza el crecimiento de capas en tiempo real</td>
+<td><code>05</code></td>
+</tr>
+<tr>
+<td><strong>XRD</strong></td>
+<td><em>X-Ray Diffraction</em> — difracción de rayos X: estructura cristalina de materiales</td>
+<td><code>02</code></td>
+</tr>
+<tr>
+<td><strong>CEOS</strong></td>
+<td>fabricante (alemán) de <strong>correctores de aberraciones</strong> para microscopios de electrones; el arquetipo del corrector del reto</td>
+<td><code>03</code></td>
+</tr>
+<tr>
+<td><strong>OL</strong></td>
+<td><em>Objective Lens</em> — lente <strong>objetivo</strong>: la última lente antes de la muestra, donde actúan las aberraciones</td>
+<td><code>00</code></td>
+</tr>
+<tr>
+<td><strong>ROI</strong></td>
+<td><em>Region of Interest</em> — región de interés: la zona concreta de la imagen o del espectro que se analiza</td>
+<td><code>03</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Términos conceptuales (rónchigram, drift, dose, digital twin…) están en
+<a href="00-conceptos-microscopia.html"><code>00-conceptos-microscopia.md</code></a> §7 — aquí solo acrónimos.</em></p>
+<h2 id="2-los-7-pernos-nombres-de-aberraciones">2. Los 7 pernos (nombres de aberraciones)</h2>
+<p>Los 7 "mandos" del entorno de RL_STEM y qué aberración controla cada uno
+(explicación completa en <a href="00-conceptos-microscopia.html"><code>00</code></a> §3):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Perno</th>
+<th>Significado</th>
+<th>Efecto en la imagen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>C1</strong></td>
+<td>desenfoque (<em>defocus</em>)</td>
+<td>todo pierde contraste</td>
+</tr>
+<tr>
+<td><strong>A1</strong></td>
+<td>astigmatismo de 2 pliegues</td>
+<td>el punto se vuelve elipse (foco distinto en H y V)</td>
+</tr>
+<tr>
+<td><strong>B2</strong></td>
+<td>coma</td>
+<td>puntos con "cola de cometa"</td>
+</tr>
+<tr>
+<td><strong>A2</strong></td>
+<td>astigmatismo de 3 pliegues</td>
+<td>deformación triangular</td>
+</tr>
+<tr>
+<td><strong>C3</strong></td>
+<td>aberración esférica (<em>Cs</em>)</td>
+<td>halo alrededor del punto</td>
+</tr>
+<tr>
+<td><strong>S3</strong></td>
+<td><em>star</em></td>
+<td>deformación en estrella de 2 lóbulos</td>
+</tr>
+<tr>
+<td><strong>A3</strong></td>
+<td>astigmatismo de 4 pliegues</td>
+<td>deformación cuadrada</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Notación <code>Cn,m</code></strong> (de la patente <strong>US20250299903</strong>, adoptada por RL_STEM):
+<code>n</code> = orden de la aberración, <code>m</code> = número de pliegues.
+C1→<strong>C10</strong>, A1→<strong>C12</strong>, B2→<strong>C21</strong>, A2→<strong>C23</strong>, C3→<strong>C30</strong>, S3→<strong>C32</strong>, A3→<strong>C34</strong>.</p>
+<h2 id="3-machine-learning-y-agentes">3. Machine learning y agentes</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Acrónimo</th>
+<th>Significado</th>
+<th>Aparece en</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ML</strong></td>
+<td><em>Machine Learning</em> — aprendizaje automático</td>
+<td>todo</td>
+</tr>
+<tr>
+<td><strong>DL</strong></td>
+<td><em>Deep Learning</em> — aprendizaje profundo (redes neuronales)</td>
+<td><code>02</code>, <code>05</code></td>
+</tr>
+<tr>
+<td><strong>RL</strong></td>
+<td><em>Reinforcement Learning</em> — aprendizaje por refuerzo: un agente actúa y recibe recompensa (la base de RL_STEM)</td>
+<td><code>07</code>, <code>08</code></td>
+</tr>
+<tr>
+<td><strong>PPO</strong></td>
+<td><em>Proximal Policy Optimization</em> — algoritmo de RL; el que entrena el baseline de RL_STEM (<strong>0-1% de éxito</strong>)</td>
+<td><code>07</code>, <code>08</code></td>
+</tr>
+<tr>
+<td><strong>LLM</strong></td>
+<td><em>Large Language Model</em> — modelo de lenguaje grande (Claude, GPT…)</td>
+<td><code>04</code>, <code>08</code></td>
+</tr>
+<tr>
+<td><strong>VLM</strong></td>
+<td><em>Vision-Language Model</em> — modelo que <strong>ve imágenes y texto</strong>; en RONIN y en nuestro híbrido lee el rónchigram</td>
+<td><code>03</code>, <code>08</code></td>
+</tr>
+<tr>
+<td><strong>GenAI</strong></td>
+<td><em>Generative AI</em> — inteligencia artificial generativa</td>
+<td><code>04</code>, <code>06</code></td>
+</tr>
+<tr>
+<td><strong>RAG</strong></td>
+<td><em>Retrieval-Augmented Generation</em> — generación aumentada por recuperación (busca documentos y los cita)</td>
+<td><code>03</code></td>
+</tr>
+<tr>
+<td><strong>SINDy</strong></td>
+<td><em>Sparse Identification of Nonlinear Dynamics</em> — identificación dispersa de dinámicas no lineales: <strong>descubre ecuaciones</strong> <code>dx/dt = f(x)</code> a partir de datos (el módulo borrado de RL_STEM que restauramos)</td>
+<td><code>07</code>, <code>08</code></td>
+</tr>
+<tr>
+<td><strong>STLSQ</strong></td>
+<td><em>Sequential Thresholded Least Squares</em> — mínimos cuadrados con umbral secuencial: el solver iterativo que usa SINDy</td>
+<td><code>07</code></td>
+</tr>
+<tr>
+<td><strong>NN</strong></td>
+<td><em>Neural Network</em> — red neuronal</td>
+<td><code>05</code></td>
+</tr>
+<tr>
+<td><strong>LSTM</strong></td>
+<td><em>Long Short-Term Memory</em> — red recurrente con memoria (series temporales)</td>
+<td><code>03</code></td>
+</tr>
+<tr>
+<td><strong>VAE</strong></td>
+<td><em>Variational Autoencoder</em> — autoencoder variacional (modelo generativo)</td>
+<td><code>03</code></td>
+</tr>
+<tr>
+<td><strong>CNN</strong></td>
+<td><em>Convolutional Neural Network</em> — red convolucional para imágenes (la percepción que supera a los VLM en tareas de microscopía, <code>11</code>)</td>
+<td><code>11</code></td>
+</tr>
+<tr>
+<td><strong>GP</strong></td>
+<td><em>Gaussian Process</em> — modelo probabilístico que predice valor <strong>y</strong> incertidumbre (el motor de la optimización bayesiana MOBO, <code>11</code>)</td>
+<td><code>11</code></td>
+</tr>
+<tr>
+<td><strong>MOBO</strong></td>
+<td><em>Multi-Objective Bayesian Optimization</em> — optimización bayesiana con varios objetivos a la vez + <strong>frentes de Pareto</strong>; el estado del arte 2026 para corregir aberraciones (arXiv:2601.18972, <code>11</code>)</td>
+<td><code>11</code></td>
+</tr>
+<tr>
+<td><strong>MPC</strong></td>
+<td><em>Model Predictive Control</em> — control que <strong>simula el futuro</strong> con un modelo antes de actuar (nuestro experto lookahead = MPC con el twin, <code>08</code>)</td>
+<td><code>08</code></td>
+</tr>
+<tr>
+<td><strong>PCA</strong></td>
+<td><em>Principal Component Analysis</em> — análisis de componentes principales</td>
+<td><code>03</code></td>
+</tr>
+<tr>
+<td><strong>HDBSCAN</strong></td>
+<td>algoritmo de <em>clustering</em> jerárquico basado en densidad: agrupa puntos sin decir de antemano cuántos grupos hay</td>
+<td><code>03</code></td>
+</tr>
+<tr>
+<td><strong>OOD</strong></td>
+<td><em>Out-of-Distribution</em> — fuera de distribución: datos que el modelo no vio al entrenar</td>
+<td><code>03</code></td>
+</tr>
+<tr>
+<td><strong>CLIP</strong></td>
+<td>modelo de aprendizaje <strong>contraste imagen–texto</strong> (OpenAI); en un proyecto 2025 se usó para pre-entrenar micrografías con metadatos</td>
+<td><code>02</code></td>
+</tr>
+<tr>
+<td><strong>DINOv3</strong></td>
+<td>modelo de visión <strong>auto-supervisado</strong> (Meta) que extrae características de imágenes sin etiquetas</td>
+<td><code>02</code></td>
+</tr>
+<tr>
+<td><strong>SAM</strong></td>
+<td><em>Segment Anything Model</em> — modelo (Meta) para segmentar objetos en imágenes</td>
+<td><code>05</code></td>
+</tr>
+<tr>
+<td><strong>YOLO</strong></td>
+<td><em>You Only Look Once</em> — detector de objetos en una sola pasada (detección rápida)</td>
+<td><code>05</code></td>
+</tr>
+<tr>
+<td><strong>GPU</strong></td>
+<td><em>Graphics Processing Unit</em> — tarjeta gráfica (paralelismo masivo; Colab L4/A100 para entrenar)</td>
+<td><code>04</code>, <code>08</code></td>
+</tr>
+<tr>
+<td><strong>MCP</strong></td>
+<td><em>Model Context Protocol</em> — protocolo para conectar modelos con herramientas/datos externos (el estándar de facto para instrumentos: <code>asyncroscopy</code>, EDMORE — <code>11</code>)</td>
+<td><code>04</code>, <code>11</code></td>
+</tr>
+<tr>
+<td><strong>ZMQ</strong></td>
+<td><em>ZeroMQ</em> — mensajería ligera entre procesos; la conexión <strong>real</strong> al microscopio de la rama <code>exp_branch1</code> de RL_STEM usa ZMQ (<code>03</code>)</td>
+<td><code>03</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="4-metricas-y-estadistica">4. Métricas y estadística</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Acrónimo</th>
+<th>Significado</th>
+<th>Dónde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>IC</strong></td>
+<td><em>Intervalo de confianza</em> — "IC 95%: 76-99%" = con esas semillas, el valor real cae ahí con 95% de probabilidad</td>
+<td><code>08</code></td>
+</tr>
+<tr>
+<td><strong>R²</strong></td>
+<td>coeficiente de determinación: 1 = el modelo lo explica todo (el SINDy restaurado da <strong>0.675</strong>)</td>
+<td><code>07</code></td>
+</tr>
+<tr>
+<td><strong>MAE</strong></td>
+<td><em>Mean Absolute Error</em> — error medio absoluto (en las unidades de la magnitud)</td>
+<td><code>08</code></td>
+</tr>
+<tr>
+<td><strong>RMSE</strong></td>
+<td><em>Root Mean Square Error</em> — raíz del error cuadrático medio (penaliza los errores grandes)</td>
+<td><code>03</code></td>
+</tr>
+<tr>
+<td><strong>PSNR</strong></td>
+<td><em>Peak Signal-to-Noise Ratio</em> — relación pico señal/ruido, calidad de imagen en dB</td>
+<td><code>02</code></td>
+</tr>
+<tr>
+<td><strong>SNR</strong></td>
+<td><em>Signal-to-Noise Ratio</em> — relación señal/ruido</td>
+<td><code>02</code></td>
+</tr>
+<tr>
+<td><strong>ROI</strong></td>
+<td><em>Region of Interest</em> — región de interés (ver §1)</td>
+<td><code>03</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="5-unidades-y-simbolos">5. Unidades y símbolos</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Símbolo</th>
+<th>Qué es</th>
+<th>Escala típica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>kV</strong></td>
+<td>kilovoltio — energía de aceleración del haz</td>
+<td>80-300 kV en TEM/STEM</td>
+</tr>
+<tr>
+<td><strong>eV</strong></td>
+<td>electronvoltio — energía (pérdidas de EELS; la luz visible son 2-3 eV)</td>
+<td>0-1000 eV</td>
+</tr>
+<tr>
+<td><strong>mrad</strong></td>
+<td>miliradian — ángulo de convergencia/difracción del haz</td>
+<td>5-50 mrad</td>
+</tr>
+<tr>
+<td><strong>Å</strong></td>
+<td>ångström = 0,1 nm — distancias interatómicas</td>
+<td>1.4-4 Å</td>
+</tr>
+<tr>
+<td><strong>nm</strong></td>
+<td>nanómetro = 10⁻⁹ m — las aberraciones del benchmark van en nm</td>
+<td>pernos &lt; 50 nm</td>
+</tr>
+<tr>
+<td><strong>µm</strong></td>
+<td>micrómetro = 10⁻⁶ m — escalas de imagen SEM</td>
+<td>barras de escala</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="6-competicion-licencias-y-proyectos">6. Competición, licencias y proyectos</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Acrónimo</th>
+<th>Significado</th>
+<th>Aparece en</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>TBA</strong></td>
+<td><em>To Be Announced</em> — por anunciar (premios, horarios aún no publicados)</td>
+<td><code>01</code>, <code>06</code></td>
+</tr>
+<tr>
+<td><strong>FAQ</strong></td>
+<td><em>Frequently Asked Questions</em> — preguntas frecuentes de la hackathon</td>
+<td><code>01</code>, <code>05</code></td>
+</tr>
+<tr>
+<td><strong>TL;DR</strong></td>
+<td><em>Too Long; Didn't Read</em> — resumen ejecutivo</td>
+<td><code>docs/README</code></td>
+</tr>
+<tr>
+<td><strong>EST</strong></td>
+<td>huso horario de la costa este de EE. UU. — la entrega es 11:59 PM EST del día 3</td>
+<td><code>01</code></td>
+</tr>
+<tr>
+<td><strong>RL_STEM</strong></td>
+<td>proyecto <strong>ganador del 1er puesto</strong> (2024 y 2025); el baseline que queremos superar</td>
+<td>todo</td>
+</tr>
+<tr>
+<td><strong>RONIN</strong></td>
+<td><em>"Ronchigram based Optical Neural Inference for aberration detectioN"</em> — <strong>3er puesto 2025</strong>: lee el rónchigram con un VLM</td>
+<td><code>02</code>, <code>03</code></td>
+</tr>
+<tr>
+<td><strong>DTMicroscope</strong></td>
+<td>repo/dataset oficial de <strong>digital twins de microscopía</strong> de los organizadores (pycroscopy) — ⚠ <strong>congelado desde 2025-12-17</strong> (ver <code>11</code>) — <code>05</code>, <code>06</code></td>
+<td><code>05</code>, <code>11</code></td>
+</tr>
+<tr>
+<td><strong>TwinSpec</strong></td>
+<td>ganador 2nd Covalent 2025: twin digital para datos <strong>GIWAXS</strong></td>
+<td><code>02</code></td>
+</tr>
+<tr>
+<td><strong>CC</strong></td>
+<td><em>Creative Commons</em> — familia de licencias abiertas (exigido "fully open" por la hackathon)</td>
+<td><code>00</code>, <code>01</code></td>
+</tr>
+<tr>
+<td><strong>CC BY</strong></td>
+<td><em>Attribution</em> — cita al autor</td>
+<td><code>00</code></td>
+</tr>
+<tr>
+<td><strong>CC BY-SA</strong></td>
+<td><em>Attribution-ShareAlike</em> — cita al autor y comparte derivados con la misma licencia</td>
+<td><code>00</code></td>
+</tr>
+<tr>
+<td><strong>CC0</strong></td>
+<td>sin derechos reservados — dominio público</td>
+<td><code>00</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="7-identificadores-del-codigo-entorno-de-rl_stem">7. Identificadores del código (entorno de RL_STEM)</h2>
+<p>Aparecen en el código de <code>RL_STEM/</code> y en la demo de acoplamientos del doc 00:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Identificador</th>
+<th>Qué es</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>USER_GAMMA</code></td>
+<td>tabla de <strong>acoplamientos</strong> (18 pares <code>Origen-Objetivo → factor</code>): mover un perno arrastra a otros (<code>RL_STEM/evaluate_v4.py</code>)</td>
+</tr>
+<tr>
+<td><code>USER_SIGMA</code></td>
+<td>tabla de <strong>ruido</strong> por perno (σ de cada acción: 1/1/100/20/100/100/200)</td>
+</tr>
+<tr>
+<td><code>INIT_RANGES</code></td>
+<td>rangos de valor inicial de cada perno al empezar un episodio (p.ej. C1 ∈ [-20, 20])</td>
+</tr>
+<tr>
+<td><code>KEYS</code></td>
+<td>lista ordenada de los 7 pernos: <code>["C1", "A1", "A2", "B2", "A3", "S3", "C3"]</code></td>
+</tr>
+<tr>
+<td><code>TOL</code></td>
+<td>tolerancia de éxito:</td>
+</tr>
+<tr>
+<td><code>SIGMA / GAMMA</code></td>
+<td>en la nomenclatura del paper: ruido por acción / factor de respuesta no lineal</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="como-se-generan-los-tooltips-del-sitio">Cómo se generan los tooltips del sitio</h2>
+<p>El subrayado punteado de los acrónimos lo inyecta <code>web/assets/glossary.js</code> al
+cargar cada página: recorre el texto (sin tocar bloques de código ni enlaces) y
+envuelve las ~70 palabras del glosario en <code>&lt;abbr class="gterm" data-def="…"&gt;</code>;
+el tooltip es CSS puro (<code>::after</code> con <code>attr(data-def)</code>) en <code>web/assets/style.css</code>.
+Para añadir un término basta con una línea nueva en el diccionario <code>TERMS</code> de ese
+JS y, si es un acrónimo nuevo, una fila en este documento.</p>
+<pre><code class="language-bash">cd web &amp;&amp; ../.venv/bin/python build.py   # regenera el sitio + índice de búsqueda
+</code></pre>
+<nav class="pager">
+<a href="../docs/00-conceptos-microscopia.html"><span class="dir">← Anterior</span><br><span class="ttl">Conceptos de microscopía</span></a>
+<a class="next" href="../docs/01-competicion.html"><span class="dir">Siguiente →</span><br><span class="ttl">La competición</span></a>
+</nav>
+</article>
+<aside class="toc"><div class="toc-title">En esta página</div>
+<a class="lvl2" href="#1-microscopia-y-tecnicas">1. Microscopía y técnicas</a>
+<a class="lvl2" href="#2-los-7-pernos-nombres-de-aberraciones">2. Los 7 pernos (nombres de aberraciones)</a>
+<a class="lvl2" href="#3-machine-learning-y-agentes">3. Machine learning y agentes</a>
+<a class="lvl2" href="#4-metricas-y-estadistica">4. Métricas y estadística</a>
+<a class="lvl2" href="#5-unidades-y-simbolos">5. Unidades y símbolos</a>
+<a class="lvl2" href="#6-competicion-licencias-y-proyectos">6. Competición, licencias y proyectos</a>
+<a class="lvl2" href="#7-identificadores-del-codigo-entorno-de-rl_stem">7. Identificadores del código (entorno de RL_STEM)</a>
+<a class="lvl2" href="#como-se-generan-los-tooltips-del-sitio">Cómo se generan los tooltips del sitio</a>
+</aside>
+</div></div>
+<div class="search-overlay" id="search-overlay">
+  <div class="search-panel">
+    <input id="search-input" type="search" placeholder="Buscar conceptos, resultados, comandos…" autocomplete="off">
+    <div class="search-results" id="search-results"></div>
+    <div class="search-hint"><span><kbd>↵</kbd> abrir</span><span><kbd>↑</kbd><kbd>↓</kbd> navegar</span><span><kbd>Esc</kbd> cerrar</span></div>
+  </div>
+</div>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

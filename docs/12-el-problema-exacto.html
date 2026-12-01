@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12 · El problema exacto — RL_STEM++</title>
+<meta name="description" content="Especificación verificada del CorrectorPlayEnv, la trampa de la explosión (45/100 episodios) y el forense de repos RL_STEM (cadena de fidelidad).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d9488'/%3E%3Ctext x='16' y='22' font-size='16' font-family='monospace' font-weight='bold' fill='white' text-anchor='middle'%3ER%2C%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css?v=1795545977">
+<script>(function(){try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+<script>window.__BASE__="../";</script>
+<header class="topbar">
+  <button class="icon-btn hamburger" id="hamburger" aria-label="Menú">☰</button>
+  <a class="brand" href="../index.html">
+    <span class="logo">R</span>
+    <span>RL_STEM<span style="color:var(--accent)">++</span> <span class="sub">· documentación</span></span>
+  </a>
+  <span class="spacer"></span>
+  <a class="icon-btn" href="../demo.html" title="Reproductor interactivo del episodio 15">🎬 <span class="label">Demo interactiva</span></a>
+  <a class="icon-btn" href="../copilot.html" title="Copiloto conversacional (servidor local)">🤖 <span class="label">Copiloto</span></a>
+  <button class="icon-btn search-btn" id="search-button">
+    🔍 <span class="label">Buscar en la documentación</span> <kbd>Ctrl K</kbd>
+  </button>
+  <button class="icon-btn" id="theme-toggle" aria-label="Cambiar tema">🌙</button>
+</header>
+<div class="sidebar-backdrop"></div>
+<div class="layout">
+<nav class="sidebar">
+<div class="group">Portada</div>
+<a href="../docs/index.html"><span class="num">⌂</span><span>Índice</span></a>
+<div class="group">Curso</div>
+<a href="../docs/00-conceptos-microscopia.html"><span class="num">00</span><span>Conceptos de microscopía</span></a>
+<a href="../docs/10-glosario-acronimos.html"><span class="num">10</span><span>Glosario de acrónimos</span></a>
+<div class="group">Investigación</div>
+<a href="../docs/01-competicion.html"><span class="num">01</span><span>La competición</span></a>
+<a href="../docs/02-ganadores-2024-2025.html"><span class="num">02</span><span>Ganadores 2024-2025</span></a>
+<a href="../docs/03-analisis-proyectos.html"><span class="num">03</span><span>Análisis del podio 2025</span></a>
+<a href="../docs/04-patrones-y-estrategia.html"><span class="num">04</span><span>Patrones y estrategia</span></a>
+<a href="../docs/05-recursos-y-preparacion.html"><span class="num">05</span><span>Recursos y preparación</span></a>
+<a href="../docs/06-questions-slack.html"><span class="num">06</span><span>Cuestionario Slack</span></a>
+<a href="../docs/11-vanguardia-digital-twins-2026.html"><span class="num">11</span><span>Vanguardia 2026: digital twins</span></a>
+<div class="group">RL_STEM++</div>
+<a href="../docs/07-auditoria-sindy-rl-stem.html"><span class="num">07</span><span>Auditoría SINDy a RL_STEM</span></a>
+<a href="../docs/08-fase3-agentes.html"><span class="num">08</span><span>Benchmark de agentes</span></a>
+<a href="../docs/09-plantilla-entrega.html"><span class="num">09</span><span>Plantilla de entrega</span></a>
+<a href="../docs/12-el-problema-exacto.html" class="active"><span class="num">12</span><span>El problema exacto</span></a>
+<a href="../docs/13-lecciones-diagnostico.html"><span class="num">13</span><span>Diagnóstico: techo y guardas</span></a>
+<a href="../docs/14-comparativa-solucion-vs-competencia.html"><span class="num">14</span><span>Nosotros vs. H-051</span></a>
+<a href="../docs/15-copiloto-conversacional.html"><span class="num">15</span><span>Copiloto conversacional</span></a>
+</nav>
+<div class="main"><article class="prose">
+<div class="doc-meta"><span class="badge amber">Spec + forense</span><span>docs/12-el-problema-exacto.md</span><span>·</span><span>ML for Microscopy Hackathon 3</span></div>
+<h1 id="12-el-problema-exacto-especificacion-y-forense-de-repos">12 — El problema exacto: especificación y forense de repos</h1>
+<blockquote>
+<p><strong>Todo verificado ejecutando el código</strong> (no es lectura de memoria): el env se
+instanció y se comparó con <code>diff</code> contra la copia oficial, y los números salen de
+<code>eval_results.json</code>, <code>train_config.npy</code> y del historial git de RL_STEM.
+Fecha de verificación: <strong>13 nov 2026</strong>. Contexto físico en
+<a href="00-conceptos-microscopia.html"><code>00-conceptos-microscopia.md</code></a> §4-§5.</p>
+</blockquote>
+<hr />
+<h2 id="1-que-se-juega-en-una-frase">1. Qué se juega, en una frase</h2>
+<p>Un entorno Gymnasium <code>CorrectorPlayEnv</code> donde un agente debe poner <strong>los 7 pernos
+del corrector con |valor| &lt; 50 nm simultáneamente</strong>, en ≤200 pasos, sin que la
+desviación total explote (&gt;5000 = muerte instantánea), con dinámica no lineal,
+acoplamientos y ruido. (Ver §4 de <code>00</code> para la física de los pernos.)</p>
+<h2 id="2-especificacion-del-entorno-verificada-ejecutandolo">2. Especificación del entorno (verificada ejecutándolo)</h2>
+<pre><code>OBSERVACIÓN   7 floats = el valor actual de cada perno en nm
+              clip ±10000  →  el agente solo ve estos 7 números. Nada más.
+
+ACCIÓN        Discrete(60) = 40 botones de % + 20 pasos
+              · 40 pct_button = 5 pernos (A1, A2, B2, A3, S3) × {±10, ±20, ±50, ±100}
+              · 20 step       = C1 ∈ {±1, ±5, ±10, ±50, ±100}   (fino)
+                                C3 ∈ {±10, ±20, ±50, ±100, ±200} (grosero)
+              (verificado: action_table tiene exactamente 60 entradas,
+               Counter({'pct_button': 40, 'step': 20}))
+
+ÉXITO         LOS 7 pernos con |v| &lt; 50 nm  SIMULTÁNEAMENTE  (meta conjuntiva)
+              goal_threshold = 50.0
+
+RECOMPENSA    −tanh(Σ|v| / 5000) ∈ (−1, 0]   — sin bono por conseguir el éxito
+              −1000 si explota
+
+FIN DEL EPISODIO
+              · éxito          → terminated
+              · 200 pasos      → truncated (fracaso)
+              · Σ|v| &gt; 5000    → EXPLOSIÓN: reward −1000, muere al instante
+              (max_deviation = 5000 = el límite de SU train_ppo_v4.py)
+</code></pre>
+<h2 id="3-la-dinamica-de-un-paso-las-5-trampas">3. La dinámica de un paso — las 5 trampas</h2>
+<pre><code>1. Botón % sobre perno T:   ΔT = −( |T|^β + ruido ) · pct/100
+                            β ~ U(0.8, 1.2) muestreada al empezar y OCULTA al agente
+                            (β fija del protocolo, setting_seed=42 — ver tabla)
+
+2. A1 es especial:          NO obedece la fórmula — lleva una ecuación simbólica
+                            hardcodeada (el SINDy con bug de signo, doc 07):
+                            ΔA1 = −f(A1, s) en vez de f − A1
+                            → R²=0.241 &lt; persistencia 0.376 (peor que no modelar)
+
+3. Acoplamientos:           la acción arrastra OTROS pernos con 18 factores γ
+                            (USER_GAMMA, p. ej. A2→A1 = −0.1244, S3→C3 = +0.23)
+                            → arreglar uno desordena a otros
+
+4. Ruido:                   cada acción añade N(0, σ) según perno
+                            → el instrumento no obedece al micrón
+
+5. Positividad:             A1, A2, B2, A3, S3 se fuerzan a |v| tras cada paso
+                            (solo C1 y C3 pueden ser negativos)
+</code></pre>
+<p><strong>Valores exactos (protocolo de evaluación):</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>perno</th>
+<th>β (oculta)</th>
+<th>σ (ruido)</th>
+<th>rango inicial</th>
+<th>¿puede ser negativo?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C1</td>
+<td>1.11</td>
+<td>1</td>
+<td>(−20, 20)</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>A1</td>
+<td>0.976</td>
+<td>1</td>
+<td>(0, 50)</td>
+<td>❌ (abs)</td>
+</tr>
+<tr>
+<td>A2</td>
+<td>1.143</td>
+<td>100</td>
+<td>(0, 500)</td>
+<td>❌ (abs)</td>
+</tr>
+<tr>
+<td>B2</td>
+<td>1.079</td>
+<td>20</td>
+<td>(0, 500)</td>
+<td>❌ (abs)</td>
+</tr>
+<tr>
+<td>A3</td>
+<td>0.838</td>
+<td>100</td>
+<td>(0, 3000)</td>
+<td>❌ (abs)</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>1.19</td>
+<td>100</td>
+<td>(0, 3000)</td>
+<td>❌ (abs)</td>
+</tr>
+<tr>
+<td>C3</td>
+<td>1.104</td>
+<td>200</td>
+<td>(−3000, 3000)</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>⚠ <strong>Con β&gt;1 (C1, A2, B2, S3, C3) un botón "+100%" sobrepasa el cero y HACE
+CRECER el perno</strong> (punto fijo |v|^β = 2|v|) — la trampa clásica que derrotó a
+nuestros pilotos LLM sin estructura (ver <code>08</code> §4).</p>
+</blockquote>
+<p><strong>Justicia entre agentes (mismo partido para todos):</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>semilla</th>
+<th>controla</th>
+<th>fórmula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>setting_seed=42</code></td>
+<td>γ, σ y β (β se muestrea 1 vez → idéntica en toda la suite)</td>
+<td>fija</td>
+</tr>
+<tr>
+<td><code>init_seed=42+ep·1000</code></td>
+<td>estado inicial del episodio <code>ep</code></td>
+<td>por episodio</td>
+</tr>
+<tr>
+<td><code>error_seed=42+ep·100+50</code></td>
+<td>flujo de ruido por episodio</td>
+<td>por episodio</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="4-la-trampa-de-la-explosion-hallazgo-nuevo">4. La trampa de la explosión (hallazgo nuevo)</h2>
+<p>El estado inicial es aleatorio y <strong>enorme</strong> (C3 ±3000, S3/A3 0–3000…), pero el
+cap de explosión está en 5000. Sobre las 100 semillas del protocolo:</p>
+<pre><code>init_total = Σ|v| inicial:  min 1683 · p50 4765 · media 4986 · max 8918
+episodios que EMPIEZAN por encima del cap 5000:  45/100
+</code></pre>
+<blockquote>
+<p><strong>45 de cada 100 episodios nacen ya sobre el abismo</strong>: si la primera acción no
+recorta lo suficiente, el episodio muere en el paso 1 con reward −1000.</p>
+</blockquote>
+<p>Desglose sobre <code>eval_results.json</code> (las mismas 100 semillas para todos):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>agente</th>
+<th>éxito total</th>
+<th>muertes por explosión</th>
+<th>éxito si init ≤5000</th>
+<th>éxito si init &gt;5000</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>random</td>
+<td>0%</td>
+<td><strong>100/100</strong></td>
+<td>0%</td>
+<td>0%</td>
+</tr>
+<tr>
+<td>PPO RL_STEM 1M</td>
+<td>0%</td>
+<td>60/100</td>
+<td>0%</td>
+<td>0%</td>
+</tr>
+<tr>
+<td>PPO RL_STEM 5M</td>
+<td>1%</td>
+<td>70/100</td>
+<td>2%</td>
+<td>0%</td>
+</tr>
+<tr>
+<td>LLM puro (n=20)</td>
+<td>0%</td>
+<td>14/20</td>
+<td>0%</td>
+<td>0%</td>
+</tr>
+<tr>
+<td>VLM puro (n=20)</td>
+<td>0%</td>
+<td>19/20</td>
+<td>0%</td>
+<td>0%</td>
+</tr>
+<tr>
+<td><strong>experto twin</strong></td>
+<td><strong>80%</strong></td>
+<td>19/100</td>
+<td><strong>96%</strong></td>
+<td><strong>60%</strong></td>
+</tr>
+<tr>
+<td>híbrido LLM+twin (n=20)</td>
+<td>80%</td>
+<td><strong>0</strong></td>
+<td>70%</td>
+<td>90%</td>
+</tr>
+<tr>
+<td><strong>híbrido VLM+twin</strong> (n=20)</td>
+<td><strong>95%</strong></td>
+<td><strong>0</strong></td>
+<td>90%</td>
+<td><strong>100%</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Lecturas:</strong>
+- Las políticas <strong>ciegas</strong> (random, PPO) caminan hacia la explosión: random muere
+  100/100 en el paso 1. Solo quien <strong>planifica con un modelo</strong> recorta rápido al
+  inicio y evita el abismo.
+- El experto twin <strong>casi</strong> lo resuelve: 96% de éxito cuando arranca bajo el cap,
+  pero cae a 60% cuando nace explotando (17/45 mueren; pasos medios 36 vs 58).
+- Los agentes <strong>híbridos tienen 0 explosiones</strong> (su guardia de seguridad veta el
+  primer paso si predice aborto) — por eso el techo ya no lo pone la explosión.
+- <strong>Ejemplo real (ep9):</strong> nace en Σ|v|=7189 → con el botón <code>S3 +20%</code> correcto
+  baja a 4062 y sobrevive. La diferencia entre ganar y morir en el paso 1 es
+  <em>elegir bien el primer recorte</em>.</p>
+<h2 id="5-forense-de-repos-por-que-nuestra-copia-es-la-oficial">5. Forense de repos: por qué nuestra copia ES la oficial</h2>
+<h3 id="51-linea-de-tiempo-git-de-rl_stem-repo-oficial">5.1 Línea de tiempo git de <code>RL_STEM</code> (repo oficial)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>fecha</th>
+<th>commit</th>
+<th>qué pasó</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2025-12-18</td>
+<td><code>33e38db</code> <em>"upload new version of env, evaluate, tarin, UI"</em></td>
+<td><strong>El día del entrenamiento</strong>: env v4 limpio, PCT ±100, meta 50</td>
+</tr>
+<tr>
+<td>2025-12-18</td>
+<td><code>5b84887</code>, <code>883afd3</code></td>
+<td>pesos del modelo + limpieza (env todavía limpio)</td>
+</tr>
+<tr>
+<td><strong>2026-02-18</strong></td>
+<td><strong><code>0a11159</code> "Merge remote-tracking branch 'origin/main'"</strong></td>
+<td>⚠ <strong>Introduce las marcas de conflicto</strong>: <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD:CorrectorPlayEnv.py</code> en línea 1 → desde aquí <strong>su <code>evaluate_v4.py</code> no arranca (SyntaxError)</strong></td>
+</tr>
+<tr>
+<td>2026-03-18/25</td>
+<td><code>d738b10</code>, <code>746cdb8</code>, <code>59e6957</code></td>
+<td>bugfixes y limpieza <strong>con el conflicto todavía dentro</strong></td>
+</tr>
+<tr>
+<td>2026-09-28</td>
+<td><code>50687e2</code></td>
+<td>último commit (HEAD de la rama) — sigue con marcas</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Los dos lados del conflicto:</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>lado</th>
+<th>contenido</th>
+<th>¿sirve?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>HEAD</code> (<code>CorrectorPlayEnv.py</code>)</td>
+<td>versión <strong>antigua</strong>: recompensa 0, sin meta, PCT ±200</td>
+<td>❌ <code>evaluate_v4.py</code> necesita <code>goal_achieved</code>/<code>total_deviation</code></td>
+</tr>
+<tr>
+<td><code>origin/main</code></td>
+<td>la <strong>v4 real</strong>: PCT ±100, meta, explosión</td>
+<td>✅ → es la que usamos</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>(Detalle menor: el fallback de <code>Play_UI_v4.py</code> todavía muestra <code>±200</code> — es el
+lado obsoleto, otra señal de que nadie revisó el merge.)</em></p>
+<h3 id="52-la-cadena-de-fidelidad-cerrada-al-100">5.2 La cadena de fidelidad (cerrada al 100%)</h3>
+<pre><code>diff  git show 33e38db:CorrectorPlayEnv_v4.py   ← su env DEL DÍA DEL ENTRENAMIENTO
+   vs  beat_rl_stem/CorrectorPlayEnv_clean.py   ← nuestra copia
+   =   solo 2 bool() cosméticos en terminated/truncated + newline final
+</code></pre>
+<blockquote>
+<p><strong>Nuestra copia es byte a byte el entorno con el que entrenaron su modelo</strong>
+(más dos casts que no cambian ningún valor lógico). Cualquier resultado que
+reportemos sobre <code>clean</code> es directamente comparable al de ellos.</p>
+</blockquote>
+<h3 id="53-su-configuracion-de-entrenamiento-nuestra-configuracion-de-evaluacion">5.3 Su configuración de entrenamiento = nuestra configuración de evaluación</h3>
+<p><code>RL_STEM/logs/ppo_corrector_v3_20251218_150017/train_config.npy</code>:</p>
+<pre><code class="language-json">{&quot;env_kwargs&quot;: {&quot;max_steps&quot;: 200, &quot;goal_threshold&quot;: 50.0,
+                &quot;max_deviation&quot;: 5000.0, &quot;obs_clip&quot;: 10000.0,
+                &quot;couple_prob_pct&quot;: 0.0, &quot;fail_prob_range&quot;: [0.0, 0.0],
+                &quot;user_gamma&quot;: {…18 pares…}, &quot;user_sigma&quot;: {…}, &quot;init_ranges&quot;: {…}},
+ &quot;user_gamma&quot;: {…}, &quot;user_sigma&quot;: {…}, &quot;init_ranges&quot;: {…}}
+</code></pre>
+<ul>
+<li>Nuestro <code>ENV_KW</code> de <code>evaluate_agents.py</code> (200/50/5000/10000 + mismos γ,σ,INIT)
+  <strong>es idéntico</strong> a este archivo → evaluamos en las condiciones exactas de su
+  entrenamiento.</li>
+<li><strong><code>vec_normalize.pkl</code> NO existe en su run</strong> (tampoco <code>normalize</code> en el config)
+  → evaluar su PPO <strong>sin normalización es correcto</strong>, no una desviación nuestra.
+  (Cierra la duda de "fairness" de la revisión.)</li>
+</ul>
+<h3 id="54-y-la-v5">5.4 ¿Y la <code>v5</code>?</h3>
+<p><code>two_steps_model_v1/CorrectorPlayEnv_v5.py</code> (rama dos-estados) tiene <strong>otro
+espacio de acciones</strong> (<code>PCT [10,20,30,50,100]</code>, C3/C1 en %) — <strong>no es la
+referencia</strong> del benchmark. La referencia es la v4 del día del entrenamiento.</p>
+<h2 id="6-mapa-del-codigo">6. Mapa del código</h2>
+<pre><code>RL_STEM/CorrectorPlayEnv_v4.py      env oficial — ⚠ ROTO: marcas de conflicto
+                                    committeadas desde 0a11159 (2026-02-18)
+                                    └ HEAD         = versión antigua (inútil)
+                                    └ origin/main  = la v4 real → nuestra copia
+
+beat_rl_stem/CorrectorPlayEnv_clean.py   = env del día de SU entrenamiento
+                                    (33e38db) + 2 bool()  ✓ diff verificado
+beat_rl_stem/CorrectorPlayEnv_fixed.py   = env con el bug de signo de A1 corregido
+beat_rl_stem/evaluate_agents.py     ENV_KW = idéntico a SU train_config.npy
+                                    + sin vec_normalize.pkl en su run
+                                    → evaluar PPO sin normalización = correcto ✓
+</code></pre>
+<h2 id="7-como-reproducir-esta-verificacion">7. Cómo reproducir esta verificación</h2>
+<pre><code class="language-bash">cd beat_rl_stem
+
+# 1. especificación del env (60 acciones, tablas β/σ, init de las 100 semillas)
+python - &lt;&lt;'EOF'
+from CorrectorPlayEnv_clean import CorrectorPlayEnv
+from train_ppo_v4 import USER_GAMMA, USER_SIGMA, INIT_RANGES
+# … (script completo en la sección de comandos de 08 §6)
+EOF
+
+# 2. explosión por agente (sale de eval_results.json ya generado)
+python -c &quot;
+import json; d=json.load(open('eval_results.json'))['results']
+for a,r in d.items():
+    rows=r['episodes']; hi=[x for x in rows if x['init_total']&gt;5000]
+    lo=[x for x in rows if x['init_total']&lt;=5000]
+    print(a, 'expl:', sum(x.get('exploded',0) for x in rows),
+          '| init&lt;=5000:', round(100*sum(x['success'] for x in lo)/len(lo)),
+          '| init&gt;5000:', round(100*sum(x['success'] for x in hi)/len(hi)))&quot;
+
+# 3. cadena de fidelidad (desde la raíz del proyecto)
+git -C RL_STEM show 33e38db:CorrectorPlayEnv_v4.py &gt; /tmp/env_train_day.py
+diff /tmp/env_train_day.py beat_rl_stem/CorrectorPlayEnv_clean.py   # → 2 bool()
+
+# 4. su config de entrenamiento
+python -c &quot;import numpy as np; d=np.load('RL_STEM/logs/ppo_corrector_v3_20251218_150017/train_config.npy', allow_pickle=True).item(); print(d['env_kwargs'])&quot;
+</code></pre>
+<nav class="pager">
+<a href="../docs/09-plantilla-entrega.html"><span class="dir">← Anterior</span><br><span class="ttl">Plantilla de entrega</span></a>
+<a class="next" href="../docs/13-lecciones-diagnostico.html"><span class="dir">Siguiente →</span><br><span class="ttl">Diagnóstico: techo y guardas</span></a>
+</nav>
+</article>
+<aside class="toc"><div class="toc-title">En esta página</div>
+<a class="lvl2" href="#1-que-se-juega-en-una-frase">1. Qué se juega, en una frase</a>
+<a class="lvl2" href="#2-especificacion-del-entorno-verificada-ejecutandolo">2. Especificación del entorno (verificada ejecutándolo)</a>
+<a class="lvl2" href="#3-la-dinamica-de-un-paso-las-5-trampas">3. La dinámica de un paso — las 5 trampas</a>
+<a class="lvl2" href="#4-la-trampa-de-la-explosion-hallazgo-nuevo">4. La trampa de la explosión (hallazgo nuevo)</a>
+<a class="lvl2" href="#5-forense-de-repos-por-que-nuestra-copia-es-la-oficial">5. Forense de repos: por qué nuestra copia ES la oficial</a>
+<a class="lvl3" href="#51-linea-de-tiempo-git-de-rl_stem-repo-oficial">5.1 Línea de tiempo git de RL_STEM (repo oficial)</a>
+<a class="lvl3" href="#52-la-cadena-de-fidelidad-cerrada-al-100">5.2 La cadena de fidelidad (cerrada al 100%)</a>
+<a class="lvl3" href="#53-su-configuracion-de-entrenamiento-nuestra-configuracion-de-evaluacion">5.3 Su configuración de entrenamiento = nuestra configuración de evaluación</a>
+<a class="lvl3" href="#54-y-la-v5">5.4 ¿Y la v5?</a>
+<a class="lvl2" href="#6-mapa-del-codigo">6. Mapa del código</a>
+<a class="lvl2" href="#7-como-reproducir-esta-verificacion">7. Cómo reproducir esta verificación</a>
+</aside>
+</div></div>
+<div class="search-overlay" id="search-overlay">
+  <div class="search-panel">
+    <input id="search-input" type="search" placeholder="Buscar conceptos, resultados, comandos…" autocomplete="off">
+    <div class="search-results" id="search-results"></div>
+    <div class="search-hint"><span><kbd>↵</kbd> abrir</span><span><kbd>↑</kbd><kbd>↓</kbd> navegar</span><span><kbd>Esc</kbd> cerrar</span></div>
+  </div>
+</div>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>
