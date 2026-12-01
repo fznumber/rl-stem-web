@@ -258,8 +258,15 @@ relieve. La pregunta es si un modelo puede devolver el detalle.</p>
 </tr>
 </tbody>
 </table></div>
-<p>Cuatro muestras de test: escaneo lento real, entrada rápida, bicúbica, U-Net
-genérico, SPARK-lite (cuadros cian = parches medidos lento) y error en nm.</p>
+<figure class="fig">
+  <img src="assets/pdf/figs/afm-spark-cuatro-muestras.png" alt="Cuadrícula de 4 muestras AFM × 6 columnas: escaneo lento real, entrada rápida, bicúbica, U-Net genérico, SPARK-lite con los parches marcados en cian y el mapa de error en nanómetros" loading="lazy">
+  <figcaption><strong>Cuatro muestras de test.</strong> Filas: PMN2BPr002 (2×2 µm),
+  PTO_Funakubo007 (1×1 µm), PZT_final003 (2×2 µm) y dset_spm1 (5×5 µm). Columnas:
+  escaneo lento real, entrada rápida (64×64, rápido + PID), bicúbica, U-Net genérico,
+  SPARK-lite (cuadros cian = parches medidos lento, con PSNR y RMSE por muestra) y el
+  mapa de <code>|error|</code> de SPARK-lite con su barra en nm.</figcaption>
+</figure>
+
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -284,12 +291,59 @@ aplica ningún filtro</strong>: la imagen «limpia» de su paper es la que pinta
 <p><strong>La tubería, paso a paso:</strong> <em>tiles</em> (parte la imagen) → instrucción a Gemini
 («fondo negro puro, bordes blancos») → umbral de Otsu (blanco y negro) →
 instrucción a Gemini («colorea cada partícula, máximo 10 colores») → KMeans (una
-máscara por color) → ajuste de círculo y elipse → CSV. El original separa en dos
-columnas qué hace <strong>Gemini</strong> (generativo, no determinista) y qué hace <strong>su
-código</strong>.</p>
+máscara por color) → ajuste de círculo y elipse → CSV.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Lo hace <strong>Gemini</strong> (rosa · generativo, no determinista)</th>
+<th>Lo hace <strong>su código</strong> (azul)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>«Fondo negro puro, bordes blancos»</td>
+<td><em>Tiles</em> — parte la imagen</td>
+</tr>
+<tr>
+<td>«Colorea cada partícula, máximo 10 colores»</td>
+<td>Umbral de Otsu (blanco y negro) → KMeans (una máscara por color) → ajuste de círculo y elipse → CSV</td>
+</tr>
+</tbody>
+</table></div>
 <h3 id="nuestra-version-el-mismo-resultado-sin-pintar-nada">Nuestra versión: el mismo resultado sin pintar nada</h3>
 <p>Cada paso que hacía Gemini se reemplaza por un algoritmo clásico con nombre y
 apellido. La región es de 400×400 píxeles de la imagen real <code>Fusion-G-87</code>.</p>
+<div class="fig-grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+<figure>
+  <img src="assets/pdf/figs/nanorange-1-original.png" alt="Micrografía cryo-TEM original: vesículas oscuras y finas sobre hielo con ruido" loading="lazy">
+  <figcaption><strong>1 · Original</strong> — membranas oscuras y finas sobre hielo con ruido.</figcaption>
+</figure>
+<figure>
+  <img src="assets/pdf/figs/nanorange-2-realce.png" alt="Misma micrografía con el ruido reducido y la iluminación igualada" loading="lazy">
+  <figcaption><strong>2 · Realce</strong> — resta de fondo, <code>denoise_nl_means</code>, CLAHE.</figcaption>
+</figure>
+<figure>
+  <img src="assets/pdf/figs/nanorange-3-crestas.png" alt="Mapa de crestas donde se resaltan las líneas finas oscuras de las membranas" loading="lazy">
+  <figcaption><strong>3 · Crestas</strong> — <code>filters.sato</code>: resalta líneas finas oscuras.</figcaption>
+</figure>
+<figure>
+  <img src="assets/pdf/figs/nanorange-4-membranas.png" alt="Máscara binaria con las membranas separadas tras el umbral con histéresis" loading="lazy">
+  <figcaption><strong>4 · Membranas</strong> — umbral con histéresis, quita motas.</figcaption>
+</figure>
+<figure>
+  <img src="assets/pdf/figs/nanorange-5-fragmentos.png" alt="Esqueleto de las membranas podado y cortado en los cruces, coloreado" loading="lazy">
+  <figcaption><strong>5 · Fragmentos</strong> — <code>skeletonize</code>, poda y corte en cruces.</figcaption>
+</figure>
+<figure>
+  <img src="assets/pdf/figs/nanorange-6-instancias.png" alt="Arcos agrupados en círculos sobre fondo negro, coloreados por grafo" loading="lazy">
+  <figcaption><strong>6 · Instancias</strong> — arcos agrupados en círculos; coloreo de grafo.</figcaption>
+</figure>
+<figure>
+  <img src="assets/pdf/figs/nanorange-7-resultado.png" alt="Resultado final: vesículas rodeadas de círculos verdes sobre la micrografía original" loading="lazy">
+  <figcaption><strong>7 · Resultado</strong> — verde: vesículas · naranja: partículas densas.</figcaption>
+</figure>
+</div>
+
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -363,6 +417,15 @@ apellido. La región es de 400×400 píxeles de la imagen real <code>Fusion-G-87
 </tr>
 </tbody>
 </table></div>
+<figure class="fig">
+  <img src="assets/pdf/figs/nanorange-dos-imagenes.png" alt="Dos filas de cinco paneles: micrografía cryo-TEM real, membranas detectadas, instancias coloreadas, formas ajustadas y histograma de tamaños comparando NanORange-lite con Hough" loading="lazy">
+  <figcaption><strong>Las dos imágenes completas</strong> (Fusion-G-87 arriba,
+  Synergy-2.31 abajo): micrografía real → membranas (Sato + histéresis) → instancias
+  coloreadas (grafo, ≤10 colores) → formas ajustadas → distribución de tamaños frente a
+  Hough: <strong>n=288 vs139</strong> y <strong>n=91 vs413</strong>. Hough solo acumula
+  contadores pequeños (el hielo), NanOrangelite también encuentra las vesículas grandes.</figcaption>
+</figure>
+
 <p><strong>Por qué ganó igual:</strong> producto completo (chat, interfaz web, exportación,
 revisión humana); el premio es de una empresa de software de microscopía, no uno
 de los tres principales; resuelve un problema real y tedioso.</p>
@@ -456,6 +519,13 @@ red atómica sobrevive</strong>.</p>
 <p>Mientras más se desenfoca, más sube el PSNR, porque la imagen se parece más al
 promedio en las zonas grandes. Pero la red atómica, que es lo que interesa,
 desaparece.</p>
+<figure class="fig">
+  <img src="assets/pdf/figs/psnr-trampa.png" alt="Gráfica: la curva de PSNR sube de14,6 a25,6 dB al aumentar el desenfoque, mientras la línea discontinua de red atómica conservada cae de100% a0%" loading="lazy">
+  <figcaption><strong>La trampa del PSNR.</strong> Línea continua: el PSNR (14,6 →25,6 dB).
+  Línea discontinua: la red atómica conservada (100 % →0 %). El número mejora exactamente
+  mientras desaparece la estructura que queríamos medir.</figcaption>
+</figure>
+
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -537,6 +607,20 @@ desaparece.</p>
 <p>Región de test de 1,9 nm: una exposición → σ 2 px (24,2 dB, red 76 %) → σ 8 px
 (25,6 dB, red 0 %) → promedio de 20 exposiciones. En la FFT, los puntos de la
 referencia desaparecen en todos los métodos.</p>
+<figure class="fig">
+  <img src="assets/pdf/figs/stem-cuatro-estados.png" alt="Cuatro recuadros de la misma región de grafeno: una exposición muy ruidosa, la misma desenfocada aσ2 px, aσ8 px y el promedio de20 exposiciones" loading="lazy">
+  <figcaption><strong>Cuatro estados de la misma región.</strong> Una exposición (puro
+  ruido) → σ 2 px · 24,2 dB · red 76 % → σ 8 px · 25,6 dB · red 0 % → promedio de 20
+  exposiciones. Cuanto más «limpia» parece la imagen, menos estructura conserva.</figcaption>
+</figure>
+
+<figure class="fig">
+  <img src="assets/pdf/figs/stem-region-test.png" alt="RejillaHAADF de grafeno: fila1 con una exposición, fila2 con cuatro exposiciones y fila3 con laFFT de cada método, incluido el promedio de referencia" loading="lazy">
+  <figcaption><strong>Región de test de 1,9 nm.</strong> Fila 1: una exposición. Fila 2:
+  cuatro exposiciones, un nivel de ruido que las redes no vieron al entrenar. Fila 3: FFT
+  — los puntos de la referencia (derecha) desaparecen en todos los métodos.</figcaption>
+</figure>
+
 <blockquote>
 <p><strong>Conclusión:</strong> con una sola exposición <strong>no hay suficiente información</strong> para
 ver átomos, y ninguna red la inventa sin alucinar. El PSNR solo no sirve como
@@ -575,9 +659,14 @@ material).</p>
 </tr>
 </tbody>
 </table></div>
-<p>Lo que el original no hizo: usar los vectores como <strong>mapa</strong> — imagen real,
-referencia física (agujero / grafeno / contaminación), los vectores proyectados a
-color, agrupación en 3 clases e intensidad de cada vector.</p>
+<figure class="fig">
+  <img src="assets/pdf/figs/dinov2-mapa-vectores.png" alt="Cinco paneles: imagen AFM real, mapa de referencia con agujero grafeno y contaminación, vectores DINOv2 proyectados a color, agrupación en tres clases e intensidad de cada vector" loading="lazy">
+  <figcaption><strong>Lo que el original no hizo: usar los vectores como mapa.</strong>
+  De izquierda a derecha: imagen real, referencia física (agujero / grafeno /
+  contaminación), los vectores proyectados a color, agrupación en 3 clases e intensidad de
+  cada vector.</figcaption>
+</figure>
+
 <div class="table-wrap"><table>
 <thead>
 <tr>
