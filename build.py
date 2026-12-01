@@ -66,6 +66,9 @@ META = {
     "16-del-microscopio-al-modelo": dict(num="16", title="Del microscopio al modelo", group="inv",
                        desc="Investigación del grupo: cómo se aplica ML a imágenes de microscopía en 4 réplicas de proyectos 2025 sobre datos reales (AFM-SPARK, NanORange sin Gemini, denoising STEM y DINOv2/MASK-ViT).",
                        badge=("Investigación del equipo", "blue")),
+    "17-enlaces-de-interes": dict(num="17", title="Enlaces de interés", group="inv",
+                       desc="Sub-sección de enlaces sugeridos por el equipo: curso myScope de microscopía, playlist de image processing con Python, Veritasium sobre límites de zoom, la charla del NanORange original y la sesión de Perplexity con retos, métricas y composición del equipo.",
+                       badge=("Aportados por el equipo", "teal")),
     "01-competicion": dict(num="01", title="La competición", group="inv",
                       desc="Parámetros oficiales: fechas, reglas, premios, rúbrica, formato de entrega y ambigüedades.",
                       badge=("Investigación", "teal")),
@@ -105,7 +108,8 @@ ORDER = ["README",
          "12-el-problema-exacto", "13-lecciones-diagnostico",
          "14-comparativa-solucion-vs-competencia",
          "15-copiloto-conversacional",
-         "16-del-microscopio-al-modelo"]
+         "16-del-microscopio-al-modelo",
+         "17-enlaces-de-interes"]
 
 GROUPS = [
     ("Portada", ["README"]),
@@ -114,7 +118,8 @@ GROUPS = [
                        "03-analisis-proyectos", "04-patrones-y-estrategia",
                        "05-recursos-y-preparacion", "06-questions-slack",
                        "11-vanguardia-digital-twins-2026",
-                       "16-del-microscopio-al-modelo"]),
+                       "16-del-microscopio-al-modelo",
+                       "17-enlaces-de-interes"]),
     ("RL_STEM++", ["07-auditoria-sindy-rl-stem", "08-fase3-agentes",
                    "09-plantilla-entrega", "12-el-problema-exacto",
                    "13-lecciones-diagnostico",
