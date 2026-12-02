@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>01 · La competición — RL_STEM++</title>
-<meta name="description" content="Parámetros oficiales: fechas, reglas, premios, rúbrica, formato de entrega y ambigüedades.">
+<meta name="description" content="Fechas, reglas, premios y rúbrica; áreas oficiales, clasificación práctica de retos y evidencia del Miro 2025.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d9488'/%3E%3Ctext x='16' y='22' font-size='16' font-family='monospace' font-weight='bold' fill='white' text-anchor='middle'%3ER%2C%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/style.css?v=1795545977">
 <script>(function(){try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
@@ -18,6 +18,7 @@
     <span>RL_STEM<span style="color:var(--accent)">++</span> <span class="sub">· documentación</span></span>
   </a>
   <span class="spacer"></span>
+  <a class="icon-btn" href="../slides.html" title="Presentación: ¿Qué es un LLM? (origen y funcionamiento)">🧠 <span class="label">¿Qué es un LLM?</span></a>
   <a class="icon-btn" href="../demo.html" title="Reproductor interactivo del episodio 15">🎬 <span class="label">Demo interactiva</span></a>
   <button class="icon-btn search-btn" id="search-button">
     🔍 <span class="label">Buscar en la documentación</span> <kbd>Ctrl K</kbd>
@@ -52,7 +53,7 @@
 <a href="../docs/15-copiloto-conversacional.html"><span class="num">15</span><span>Copiloto conversacional</span></a>
 </nav>
 <div class="main"><article class="prose">
-<div class="doc-meta"><span class="badge teal">Investigación</span><span>docs/01-competicion.md</span><span>·</span><span>ML for Microscopy Hackathon 3</span></div>
+<div class="doc-meta"><span class="badge teal">Actualizado 2-dic</span><span>docs/01-competicion.md</span><span>·</span><span>ML for Microscopy Hackathon 3</span></div>
 <h1 id="01-parametros-de-la-competicion">01 — Parámetros de la Competición</h1>
 <blockquote>
 <p>Fuentes oficiales: kaliningroup.github.io/mic_hackathon_3 (index, faq, organizer-qa, awards)
@@ -150,14 +151,63 @@
 </ul>
 <h2 id="4-retos-como-funcionan">4. Retos: cómo funcionan</h2>
 <blockquote>
-<p><em>"All problems are kept confidential and revealed to participants exactly one day before the event begins."</em> (Organizer Q&amp;A)</p>
+<p><em>"All problems are kept confidential and revealed to participants exactly one day before the event begins."</em> (<a href="https://kaliningroup.github.io/mic_hackathon_3/organizer-qa/">Organizer Q&amp;A</a>)</p>
 </blockquote>
 <ul>
 <li>Los retos/datasets los envían organizadores, sponsors y comunidad <strong>hasta 2 semanas antes</strong>.</li>
 <li>Se publican en un <strong>Miro Board</strong> el 14 dic; los equipos se auto-organizan alrededor de problemas concretos.</li>
 <li>Evidencia 2025: varios equipos trabajaron el <strong>mismo dataset</strong> (foam stability ×3, MoWSSe ×2, CdTe/SrTiO₃ ×2, NMC811) → el pool es compartido y se elige de él.</li>
-<li><strong>✅ Resuelto (11 nov 2026)</strong>: los organizadores <strong>prefieren que se trabaje sobre los problemas propuestos</strong> — el rationale es evitar que proyectos con trabajo previo se presenten como proyectos del hackathon → <strong>pool del Miro (14 dic) es el camino</strong>; nuestra infraestructura de práctica se lleva al reto que se elija (ver 06-questions-slack.md).</li>
+<li><strong>✅ Resuelto (11 nov 2026)</strong>: los organizadores <strong>prefieren que se trabaje sobre los problemas propuestos</strong> — el rationale es evitar que proyectos con trabajo previo se presenten como proyectos del hackathon → <strong>pool del Miro (14 dic) es el camino</strong>; nuestra infraestructura de práctica se lleva al reto que se elija (ver <a href="06-questions-slack.html">06</a>).</li>
 </ul>
+<h3 id="41-hay-categorias-o-tracks-de-retos">4.1 ¿Hay categorías o tracks de retos?</h3>
+<p><strong>✅ Verificado el 2 dic 2026: no hay una taxonomía oficial de retos por categorías o <em>tracks</em> publicada para el Hackathon 3.</strong> La <a href="https://kaliningroup.github.io/mic_hackathon_3/">portada oficial</a> menciona tres áreas generales —<strong>imaging, spectroscopy y automation</strong>— y el <a href="https://kaliningroup.github.io/mic_hackathon_3/organizer-qa/">Organizer Q&amp;A</a> amplía las modalidades admitidas a microscopía óptica, espectrometría de masas, scanning probe y modelos computacionales/digital twins. <strong>Describen el alcance del evento, no categorías competitivas ni una inscripción anticipada por track.</strong></p>
+<p>El <a href="https://miro.com/app/board/uXjVJTYNLw4=/?share_link_id=534372708492">Miro público de 2025</a> respalda esa lectura: su marco principal <em>Project ideas from us</em> contiene <strong>15 propuestas independientes</strong> con campos como <em>Motivation</em>, <em>Problem definition</em>, <em>Hackathon target</em>, <em>Resources</em> y <em>Contacts</em>, <strong>sin etiquetas generales de categoría/track</strong>. Una tarjeta independiente (<em>Probabilistic Microscopy Inpainting and Scan Prediction</em>) sí lleva la etiqueta <strong>Data Analysis &amp; Restoration</strong>, pero aparece de forma aislada, sin una taxonomía completa: no basta para considerarla una clasificación oficial.</p>
+<p><strong>Conclusión operativa:</strong> no consta que haya que elegir una categoría antes del evento; el 14 dic se elige un <strong>problema concreto del pool</strong>. Las categorías de premios de la sección 6 son reconocimientos paralelos, no tracks de los retos.</p>
+<h3 id="42-clasificacion-practica-nuestra-no-oficial">4.2 Clasificación práctica (nuestra, no oficial)</h3>
+<p>Para preparar capacidades sin inventar tracks que la organización no ha anunciado, agrupamos los problemas observados en 2025 así:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Categoría práctica</th>
+<th>Ejemplos del Miro 2025</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Análisis de imágenes y detección</strong></td>
+<td>Defectos en STEM, regiones de interés, estructuras nanométricas</td>
+</tr>
+<tr>
+<td><strong>Restauración y reconstrucción</strong></td>
+<td>Deconvolución, denoising, inpainting y predicción de zonas aún no adquiridas</td>
+</tr>
+<tr>
+<td><strong>Gemelos digitales y control</strong></td>
+<td>Corrección de aberraciones, auto-tilting, gemelo digital SPM</td>
+</tr>
+<tr>
+<td><strong>Microscopía autónoma y active learning</strong></td>
+<td>Adquisición EBSD adaptativa, selección eficiente de mediciones</td>
+</tr>
+<tr>
+<td><strong>Espectroscopia y estructura–propiedad</strong></td>
+<td>Ajuste de curvas de histéresis, relaciones composición/estructura–propiedad</td>
+</tr>
+<tr>
+<td><strong>Caracterización multimodal/correlativa</strong></td>
+<td>Alineación AFM–SEM, coordinación de varios instrumentos</td>
+</tr>
+<tr>
+<td><strong>Agentes, LLM y MCP</strong></td>
+<td>Ronchigram Tuning Agent, servidores MCP para teoría–experimento</td>
+</tr>
+<tr>
+<td><strong>Educación y reproducibilidad</strong></td>
+<td>Procesamiento ético y transparente de imágenes</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Implicación para Tiksi:</strong> priorizamos análisis/restauración de imágenes, gemelos digitales y control, active learning y agentes, pero la elección final se hará sobre el pool real del 14 dic.</p>
 <h2 id="5-evaluacion">5. Evaluación ⭐</h2>
 <blockquote>
 <p><em>"Submissions are judged by a multi-person panel using a <strong>non-disclosed rubric</strong> focused on <strong>domain understanding, physical significance, and solution robustness</strong>."</em> (Organizer Q&amp;A)</p>
@@ -189,7 +239,10 @@
 </blockquote>
 <p><strong>Lo que NO aparece en la rubrica</strong>: novedad del ML, calidad de código, tests, reproducibilidad, métricas de accuracy. Los 4 proyectos analizados del podio tienen deuda de código grave y aun así ganaron (ver 03/04).</p>
 <p><strong>Premios de sponsors</strong>: <em>"Some sponsors may choose winners independently, while others committed to follow jury recommendations."</em> → premios temáticos paralelos al jurado.</p>
-<h2 id="6-premios-2026-25000-declarados">6. Premios 2026 (&gt; $25,000 declarados)</h2>
+<h2 id="6-premios-2026">6. Premios 2026</h2>
+<blockquote>
+<p>Tabla actualizada el <strong>2 dic 2026</strong> desde la <a href="https://kaliningroup.github.io/mic_hackathon_3/awards/">página oficial de premios</a>. Son <strong>categorías de premios</strong>, no categorías de retos. <code>TBA</code> = todavía sin anunciar.</p>
+</blockquote>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -200,14 +253,19 @@
 </thead>
 <tbody>
 <tr>
-<td>Renaissance Philanthropy</td>
-<td>$5,000</td>
-<td>TBA (en 2025 fue Overall Winner $7,000)</td>
+<td>Quantum Design</td>
+<td>$7,000</td>
+<td><strong>Quantum Design Award — Overall Winner</strong></td>
+</tr>
+<tr>
+<td>Quantum Design</td>
+<td>$3,000</td>
+<td>TBA</td>
 </tr>
 <tr>
 <td>Covalent Metrology</td>
 <td>$5,000</td>
-<td>Covalent Award (2025: 2° $3K / 3° $2K)</td>
+<td>Covalent Award</td>
 </tr>
 <tr>
 <td>NTT DATA</td>
@@ -227,37 +285,57 @@
 <tr>
 <td>Oxford Instruments–Asylum</td>
 <td>$1,500</td>
-<td>Best AFM/SPM Project</td>
+<td><strong>Best AFM/SPM Project</strong></td>
 </tr>
 <tr>
 <td>Zurich Instruments</td>
 <td>$1,000</td>
-<td>Cross-Correlative Measurements &amp; Control</td>
+<td><strong>Cross-Correlative Measurements &amp; Control in Microscopy</strong></td>
 </tr>
 <tr>
 <td>JEOL USA</td>
 <td>$1,000</td>
-<td>TBA</td>
+<td>JEOL Award</td>
 </tr>
 <tr>
 <td>DECTRIS</td>
 <td>$1,000</td>
-<td>DECTRIS Award</td>
+<td>DECTRIS Microscopy Hackathon Award</td>
 </tr>
 <tr>
 <td>Theia Scientific</td>
 <td>$1,000</td>
-<td>TBA</td>
+<td><strong>Outstanding application of AI to microscopy</strong></td>
 </tr>
 <tr>
 <td>Anthropic</td>
-<td><strong>TBA</strong></td>
-<td><strong>TBA — vigilante: probable premio GenAI/LLM</strong></td>
+<td>TBA</td>
+<td>TBA; <strong>no hay categoría GenAI/LLM confirmada</strong></td>
 </tr>
 <tr>
-<td>Constructor Labs, Quantum Design, Waviks, DENS, Hitachi</td>
+<td>Constructor Labs</td>
 <td>TBA</td>
 <td>TBA</td>
+</tr>
+<tr>
+<td>MSA Student Council</td>
+<td>$500 + registro estudiantil MSA 2027 PMC</td>
+<td>Best student team</td>
+</tr>
+<tr>
+<td>Waviks</td>
+<td>$500</td>
+<td>Waviks Award</td>
+</tr>
+<tr>
+<td>DENS Solutions</td>
+<td>Gin-Situ</td>
+<td>Mystery Prize</td>
+</tr>
+<tr>
+<td>EPFL</td>
+<td>400 CHF</td>
+<td>Best solution at EPFL (local)</td>
 </tr>
 <tr>
 <td>UIUC</td>
@@ -265,12 +343,18 @@
 <td>Best local team</td>
 </tr>
 <tr>
-<td>COMMAT (Elsevier) / Hitachi Canada</td>
+<td>COMMAT (Elsevier)</td>
 <td>TBA</td>
-<td>Canada Regional Winner / Runner-up</td>
+<td>Canada Regional Winner</td>
+</tr>
+<tr>
+<td>Hitachi High-Tech Canada</td>
+<td>TBA</td>
+<td>Canada Regional Runner-up</td>
 </tr>
 </tbody>
 </table></div>
+<p>La página también lista <strong>Popular Opinion Poster Voting</strong>, con ganador todavía TBA.</p>
 <h2 id="7-formato-de-entrega-confirmado-por-2025">7. Formato de entrega (confirmado por 2025)</h2>
 <p>Entrega final (11:59 PM EST del día 3):</p>
 <ol>
@@ -298,8 +382,10 @@
 <a class="lvl2" href="#2-cronologia">2. Cronología</a>
 <a class="lvl2" href="#3-reglas-y-requisitos">3. Reglas y requisitos</a>
 <a class="lvl2" href="#4-retos-como-funcionan">4. Retos: cómo funcionan</a>
+<a class="lvl3" href="#41-hay-categorias-o-tracks-de-retos">4.1 ¿Hay categorías o tracks de retos?</a>
+<a class="lvl3" href="#42-clasificacion-practica-nuestra-no-oficial">4.2 Clasificación práctica (nuestra, no oficial)</a>
 <a class="lvl2" href="#5-evaluacion">5. Evaluación ⭐</a>
-<a class="lvl2" href="#6-premios-2026-25000-declarados">6. Premios 2026 (&gt; $25,000 declarados)</a>
+<a class="lvl2" href="#6-premios-2026">6. Premios 2026</a>
 <a class="lvl2" href="#7-formato-de-entrega-confirmado-por-2025">7. Formato de entrega (confirmado por 2025)</a>
 <a class="lvl2" href="#8-ambiguedades-por-resolver-cuestionario-en-06">8. Ambigüedades por resolver (→ cuestionario en 06)</a>
 </aside>

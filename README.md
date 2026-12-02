@@ -8,6 +8,7 @@ que presenta los documentos `docs/00..17` y su índice con:
 - buscador universal **Ctrl+K** (índice generado en `assets/search-index.js`)
 - tema claro/oscuro con persistencia (`localStorage`, respeta `prefers-color-scheme`)
 - navegación previo/siguiente, tablas responsivas sin desbordamiento, botón "copiar" en código
+- presentación navegable **🧠 ¿Qué es un LLM?** (`slides.html`, 14 diapositivas, ←/→, pantalla completa)
 - responsive (menú hamburguesa ≤980 px) e impresión
 
 **Publicado en:** <https://fznumber.github.io/rl-stem-web/> — ver
@@ -53,6 +54,8 @@ cd web
 | `assets/search-index.js` | generado: entradas {url, title, crumb, heads, body} |
 | `assets/figs/` | figuras del benchmark copiadas de `beat_rl_stem/figures/` |
 | `demo.html` | reproductor puro de la traza grabada (ep15), sin chat; al pie, **Anatomía de un paso** (`#anatomia`: las 8 fases de cada uno de los 169). Se llega desde **🎬 Demo interactiva** en la barra superior (el atajo 🧬 se retiró por redundante) |
+| `slides.html` | presentación **🧠 ¿Qué es un LLM? — origen y funcionamiento** (14 diapositivas, ~12 min): teclado ←/→/espacio, puntos para saltar, `F` fullscreen, tema claro/oscuro, swipe táctil, imprimible. Enlace en la barra superior y banner en la portada |
+| `assets/slides.css` · `assets/slides.js` | estilos (paleta del sitio) y motor de navegación del deck |
 | `copilot.html` | demo + panel COPILOTO (requiere `copilot_server.py`); comparte la sección `#anatomia`. **No se publica** (excluido por `publish.sh`) |
 | `assets/demo.css` · `assets/demo.js` | motor compartido (estilos, gráficos, `loadTrace`) |
 | `assets/copilot.css` · `assets/copilot.js` | estilos y lógica del chat (sólo `copilot.html`, no publicados) |

@@ -70,10 +70,10 @@ META = {
                        desc="Sub-sección de enlaces sugeridos por el equipo: curso myScope de microscopía, playlist de image processing con Python, Veritasium sobre límites de zoom, la charla del NanORange original y la sesión de Perplexity con retos, métricas y composición del equipo.",
                        badge=("Aportados por el equipo", "teal")),
     "01-competicion": dict(num="01", title="La competición", group="inv",
-                      desc="Parámetros oficiales: fechas, reglas, premios, rúbrica, formato de entrega y ambigüedades.",
-                      badge=("Investigación", "teal")),
+                      desc="Fechas, reglas, premios y rúbrica; áreas oficiales, clasificación práctica de retos y evidencia del Miro 2025.",
+                      badge=("Actualizado 2-dic", "teal")),
     "02-ganadores-2024-2025": dict(num="02", title="Ganadores 2024-2025", group="inv",
-                      desc="Listado completo de proyectos ganadores de ambas ediciones, con sus repositorios.",
+                      desc="Proyectos ganadores de ambas ediciones, con repositorios y acceso al Miro público de 2025.",
                       badge=("Investigación", "teal")),
     "03-analisis-proyectos": dict(num="03", title="Análisis del podio 2025", group="inv",
                       desc="Análisis técnico profundo de los 4 proyectos del podio de 2025.",
@@ -195,6 +195,7 @@ def topbar(base: str) -> str:
     <span>RL_STEM<span style="color:var(--accent)">++</span> <span class="sub">· documentación</span></span>
   </a>
   <span class="spacer"></span>
+  <a class="icon-btn" href="{base}slides.html" title="Presentación: ¿Qué es un LLM? (origen y funcionamiento)">🧠 <span class="label">¿Qué es un LLM?</span></a>
   <a class="icon-btn" href="{base}demo.html" title="Reproductor interactivo del episodio 15">🎬 <span class="label">Demo interactiva</span></a>
   <button class="icon-btn search-btn" id="search-button">
     🔍 <span class="label">Buscar en la documentación</span> <kbd>Ctrl K</kbd>
@@ -359,6 +360,14 @@ def build_index(entries_meta: list) -> str:
   rónchigram → orden del VLM → predicción del twin → vetos de las guardas → meta.
   Play/pausa, scrubbing, velocidad y salto directo a rescates, vetos y escapes S3↔C3.
   <strong>169 pasos de datos reales</strong>, sin simulación en el navegador.</div>
+</a>
+
+<a href="slides.html" style="display:block;margin:20px 0 28px;padding:18px 22px;border:1px solid var(--border);border-left:4px solid var(--blue);border-radius:12px;text-decoration:none;background:var(--bg-soft,rgba(29,78,216,.05))">
+  <div style="font-size:1.05rem;font-weight:700">🧠 Presentación · ¿Qué es un LLM? — origen y funcionamiento</div>
+  <div style="opacity:.85;margin-top:4px">Deck de <strong>14 diapositivas</strong> (~12 min) para el equipo: qué es,
+  60 años de historia, la idea central de predecir la siguiente palabra, 2 slides técnicas
+  (tokenización y auto-atención), límites honestos y el puente hasta nuestro VLM con rónchigram.
+  Navega con <strong>← →</strong>, <kbd>F</kbd> para pantalla completa.</div>
 </a>
 
 <div style="display:block;margin:-14px 0 28px;padding:18px 22px;border:1px solid var(--border);border-left:4px solid var(--fg-faint,rgba(120,130,140,.5));border-radius:12px;background:var(--bg-soft)">

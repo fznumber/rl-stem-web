@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🧠 ¿Qué es un LLM? — origen y funcionamiento · RL_STEM++</title>
+<meta name="description" content="Presentación básica para el equipo: qué es un LLM, de dónde viene, cómo funciona (con 2 diapositivas técnicas), sus límites y cómo se usa en RL_STEM++.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d9488'/%3E%3Ctext x='16' y='22' font-size='16' font-family='monospace' font-weight='bold' fill='white' text-anchor='middle'%3ER%2C%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/slides.css?v=1">
+<script>(function(){try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="logo">R</span>
+    <span>RL_STEM<span style="color:var(--accent)">++</span> <span class="sub">· presentación</span></span>
+  </a>
+  <span class="spacer"></span>
+  <a class="icon-btn" href="demo.html" title="Reproductor interactivo del episodio 15">🎬 <span class="label">Demo</span></a>
+  <a class="icon-btn" href="index.html" title="Volver a la documentación">📚 <span class="label">Documentación</span></a>
+  <button class="icon-btn" id="btnTheme" aria-label="Cambiar tema">🌙</button>
+</header>
+
+<main id="deck">
+
+  <!-- 1 · portada -->
+  <section class="slide active">
+    <div class="inner center">
+      <span class="kicker">ML for Microscopy Hackathon 3 · Equipo Tiksi</span>
+      <h1>¿Qué es un <span class="grad">LLM</span>?<br>origen y funcionamiento</h1>
+      <p class="lead" style="margin-left:auto;margin-right:auto">Explicación básica, sin matemáticas:
+      de dónde salió la idea, cómo aprende y por qué falla — y el puente hasta los modelos
+      que usamos en nuestro proyecto.</p>
+      <p class="subtle">← → para navegar · <kbd>F</kbd> pantalla completa · 14 diapositivas · ~12 min</p>
+    </div>
+  </section>
+
+  <!-- 2 · agenda -->
+  <section class="slide">
+    <div class="inner">
+      <span class="kicker">Agenda</span>
+      <h2>Lo que veremos</h2>
+      <div class="cards c3">
+        <div class="card"><div class="n">1</div><h3>Qué es</h3>
+          <p>La idea en una frase y la analogía del autocomplete.</p></div>
+        <div class="card"><div class="n">2</div><h3>De dónde viene</h3>
+          <p>60 años de redes neuronales hasta el transformer de 2017.</p></div>
+        <div class="card"><div class="n">3</div><h3>Cómo funciona</h3>
+          <p>Predecir la siguiente palabra + 2 diapositivas técnicas.</p></div>
+        <div class="card"><div class="n">4</div><h3>Qué puede y qué no</h3>
+          <p>Límites honestos: alucinaciones, sesgos, corte de datos.</p></div>
+        <div class="card"><div class="n">5</div><h3>De texto a imagen</h3>
+          <p>Los VLM: cuando el modelo también «ve» → nuestro rónchigram.</p></div>
+        <div class="card"><div class="n">6</div><h3>En nuestro proyecto</h3>
+          <p>Qué modelos usamos y qué resultó (spoiler: 95%).</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · qué es -->
+  <section class="slide">
+    <div class="inner">
+      <span class="kicker">Qué es</span>
+      <h2>Un LLM es un <span class="hl"> predictor de texto</span></h2>
+      <p class="lead"><b>Large Language Model</b> — «modelo de lenguaje grande»: un programa
+      que aprendió patrones del lenguaje a partir de enormes cantidades de texto
+      y, con esos patrones, genera texto nuevo.</p>
+      <div class="big-analogy">Piénsalo como un <b>autocomplete muy avanzado</b>:
+      lees un fragmento y predice qué sigue. Repetido miles de veces con mucha práctica,
+      parece que <b>entiende</b>.</div>
+      <div class="cards c3">
+        <div class="card"><h3>L · Large</h3>
+          <p>Miles de millones de números (parámetros) ajustados con datos.</p></div>
+        <div class="card"><h3>L · Language</h3>
+          <p>Aprende de texto real, no de reglas gramaticales escritas a mano.</p></div>
+        <div class="card"><h3>M · Model</h3>
+          <p>Una versión simplificada —estadística— del lenguaje, no una mente.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · línea de tiempo -->
+  <section class="slide">
+    <div class="inner">
+      <span class="kicker">Origen</span>
+      <h2>De dónde viene: <span class="hl">60 años</span> de historia</h2>
+      <ol class="tl">
+        <li><div class="row"><span class="yr">1958</span>
+          <span><b>El perceptrón</b> — <span class="d">la primera red neuronal que «aprende» de ejemplos. Idea: conexiones con pesos que se ajustan.</span></span></div></li>
+        <li><div class="row"><span class="yr">1986</span>
+          <span><b>Retropropagación</b> — <span class="d">aprender de los errores: ajustar cada peso según cuánto contribuyó al fallo. Llegan las redes profundas.</span></span></div></li>
+        <li><div class="row"><span class="yr">2013</span>
+          <span><b>Word2vec</b> — <span class="d">las palabras se convierten en vectores: «rey − hombre + mujer ≈ reina». El significado se vuelve aritmética.</span></span></div></li>
+        <li><div class="row"><span class="yr">2017</span>
+          <span><b>«Attention is all you need»</b> — <span class="d">Google publica el transformer. Este es el salto: la arquitectura de todos los LLM actuales.</span></span></div></li>
+        <li><div class="row"><span class="yr">2018-20</span>
+          <span><b>GPT, BERT y familia</b> — <span class="d">mismo diseño, más datos y más cálculo → GPT-2 (2019), GPT-3 (2020). La escala empieza a rendir.</span></span></div></li>
+        <li><div class="row"><span class="yr">2022</span>
+          <span><b>ChatGPT</b> — <span class="d">el modelo + una interfaz de chat + alineación: el LLM pasa de laboratorio a la conversación cotidiana.</span></span></div></li>
+        <li><div class="row"><span class="yr">Hoy</span>
+          <span><b>Modelos abiertos y locales</b> — <span class="d">LLaMA, Qwen… corren en tu propia máquina (¡incluso en la nuestra, con Ollama!).</span></span></div></li>
+      </ol>
+      <div class="callout">Cada salto = <b>más datos + más capacidad de cálculo</b>. La idea central no cambió: predecir el siguiente trozo de texto.</div>
+    </div>
+  </section>
+
+  <!-- 5 · idea central -->
+  <section class="slide">
+    <div class="inner">
+      <span class="kicker">Funcionamiento</span>
+      <h2>La idea central: <span class="hl">predecir la siguiente palabra</span></h2>
+      <p class="lead">Dale una frase incompleta y el modelo calcula la probabilidad de cada
+      candidata a continuación:</p>
+      <div class="fill-note" style="max-width:640px">«El microscopio enfoca el ______»</div>
+      <div class="probs">
+        <div class="prob"><span class="plabel">electrón</span>
+          <span class="ptrack"><span class="pfill" style="width:58%"></span></span>
+          <span class="pval">58%</span></div>
+        <div class="prob dim"><span class="plabel">haz</span>
+          <span class="ptrack"><span class="pfill" style="width:24%"></span></span>
+          <span class="pval">24%</span></div>
+        <div class="prob dim"><span class="plabel">muestra</span>
+          <span class="ptrack"><span class="pfill" style="width:12%"></span></span>
+          <span class="pval">12%</span></div>
+        <div class="prob dim"><span class="plabel">…otras</span>
+          <span class="ptrack"><span class="pfill" style="width:6%"></span></span>
+          <span class="pval">6%</span></div>
+      </div>
+      <div class="callout">Elige una (o la muestrea), la añade a la frase y <b>repite</b>:
+      «electrón» → predice la siguiente → … → texto completo. Una respuesta del chat,
+      un resumen o <b>una orden para el microscopio</b> salen de ahí.</div>
+    </div>
+  </section>
+
+  <!-- 6 · entrenamiento -->
+  <section class="slide">
+    <div class="inner">
+      <span class="kicker">Funcionamiento</span>
+      <h2>Cómo se entrena: <span class="hl">3 pasos</span></h2>
+      <div class="steps">
+        <div class="step"><span class="sn">Paso 1</span><h3>Preentrenamiento</h3>
+          <p>Lee un texto enorme —internet, libros, código— y aprende a completar frases.
+          Sin profesor: se corrige solo con el propio error.</p></div>
+        <div class="step"><span class="sn">Paso 2</span><h3>Ajuste fino</h3>
+          <p>Practica con ejemplos de «pregunta → buena respuesta» hasta dejar de
+          ser solo un completador de texto.</p></div>
+        <div class="step"><span class="sn">Paso 3</span><h3>Alineación</h3>
+          <p>Humanos puntúan respuestas (RLHF): aprende a ser útil, honesto y
+          a rechazar lo que no debe hacer.</p></div>
+      </div>
+      <p class="lead" style="margin-top:22px">Como un estudiante: <b>lee mucho</b> →
+      <b>hace exámenes</b> → <b>corrige con un profesor</b>.</p>
+      <div class="callout">Al final, el modelo «son» solo números (parámetros):
+      <b>patrones estadísticos</b>, no un archivo con toda internet dentro.</div>
+    </div>
+  </section>
+
+  <!-- 7 · tokenización -->
+  <section class="slide">
+    <div class="inner">
+      <span class="tag">⚙ Técnico 1 de 2</span>
+      <h2>El modelo no ve palabras: <span class="hl">ve números</span></h2>
+      <p class="lead">Antes de cualquier cálculo, el texto se parte en <b>tokens</b>
+      (fragmentos) y cada token se convierte en un número:</p>
+      <div class="tokrow">
+        <div class="tokstep"><span class="tlabel">texto</span>
+          <code>El microscopio STEM</code></div>
+        <div class="tokarrow">→</div>
+        <div class="tokstep"><span class="tlabel">tokens</span>
+          <div class="chips"><span>El</span><span>micro</span><span>scop</span><span>io</span><span>STEM</span></div></div>
+        <div class="tokarrow">→</div>
+        <div class="tokstep"><span class="tlabel">números (ids)</span>
+          <div class="ids"><code>4821</code><code>271</code><code>993</code><code>76</code><code>51041</code></div></div>
+      </div>
+      <ul class="clean">
+        <li><b>Un token ≈ 3-4 caracteres</b>; las palabras raras o de otros idiomas se parten en varios.</li>
+        <li>La <b>ventana de contexto</b> se mide en tokens: todo lo que el modelo «ve» de tu conversación.</li>
+        <li>Por eso predice el <b>siguiente token</b>, que a veces es media palabra.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 8 · embeddings + atención -->
+  <section class="slide">
+    <div class="inner">
+      <span class="tag">⚙ Técnico 2 de 2</span>
+      <h2>Vectores y <span class="hl">auto-atención</span></h2>
+      <div class="cards c2">
+        <div class="card"><h3>1 · Cada token es un vector</h3>
+          <p>Una lista de números = coordenadas en un «espacio de significado».
+          Las palabras parecidas quedan cerca: <b>rey − hombre + mujer ≈ reina</b>.</p></div>
+        <div class="card"><h3>2 · Cada token mira a los demás</h3>
+          <p>La <b>auto-atención</b> calcula, para cada token, a cuáles prestar
+          atención para entender la frase.</p></div>
+      </div>
+      <svg class="att" viewBox="0 0 620 190" role="img" aria-label="Diagrama de auto-atención">
+        <path class="arc" stroke-width="7" d="M 168 128 Q 245 40 322 128"></path>
+        <path class="arc" stroke-width="5" d="M 322 128 Q 430 40 545 128"></path>
+        <path class="arc faint" stroke-width="3" d="M 168 128 Q 340 170 545 128"></path>
+        <rect class="wbox" x="106" y="128" width="124" height="42" rx="9"></rect>
+        <text x="168" y="155">microscopio</text>
+        <rect class="wbox hi" x="270" y="128" width="104" height="42" rx="9"></rect>
+        <text x="322" y="155">enfoca</text>
+        <rect class="wbox" x="487" y="128" width="116" height="42" rx="9"></rect>
+        <text x="545" y="155">electrón</text>
+        <text class="alab" x="243" y="66" text-anchor="middle">atención fuerte</text>
+        <text class="alab" x="434" y="66" text-anchor="middle">atención media</text>
+      </svg>
+      <div class="callout">«enfoca» se apoya en <b>microscopio</b> y <b>electrón</b>, no en
+      cualquier palabra. Ese mecanismo —<b>Attention</b>— es el corazón del transformer de 2017.</div>
+    </div>
+  </section>
+
+  <!-- 9 · transformer -->
+  <section class="slide">
+    <div class="inner">
+      <span class="kicker">Funcionamiento</span>
+      <h2>Transformer: el cambio que <span class="hl">lo hizo posible</span></h2>
+      <div class="cards c3">
+        <div class="card blue"><h3>Todo a la vez</h3>
+          <p>Procesa la frase completa en paralelo, no palabra por palabra.
+          Entrenar se acelera enormemente.</p></div>
+        <div class="card blue"><h3>Escala</h3>
+          <p>Más datos + más cálculo = mejor resultado. La «ley de escala»
+          convirtió el tamaño en una ventaja.</p></div>
+        <div class="card blue"><h3>Contexto</h3>
+          <p>«Recuerda» lo que cabe en su ventana de tokens: ahí vive
+          el hilo de tu conversación.</p></div>
+      </div>
+      <p class="lead" style="margin-top:22px">La arquitectura es de <b>2017</b>; el salto a
+      ChatGPT (2022) fue <b>datos + cálculo + alineación</b>, no una idea estructural nueva.</p>
+      <div class="callout">Por eso en 2018-2026 todo el mundo entrena «el mismo» diseño:
+      <b>funciona y escala</b>.</div>
+    </div>
+  </section>
+
+  <!-- 10 · inferencia -->
+  <section class="slide">
+    <div class="inner">
+      <span class="kicker">Funcionamiento</span>
+      <h2>Al responder: <span class="hl">muestreo y contexto</span></h2>
+      <div class="cards c3">
+        <div class="card"><h3>Temperatura 0</h3>
+          <p>Siempre la opción más probable. Respuestas <b>predecibles</b> y repetitivas.</p></div>
+        <div class="card green"><h3>Temperatura ~1</h3>
+          <p>Equilibrio entre probable y sorprendente. El <b>uso normal</b>.</p></div>
+        <div class="card amber"><h3>Temperatura alta</h3>
+          <p>Más aleatoriedad: <b>creativo</b>, pero también divaga y se inventa cosas.</p></div>
+      </div>
+      <ul class="clean">
+        <li><b>Ventana de contexto</b> — todo lo que el modelo «ve» de la conversación; si no cabe, olvida el principio.</li>
+        <li><b>Token a token</b> — genera hasta emitir un token especial de fin (o alcanza el límite).</li>
+        <li><b>No hay búsqueda</b> — no consulta una base de datos: repite patrones aprendidos.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 11 · VLM -->
+  <section class="slide">
+    <div class="inner">
+      <span class="kicker">De texto a imagen</span>
+      <h2>De LLM a <span class="hl">VLM</span>: cuando el modelo también «ve»</h2>
+      <p class="lead">Un LLM solo entiende texto. Un <b>VLM</b> (Vision-Language Model)
+      convierte la imagen en tokens y la trata como parte más del contexto:</p>
+      <div class="flow">
+        <div class="fbox"><span class="fico">🖼️</span><b>Rónchigram</b>
+          <span class="fsub">imagen 128×128</span></div>
+        <span class="farrow">+</span>
+        <div class="fbox"><span class="fico">✏️</span><b>«¿qué perno muevo?»</b>
+          <span class="fsub">orden en texto</span></div>
+        <span class="farrow">→</span>
+        <div class="fbox hi"><span class="fico">🧠</span><b>VLM</b>
+          <span class="fsub">ve imagen + texto</span></div>
+        <span class="farrow">→</span>
+        <div class="fbox out"><span class="fico">💬</span><b>«Mueve A3: −0,8»</b>
+          <span class="fsub">respuesta en texto</span></div>
+      </div>
+      <div class="callout">En nuestro proyecto el VLM mira el <b>rónchigram real</b> del
+      microscopio y propone el siguiente movimiento. Sin imagen, un LLM es ciego a la física
+      del sistema → <a href="docs/08-fase3-agentes.html">08 · Benchmark de agentes</a>.</div>
+    </div>
+  </section>
+
+  <!-- 12 · límites -->
+  <section class="slide">
+    <div class="inner">
+      <span class="kicker">Límites</span>
+      <h2>Honestidad: <span class="hl">qué no puede (todavía)</span></h2>
+      <div class="cards c2">
+        <div class="card red"><h3>🫠 Alucina</h3>
+          <p>Inventa datos, citas o fuentes <b>plausibles y falsas</b> con total confianza.</p></div>
+        <div class="card red"><h3>🪞 Sesgos</h3>
+          <p>Reproduce lo que hay en sus datos de entrenamiento: estereotipos y errores.</p></div>
+        <div class="card amber"><h3>📅 Corte de datos</h3>
+          <p>No sabe nada de lo ocurrido <b>después de su entrenamiento</b>.</p></div>
+        <div class="card amber"><h3>🎯 Patrones, no comprensión</h3>
+          <p>Predice bien, pero no «entiende» como una persona; se le engaña con instrucciones raras.</p></div>
+      </div>
+      <div class="callout warn"><b>Regla práctica:</b> usa el LLM para <b>proponer</b>,
+      y verifica con datos o código. En nuestro proyecto, quien verifica es el <b>twin digital</b>.</div>
+    </div>
+  </section>
+
+  <!-- 13 · nuestro proyecto -->
+  <section class="slide">
+    <div class="inner">
+      <span class="kicker">RL_STEM++</span>
+      <h2>Cómo lo usamos <span class="hl">nosotros</span></h2>
+      <ul class="clean">
+        <li><b>Modelos</b> — <code>meta/llama-3.2-90b-vision-instruct</code> (API NVIDIA NIM)
+          y en local con Ollama: <code>qwen3-vl:8b</code> (visión) y <code>qwen3.5:9b</code> (texto).</li>
+        <li><b>Los usamos como agentes</b> — LLM puro, VLM puro y híbrido VLM→twin dentro del
+          bucle de corrección del microscopio.</li>
+        <li><b>Pero no pilotan solos</b> — el modelo propone; el twin predice las consecuencias
+          y las guardas vetoan lo que rompería el límite.</li>
+      </ul>
+      <table class="res">
+        <thead><tr><th>Agente</th><th>Éxito</th></tr></thead>
+        <tbody>
+          <tr><td>LLM puro</td><td class="num">0%</td></tr>
+          <tr><td>VLM puro</td><td class="num">0%</td></tr>
+          <tr><td>PPO del ganador 2025 (5M)</td><td class="num">1%</td></tr>
+          <tr class="win"><td>Híbrido VLM → twin (con rónchigram)</td><td class="num">95%</td></tr>
+        </tbody>
+      </table>
+      <div class="callout">La lección del hackathon: un LLM <b>solo</b> no resuelve la tarea;
+      combinado con el modelo físico, <b>95%</b>.</div>
+    </div>
+  </section>
+
+  <!-- 14 · cierre -->
+  <section class="slide">
+    <div class="inner center">
+      <span class="kicker">Para llevarse</span>
+      <h2>3 ideas en 30 segundos</h2>
+      <div class="takeaways" style="text-align:left">
+        <div class="take"><span class="tn">1</span>
+          <p>Un LLM <b>predice la siguiente palabra</b> aprendiendo patrones de texto — nada más, nada menos.</p></div>
+        <div class="take"><span class="tn">2</span>
+          <p>Su historia son <b>60 años de redes neuronales</b>; el salto fue el <b>transformer de 2017</b> + escala de datos.</p></div>
+        <div class="take"><span class="tn">3</span>
+          <p>Es potente pero falla: <b>propone, no verifica</b>. Combínalo con un modelo físico — así llegamos al <b>95%</b>.</p></div>
+      </div>
+      <div class="end-q">¿Preguntas?</div>
+      <p class="subtle">Vuelve a empezar con <kbd>Home</kbd> · documentación en
+        <a href="index.html">index.html</a> · demo en <a href="demo.html">demo.html</a></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="hud">
+  <div class="progress"><span id="bar"></span></div>
+  <div class="hud-row">
+    <button class="nav" id="prev">← Anterior</button>
+    <div class="dots" id="dots"></div>
+    <span class="counter" id="counter">1 / 14</span>
+    <button class="nav primary" id="next">Siguiente →</button>
+  </div>
+  <div class="hint">
+    <kbd>←</kbd> <kbd>→</kbd> <kbd>Espacio</kbd> navegar · <kbd>Home</kbd> <kbd>End</kbd> inicio/fin ·
+    <kbd>F</kbd> pantalla completa · clic en los puntos para saltar
+  </div>
+</footer>
+
+<script src="assets/slides.js"></script>
+</body>
+</html>
