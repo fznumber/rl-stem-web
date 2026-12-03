@@ -25,10 +25,13 @@ touch "$REPO/.nojekyll"                    # sin Jekyll: GitHub sirve los archiv
 rm -f "$REPO/copilot.html" "$REPO/assets/copilot.css" "$REPO/assets/copilot.js"
 
 # TEM-view (microscopio interactivo, enlazado desde la topbar) → temview/
-# Se publica desde el árbol de trabajo (sin commit previo); solo se excluye
-# lo interno: repo git, herramientas de desarrollo y el worker/dataset de HF.
+# Se publica desde el árbol de trabajo (sin commit previo). tools/ SÍ viaja:
+# el IDE de Python de la página hace fetch de tools/temview-py/, y main.js de
+# tools/insitu/sessions y tools/hpc/run_job.py. Solo se excluye lo pesado y
+# no runtime: el repo git, el servidor MCP del agente (30M) y cachés.
 rsync -a --delete \
-      --exclude='/.git' --exclude='/tools' --exclude='/hf' \
+      --exclude='/.git' --exclude='/tools/temview-mcp' \
+      --exclude='__pycache__' --exclude='*.pyc' --exclude='*.egg-info' \
       ../TEM-view/ "$REPO/temview/"
 
 cd "$REPO"
