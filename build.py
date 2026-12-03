@@ -195,7 +195,6 @@ def topbar(base: str) -> str:
     <span>RL_STEM<span style="color:var(--accent)">++</span> <span class="sub">· documentación</span></span>
   </a>
   <span class="spacer"></span>
-  <a class="icon-btn" href="{base}slides.html" title="Presentación: ¿Qué es un LLM? (origen y funcionamiento)">🧠 <span class="label">¿Qué es un LLM?</span></a>
   <a class="icon-btn" href="{base}demo.html" title="Reproductor interactivo del episodio 15">🎬 <span class="label">Demo interactiva</span></a>
   <button class="icon-btn search-btn" id="search-button">
     🔍 <span class="label">Buscar en la documentación</span> <kbd>Ctrl K</kbd>
