@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>18 · TEM-view: el microscopio interactivo — RL_STEM++</title>
+<meta name="description" content="El simulador físico de TEM en el navegador: qué contiene, cómo lo integramos a la web del equipo (i18n ES, narración, despliegue) y qué pasa con su licencia.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d9488'/%3E%3Ctext x='16' y='22' font-size='16' font-family='monospace' font-weight='bold' fill='white' text-anchor='middle'%3ER%2C%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css?v=1795545977">
+<script>(function(){try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+<script>window.__BASE__="../";</script>
+<header class="topbar">
+  <button class="icon-btn hamburger" id="hamburger" aria-label="Menú">☰</button>
+  <a class="brand" href="../index.html">
+    <span class="logo">R</span>
+    <span>RL_STEM<span style="color:var(--accent)">++</span> <span class="sub">· documentación</span></span>
+  </a>
+  <span class="spacer"></span>
+  <a class="icon-btn" href="../demo.html" title="Reproductor interactivo del episodio 15">🎬 <span class="label">Demo interactiva</span></a>
+  <a class="icon-btn" href="../temview/" title="TEM-view: microscopio electrónico interactivo (ES/EN)">🔬 <span class="label">Microscopio TEM</span></a>
+  <button class="icon-btn search-btn" id="search-button">
+    🔍 <span class="label">Buscar en la documentación</span> <kbd>Ctrl K</kbd>
+  </button>
+  <button class="icon-btn" id="theme-toggle" aria-label="Cambiar tema">🌙</button>
+</header>
+<div class="sidebar-backdrop"></div>
+<div class="layout">
+<nav class="sidebar">
+<div class="group">Portada</div>
+<a href="../docs/index.html"><span class="num">⌂</span><span>Índice</span></a>
+<div class="group">Curso</div>
+<a href="../docs/00-conceptos-microscopia.html"><span class="num">00</span><span>Conceptos de microscopía</span></a>
+<a href="../docs/10-glosario-acronimos.html"><span class="num">10</span><span>Glosario de acrónimos</span></a>
+<div class="group">Investigación</div>
+<a href="../docs/01-competicion.html"><span class="num">01</span><span>La competición</span></a>
+<a href="../docs/02-ganadores-2024-2025.html"><span class="num">02</span><span>Ganadores 2024-2025</span></a>
+<a href="../docs/03-analisis-proyectos.html"><span class="num">03</span><span>Análisis del podio 2025</span></a>
+<a href="../docs/04-patrones-y-estrategia.html"><span class="num">04</span><span>Patrones y estrategia</span></a>
+<a href="../docs/05-recursos-y-preparacion.html"><span class="num">05</span><span>Recursos y preparación</span></a>
+<a href="../docs/06-questions-slack.html"><span class="num">06</span><span>Cuestionario Slack</span></a>
+<a href="../docs/11-vanguardia-digital-twins-2026.html"><span class="num">11</span><span>Vanguardia 2026: digital twins</span></a>
+<a href="../docs/16-del-microscopio-al-modelo.html"><span class="num">16</span><span>Del microscopio al modelo</span></a>
+<a href="../docs/17-enlaces-de-interes.html"><span class="num">17</span><span>Enlaces de interés</span></a>
+<div class="group">RL_STEM++</div>
+<a href="../docs/07-auditoria-sindy-rl-stem.html"><span class="num">07</span><span>Auditoría SINDy a RL_STEM</span></a>
+<a href="../docs/08-fase3-agentes.html"><span class="num">08</span><span>Benchmark de agentes</span></a>
+<a href="../docs/09-plantilla-entrega.html"><span class="num">09</span><span>Plantilla de entrega</span></a>
+<a href="../docs/12-el-problema-exacto.html"><span class="num">12</span><span>El problema exacto</span></a>
+<a href="../docs/13-lecciones-diagnostico.html"><span class="num">13</span><span>Diagnóstico: techo y guardas</span></a>
+<a href="../docs/14-comparativa-solucion-vs-competencia.html"><span class="num">14</span><span>Nosotros vs. H-051</span></a>
+<a href="../docs/15-copiloto-conversacional.html"><span class="num">15</span><span>Copiloto conversacional</span></a>
+<div class="group">TEM-view</div>
+<a href="../docs/18-tem-view-proyecto.html" class="active"><span class="num">18</span><span>TEM-view: el microscopio interactivo</span></a>
+<a href="../docs/19-tem-view-python.html"><span class="num">19</span><span>TEM-view: Python por dentro</span></a>
+<a href="../docs/20-tem-view-realismo.html"><span class="num">20</span><span>TEM-view: ¿cuánta física hay?</span></a>
+</nav>
+<div class="main"><article class="prose">
+<div class="doc-meta"><span class="badge teal">Proyecto hermano</span><span>docs/18-tem-view-proyecto.md</span><span>·</span><span>ML for Microscopy Hackathon 3</span></div>
+<h1 id="18-tem-view-el-microscopio-interactivo">18 — TEM-view: el microscopio interactivo</h1>
+<blockquote>
+<p>Análisis del equipo (Tiksi, 3 dic 2026). TEM-view es el <em>digital twin</em> educativo que
+acompaña a nuestro proyecto: un microscopio electrónico completo que corre en el
+navegador. Esta página resume qué es, cómo lo integramos a nuestra web y el estado
+del trabajo del equipo. Compañeras: <a href="19-tem-view-python.html">Python por dentro</a> y
+<a href="20-tem-view-realismo.html">¿cuánta física hay?</a>.</p>
+</blockquote>
+<h2 id="1-que-es">1. Qué es</h2>
+<p><strong>TEM-view</strong> («Seeing with Electrons») es un simulador físico de microscopio electrónico
+de transmisión concebido como pieza de museo de ciencia. Autoría de Roberto dos Reis
+(Northwestern University), upstream en <code>github.com/Advanced-EM/TEM-view</code>, exhibit oficial
+en <code>advanced-em.github.io/TEM-view</code>, con DOI Zenodo.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Motor</td>
+<td>100 % estático, sin build: 69 módulos JS (≈23 300 líneas) como ES-modules + three.js r160 local</td>
+</tr>
+<tr>
+<td>Física</td>
+<td>Cálculo en vivo en el navegador; multislice dinámico completo opcional vía puente Python (abTEM)</td>
+</tr>
+<tr>
+<td>Instalación</td>
+<td>PWA con service worker → funciona offline tras la primera visita</td>
+</tr>
+<tr>
+<td>Piezas hermanas</td>
+<td><code>kids/</code> Electron Explorer (K-12, con materiales para educadores) · <code>ruska/</code> columna de 1933 · <code>scanning/</code> tres microscopios 1938–2002</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="2-que-contiene-el-exhibit">2. Qué contiene el exhibit</h2>
+<ul>
+<li><strong>Columna 3D en corte</strong>: cañón, condensadoras, bobinas de barrido, objetiva, aperturas,
+  proyector, pantalla fluorescente, detectores (directo, ADF/BF, EDS, EELS).</li>
+<li><strong>15 técnicas en 6 grupos</strong>: TEM, STEM, 4D-STEM, SAED, CBED/LACBED, EDS, EELS,
+  ronchigram/alineación de corrector (C1…A3), holografía off-axis e in-line, Lorentz
+  (Fresnel, Foucault, TIE, DPC), 3D-ED con loops de Laue, in-situ.</li>
+<li><strong>6+ especímenes reales</strong>: Au/C, Si/SiO₂, frontera Σ5 de SrTiO₃, UiO-66, grafeno,
+  láminas magnéticas (vórtice de permalloy, dominios Landau, fases de FeGe).</li>
+<li><strong>Física de muestras viva</strong>: portamuestras criogénicos (N₂/He), radiólisis vs knock-on,
+  Debye–Waller, expansión térmica, hielo vitreo que cristaliza/sublima, deriva.</li>
+<li><strong>Modo entrenamiento</strong>: esconde una desalineación, te puntúa y registra la dosis gastada.</li>
+<li><strong>Adquisiciones numeradas</strong> con metadatos completos (como los guardar-datos de un micro real) y vista VR opcional.</li>
+</ul>
+<h2 id="3-lo-que-integro-el-equipo-estado-3-dic-2026">3. Lo que integró el equipo (estado 3-dic-2026)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Trabajo</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>i18n completo ES/EN</strong></td>
+<td>✅ 1743 pares <code>tr()</code>, 103 claves de página, 24 secciones; el idioma por defecto sigue al navegador del visitante</td>
+</tr>
+<tr>
+<td><strong>Narración en español</strong></td>
+<td>✅ 148 mp3 generados con edge-tts (voces es-MX Dalia/Jorge) + fallback al TTS del navegador; cadena: mp3 → navegador → guion EN</td>
+</tr>
+<tr>
+<td><strong>Bug del botón 🔊</strong></td>
+<td>✅ el botón vivía dentro de un párrafo traducido y se destruía al cambiar a ES</td>
+</tr>
+<tr>
+<td><strong>Despliegue</strong></td>
+<td>✅ <code>fznumber.github.io/rl-stem-web/temview/</code>, enlazado desde la topbar (junto a «Demo interactiva») y desde la portada</td>
+</tr>
+<tr>
+<td><strong>Python en la web pública</strong></td>
+<td>✅ verificado: el IDE (Pyodide) ya carga en la web publicada (<a href="19-tem-view-python.html">ver análisis</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>El servidor local de trabajo corre en <code>:8767</code> (<code>python3 -m http.server</code> dentro de
+<code>TEM-view/</code>); la web pública se despliega con <code>web/publish.sh</code>.</p>
+<h2 id="4-leccion-de-despliegue-que-viaja-y-que-no">4. Lección de despliegue: qué viaja y qué no</h2>
+<p>El exhibit <strong>hace fetch de partes de <code>tools/</code> en runtime</strong> (el paquete Python del IDE,
+las sesiones in-situ E1–E8, el runner de HPC). Publicar sin <code>tools/</code> rompe el IDE de
+Python sin que parezca roto. Regla actual de <code>publish.sh</code>: viaja todo TEM-view excepto
+<code>.git</code> y <code>tools/temview-mcp</code> (30 MB, solo para el agente local).</p>
+<h2 id="5-licencia-punto-abierto-importante">5. Licencia: punto abierto importante</h2>
+<p>El LICENSE de upstream es <strong>«No license is granted at this time»</strong> — copyright Northwestern,
+<em>All Rights Reserved</em>, licencias «aún en decisión». Solo permite ver el repo y usar el
+exhibit público. Copiar/modificar/redistribuir requiere permiso escrito.</p>
+<p><strong>Plan acordado</strong>: PRs escalonados al upstream (primero el fix del botón, luego el core
+i18n, luego la narración ES) — eso abre a la vez la conversación de permisos. Nunca
+pushear a <code>Advanced-EM</code> (el <code>origin</code> local apunta al upstream). El MIT de la raíz solo
+cubre código propio del equipo.</p>
+<nav class="pager">
+<a href="../docs/16-del-microscopio-al-modelo.html"><span class="dir">← Anterior</span><br><span class="ttl">Del microscopio al modelo</span></a>
+<a class="next" href="../docs/19-tem-view-python.html"><span class="dir">Siguiente →</span><br><span class="ttl">TEM-view: Python por dentro</span></a>
+</nav>
+</article>
+<aside class="toc"><div class="toc-title">En esta página</div>
+<a class="lvl2" href="#1-que-es">1. Qué es</a>
+<a class="lvl2" href="#2-que-contiene-el-exhibit">2. Qué contiene el exhibit</a>
+<a class="lvl2" href="#3-lo-que-integro-el-equipo-estado-3-dic-2026">3. Lo que integró el equipo (estado 3-dic-2026)</a>
+<a class="lvl2" href="#4-leccion-de-despliegue-que-viaja-y-que-no">4. Lección de despliegue: qué viaja y qué no</a>
+<a class="lvl2" href="#5-licencia-punto-abierto-importante">5. Licencia: punto abierto importante</a>
+</aside>
+</div></div>
+<div class="search-overlay" id="search-overlay">
+  <div class="search-panel">
+    <input id="search-input" type="search" placeholder="Buscar conceptos, resultados, comandos…" autocomplete="off">
+    <div class="search-results" id="search-results"></div>
+    <div class="search-hint"><span><kbd>↵</kbd> abrir</span><span><kbd>↑</kbd><kbd>↓</kbd> navegar</span><span><kbd>Esc</kbd> cerrar</span></div>
+  </div>
+</div>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

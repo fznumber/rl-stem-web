@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>19 · TEM-view: Python por dentro — RL_STEM++</title>
+<meta name="description" content="Tres mecanismos de Python: Pyodide (WASM) dentro de la pestaña, puente abTEM en localhost y temview-py con tres transportes. Incluye la lección del despliegue.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d9488'/%3E%3Ctext x='16' y='22' font-size='16' font-family='monospace' font-weight='bold' fill='white' text-anchor='middle'%3ER%2C%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css?v=1795545977">
+<script>(function(){try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+<script>window.__BASE__="../";</script>
+<header class="topbar">
+  <button class="icon-btn hamburger" id="hamburger" aria-label="Menú">☰</button>
+  <a class="brand" href="../index.html">
+    <span class="logo">R</span>
+    <span>RL_STEM<span style="color:var(--accent)">++</span> <span class="sub">· documentación</span></span>
+  </a>
+  <span class="spacer"></span>
+  <a class="icon-btn" href="../demo.html" title="Reproductor interactivo del episodio 15">🎬 <span class="label">Demo interactiva</span></a>
+  <a class="icon-btn" href="../temview/" title="TEM-view: microscopio electrónico interactivo (ES/EN)">🔬 <span class="label">Microscopio TEM</span></a>
+  <button class="icon-btn search-btn" id="search-button">
+    🔍 <span class="label">Buscar en la documentación</span> <kbd>Ctrl K</kbd>
+  </button>
+  <button class="icon-btn" id="theme-toggle" aria-label="Cambiar tema">🌙</button>
+</header>
+<div class="sidebar-backdrop"></div>
+<div class="layout">
+<nav class="sidebar">
+<div class="group">Portada</div>
+<a href="../docs/index.html"><span class="num">⌂</span><span>Índice</span></a>
+<div class="group">Curso</div>
+<a href="../docs/00-conceptos-microscopia.html"><span class="num">00</span><span>Conceptos de microscopía</span></a>
+<a href="../docs/10-glosario-acronimos.html"><span class="num">10</span><span>Glosario de acrónimos</span></a>
+<div class="group">Investigación</div>
+<a href="../docs/01-competicion.html"><span class="num">01</span><span>La competición</span></a>
+<a href="../docs/02-ganadores-2024-2025.html"><span class="num">02</span><span>Ganadores 2024-2025</span></a>
+<a href="../docs/03-analisis-proyectos.html"><span class="num">03</span><span>Análisis del podio 2025</span></a>
+<a href="../docs/04-patrones-y-estrategia.html"><span class="num">04</span><span>Patrones y estrategia</span></a>
+<a href="../docs/05-recursos-y-preparacion.html"><span class="num">05</span><span>Recursos y preparación</span></a>
+<a href="../docs/06-questions-slack.html"><span class="num">06</span><span>Cuestionario Slack</span></a>
+<a href="../docs/11-vanguardia-digital-twins-2026.html"><span class="num">11</span><span>Vanguardia 2026: digital twins</span></a>
+<a href="../docs/16-del-microscopio-al-modelo.html"><span class="num">16</span><span>Del microscopio al modelo</span></a>
+<a href="../docs/17-enlaces-de-interes.html"><span class="num">17</span><span>Enlaces de interés</span></a>
+<div class="group">RL_STEM++</div>
+<a href="../docs/07-auditoria-sindy-rl-stem.html"><span class="num">07</span><span>Auditoría SINDy a RL_STEM</span></a>
+<a href="../docs/08-fase3-agentes.html"><span class="num">08</span><span>Benchmark de agentes</span></a>
+<a href="../docs/09-plantilla-entrega.html"><span class="num">09</span><span>Plantilla de entrega</span></a>
+<a href="../docs/12-el-problema-exacto.html"><span class="num">12</span><span>El problema exacto</span></a>
+<a href="../docs/13-lecciones-diagnostico.html"><span class="num">13</span><span>Diagnóstico: techo y guardas</span></a>
+<a href="../docs/14-comparativa-solucion-vs-competencia.html"><span class="num">14</span><span>Nosotros vs. H-051</span></a>
+<a href="../docs/15-copiloto-conversacional.html"><span class="num">15</span><span>Copiloto conversacional</span></a>
+<div class="group">TEM-view</div>
+<a href="../docs/18-tem-view-proyecto.html"><span class="num">18</span><span>TEM-view: el microscopio interactivo</span></a>
+<a href="../docs/19-tem-view-python.html" class="active"><span class="num">19</span><span>TEM-view: Python por dentro</span></a>
+<a href="../docs/20-tem-view-realismo.html"><span class="num">20</span><span>TEM-view: ¿cuánta física hay?</span></a>
+</nav>
+<div class="main"><article class="prose">
+<div class="doc-meta"><span class="badge teal">Arquitectura</span><span>docs/19-tem-view-python.md</span><span>·</span><span>ML for Microscopy Hackathon 3</span></div>
+<h1 id="19-tem-view-python-por-dentro">19 — TEM-view: Python por dentro</h1>
+<blockquote>
+<p>Cómo ejecuta Python un proyecto «100 % estático»: tres mecanismos distintos, cada uno
+con un propósito. Complemento de <a href="18-tem-view-proyecto.html">TEM-view: el microscopio interactivo</a>.</p>
+</blockquote>
+<h2 id="1-mapa-de-los-tres-caminos">1. Mapa de los tres caminos</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Mecanismo</th>
+<th>Dónde corre Python</th>
+<th>Para qué</th>
+<th>Límite</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>IDE (Pyodide)</strong></td>
+<td>Dentro de la pestaña (WASM)</td>
+<td>Scripts que manejan el microscopio: automatizar, adquirir, analizar con NumPy</td>
+<td>~15 MB la primera carga (CDN); corre en el hilo principal</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Puente abTEM</strong></td>
+<td>Proceso local del visitante (<code>127.0.0.1:8797</code>)</td>
+<td>Multislice dinámico completo con <em>frozen phonons</em> (física pesada, CPU/GPU)</td>
+<td>Hay que instalar y arrancar <code>temview-abtem serve</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>temview-py + MCP</strong></td>
+<td>Escritorio o servidor</td>
+<td>Scripting headless, agente LLM</td>
+<td>Node/Ollama según transporte</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="2-el-ide-cpython-real-compilado-a-webassembly">2. El IDE: CPython real compilado a WebAssembly</h2>
+<p><code>js/ide.js</code> no simula Python: carga <strong>Pyodide</strong> (v0.26.4), el intérprete oficial de
+CPython compilado a WASM, desde CDN, más NumPy. El flujo:</p>
+<pre><code>click ▶ Run
+  → loadPyodide()            (la primera vez: ~15 MB desde jsdelivr)
+  → py.loadPackage('numpy')
+  → FS.writeFile('/home/pyodide/temview/*.py')   ← el paquete temview del repo
+  → py.runPythonAsync(código del editor)
+        │  window.temviewScript.call(nombre, argsJson)
+        ▼
+  ScriptCore de la página  ← el MISMO core que usa la UI del microscopio
+        │  JSON + bytes .npz de vuelta
+        ▼
+  stdout/stderr → panel · imágenes → showImage/showPlot
+</code></pre>
+<p>Puntos finos:</p>
+<ul>
+<li>El script hace <code>import temview</code> y maneja el microscopio con la misma API de escritorio:
+  <code>m.set(kV=300, probe='9C')</code>, <code>acq = m.acquire()</code>, <code>acq.image()</code> (ndarray NumPy).</li>
+<li>Corre en el <strong>hilo principal</strong>: el exhibit se pausa mientras el script corre
+  (lo dice el comentario del código; un <em>worker</em> está en su hoja de ruta).</li>
+<li>Ejemplos incluidos: serie a través del foco, comparación de detectores STEM,
+  auto foco/estigma, cribado de una megalibrería de nanopartículas, carga de XYZ propio.</li>
+<li>Editor: CodeMirror 5 desde CDN con fallback a <code>&lt;textarea&gt;</code>. Todo corre en tu máquina:
+  <em>no se envía código a ningún sitio</em>.</li>
+</ul>
+<p><strong>Esto funciona también en la web pública de GitHub Pages</strong> — el WASM viaja con la página.</p>
+<h2 id="3-el-puente-abtem-fisica-pesada-en-localhost">3. El puente abTEM: física pesada en localhost</h2>
+<p>Cuando la página necesita multislice dinámico completo (contrastación de su aproximación
+rápida), habla con un proceso Python real en la máquina del visitante:</p>
+<ul>
+<li><strong>Autodescubrimiento</strong>: <code>findBridge()</code> hace <code>GET /health</code> a <code>127.0.0.1:8797</code> (y 8798)
+  con timeout de 1.5 s. Si no hay nadie, ofrece descargar <code>request.json</code>.</li>
+<li><strong>Servidor</strong>: <code>http.server</code> de la stdlib (<code>server.py</code>) con CORS cuidado — incluido el
+  header <code>Access-Control-Allow-Private-Network: true</code>, que es exactamente el permiso que
+  Chrome exige para que una página <em>https</em> hable con <em>localhost</em>.</li>
+<li><strong>Formato</strong>: petición JSON <code>temview-abtem/1</code> (aberraciones polares en Å/radianes,
+  ángulos de detector en mrad, receta 3D que reconstruye el espécimen en
+  <code>structures.py</code>), respuesta <code>.npz</code> que la página lee y pinta.</li>
+<li><strong>Presets</strong>: <code>quick</code> (2 configuraciones de fonones, 32×32, minutos en un portátil) →
+  <code>full</code>. PRISM opcional para barridos.</li>
+<li><strong>Sin puente</strong>: <code>temview-abtem run request.json -o result.npz</code> corre la misma petición
+  en cualquier máquina (p. ej. HPC) y el resultado se carga en la página.</li>
+</ul>
+<h2 id="4-temview-py-una-api-tres-transportes">4. temview-py: una API, tres transportes</h2>
+<p><code>tools/temview-py</code> es el paquete Python oficial (<code>pip install temview</code>). Su
+<code>transports.py</code> define los backends tras una única clase <code>Microscope</code>
+(<code>set/command/aberrations/acquire/analyze/footprint/load_xyz/save_msa…</code>):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Transporte</th>
+<th>Backend</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Headless</code></td>
+<td>Node corre el simulador sin navegador</td>
+<td>CI, tests, generación de datasets</td>
+</tr>
+<tr>
+<td><code>Live</code></td>
+<td>websockets a un exhibit abierto</td>
+<td>dirigir el micro «de verdad» desde Python</td>
+</tr>
+<tr>
+<td><em>in browser</em></td>
+<td>puente Pyodide del IDE</td>
+<td>lo descrito arriba</td>
+</tr>
+</tbody>
+</table></div>
+<p>Y <code>tools/temview-mcp</code> expone lo mismo como herramientas MCP (puerto 8790) para el
+agente LLM — la pieza que conecta con nuestro enfoque híbrido VLM + twin.</p>
+<h2 id="5-la-leccion-de-despliegue">5. La lección de despliegue</h2>
+<p>El IDE <strong>hace fetch del paquete <code>temview</code> al mismo servidor</strong> (<code>tools/temview-py/temview/*.py</code>
+y los ejemplos), y <code>main.js</code> trae <code>tools/insitu/sessions/*.json</code> y <code>tools/hpc/run_job.py</code>.
+Nuestra primera publicación excluía <code>tools/</code> «porque era desarrollo» → el IDE daba
+«Python no pudo cargarse» sin que se viera roto nada más.</p>
+<p><strong>Regla</strong>: <code>tools/</code> viaja al sitio excepto lo pesado no-runtime (<code>tools/temview-mcp</code>, 30 MB).
+Verificado en producción: <code>temview/tools/temview-py/temview/__init__.py</code> → 200.</p>
+<nav class="pager">
+<a href="../docs/18-tem-view-proyecto.html"><span class="dir">← Anterior</span><br><span class="ttl">TEM-view: el microscopio interactivo</span></a>
+<a class="next" href="../docs/20-tem-view-realismo.html"><span class="dir">Siguiente →</span><br><span class="ttl">TEM-view: ¿cuánta física hay?</span></a>
+</nav>
+</article>
+<aside class="toc"><div class="toc-title">En esta página</div>
+<a class="lvl2" href="#1-mapa-de-los-tres-caminos">1. Mapa de los tres caminos</a>
+<a class="lvl2" href="#2-el-ide-cpython-real-compilado-a-webassembly">2. El IDE: CPython real compilado a WebAssembly</a>
+<a class="lvl2" href="#3-el-puente-abtem-fisica-pesada-en-localhost">3. El puente abTEM: física pesada en localhost</a>
+<a class="lvl2" href="#4-temview-py-una-api-tres-transportes">4. temview-py: una API, tres transportes</a>
+<a class="lvl2" href="#5-la-leccion-de-despliegue">5. La lección de despliegue</a>
+</aside>
+</div></div>
+<div class="search-overlay" id="search-overlay">
+  <div class="search-panel">
+    <input id="search-input" type="search" placeholder="Buscar conceptos, resultados, comandos…" autocomplete="off">
+    <div class="search-results" id="search-results"></div>
+    <div class="search-hint"><span><kbd>↵</kbd> abrir</span><span><kbd>↑</kbd><kbd>↓</kbd> navegar</span><span><kbd>Esc</kbd> cerrar</span></div>
+  </div>
+</div>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

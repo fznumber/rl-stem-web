@@ -96,6 +96,15 @@ META = {
     "09-plantilla-entrega": dict(num="09", title="Plantilla de entrega", group="proy",
                       desc="Storyboard del video de 2 min, estructura del doc de 2 páginas y mapeo a la rúbrica.",
                       badge=("Entrega", "red")),
+    "18-tem-view-proyecto": dict(num="18", title="TEM-view: el microscopio interactivo", group="temview",
+                      desc="El simulador físico de TEM en el navegador: qué contiene, cómo lo integramos a la web del equipo (i18n ES, narración, despliegue) y qué pasa con su licencia.",
+                      badge=("Proyecto hermano", "teal")),
+    "19-tem-view-python": dict(num="19", title="TEM-view: Python por dentro", group="temview",
+                      desc="Tres mecanismos de Python: Pyodide (WASM) dentro de la pestaña, puente abTEM en localhost y temview-py con tres transportes. Incluye la lección del despliegue.",
+                      badge=("Arquitectura", "teal")),
+    "20-tem-view-realismo": dict(num="20", title="TEM-view: ¿cuánta física hay?", group="temview",
+                      desc="Qué calcula de verdad, qué simplifica y cómo lo declara (etiquetas literature/trend/calibrated, toggle edu/real, validación abTEM). Evaluación como entrenador práctico.",
+                      badge=("Análisis", "teal")),
 }
 ORDER = ["README",
          "00-conceptos-microscopia",
@@ -109,6 +118,7 @@ ORDER = ["README",
          "14-comparativa-solucion-vs-competencia",
          "15-copiloto-conversacional",
          "16-del-microscopio-al-modelo",
+         "18-tem-view-proyecto", "19-tem-view-python", "20-tem-view-realismo",
          "17-enlaces-de-interes"]
 
 GROUPS = [
@@ -125,6 +135,8 @@ GROUPS = [
                    "13-lecciones-diagnostico",
                    "14-comparativa-solucion-vs-competencia",
                    "15-copiloto-conversacional"]),
+    ("TEM-view", ["18-tem-view-proyecto", "19-tem-view-python",
+                  "20-tem-view-realismo"]),
 ]
 
 FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' "

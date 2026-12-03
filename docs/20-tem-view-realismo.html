@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>20 · TEM-view: ¿cuánta física hay? — RL_STEM++</title>
+<meta name="description" content="Qué calcula de verdad, qué simplifica y cómo lo declara (etiquetas literature/trend/calibrated, toggle edu/real, validación abTEM). Evaluación como entrenador práctico.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d9488'/%3E%3Ctext x='16' y='22' font-size='16' font-family='monospace' font-weight='bold' fill='white' text-anchor='middle'%3ER%2C%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css?v=1795545977">
+<script>(function(){try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+<script>window.__BASE__="../";</script>
+<header class="topbar">
+  <button class="icon-btn hamburger" id="hamburger" aria-label="Menú">☰</button>
+  <a class="brand" href="../index.html">
+    <span class="logo">R</span>
+    <span>RL_STEM<span style="color:var(--accent)">++</span> <span class="sub">· documentación</span></span>
+  </a>
+  <span class="spacer"></span>
+  <a class="icon-btn" href="../demo.html" title="Reproductor interactivo del episodio 15">🎬 <span class="label">Demo interactiva</span></a>
+  <a class="icon-btn" href="../temview/" title="TEM-view: microscopio electrónico interactivo (ES/EN)">🔬 <span class="label">Microscopio TEM</span></a>
+  <button class="icon-btn search-btn" id="search-button">
+    🔍 <span class="label">Buscar en la documentación</span> <kbd>Ctrl K</kbd>
+  </button>
+  <button class="icon-btn" id="theme-toggle" aria-label="Cambiar tema">🌙</button>
+</header>
+<div class="sidebar-backdrop"></div>
+<div class="layout">
+<nav class="sidebar">
+<div class="group">Portada</div>
+<a href="../docs/index.html"><span class="num">⌂</span><span>Índice</span></a>
+<div class="group">Curso</div>
+<a href="../docs/00-conceptos-microscopia.html"><span class="num">00</span><span>Conceptos de microscopía</span></a>
+<a href="../docs/10-glosario-acronimos.html"><span class="num">10</span><span>Glosario de acrónimos</span></a>
+<div class="group">Investigación</div>
+<a href="../docs/01-competicion.html"><span class="num">01</span><span>La competición</span></a>
+<a href="../docs/02-ganadores-2024-2025.html"><span class="num">02</span><span>Ganadores 2024-2025</span></a>
+<a href="../docs/03-analisis-proyectos.html"><span class="num">03</span><span>Análisis del podio 2025</span></a>
+<a href="../docs/04-patrones-y-estrategia.html"><span class="num">04</span><span>Patrones y estrategia</span></a>
+<a href="../docs/05-recursos-y-preparacion.html"><span class="num">05</span><span>Recursos y preparación</span></a>
+<a href="../docs/06-questions-slack.html"><span class="num">06</span><span>Cuestionario Slack</span></a>
+<a href="../docs/11-vanguardia-digital-twins-2026.html"><span class="num">11</span><span>Vanguardia 2026: digital twins</span></a>
+<a href="../docs/16-del-microscopio-al-modelo.html"><span class="num">16</span><span>Del microscopio al modelo</span></a>
+<a href="../docs/17-enlaces-de-interes.html"><span class="num">17</span><span>Enlaces de interés</span></a>
+<div class="group">RL_STEM++</div>
+<a href="../docs/07-auditoria-sindy-rl-stem.html"><span class="num">07</span><span>Auditoría SINDy a RL_STEM</span></a>
+<a href="../docs/08-fase3-agentes.html"><span class="num">08</span><span>Benchmark de agentes</span></a>
+<a href="../docs/09-plantilla-entrega.html"><span class="num">09</span><span>Plantilla de entrega</span></a>
+<a href="../docs/12-el-problema-exacto.html"><span class="num">12</span><span>El problema exacto</span></a>
+<a href="../docs/13-lecciones-diagnostico.html"><span class="num">13</span><span>Diagnóstico: techo y guardas</span></a>
+<a href="../docs/14-comparativa-solucion-vs-competencia.html"><span class="num">14</span><span>Nosotros vs. H-051</span></a>
+<a href="../docs/15-copiloto-conversacional.html"><span class="num">15</span><span>Copiloto conversacional</span></a>
+<div class="group">TEM-view</div>
+<a href="../docs/18-tem-view-proyecto.html"><span class="num">18</span><span>TEM-view: el microscopio interactivo</span></a>
+<a href="../docs/19-tem-view-python.html"><span class="num">19</span><span>TEM-view: Python por dentro</span></a>
+<a href="../docs/20-tem-view-realismo.html" class="active"><span class="num">20</span><span>TEM-view: ¿cuánta física hay?</span></a>
+</nav>
+<div class="main"><article class="prose">
+<div class="doc-meta"><span class="badge teal">Análisis</span><span>docs/20-tem-view-realismo.md</span><span>·</span><span>ML for Microscopy Hackathon 3</span></div>
+<h1 id="20-tem-view-cuanta-fisica-hay">20 — TEM-view: ¿cuánta física hay?</h1>
+<blockquote>
+<p>Pregunta clave para usarlo con estudiantes: ¿es un juguete o un entrenador válido?
+Respuesta corta: <strong>físicamente honesto, pedagógicamente excelente, con límites
+marcados — y el proyecto mismo los declara</strong>. Complemento de
+<a href="18-tem-view-proyecto.html">el proyecto</a> y <a href="19-tem-view-python.html">Python por dentro</a>.</p>
+</blockquote>
+<h2 id="1-lo-que-es-fisica-real-con-las-ecuaciones-de-manual">1. Lo que es física real (con las ecuaciones de manual)</h2>
+<p><code>js/physics.js</code> (1 569 líneas) no contiene trucos de videojuego:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Evidencia en el código</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Electrones relativistas</td>
+<td><code>wavelength</code>, <code>gammaOf</code>, <code>betaOf</code>, parámetro de interacción <code>sigmaOf(kV)</code></td>
+</tr>
+<tr>
+<td>Aberraciones completas</td>
+<td><code>chiFull</code> con expansión real C1, A1, B2, A2, C3, A3 — no un «blur» fingido</td>
+</tr>
+<tr>
+<td>Teoría de contraste</td>
+<td>desfoco de Scherzer, resolución de punto, límite de información con <em>focal spread</em></td>
+</tr>
+<tr>
+<td>Difracción</td>
+<td>factores de dispersión electrónica, reglas de extinción, ejes de zona</td>
+</tr>
+<tr>
+<td>Ruido</td>
+<td><strong>Poisson real por dosis</strong> + gaussiano: la estadística de conteo de un detector</td>
+</tr>
+<tr>
+<td>EDS</td>
+<td>curva de eficiencia del detector + resolución limitada por Fano (128 eV en Mn)</td>
+</tr>
+<tr>
+<td>Microscopía moderna</td>
+<td><strong>ePIE / MS-ePIE</strong> (pticografía), FSC para 3D-ED, loops de Laue</td>
+</tr>
+<tr>
+<td>Daño</td>
+<td>dosis acumulada, radiólisis vs knock-on, efectos criogénicos — la disciplina de dosis es central</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="2-lo-que-simplifica-y-como-lo-declara">2. Lo que simplifica — y cómo lo declara</h2>
+<ol>
+<li><strong>Formación de imagen en la página</strong>: proyección + retícula de fase + CTF lineal.
+   No es multislice dinámico completo <em>en el navegador</em> — y para eso existe el puente
+   abTEM: la app permite <strong>validar en vivo</strong> su aproximación rápida contra la simulación
+   dinámica con <em>frozen phonons</em>. Eso no es un parche; es pedagogía.</li>
+<li><strong>Parámetros con etiqueta de procedencia</strong> (<code>tools/calibrate/README.md</code>): cada constante
+   de cinética in-situ lleva etiqueta <code>literature</code> (valor publicado), <code>trend</code> (reproduce una
+   tendencia publicada) o <code>calibrated</code> (ajustado a datos medidos, con el dataset nombrado).
+   Un estudiante sabe <strong>qué tan firme es cada número</strong>.</li>
+<li><strong>Modo <code>edu</code> / <code>real</code></strong>: toggle propio que separa la renderización didáctica de la
+   realista — el exhibit asume que son cosas distintas.</li>
+<li>Especímenes ideales (cristales perfectos salvo defectos construidos), curvas de detector
+   analíticas, deriva modelada. No hay vibraciones mecánicas reales ni sorpresas de muestra.</li>
+</ol>
+<h2 id="3-que-entrena-y-que-no">3. ¿Qué entrena y qué no?</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>✅ Sí entrena</th>
+<th>❌ No puede entrenar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Procedimiento completo: alinear, estigmatar, ajustar el corrector mirando el ronchigram</td>
+<td>La motricidad física: knobs reales, pasos de etapa</td>
+</tr>
+<tr>
+<td>Interpretación: contraste de masa/especie/difracción/Fresnel, líneas HOLZ</td>
+<td>Preparación de muestras y sus arbitrariedades</td>
+</tr>
+<tr>
+<td>Disciplina de dosis: el especimen se daña de verdad si irradias de más</td>
+<td>Averías reales: vacío, cañón, columnas contaminadas</td>
+</tr>
+<tr>
+<td>Flujos modernos: 4D-STEM, pticografía, EELS, <em>spectrum images</em>, diseño in-situ E1–E8</td>
+<td>El ruido del laboratorio, la prisa, muestras que se mueven</td>
+</tr>
+<tr>
+<td>Autoevaluación: modo <em>training</em> con desalineación oculta, puntuación y dosis gastada</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>Extras didácticos: SOPs documentados (guías PDF de alineación en <code>docs/guides/</code>),
+adquisiciones numeradas con metadatos, materiales para educadores en <code>kids/</code>.</p>
+<h2 id="4-veredicto-para-el-hackathon">4. Veredicto para el hackathon</h2>
+<ul>
+<li>Como <strong>entrenador práctico: sí</strong> — entrena la parte cognitiva del oficio (secuencia de
+  decisiones, intuición de dosis/apertura/detector, lectura de imágenes, flujos avanzados
+  que en un micro real cuestan días de tiempo de instrumento).</li>
+<li>Como <strong>sustituto del instrumento: no</strong> — y no lo pretende: se llama <em>simulator and
+  digital twin</em>, distingue <code>edu</code>/<code>real</code>, y cada aproximación tiene contraste con física
+  completa (abTEM) o con datos medidos (<code>calibrate/</code>).</li>
+<li><strong>Frase de venta del equipo</strong>: <em>«entrena el juicio del microscopista; valida cada
+  aproximación contra física completa»</em> — sostenible con evidencia del código (checks
+  bit-a-bit con referencias doradas, etiquetas de procedencia, puente abTEM, tareas de
+  alineación puntuadas).</li>
+</ul>
+<h2 id="5-como-usamos-esto-en-la-entrega">5. Cómo usamos esto en la entrega</h2>
+<ol>
+<li>Presentación del twin educativo con el exhibit en ES (narración incluida).</li>
+<li>El módulo de <em>training</em> (tareas de alineación puntuadas) como demo de evaluación
+   objetiva de habilidades — paralelo a nuestro benchmark de agentes.</li>
+<li>La honestidad epistémica (etiquetas <code>literature/trend/calibrated</code>, toggle <code>edu/real</code>,
+   validación abTEM) como ejemplo del estándar de rigor que aplicamos también al twin
+   del RL_STEM++.</li>
+</ol>
+<nav class="pager">
+<a href="../docs/19-tem-view-python.html"><span class="dir">← Anterior</span><br><span class="ttl">TEM-view: Python por dentro</span></a>
+<a class="next" href="../docs/17-enlaces-de-interes.html"><span class="dir">Siguiente →</span><br><span class="ttl">Enlaces de interés</span></a>
+</nav>
+</article>
+<aside class="toc"><div class="toc-title">En esta página</div>
+<a class="lvl2" href="#1-lo-que-es-fisica-real-con-las-ecuaciones-de-manual">1. Lo que es física real (con las ecuaciones de manual)</a>
+<a class="lvl2" href="#2-lo-que-simplifica-y-como-lo-declara">2. Lo que simplifica — y cómo lo declara</a>
+<a class="lvl2" href="#3-que-entrena-y-que-no">3. ¿Qué entrena y qué no?</a>
+<a class="lvl2" href="#4-veredicto-para-el-hackathon">4. Veredicto para el hackathon</a>
+<a class="lvl2" href="#5-como-usamos-esto-en-la-entrega">5. Cómo usamos esto en la entrega</a>
+</aside>
+</div></div>
+<div class="search-overlay" id="search-overlay">
+  <div class="search-panel">
+    <input id="search-input" type="search" placeholder="Buscar conceptos, resultados, comandos…" autocomplete="off">
+    <div class="search-results" id="search-results"></div>
+    <div class="search-hint"><span><kbd>↵</kbd> abrir</span><span><kbd>↑</kbd><kbd>↓</kbd> navegar</span><span><kbd>Esc</kbd> cerrar</span></div>
+  </div>
+</div>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>
