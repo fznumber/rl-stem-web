@@ -196,6 +196,7 @@ def topbar(base: str) -> str:
   </a>
   <span class="spacer"></span>
   <a class="icon-btn" href="{base}demo.html" title="Reproductor interactivo del episodio 15">🎬 <span class="label">Demo interactiva</span></a>
+  <a class="icon-btn" href="{base}temview/" title="TEM-view: microscopio electrónico interactivo (ES/EN)">🔬 <span class="label">Microscopio TEM</span></a>
   <button class="icon-btn search-btn" id="search-button">
     🔍 <span class="label">Buscar en la documentación</span> <kbd>Ctrl K</kbd>
   </button>
@@ -359,6 +360,13 @@ def build_index(entries_meta: list) -> str:
   rónchigram → orden del VLM → predicción del twin → vetos de las guardas → meta.
   Play/pausa, scrubbing, velocidad y salto directo a rescates, vetos y escapes S3↔C3.
   <strong>169 pasos de datos reales</strong>, sin simulación en el navegador.</div>
+</a>
+<a href="temview/" style="display:block;margin:20px 0 28px;padding:18px 22px;border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:12px;text-decoration:none;background:var(--bg-soft,rgba(13,148,136,.06))">
+  <div style="font-size:1.05rem;font-weight:700">🔬 Microscopio TEM interactivo · TEM-view</div>
+  <div style="opacity:.85;margin-top:4px">Conduce un microscopio electrónico en el navegador:
+  16 modos (TEM, STEM, 4D-STEM, difracción, EELS, EDS, Lorentz…), simulación física en vivo,
+  narración en español y escenarios históricos (Ruska 1933, scanning 1938–2002).
+  <strong>Todo estático</strong>: sin servidor, en español e inglés.</div>
 """
     n_docs = len(ORDER) - 1   # sin la portada
     page += f'<div class="section-title">Documentación · {n_docs} documentos</div>\n'

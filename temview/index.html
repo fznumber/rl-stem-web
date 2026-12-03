@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Roberto dos Reis">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Seeing with Electrons</title>
+<meta name="description" content="An interactive transmission electron microscope: TEM, STEM, 4D-STEM, diffraction, EDS and EELS, computed from wave optics in your browser.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="css/style.css?v=202611230253">
+<script type="importmap">
+{
+ "imports": {
+  "three": "./vendor/three@0.160.0/build/three.module.js",
+  "three/addons/": "./vendor/three@0.160.0/examples/jsm/",
+  "./js/abtem.js": "./js/abtem.js?v=202611230253",
+  "./js/acquire.js": "./js/acquire.js?v=202611230253",
+  "./js/agent.js": "./js/agent.js?v=202611230253",
+  "./js/align.js": "./js/align.js?v=202611230253",
+  "./js/analyze.js": "./js/analyze.js?v=202611230253",
+  "./js/bias.js": "./js/bias.js?v=202611230253",
+  "./js/bundle.js": "./js/bundle.js?v=202611230253",
+  "./js/calibrate.js": "./js/calibrate.js?v=202611230253",
+  "./js/calibration-published.js": "./js/calibration-published.js?v=202611230253",
+  "./js/calibui.js": "./js/calibui.js?v=202611230253",
+  "./js/components.js": "./js/components.js?v=202611230253",
+  "./js/compute-worker.js": "./js/compute-worker.js?v=202611230253",
+  "./js/compute.js": "./js/compute.js?v=202611230253",
+  "./js/config.js": "./js/config.js?v=202611230253",
+  "./js/connect.js": "./js/connect.js?v=202611230253",
+  "./js/drive.js": "./js/drive.js?v=202611230253",
+  "./js/ed3d.js": "./js/ed3d.js?v=202611230253",
+  "./js/eels.js": "./js/eels.js?v=202611230253",
+  "./js/environment.js": "./js/environment.js?v=202611230253",
+  "./js/explain.js": "./js/explain.js?v=202611230253",
+  "./js/export.js": "./js/export.js?v=202611230253",
+  "./js/footprint.js": "./js/footprint.js?v=202611230253",
+  "./js/gas.js": "./js/gas.js?v=202611230253",
+  "./js/gpu.js": "./js/gpu.js?v=202611230253",
+  "./js/holder.js": "./js/holder.js?v=202611230253",
+  "./js/holography.js": "./js/holography.js?v=202611230253",
+  "./js/i18n.js": "./js/i18n.js?v=202611230253",
+  "./js/ide.js": "./js/ide.js?v=202611230253",
+  "./js/insitu-cal.js": "./js/insitu-cal.js?v=202611230253",
+  "./js/insitu.js": "./js/insitu.js?v=202611230253",
+  "./js/kernels.js": "./js/kernels.js?v=202611230253",
+  "./js/kinetics.js": "./js/kinetics.js?v=202611230253",
+  "./js/lattice.js": "./js/lattice.js?v=202611230253",
+  "./js/liquid.js": "./js/liquid.js?v=202611230253",
+  "./js/lorentz.js": "./js/lorentz.js?v=202611230253",
+  "./js/main.js": "./js/main.js?v=202611230253",
+  "./js/megalibrary.js": "./js/megalibrary.js?v=202611230253",
+  "./js/narration.js": "./js/narration.js?v=202611230253",
+  "./js/npy.js": "./js/npy.js?v=202611230253",
+  "./js/observables.js": "./js/observables.js?v=202611230253",
+  "./js/ops.js": "./js/ops.js?v=202611230253",
+  "./js/panel.js": "./js/panel.js?v=202611230253",
+  "./js/particles.js": "./js/particles.js?v=202611230253",
+  "./js/physics.js": "./js/physics.js?v=202611230253",
+  "./js/profile.js": "./js/profile.js?v=202611230253",
+  "./js/registry.js": "./js/registry.js?v=202611230253",
+  "./js/remote.js": "./js/remote.js?v=202611230253",
+  "./js/render2d.js": "./js/render2d.js?v=202611230253",
+  "./js/resources.js": "./js/resources.js?v=202611230253",
+  "./js/scenarios.js": "./js/scenarios.js?v=202611230253",
+  "./js/scene3d.js": "./js/scene3d.js?v=202611230253",
+  "./js/scripting.js": "./js/scripting.js?v=202611230253",
+  "./js/session.js": "./js/session.js?v=202611230253",
+  "./js/sim.js": "./js/sim.js?v=202611230253",
+  "./js/spa.js": "./js/spa.js?v=202611230253",
+  "./js/specimage.js": "./js/specimage.js?v=202611230253",
+  "./js/specui.js": "./js/specui.js?v=202611230253",
+  "./js/specview.js": "./js/specview.js?v=202611230253",
+  "./js/state.js": "./js/state.js?v=202611230253",
+  "./js/structure.js": "./js/structure.js?v=202611230253",
+  "./js/techniques.js": "./js/techniques.js?v=202611230253",
+  "./js/telemetry.js": "./js/telemetry.js?v=202611230253",
+  "./js/tomo.js": "./js/tomo.js?v=202611230253",
+  "./js/usage.js": "./js/usage.js?v=202611230253",
+  "./js/voice.js": "./js/voice.js?v=202611230253",
+  "./js/vpanel.js": "./js/vpanel.js?v=202611230253",
+  "./js/vr.js": "./js/vr.js?v=202611230253",
+  "./js/zone.js": "./js/zone.js?v=202611230253"
+ }
+}
+</script>
+</head>
+<body>
+<div class="stage">
+<canvas id="gl" aria-label="3D cutaway of a transmission electron microscope column"></canvas>
+<div id="labels"></div>
+</div>
+
+<header class="hero">
+  <p class="eyebrow" data-i18n="hero.eyebrow">Interactive exhibit · Electron optics</p>
+  <h1 data-i18n="hero.h1">Seeing <em>with Electrons</em></h1>
+  <p class="lede" data-i18n="hero.lede">A working transmission electron microscope. Every detector image is computed from the physics: an electron wave passing through a real arrangement of atoms. <span class="hint">Click any label on the column for the instrument physics behind it.</span></p>
+  <div class="langseg" role="group" aria-label="Language" data-i18n-aria="lang.aria"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="es" aria-pressed="false">ES</button></div>
+  <div class="support"><a id="btnCoffee" class="spill coffee" target="_blank" rel="noopener" hidden><span aria-hidden="true">☕</span> <span data-i18n="sup.coffee">Buy me a coffee</span></a><button id="btnNews" class="spill" type="button"><span aria-hidden="true">✉</span> <span data-i18n="sup.news">Subscribe for news</span></button><a class="spill" href="docs/guides/" target="_blank" rel="noopener"><span aria-hidden="true">▤</span> <span data-i18n="sup.guides">Alignment guides (PDF)</span></a><a class="spill hist" href="ruska/" data-i18n-title="title.ruska" title="Drive the first electron microscope, Ernst Ruska’s column of 1933"><span aria-hidden="true">⌛</span> Ruska 1933</a><a class="spill hist" href="scanning/" data-i18n-title="title.scanning" title="Three scanning transmission microscopes, 1938–2002"><span aria-hidden="true">⌛</span> Scanning 1938–2002</a></div>
+</header>
+
+<nav class="modes" aria-label="Operating mode"></nav>
+
+
+
+<div id="tourCap" class="tourcap" hidden></div>
+<div id="newsModal" class="modal" hidden><div class="card"><button class="close" aria-label="Close" data-i18n-aria="aria.close">×</button><p class="eyebrow" data-i18n="news.eyebrow">News</p><h2 data-i18n="news.h2">Follow <em>TEM-view</em></h2><div id="newsBody"></div></div></div>
+
+<aside id="comp" class="card comp" hidden><button class="close" aria-label="Close" data-i18n-aria="aria.close">×</button><button class="speak" id="compSpeak" title="Listen" data-i18n-title="comp.listenT" aria-label="Listen to this component" data-i18n-aria="comp.listenA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="w1" d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path class="w2" d="M18.3 6.5a8 8 0 0 1 0 11"/></svg></button><div class="compBody"></div></aside>
+
+<section class="card explain">
+  <button class="fold" data-fold="L" title="Hide this panel ([)" data-i18n-title="exp.hideT" aria-label="Hide the explanation panel" data-i18n-aria="exp.hideA">‹</button>
+  <p class="eyebrow"><span data-i18n="exp.eyebrow">What you are looking at</span><button class="speak" id="infoSpeak" title="Listen" data-i18n-title="comp.listenT" aria-label="Listen to this mode" data-i18n-aria="exp.listenA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="w1" d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path class="w2" d="M18.3 6.5a8 8 0 0 1 0 11"/></svg></button></p>
+  <h2 id="infoTitle"></h2>
+  <div id="infoBody" class="body"></div>
+  <button id="infoMore" class="more" hidden data-i18n="exp.more">Read more</button>
+  <div id="change" class="change" hidden></div>
+  <div id="infoStats" class="stats"></div>
+</section>
+
+<form id="cmdBar" class="card cmdbar" hidden autocomplete="off" role="search" aria-label="Commands" data-i18n-aria="cmd.aria"><span aria-hidden="true">›</span><input id="cmdInput" list="cmdList" type="text" placeholder="Type a command or a question   ( / )" data-i18n-ph="cmd.ph" aria-label="Command or question" data-i18n-aria="cmd.inputA" spellcheck="false"><datalist id="cmdList"></datalist><kbd>/</kbd></form>
+<section class="card detector">
+  <div class="dhead">
+    <span class="dot"></span><span id="detTitle"></span><span id="status" class="status"></span>
+    <span class="sp"></span><span id="secTitle" class="muted"></span>
+    <span class="dicons">
+      <button id="btnAcquire" class="acq" title="Acquire (I)" data-i18n-title="det.acquireT" aria-label="Acquire: record what the detector shows" data-i18n-aria="det.acquireA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13.5" r="3.5"/></svg><span data-i18n="det.acquireBtn">Acquire</span></button>
+      <button id="btnGallery" title="Acquisitions" data-i18n-title="det.galleryT" aria-label="Acquisitions" data-i18n-aria="det.galleryA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="5.5" width="13" height="11" rx="1.5"/><path d="M7.5 19.5h13v-11"/></svg><i id="acqCount" hidden></i></button>
+      <button id="btnStruct" title="Show the specimen structure in 3D instead of the detector" data-i18n-title="det.structT" aria-label="Show the specimen structure in 3D" data-i18n-aria="det.structA" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="8" r="2.4"/><circle cx="17" cy="8" r="2.4"/><circle cx="12" cy="17" r="2.4"/><path d="M9.2 9.2 11 15M14.8 9.2 13 15M9.4 8h5.2"/></svg><span data-i18n="det.structBtn">Structure</span></button>
+      <button id="btnExpand" title="Enlarge the results (X)" data-i18n-title="det.expandT" aria-label="Enlarge the results panel" data-i18n-aria="det.expandA" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+      <button id="btnPopout" title="Open the results in a separate window" data-i18n-title="det.popT" aria-label="Open the results in a separate window" data-i18n-aria="det.popA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 4h7v7M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></button>
+    </span>
+  </div>
+  <div class="dbody">
+    <canvas id="detMain" aria-label="Detector image" data-i18n-aria="det.mainA"></canvas>
+    <canvas id="detSec" aria-label="Secondary detector view" data-i18n-aria="det.secA"></canvas>
+    <div id="detStruct" class="detstruct" aria-label="Specimen structure in 3D" data-i18n-aria="det.structA"></div>
+  </div>
+</section>
+
+<button id="tabL" class="foldtab left" data-fold="L" title="Show the explanation ([)" data-i18n-title="exp.showRT" aria-label="Show the explanation panel" data-i18n-aria="exp.showRA"><span data-i18n="tab.info">Info ›</span></button>
+<button id="tabR" class="foldtab right" data-fold="R" title="Show the controls (])" data-i18n-title="tab.showRT" aria-label="Show the controls panel" data-i18n-aria="tab.showRA"><span data-i18n="tab.controlsBtn">‹ Controls</span></button>
+<aside class="card controls">
+  <div class="chead"><p class="eyebrow" data-i18n="ctl.eyebrow">Controls</p><div class="icons">
+  <button id="btnAI" title="AI mode: type or say commands, ask the agent (/)" data-i18n-title="ctl.aiT" aria-label="AI mode" data-i18n-aria="ctl.aiA" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11.2 5.2A2.6 2.6 0 0 0 6.6 6.6a2.7 2.7 0 0 0-2 3.6 2.8 2.8 0 0 0 .4 4.6 2.7 2.7 0 0 0 3 3.3 2.6 2.6 0 0 0 3.2 1.1V5.2Z"/><path d="M12.8 5.2a2.6 2.6 0 0 1 4.6 1.4 2.7 2.7 0 0 1 2 3.6 2.8 2.8 0 0 1-.4 4.6 2.7 2.7 0 0 1-3 3.3 2.6 2.6 0 0 1-3.2 1.1V5.2Z"/><path d="M8.2 10.5c.9 0 1.6.6 1.6 1.4M15.8 10.5c-.9 0-1.6.6-1.6 1.4M8.6 15c.7-.4 1.6-.3 2 .3M15.4 15c-.7-.4-1.6-.3-2 .3"/></svg></button>
+  <button id="btnMic" title="Hold to talk (M)" data-i18n-title="ctl.micT" aria-label="Hold to give a voice command" data-i18n-aria="ctl.micA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5M9 20.5h6"/></svg></button>
+  <button id="btnScript" title="Python scripting (P)" data-i18n-title="ctl.pyT" aria-label="Python scripting" data-i18n-aria="ctl.pyA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M7 9.5l3 2.5-3 2.5M12.5 15h4.5"/></svg></button>
+  <button id="btnTrain" class="train" title="Training mode (T)" data-i18n-title="ctl.trainT" aria-label="Training mode: alignment tasks" data-i18n-aria="ctl.trainA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg><span data-i18n="ctl.train">Training</span></button>
+  <button id="btnLabels" title="Labels (L)" data-i18n-title="ctl.labelsT" aria-label="Toggle labels" data-i18n-aria="ctl.labelsA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+  <button id="btnPanel" title="Control panel" data-i18n-title="ctl.panelT" aria-label="Control panel and game controllers" data-i18n-aria="ctl.panelA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="6.5" width="19" height="11" rx="3"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="10.5" r="1"/><circle cx="18" cy="13" r="1"/></svg></button>
+  <button id="btnNarrate" title="Auto-narrate (N)" data-i18n-title="ctl.narrT" aria-label="Narrate automatically" data-i18n-aria="ctl.narrA" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="3" y="13" width="4" height="7" rx="1.5"/><rect x="17" y="13" width="4" height="7" rx="1.5"/></svg></button>
+  <button id="btnDrive" title="Drive the stage like a joystick (D): press on the image and pull" data-i18n-title="ctl.driveT" aria-label="Drive mode" data-i18n-aria="ctl.driveA" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="1.6"/><path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3"/></svg></button>
+  <button id="btnVR" hidden title="View in VR: stand the microscope in your room (needs a headset)" data-i18n-title="ctl.vrT" aria-label="View in VR" data-i18n-aria="ctl.vrA" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 8.5h18v7a1.5 1.5 0 0 1-1.5 1.5h-3.2l-1.6-2.5h-3.4L9.7 17H4.5A1.5 1.5 0 0 1 3 15.5z"/><circle cx="7.6" cy="12" r=".6" fill="currentColor"/><circle cx="16.4" cy="12" r=".6" fill="currentColor"/></svg></button>
+  <button id="btnAR" hidden title="View in AR: put the microscope on your table, with the room visible (needs a passthrough headset)" data-i18n-title="ctl.arT" aria-label="View in AR" data-i18n-aria="ctl.arA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3.5 20 8v8l-8 4.5L4 16V8z"/><path d="M4 8l8 4.5L20 8M12 12.5v8"/></svg></button>
+  <button id="btnFull" title="Fullscreen" data-i18n-title="ctl.fullT" aria-label="Fullscreen" data-i18n-aria="ctl.fullA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  <button class="fold" data-fold="R" title="Hide the controls (])" data-i18n-title="tab.hideRT" aria-label="Hide the controls panel" data-i18n-aria="tab.hideRA">›</button>
+  <button id="btnHelp" title="About" data-i18n-title="ctl.helpT" aria-label="About this exhibit" data-i18n-aria="ctl.helpA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9.5"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5v.6"/><circle cx="12" cy="16.8" r=".6" fill="currentColor"/></svg></button>
+</div></div>
+  <div class="clarity">
+    <button data-v="edu"><b data-i18n="clar.edu">Educational clarity</b><small data-i18n="clar.eduS">Labels, color, no noise</small></button>
+    <button data-v="real"><b data-i18n="clar.real">Physically realistic</b><small data-i18n="clar.realS">Shot noise, real detectors</small></button>
+  </div>
+  <div class="narr"><span class="narrLbl" data-i18n="narr.lbl">Narration</span>
+    <div class="chips small" id="narrLevel"></div><div class="chips small" id="narrVoice"></div>
+  </div>
+  <div id="controlsBody"></div>
+  <footer class="sitefoot" data-i18n="foot.body">Part of <b>Seeing with Electrons</b> · <span aria-current="page">TEM-view</span> · <a href="ruska/">Ruska 1933</a> · <a href="scanning/">Scanning 1938–2002</a> · <a href="kids/">TEM-view Kids</a> · <a href="privacy.html">Privacy</a><br>Conceived and designed by <b>Roberto dos Reis</b> · <a href="https://doi.org/10.5281/zenodo.24124292">Cite: doi:10.5281/zenodo.24124292</a> · Copyright © 2026 by Northwestern University. All Rights Reserved.</footer>
+</aside>
+
+
+<div id="help" class="modal" hidden>
+  <div class="card">
+    <button class="close" aria-label="Close" data-i18n-aria="aria.close">×</button>
+    <p class="eyebrow" data-i18n="help.eyebrow">About this exhibit</p>
+    <h2 data-i18n="help.h2">How to <em>drive it</em></h2>
+    <ul>
+      <li data-i18n="help.1"><b>Click a label</b> on the column to open its instrument-physics card: how it works, typical specifications, how it is calibrated, and live values.</li>
+      <li data-i18n="help.2"><b>Drag</b> the 3D column to orbit, scroll to zoom. Keys <kbd>1</kbd>–<kbd>9</kbd> and <kbd>0</kbd> switch modes, <kbd>Space</kbd> pauses, <kbd>L</kbd> labels, <kbd>C</kbd> clarity, <kbd>R</kbd> resets the view, <kbd>N</kbd> turns narration on or off.</li>
+      <li data-i18n="help.3"><b>Ruska 1933:</b> drive the first electron microscope: pump Ernst Ruska’s brass column, light its gas discharge, focus its coils and take a plate that beats the light microscope. <a href="ruska/" target="_blank" rel="noopener">Open Ruska 1933</a>.</li>
+      <li data-i18n="help.4"><b>Scanning 1938–2002:</b> drive three scanning transmission microscopes: von Ardenne’s film-drum instrument, Crewe’s field-emission STEM that first showed single atoms, and IBM’s corrected VG HB501, built upside down, that went below one ångström. <a href="scanning/" target="_blank" rel="noopener">Open Scanning 1938–2002</a>.</li>
+      <li data-i18n="help.5"><b>Electron Explorer (K-12):</b> a cartoon microscope for students: zoom from pollen to viruses to real atoms with three knobs (focus, zoom, brightness), complete missions with Zip the electron, and fill a sticker book. Works with the TEM-view Console. <a href="kids/" target="_blank" rel="noopener">Open Electron Explorer</a>.</li>
+      <li data-i18n="help.6"><b>Control panel:</b> press <kbd>V</kbd> for the on-screen console and drive the microscope from the keyboard (Q/W focus, A/S magnification, Z/X intensity, H/L and K/J multifunction knobs, arrows for the stage, Tab to switch the multifunction knobs between stigmator, image shift and tilt, plus the corrector terms B2, A2, A3 and Cₛ in the Ronchigram), or drag and scroll its knobs; pop it out to a second window. Or plug in a TEM-view panel or a game controller and press a button. Knobs and sticks drive focus, magnification, intensity, the stigmator and the stage; the gamepad icon in the Controls header shows live input and lets you remap everything.</li>
+      <li data-i18n="help.7"><b>Results panel:</b> the buttons at its top right enlarge it in place (<kbd>X</kbd>, <kbd>Esc</kbd> to close) or open it in a separate window, for example on a second screen.</li>
+      <li data-i18n="help.8"><b>Drag the detector image</b> to move the specimen stage; scroll it to change magnification. In diffraction, dragging the pattern tilts the crystal. Try to find the zone axis by following the Kikuchi lines.</li>
+      <li data-i18n="help.9"><b>4D-STEM:</b> hover the virtual image to read individual diffraction patterns; drag on the pattern to reshape the virtual detector.</li>
+      <li data-i18n="help.10"><b>EDS:</b> click a peak to map that element. <b>EELS:</b> drag on the spectrum to move the energy window; choose the dispersion (eV per channel) and energy offset, or the Zero-loss preset to see the instrument's energy resolution. Lengthen the exposure until the zero loss saturates (red), then switch on <b>Dual EELS</b> to record the low loss and the core loss together.</li>
+      <li data-i18n="help.11"><b>Voice:</b> hold <kbd>M</kbd> or the microphone button and speak a command, such as "switch to STEM", "defocus minus fifty" or "acquire". Your browser's speech recognition turns it into text (in Chrome and Edge, on Google's or Microsoft's servers). With an AI agent connected (Controls → Voice and agent), questions get spoken answers.</li>
+      <li data-i18n="help.12"><b>More room:</b> <kbd>[</kbd> and <kbd>]</kbd> (or the ‹ › buttons) hide the explanation and the controls; the tab at the screen edge brings them back.</li>
+      <li data-i18n="help.13"><b>Training</b> (button at the top of the controls, or <kbd>T</kbd>) hide a misalignment for you to fix, ask how good you think the result is, then reveal the truth. With your consent the session is recorded locally (no personal data, nothing sent anywhere) and can be downloaded or replayed.</li>
+      <li data-i18n="help.14"><b>Acquire</b> (camera button above the detector, or <kbd>I</kbd>) records an exposure into the acquisitions gallery, to download as PNG or data.</li>
+      <li data-i18n="help.15"><b>Ronchigram:</b> press Scramble, then null the aberrations with the sliders (watch the π/4 circle grow), or press Auto-tune. <b>CBED:</b> thicken the sample to read thickness from the fringes; drag strain to move HOLZ lines.</li>
+      <li data-i18n="help.16"><b>HPC bundle</b> (Data, dose and compute): export a job for a cluster (the session, the specimen, the full-scale parameters, a Slurm script, an Apptainer recipe and a runner that needs only NumPy), run it with <code>sbatch run.slurm</code>, then drop <code>results/result.npz</code> or <code>result.zarr.zip</code> on the exhibit to view it with its provenance.</li>
+      <li data-i18n="help.17"><b>Status</b> (the last section of the controls) measures this computer (cores, memory, WebGPU, a quick FFT benchmark) and limits the heaviest simulations to what it handles; switch the limits off there. It also finds lab computers running <code>temview-connect serve --adapter recon</code> and can send tomography reconstructions to them.</li>
+      <li data-i18n="help.18"><b>Digital twin</b> (bottom of the controls): choose or edit an instrument profile, then calibrate it from your own data in any mode: Thon rings (TEM), a crystal lattice (magnification, STEM scan distortion), a ring standard (camera length, ellipticity), a vacuum disk (4D-STEM angles), known EDS peaks, the EELS zero-loss peak, or a vacuum hologram. Save and load sessions, and export the recorded data as NumPy <code>.npz</code>.</li>
+      <li data-i18n="help.19"><b>Proteins in ice:</b> try TEM at −1.5 µm defocus, then move to focus and select the <b>Zernike phase plate</b>. Warm the <b>cryo holder</b> past 140 K and then 170 K to see the ice crystallize and then sublime.</li>
+      <li data-i18n="help.20"><b>Temperature:</b> choose a holder (liquid nitrogen, liquid helium down to ~10 K, or a heating chip up to 1200 °C) and set the temperature. Watch radiolysis, atomic vibrations, thermal expansion (CBED HOLZ lines), ice, contamination and drift respond.</li>
+      <li data-i18n="help.21"><b>Holography:</b> in off-axis mode, raise the biprism voltage for finer fringes and watch the contrast and phase precision fall; switch between hologram, phase and phase contours. In in-line mode, widen the focal step to recover large, slowly varying features.</li>
+    </ul>
+    <p class="eyebrow" data-i18n="help.calcEyebrow">What is computed, and how</p>
+    <p data-i18n="help.calcP1">The specimens are built from real structures: Au nanoparticles (FCC, [110]) on amorphous carbon; Si [110] against amorphous SiO₂; a SrTiO₃ Σ5 (310) tilt boundary; graphene with defects; the metal–organic framework UiO-66 along [110]; and apoferritin, ferritin and a lipid vesicle in vitreous ice, whose projected potential comes from exact chord lengths through spheres and shells. The crystals' projected potential is built atom by atom.</p>
+    <p data-i18n="help.calcP2"><b>TEM</b> and <b>diffraction</b> treat the specimen as a phase object, then apply the full objective-lens transfer function: defocus, C<sub>s</sub>, aperture, and temporal and spatial coherence envelopes. <b>STEM</b> convolves the aberrated probe with a Z<sup>n</sup> scattering map. <b>4D-STEM</b> computes a real convergent-beam pattern (probe × transmission function, then FFT) at each of 1,600 probe positions. <b>EDS</b> uses real line energies, a Fano-limited detector response and Kramers bremsstrahlung. <b>EELS</b> uses Drude plasmons with Poisson plural scattering and real edge onsets. The <b>Ronchigram</b> is |FFT(probe × amorphous film)|² with the full axial aberration function. <b>CBED/LACBED</b> use two-beam dynamical theory per reflection with 3D structure factors and exact HOLZ geometry. <b>Off-axis holography</b> interferes the aberrated image wave with a tilted plane reference wave, then reconstructs it by sideband filtering; <b>in-line holography</b> simulates a focal series through the same transfer function and recovers the exit wave iteratively.</p>
+    <p class="muted" data-i18n="help.calcMuted">Simplifications: thick-crystal dynamical scattering (channeling) is approximated by a saturating phase rather than full multislice, and cross-sections are schematic. Trends and length scales are right; absolute intensities are illustrative.</p>
+  </div>
+</div>
+
+<div id="panelHud" class="card panelhud" hidden></div>
+<div id="gallery" class="modal" hidden><div class="card"><button class="close" aria-label="Close">×</button><div class="gBody"></div></div></div>
+<div id="panelCfg" class="modal" hidden><div class="card"><button class="close" aria-label="Close">×</button><div class="pBody"></div></div></div>
+<input id="fileReplay" type="file" accept=".json,application/json" hidden>
+<input id="fileSession" type="file" accept=".json,application/json" hidden>
+<div id="calib" class="modal calib" hidden><div class="card"><button class="close" aria-label="Close">×</button><div class="calibBody"></div></div></div>
+<div id="connect" class="modal connect" hidden><div class="card"><button class="close" aria-label="Close">×</button><div class="cnBody"></div></div></div>
+<div id="abtem" class="modal abtem" hidden><div class="card"><button class="close" aria-label="Close">×</button><div class="abBody"></div></div></div>
+
+<script type="module" src="js/main.js?v=202611230253"></script>
+</body>
+</html>

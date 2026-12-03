@@ -24,6 +24,13 @@ touch "$REPO/.nojekyll"                    # sin Jekyll: GitHub sirve los archiv
 # (rsync --exclude no borra copias ya subidas → rm explícito)
 rm -f "$REPO/copilot.html" "$REPO/assets/copilot.css" "$REPO/assets/copilot.js"
 
+# TEM-view (microscopio interactivo, enlazado desde la topbar) → temview/
+# Se publica desde el árbol de trabajo (sin commit previo); solo se excluye
+# lo interno: repo git, herramientas de desarrollo y el worker/dataset de HF.
+rsync -a --delete \
+      --exclude='/.git' --exclude='/tools' --exclude='/hf' \
+      ../TEM-view/ "$REPO/temview/"
+
 cd "$REPO"
 git add -A
 if git diff --cached --quiet; then
