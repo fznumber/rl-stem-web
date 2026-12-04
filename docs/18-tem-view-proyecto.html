@@ -55,6 +55,7 @@
 <a href="../docs/18-tem-view-proyecto.html" class="active"><span class="num">18</span><span>TEM-view: el microscopio interactivo</span></a>
 <a href="../docs/19-tem-view-python.html"><span class="num">19</span><span>TEM-view: Python por dentro</span></a>
 <a href="../docs/20-tem-view-realismo.html"><span class="num">20</span><span>TEM-view: ¿cuánta física hay?</span></a>
+<a href="../docs/21-tem-view-telemetria.html"><span class="num">21</span><span>TEM-view: telemetría anónima y dataset</span></a>
 </nav>
 <div class="main"><article class="prose">
 <div class="doc-meta"><span class="badge teal">Proyecto hermano</span><span>docs/18-tem-view-proyecto.md</span><span>·</span><span>ML for Microscopy Hackathon 3</span></div>
@@ -63,8 +64,9 @@
 <p>Análisis del equipo (Tiksi, 3 dic 2026). TEM-view es el <em>digital twin</em> educativo que
 acompaña a nuestro proyecto: un microscopio electrónico completo que corre en el
 navegador. Esta página resume qué es, cómo lo integramos a nuestra web y el estado
-del trabajo del equipo. Compañeras: <a href="19-tem-view-python.html">Python por dentro</a> y
-<a href="20-tem-view-realismo.html">¿cuánta física hay?</a>.</p>
+del trabajo del equipo. Compañeras: <a href="19-tem-view-python.html">Python por dentro</a>,
+<a href="20-tem-view-realismo.html">¿cuánta física hay?</a> y
+<a href="21-tem-view-telemetria.html">telemetría anónima y dataset de alineación</a>.</p>
 </blockquote>
 <h2 id="1-que-es">1. Qué es</h2>
 <p><strong>TEM-view</strong> («Seeing with Electrons») es un simulador físico de microscopio electrónico
@@ -97,7 +99,51 @@ en <code>advanced-em.github.io/TEM-view</code>, con DOI Zenodo.</p>
 </tr>
 </tbody>
 </table></div>
-<h2 id="2-que-contiene-el-exhibit">2. Qué contiene el exhibit</h2>
+<h2 id="2-es-un-gemelo-digital-los-tres-niveles">2. ¿Es un gemelo digital? Los tres niveles</h2>
+<p>La primera línea de <code>js/profile.js</code> lo dice textualmente: <em>"the numbers that make the
+simulator a twin of one particular microscope"</em>. El autor distingue él mismo entre
+simulador y gemelo — y la respuesta precisa es por niveles:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Nivel</th>
+<th>Qué es</th>
+<th>Soporte en TEM-view</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Simulador</strong></td>
+<td>Modelo físico de una <em>clase</em> de microscopio, sin vínculo a un instrumento concreto</td>
+<td>El estado por defecto: física real + perfiles genéricos («Generic 200 kV Schottky», «300 kV cold FEG probe-corrected STEM»…)</td>
+</tr>
+<tr>
+<td><strong>2. Gemelo calibrado</strong></td>
+<td>Réplica virtual de <strong>un microscopio particular</strong> con sus números reales</td>
+<td>Perfiles de instrumento editables (<code>tem-view-profile/1</code>: dE, Cc, CsUnc, corrector, derivas dVV/dII, tipo de cañón… con unidades y rangos válidos) + calibración con datos propios (<code>tools/calibrate</code>, constantes etiquetadas <code>calibrated</code>)</td>
+</tr>
+<tr>
+<td><strong>3. Gemelo conectado</strong></td>
+<td>El nivel estricto: <strong>flujo bidireccional en vivo</strong> con el activo físico</td>
+<td>El protocolo <strong><code>temview-connect/1</code></strong> (<code>tools/connect</code>): un microscopio real vía la API del fabricante <em>«recibe ajustes, reporta su estado real, adquiere y se detiene cuando se le pide»</em> — el bucle cerrado completo</td>
+</tr>
+</tbody>
+</table></div>
+<p>En ingeniería, un gemelo digital no es «una simulación bonita»: es <strong>réplica virtual de
+un activo específico + sincronización bidireccional de datos + uso para decidir durante
+el ciclo de vida</strong>. TEM-view es nivel 1 de serie, nivel 2 al cargar el perfil calibrado
+de un microscopio concreto, y nivel 3 de libro cuando va unido a un instrumento por
+<code>temview-connect</code>. Hay además un cuarto ingrediente que casi nadie tiene: <strong>mejora
+continua con datos de campo</strong> — el exhibit recolecta telemetría anónima de uso y de
+alineación (ver <a href="21-tem-view-telemetria.html">doc 21</a>), el mecanismo con el que un
+gemelo se actualiza con la realidad.</p>
+<p><strong>Cómo decirlo en la entrega (defensible):</strong>
+✅ <em>«simulador basado en física que <strong>se convierte en gemelo digital</strong> mediante perfiles
+calibrados por instrumento y el protocolo de conexión bidireccional temview-connect;
+nuestro agente aporta la capa de decisión que cierra el bucle»</em>.
+❌ Evitar «es un gemelo digital» a secas — un jurado técnico puede interrogar esa frase,
+y la precisión nos diferencia de los proyectos que usan «twin» de adorno.</p>
+<h2 id="3-que-contiene-el-exhibit">3. Qué contiene el exhibit</h2>
 <ul>
 <li><strong>Columna 3D en corte</strong>: cañón, condensadoras, bobinas de barrido, objetiva, aperturas,
   proyector, pantalla fluorescente, detectores (directo, ADF/BF, EDS, EELS).</li>
@@ -111,7 +157,7 @@ en <code>advanced-em.github.io/TEM-view</code>, con DOI Zenodo.</p>
 <li><strong>Modo entrenamiento</strong>: esconde una desalineación, te puntúa y registra la dosis gastada.</li>
 <li><strong>Adquisiciones numeradas</strong> con metadatos completos (como los guardar-datos de un micro real) y vista VR opcional.</li>
 </ul>
-<h2 id="3-lo-que-integro-el-equipo-estado-3-dic-2026">3. Lo que integró el equipo (estado 3-dic-2026)</h2>
+<h2 id="4-lo-que-integro-el-equipo-estado-3-dic-2026">4. Lo que integró el equipo (estado 3-dic-2026)</h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -144,12 +190,12 @@ en <code>advanced-em.github.io/TEM-view</code>, con DOI Zenodo.</p>
 </table></div>
 <p>El servidor local de trabajo corre en <code>:8767</code> (<code>python3 -m http.server</code> dentro de
 <code>TEM-view/</code>); la web pública se despliega con <code>web/publish.sh</code>.</p>
-<h2 id="4-leccion-de-despliegue-que-viaja-y-que-no">4. Lección de despliegue: qué viaja y qué no</h2>
+<h2 id="5-leccion-de-despliegue-que-viaja-y-que-no">5. Lección de despliegue: qué viaja y qué no</h2>
 <p>El exhibit <strong>hace fetch de partes de <code>tools/</code> en runtime</strong> (el paquete Python del IDE,
 las sesiones in-situ E1–E8, el runner de HPC). Publicar sin <code>tools/</code> rompe el IDE de
 Python sin que parezca roto. Regla actual de <code>publish.sh</code>: viaja todo TEM-view excepto
 <code>.git</code> y <code>tools/temview-mcp</code> (30 MB, solo para el agente local).</p>
-<h2 id="5-licencia-punto-abierto-importante">5. Licencia: punto abierto importante</h2>
+<h2 id="6-licencia-punto-abierto-importante">6. Licencia: punto abierto importante</h2>
 <p>El LICENSE de upstream es <strong>«No license is granted at this time»</strong> — copyright Northwestern,
 <em>All Rights Reserved</em>, licencias «aún en decisión». Solo permite ver el repo y usar el
 exhibit público. Copiar/modificar/redistribuir requiere permiso escrito.</p>
@@ -164,10 +210,11 @@ cubre código propio del equipo.</p>
 </article>
 <aside class="toc"><div class="toc-title">En esta página</div>
 <a class="lvl2" href="#1-que-es">1. Qué es</a>
-<a class="lvl2" href="#2-que-contiene-el-exhibit">2. Qué contiene el exhibit</a>
-<a class="lvl2" href="#3-lo-que-integro-el-equipo-estado-3-dic-2026">3. Lo que integró el equipo (estado 3-dic-2026)</a>
-<a class="lvl2" href="#4-leccion-de-despliegue-que-viaja-y-que-no">4. Lección de despliegue: qué viaja y qué no</a>
-<a class="lvl2" href="#5-licencia-punto-abierto-importante">5. Licencia: punto abierto importante</a>
+<a class="lvl2" href="#2-es-un-gemelo-digital-los-tres-niveles">2. ¿Es un gemelo digital? Los tres niveles</a>
+<a class="lvl2" href="#3-que-contiene-el-exhibit">3. Qué contiene el exhibit</a>
+<a class="lvl2" href="#4-lo-que-integro-el-equipo-estado-3-dic-2026">4. Lo que integró el equipo (estado 3-dic-2026)</a>
+<a class="lvl2" href="#5-leccion-de-despliegue-que-viaja-y-que-no">5. Lección de despliegue: qué viaja y qué no</a>
+<a class="lvl2" href="#6-licencia-punto-abierto-importante">6. Licencia: punto abierto importante</a>
 </aside>
 </div></div>
 <div class="search-overlay" id="search-overlay">

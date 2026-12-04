@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>21 · TEM-view: telemetría anónima y dataset — RL_STEM++</title>
+<meta name="description" content="Los dos sistemas de recolección (métricas de uso y sesiones de alineación), el doble consentimiento, el validador que anonimiza, el dataset rmsreis/tem-view-alignment y por qué nos importa.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d9488'/%3E%3Ctext x='16' y='22' font-size='16' font-family='monospace' font-weight='bold' fill='white' text-anchor='middle'%3ER%2C%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css?v=1795545977">
+<script>(function(){try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+<script>window.__BASE__="../";</script>
+<header class="topbar">
+  <button class="icon-btn hamburger" id="hamburger" aria-label="Menú">☰</button>
+  <a class="brand" href="../index.html">
+    <span class="logo">R</span>
+    <span>RL_STEM<span style="color:var(--accent)">++</span> <span class="sub">· documentación</span></span>
+  </a>
+  <span class="spacer"></span>
+  <a class="icon-btn" href="../demo.html" title="Reproductor interactivo del episodio 15">🎬 <span class="label">Demo interactiva</span></a>
+  <a class="icon-btn" href="../temview/" title="TEM-view: microscopio electrónico interactivo (ES/EN)">🔬 <span class="label">Microscopio TEM</span></a>
+  <button class="icon-btn search-btn" id="search-button">
+    🔍 <span class="label">Buscar en la documentación</span> <kbd>Ctrl K</kbd>
+  </button>
+  <button class="icon-btn" id="theme-toggle" aria-label="Cambiar tema">🌙</button>
+</header>
+<div class="sidebar-backdrop"></div>
+<div class="layout">
+<nav class="sidebar">
+<div class="group">Portada</div>
+<a href="../docs/index.html"><span class="num">⌂</span><span>Índice</span></a>
+<div class="group">Curso</div>
+<a href="../docs/00-conceptos-microscopia.html"><span class="num">00</span><span>Conceptos de microscopía</span></a>
+<a href="../docs/10-glosario-acronimos.html"><span class="num">10</span><span>Glosario de acrónimos</span></a>
+<div class="group">Investigación</div>
+<a href="../docs/01-competicion.html"><span class="num">01</span><span>La competición</span></a>
+<a href="../docs/02-ganadores-2024-2025.html"><span class="num">02</span><span>Ganadores 2024-2025</span></a>
+<a href="../docs/03-analisis-proyectos.html"><span class="num">03</span><span>Análisis del podio 2025</span></a>
+<a href="../docs/04-patrones-y-estrategia.html"><span class="num">04</span><span>Patrones y estrategia</span></a>
+<a href="../docs/05-recursos-y-preparacion.html"><span class="num">05</span><span>Recursos y preparación</span></a>
+<a href="../docs/06-questions-slack.html"><span class="num">06</span><span>Cuestionario Slack</span></a>
+<a href="../docs/11-vanguardia-digital-twins-2026.html"><span class="num">11</span><span>Vanguardia 2026: digital twins</span></a>
+<a href="../docs/16-del-microscopio-al-modelo.html"><span class="num">16</span><span>Del microscopio al modelo</span></a>
+<a href="../docs/17-enlaces-de-interes.html"><span class="num">17</span><span>Enlaces de interés</span></a>
+<div class="group">RL_STEM++</div>
+<a href="../docs/07-auditoria-sindy-rl-stem.html"><span class="num">07</span><span>Auditoría SINDy a RL_STEM</span></a>
+<a href="../docs/08-fase3-agentes.html"><span class="num">08</span><span>Benchmark de agentes</span></a>
+<a href="../docs/09-plantilla-entrega.html"><span class="num">09</span><span>Plantilla de entrega</span></a>
+<a href="../docs/12-el-problema-exacto.html"><span class="num">12</span><span>El problema exacto</span></a>
+<a href="../docs/13-lecciones-diagnostico.html"><span class="num">13</span><span>Diagnóstico: techo y guardas</span></a>
+<a href="../docs/14-comparativa-solucion-vs-competencia.html"><span class="num">14</span><span>Nosotros vs. H-051</span></a>
+<a href="../docs/15-copiloto-conversacional.html"><span class="num">15</span><span>Copiloto conversacional</span></a>
+<div class="group">TEM-view</div>
+<a href="../docs/18-tem-view-proyecto.html"><span class="num">18</span><span>TEM-view: el microscopio interactivo</span></a>
+<a href="../docs/19-tem-view-python.html"><span class="num">19</span><span>TEM-view: Python por dentro</span></a>
+<a href="../docs/20-tem-view-realismo.html"><span class="num">20</span><span>TEM-view: ¿cuánta física hay?</span></a>
+<a href="../docs/21-tem-view-telemetria.html" class="active"><span class="num">21</span><span>TEM-view: telemetría anónima y dataset</span></a>
+</nav>
+<div class="main"><article class="prose">
+<div class="doc-meta"><span class="badge teal">Datos + ética</span><span>docs/21-tem-view-telemetria.md</span><span>·</span><span>ML for Microscopy Hackathon 3</span></div>
+<h1 id="21-tem-view-telemetria-anonima-y-dataset-de-alineacion">21 — TEM-view: telemetría anónima y dataset de alineación</h1>
+<blockquote>
+<p>El ingrediente que casi ningún gemelo digital tiene: un <strong>circuito de mejora continua
+con datos de campo</strong>, con doble consentimiento y un validador que anonimiza los datos
+<em>antes</em> de que lleguen al dataset. Complemento de
+<a href="18-tem-view-proyecto.html">el proyecto</a>, <a href="19-tem-view-python.html">Python por dentro</a>
+y <a href="20-tem-view-realismo.html">¿cuánta física hay?</a>.</p>
+</blockquote>
+<h2 id="1-dos-sistemas-distintos-no-confundir">1. Dos sistemas distintos (no confundir)</h2>
+<p>El exhibit recolecta datos a través de <strong>dos tuberías separadas</strong>, con propósitos y
+garantías diferentes:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th><strong>A · Métricas de uso</strong></th>
+<th><strong>B · Sesiones de alineación</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Código</td>
+<td><code>js/usage.js</code> (+ <code>privacy.html</code>)</td>
+<td><code>js/scenarios.js</code> (Recorder) + <code>hf/</code></td>
+</tr>
+<tr>
+<td>Qué mide</td>
+<td><em>cómo se usa</em> el exhibit (estadística agregada)</td>
+<td><em>cómo alinean las personas</em> (investigación de comportamiento)</td>
+</tr>
+<tr>
+<td>Consentimiento</td>
+<td>aviso con interruptores en <code>privacy.html</code></td>
+<td>consentimiento explícito en pantalla, <strong>dos veces</strong></td>
+</tr>
+<tr>
+<td>Destino</td>
+<td>collector Cloudflare Worker, <code>POST /usage</code></td>
+<td>dataset de Hugging Face <strong><code>rmsreis/tem-view-alignment</code></strong>, <code>POST /submit</code></td>
+</tr>
+<tr>
+<td>Formato</td>
+<td><code>tem-view-usage/1</code></td>
+<td>fichero de sesión descargable + <code>data/sessions.jsonl</code> / <code>data/steps.jsonl</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="2-metricas-de-uso-usagejs">2. Métricas de uso (<code>usage.js</code>)</h2>
+<p>Un registro por visita (<code>tem-view-usage/1</code>), enviado al collector <strong>un minuto después de
+abrir la página, luego una vez por minuto mientras cambia, y al ocultar/cerrar</strong>; cada
+informe reemplaza al anterior. Contiene:</p>
+<ul>
+<li>la página (<code>tem-view</code> / <code>ruska</code> / <code>scanning</code>) y el <strong>tiempo en cada modo y espécimen</strong>
+  (solo mientras la pestaña está visible, muestreado cada segundo);</li>
+<li><strong>conteos de uso</strong>: adquisiciones, escenarios de entrenamiento, Python (IDE), etc.;</li>
+<li><strong>tipo de entrada</strong> (panel, gamepad…), clase de dispositivo (phone/tablet/desktop),
+  tamaño de pantalla redondeado, idioma y sitio de procedencia;</li>
+<li><strong>id aleatorio por carga de página</strong> — sin cookies, sin identificador persistente,
+  nada de lo que se escribe o graba.</li>
+</ul>
+<p>El collector añade la <strong>localización a nivel de ciudad que deriva Cloudflare de la
+conexión; no almacena la IP</strong>.</p>
+<p><strong>Interruptores de apagado</strong> (privacidad por defecto bien hecha): se desactiva con URL
+de collector vacía, <strong>en localhost</strong> (con <code>?track</code> para probar), con <strong>Do Not Track</strong> o
+<strong>Global Privacy Control</strong>, con <code>?notrack</code>, o tras pulsar «Turn off» en <code>privacy.html</code>
+(persistido en localStorage). El exhibit de niños (<code>kids/</code>) no lo usa.</p>
+<h2 id="3-las-sesiones-de-alineacion-dataset-de-hugging-face">3. Las sesiones de alineación → dataset de Hugging Face</h2>
+<p>Aquí está la joya. Los <strong>escenarios de entrenamiento</strong> (tareas de alineación con
+respuesta oculta y semilla reproducible) pueden grabarse para investigación de
+comportamiento. El flujo, con <strong>dos consentimientos</strong>:</p>
+<pre><code>exhibit (navegador)                            Hugging Face
+  escenario de training, grabación opt-in
+  ├─ Descargar fichero ──► tú ──► hf/build_dataset.py --push ──┐
+  └─ Enviar (2.º consentimiento) ──► Space/Worker valida ─► raw/ ┤  dataset (privado)
+                                                                 └─ data/sessions.jsonl,
+                                                                    data/steps.jsonl, README.md
+</code></pre>
+<p><strong>Lo que se graba</strong> (texto del propio diálogo de consentimiento): <em>«los ajustes que
+cambias y cuándo, qué entrada usaste, tu propia valoración al final y la calidad de
+alineación real que calcula el simulador»</em>.
+<strong>Lo que NO se graba</strong>: <em>«tu nombre, correo, ubicación ni imágenes tuyas. La sesión
+recibe un id aleatorio»</em>.</p>
+<ol>
+<li><strong>Primer consentimiento</strong> (al empezar): «Record and share» (envía al dataset
+   automáticamente al terminar) o «Record only» (se queda en tu ordenador).</li>
+<li>Al acabar: autoevaluación — valoración 1-5, <em>«¿qué usaste para decidir?»</em> (marcas
+   sobre las señales que miraste: Fresnel, ruido, SIM, ronchigram…), nota opcional
+   <strong>truncada a 140 caracteres</strong>.</li>
+<li><strong>Segundo consentimiento</strong> (si fue «Record only»): enviar exige marcar una casilla
+   «Acepto compartir esta sesión».</li>
+<li>Respuesta del collector: un <strong>id de recibo</strong> para poder pedir la eliminación de la
+   sesión («quote it to have it removed»).</li>
+</ol>
+<p><strong>El validador</strong> (<code>hf/space/schema.py</code>, pasa <em>toda</em> ruta de entrada): conserva solo
+campos conocidos, <strong>exige el consentimiento grabado</strong>, corta texto libre a 140 caracteres,
+redondea la hora de inicio a la hora y el tamaño de pantalla a 100 px, y <strong>no guarda
+direcciones IP</strong>. El navegador nunca maneja un token de Hugging Face.</p>
+<p><strong>Estado del dataset</strong>: <strong>privado</strong> por defecto (se publica solo si el autor decide
+pasarlo a público), y la recolección en vivo está prevista <strong>tras aprobación de un
+comité de ética</strong> (hoy funciona en modo piloto con ficheros recogidos a mano mediante
+<code>hf/build_dataset.py</code>). Cualquier sesión puede además <strong>reproducirse</strong> en el exhibit
+(modo replay): se puede ver, paso a paso, cómo alineó otra persona.</p>
+<h2 id="4-el-proposito-declarado">4. El propósito declarado</h2>
+<p>Del diálogo de consentimiento, textual:</p>
+<blockquote>
+<p><em>«…para ayudarnos a entender cómo se alinea un microscopio: qué controles usas, en qué
+orden y cuándo decides que el resultado es bueno. <strong>Se usará para construir mejores
+guías y asistencia para microscopios reales a través del gemelo digital</strong>.»</em></p>
+</blockquote>
+<p>Y el envío: <em>«para estudiar la alineación y <strong>entrenar modelos que asistan a
+microscopios reales</strong>; puede incluirse en datos publicados»</em>. Es decir: la telemetría
+no es analítica de web — es un <strong>pipeline de datos de entrenamiento</strong> con ética de
+investigación humana incorporada.</p>
+<h2 id="5-por-que-nos-importa-equipo-tiksi">5. Por qué nos importa (equipo Tiksi)</h2>
+<ol>
+<li><strong>Trazas humanas = baseline para nuestro agente.</strong> Para decir «nuestro agente alinea
+   mejor que un humano» hacen falta humanos de referencia. Este dataset <em>es</em> esa
+   referencia: distribución de pasos, tiempos, señales usadas, tasa de éxito por
+   escenario. Y como cada sesión guarda <strong>seed + offsets ocultos + target</strong>, podemos
+   recrear los episodios exactos en nuestro adaptador Gym y comparar <strong>agente vs humano
+   en las mismas instancias</strong>.</li>
+<li><strong>El esquema ya contempla el origen de cada cambio</strong> (panel, gamepad/controller) —
+   extensible con <code>src: 'agent'</code>: las trazas de nuestro agente podrían registrarse en el
+   <em>mismo formato</em>, y ser publicadas/comparables.</li>
+<li><strong>Plantilla de diseño ético</strong> para la telemetría de nuestro propio twin: consentimiento
+   en dos pasos, validador que anonimiza antes de almacenar, datos redondeados, id de
+   recibo para borrado, dataset privado hasta aprobación ética. Es el estándar a citar
+   (y a igualar) en la entrega.</li>
+<li><strong>Argumento para el upstream</strong>: este pipeline es la prueba de que el autor quiere
+   <em>modelos que asistan a microscopios reales</em> — exactamente lo que aporta nuestro
+   agente. El PR de futuro («un auto-aligner que graba sus trazas con vuestro esquema»)
+   se apoya en esta frase.</li>
+</ol>
+<nav class="pager">
+<a href="../docs/20-tem-view-realismo.html"><span class="dir">← Anterior</span><br><span class="ttl">TEM-view: ¿cuánta física hay?</span></a>
+<a class="next" href="../docs/17-enlaces-de-interes.html"><span class="dir">Siguiente →</span><br><span class="ttl">Enlaces de interés</span></a>
+</nav>
+</article>
+<aside class="toc"><div class="toc-title">En esta página</div>
+<a class="lvl2" href="#1-dos-sistemas-distintos-no-confundir">1. Dos sistemas distintos (no confundir)</a>
+<a class="lvl2" href="#2-metricas-de-uso-usagejs">2. Métricas de uso (usage.js)</a>
+<a class="lvl2" href="#3-las-sesiones-de-alineacion-dataset-de-hugging-face">3. Las sesiones de alineación → dataset de Hugging Face</a>
+<a class="lvl2" href="#4-el-proposito-declarado">4. El propósito declarado</a>
+<a class="lvl2" href="#5-por-que-nos-importa-equipo-tiksi">5. Por qué nos importa (equipo Tiksi)</a>
+</aside>
+</div></div>
+<div class="search-overlay" id="search-overlay">
+  <div class="search-panel">
+    <input id="search-input" type="search" placeholder="Buscar conceptos, resultados, comandos…" autocomplete="off">
+    <div class="search-results" id="search-results"></div>
+    <div class="search-hint"><span><kbd>↵</kbd> abrir</span><span><kbd>↑</kbd><kbd>↓</kbd> navegar</span><span><kbd>Esc</kbd> cerrar</span></div>
+  </div>
+</div>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -105,6 +105,9 @@ META = {
     "20-tem-view-realismo": dict(num="20", title="TEM-view: ¿cuánta física hay?", group="temview",
                       desc="Qué calcula de verdad, qué simplifica y cómo lo declara (etiquetas literature/trend/calibrated, toggle edu/real, validación abTEM). Evaluación como entrenador práctico.",
                       badge=("Análisis", "teal")),
+    "21-tem-view-telemetria": dict(num="21", title="TEM-view: telemetría anónima y dataset", group="temview",
+                      desc="Los dos sistemas de recolección (métricas de uso y sesiones de alineación), el doble consentimiento, el validador que anonimiza, el dataset rmsreis/tem-view-alignment y por qué nos importa.",
+                      badge=("Datos + ética", "teal")),
 }
 ORDER = ["README",
          "00-conceptos-microscopia",
@@ -119,6 +122,7 @@ ORDER = ["README",
          "15-copiloto-conversacional",
          "16-del-microscopio-al-modelo",
          "18-tem-view-proyecto", "19-tem-view-python", "20-tem-view-realismo",
+         "21-tem-view-telemetria",
          "17-enlaces-de-interes"]
 
 GROUPS = [
@@ -136,7 +140,7 @@ GROUPS = [
                    "14-comparativa-solucion-vs-competencia",
                    "15-copiloto-conversacional"]),
     ("TEM-view", ["18-tem-view-proyecto", "19-tem-view-python",
-                  "20-tem-view-realismo"]),
+                  "20-tem-view-realismo", "21-tem-view-telemetria"]),
 ]
 
 FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' "
