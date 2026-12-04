@@ -108,6 +108,9 @@ META = {
     "21-tem-view-telemetria": dict(num="21", title="TEM-view: telemetría anónima y dataset", group="temview",
                       desc="Los dos sistemas de recolección (métricas de uso y sesiones de alineación), el doble consentimiento, el validador que anonimiza, el dataset rmsreis/tem-view-alignment y por qué nos importa.",
                       badge=("Datos + ética", "teal")),
+    "22-reto-dosis-crio": dict(num="22", title="Reto: dosis mínima, resolución máxima", group="temview",
+                      desc="El reto elegido para el hackathon: la criomicroscopía como problema de decisión (dosis vs daño vs promediado), TEM-view como banco experimental verificado y el plan de 5 fases.",
+                      badge=("Reto elegido", "teal")),
 }
 ORDER = ["README",
          "00-conceptos-microscopia",
@@ -122,7 +125,7 @@ ORDER = ["README",
          "15-copiloto-conversacional",
          "16-del-microscopio-al-modelo",
          "18-tem-view-proyecto", "19-tem-view-python", "20-tem-view-realismo",
-         "21-tem-view-telemetria",
+         "21-tem-view-telemetria", "22-reto-dosis-crio",
          "17-enlaces-de-interes"]
 
 GROUPS = [
@@ -140,7 +143,8 @@ GROUPS = [
                    "14-comparativa-solucion-vs-competencia",
                    "15-copiloto-conversacional"]),
     ("TEM-view", ["18-tem-view-proyecto", "19-tem-view-python",
-                  "20-tem-view-realismo", "21-tem-view-telemetria"]),
+                  "20-tem-view-realismo", "21-tem-view-telemetria",
+                  "22-reto-dosis-crio"]),
 ]
 
 FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' "

@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>22 · Reto: dosis mínima, resolución máxima — RL_STEM++</title>
+<meta name="description" content="El reto elegido para el hackathon: la criomicroscopía como problema de decisión (dosis vs daño vs promediado), TEM-view como banco experimental verificado y el plan de 5 fases.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d9488'/%3E%3Ctext x='16' y='22' font-size='16' font-family='monospace' font-weight='bold' fill='white' text-anchor='middle'%3ER%2C%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css?v=1795545977">
+<script>(function(){try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+<script>window.__BASE__="../";</script>
+<header class="topbar">
+  <button class="icon-btn hamburger" id="hamburger" aria-label="Menú">☰</button>
+  <a class="brand" href="../index.html">
+    <span class="logo">R</span>
+    <span>RL_STEM<span style="color:var(--accent)">++</span> <span class="sub">· documentación</span></span>
+  </a>
+  <span class="spacer"></span>
+  <a class="icon-btn" href="../demo.html" title="Reproductor interactivo del episodio 15">🎬 <span class="label">Demo interactiva</span></a>
+  <a class="icon-btn" href="../temview/" title="TEM-view: microscopio electrónico interactivo (ES/EN)">🔬 <span class="label">Microscopio TEM</span></a>
+  <button class="icon-btn search-btn" id="search-button">
+    🔍 <span class="label">Buscar en la documentación</span> <kbd>Ctrl K</kbd>
+  </button>
+  <button class="icon-btn" id="theme-toggle" aria-label="Cambiar tema">🌙</button>
+</header>
+<div class="sidebar-backdrop"></div>
+<div class="layout">
+<nav class="sidebar">
+<div class="group">Portada</div>
+<a href="../docs/index.html"><span class="num">⌂</span><span>Índice</span></a>
+<div class="group">Curso</div>
+<a href="../docs/00-conceptos-microscopia.html"><span class="num">00</span><span>Conceptos de microscopía</span></a>
+<a href="../docs/10-glosario-acronimos.html"><span class="num">10</span><span>Glosario de acrónimos</span></a>
+<div class="group">Investigación</div>
+<a href="../docs/01-competicion.html"><span class="num">01</span><span>La competición</span></a>
+<a href="../docs/02-ganadores-2024-2025.html"><span class="num">02</span><span>Ganadores 2024-2025</span></a>
+<a href="../docs/03-analisis-proyectos.html"><span class="num">03</span><span>Análisis del podio 2025</span></a>
+<a href="../docs/04-patrones-y-estrategia.html"><span class="num">04</span><span>Patrones y estrategia</span></a>
+<a href="../docs/05-recursos-y-preparacion.html"><span class="num">05</span><span>Recursos y preparación</span></a>
+<a href="../docs/06-questions-slack.html"><span class="num">06</span><span>Cuestionario Slack</span></a>
+<a href="../docs/11-vanguardia-digital-twins-2026.html"><span class="num">11</span><span>Vanguardia 2026: digital twins</span></a>
+<a href="../docs/16-del-microscopio-al-modelo.html"><span class="num">16</span><span>Del microscopio al modelo</span></a>
+<a href="../docs/17-enlaces-de-interes.html"><span class="num">17</span><span>Enlaces de interés</span></a>
+<div class="group">RL_STEM++</div>
+<a href="../docs/07-auditoria-sindy-rl-stem.html"><span class="num">07</span><span>Auditoría SINDy a RL_STEM</span></a>
+<a href="../docs/08-fase3-agentes.html"><span class="num">08</span><span>Benchmark de agentes</span></a>
+<a href="../docs/09-plantilla-entrega.html"><span class="num">09</span><span>Plantilla de entrega</span></a>
+<a href="../docs/12-el-problema-exacto.html"><span class="num">12</span><span>El problema exacto</span></a>
+<a href="../docs/13-lecciones-diagnostico.html"><span class="num">13</span><span>Diagnóstico: techo y guardas</span></a>
+<a href="../docs/14-comparativa-solucion-vs-competencia.html"><span class="num">14</span><span>Nosotros vs. H-051</span></a>
+<a href="../docs/15-copiloto-conversacional.html"><span class="num">15</span><span>Copiloto conversacional</span></a>
+<div class="group">TEM-view</div>
+<a href="../docs/18-tem-view-proyecto.html"><span class="num">18</span><span>TEM-view: el microscopio interactivo</span></a>
+<a href="../docs/19-tem-view-python.html"><span class="num">19</span><span>TEM-view: Python por dentro</span></a>
+<a href="../docs/20-tem-view-realismo.html"><span class="num">20</span><span>TEM-view: ¿cuánta física hay?</span></a>
+<a href="../docs/21-tem-view-telemetria.html"><span class="num">21</span><span>TEM-view: telemetría anónima y dataset</span></a>
+<a href="../docs/22-reto-dosis-crio.html" class="active"><span class="num">22</span><span>Reto: dosis mínima, resolución máxima</span></a>
+</nav>
+<div class="main"><article class="prose">
+<div class="doc-meta"><span class="badge teal">Reto elegido</span><span>docs/22-reto-dosis-crio.md</span><span>·</span><span>ML for Microscopy Hackathon 3</span></div>
+<h1 id="22-reto-dosis-minima-resolucion-maxima-crio-em">22 — Reto: dosis mínima, resolución máxima (crio-EM)</h1>
+<blockquote>
+<p>Análisis del reto elegido por el equipo (Tiksi, 4 dic 2026). Del set de ocho retos
+propuestos sobre TEM-view elegimos el <strong>#3: máxima resolución al mínimo presupuesto
+de dosis en criomicroscopía</strong>. Este documento formaliza el problema, documenta la
+plataforma experimental con evidencia verificada del código y define el plan de
+solución en 5 fases. Contexto: <a href="18-tem-view-proyecto.html">el proyecto</a> ·
+<a href="19-tem-view-python.html">Python por dentro</a> · <a href="20-tem-view-realismo.html">¿cuánta física hay?</a> ·
+<a href="21-tem-view-telemetria.html">telemetría</a>.</p>
+</blockquote>
+<h2 id="1-de-donde-sale-este-reto">1. De dónde sale este reto</h2>
+<p>De un análisis de las capacidades de TEM-view frente a lo que premia el hackathon
+propusimos ocho retos (alineación completa, orden de alineación, dosis mínima, SINDy
+vs radiólisis, FeGe por aprendizaje activo, megalibrería, copiloto MCP, deriva).
+Elegimos el <strong>#3</strong> porque:</p>
+<ul>
+<li><strong>Es EL problema real de la criomicroscopía</strong>: la dosis es el recurso escaso por
+  excelencia; en un microscopio real no se puede «volver a escanear» una muestra que
+  se destruyó por sobreexposición.</li>
+<li><strong>Recompensa escalar nativa</strong>: resolución FSC@0.143 en Å — el estándar del campo,
+  medida por el propio simulador. No hace falta interpretar imágenes: es RL/BO puro.</li>
+<li><strong>Es distinto en naturaleza al problema de 2025</strong> (corrección de aberraciones):
+  aquí la dificultad no es el control sino la <em>asignación de un recurso que se agota</em>.</li>
+<li><strong>Se apila sobre los demás</strong>: comparte arnés con #1/#4 y el copiloto MCP (#7)
+  puede explicarlo en vivo.</li>
+</ul>
+<h2 id="2-el-problema-la-dosis-destruye-lo-que-la-dosis-revela">2. El problema: la dosis destruye lo que la dosis revela</h2>
+<h3 id="21-el-dilema-fisico">2.1 El dilema físico</h3>
+<p>Cada electrón que atraviesa la muestra criogénica aporta un quantum de señal <strong>y</strong>
+rompe un enlace químico. No existe «mirar sin tocar». La señal residual tras recibir
+dosis <code>D</code> decae con la dosis crítica <code>Dc</code>:</p>
+<pre><code>señal(k, D)  ~  exp(−D / Dc)
+</code></pre>
+<p>Y <code>Dc</code> <strong>no es universal</strong> — depende de condiciones que el operador controla o sufre:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Factor</th>
+<th>Efecto</th>
+<th>Mecanismo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Voltaje (kV)</td>
+<td>a menor kV, <strong>peor</strong></td>
+<td>la radiólisis cae con β²: electrones lentos interactúan más</td>
+</tr>
+<tr>
+<td>Temperatura</td>
+<td>N₂ líquido la frena <strong>varios factores</strong></td>
+<td>los radicales quedan atrapados, no difunden</td>
+</tr>
+<tr>
+<td>Espécimen</td>
+<td>proteína ≠ MOF ≠ sal</td>
+<td>fragilidad química propia</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="22-el-triangulo-de-compromisos">2.2 El triángulo de compromisos</h3>
+<pre><code>          SNR por partícula
+          (sube con dosis → mejor picking y alineación)
+               /                  \
+              /                    \
+     DAÑO  ←——————————————————→  PROMEDIADO
+     (borra altas frecuencias)   (resolución ∝ 1/√N partículas,
+                                  pero cada partícula cuesta dosis)
+</code></pre>
+<ul>
+<li><strong>Poca dosis</strong> → micrografo puro ruido → el <em>picking</em> pierde partículas y las que
+  entran se alinean mal.</li>
+<li><strong>Mucha dosis</strong> → las altas frecuencias mueren antes de que el promediado las rescate.</li>
+<li><strong>Muchas partículas</strong> → mejor por promediado, pero el presupuesto y el tiempo son finitos.</li>
+</ul>
+<p>Existe un <strong>óptimo interior que se desplaza con las condiciones</strong> (kV, T, espécimen).
+Hoy lo adivina el microscopista con reglas heredadas (el «límite de Henderson»,
+~20–40 e⁻/Å²). <strong>Nosotros proponemos calcularlo y adaptarlo.</strong></p>
+<h3 id="23-evidencia-el-tradeoff-ya-medido-en-el-simulador">2.3 Evidencia: el tradeoff ya medido en el simulador</h3>
+<p>Primer barrido corrido por el equipo (headless, apoferritina, kV 200, hielo 150 nm,
+temperatura ambiente, N = 2000 partículas):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Dosis (e⁻/Å²)</th>
+<th>Partículas conservadas</th>
+<th><strong>Resolución FSC@0.143</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>1901 / 2000 ⚠️ picking</td>
+<td><strong>17.40 Å</strong></td>
+</tr>
+<tr>
+<td>20</td>
+<td>1992</td>
+<td><strong>17.50 Å</strong></td>
+</tr>
+<tr>
+<td>60</td>
+<td>1996</td>
+<td><strong>17.63 Å</strong> ← óptimo</td>
+</tr>
+<tr>
+<td>150</td>
+<td>2000</td>
+<td><strong>19.28 Å</strong> ⚠️ daño</td>
+</tr>
+</tbody>
+</table></div>
+<p>No monótono, exactamente como predice la teoría. Y el promediado también mide:
+con 4× partículas a D=20 la resolución mejora de 19.3 a 17.5 Å.</p>
+<h2 id="3-formalizacion-del-problema">3. Formalización del problema</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Definición</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Episodio</strong></td>
+<td>una sesión criomicroscópica completa que termina en un mapa 3D</td>
+</tr>
+<tr>
+<td><strong>Condición</strong> (no controlada — cada episodio es una «preparación» distinta)</td>
+<td>espécimen (apo/bgal), kV (80/200/300), portamuestras + temperatura (room / N₂ / He), espesor de hielo, orientación preferente (0–0.95), error de alineación (0–10°)</td>
+</tr>
+<tr>
+<td><strong>Acción</strong> (lo que decide la política)</td>
+<td>dosis por micrografía D (2–300 e⁻/Å²), partículas N (100–20000); fase avanzada: binning (3.2/6.4 Å), placa de fase Zernike on/off, desfoco</td>
+</tr>
+<tr>
+<td><strong>Restricción</strong></td>
+<td>presupuesto de dosis total sobre la rejilla: <code>B = ceil(N/40) · D</code> (~40 partículas por micrografía) — más partículas vs más dosis: <strong>no se pueden maximizar ambos</strong></td>
+</tr>
+<tr>
+<td><strong>Recompensa</strong></td>
+<td>resolución final por <strong>FSC de dos half-maps a 0.143</strong> (Rosenthal &amp; Henderson 2003), en Å — menor es mejor</td>
+</tr>
+<tr>
+<td><strong>Robustez</strong></td>
+<td>mediana de recompensa sobre un sorteo de condiciones</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="4-la-plataforma-tem-view-como-criomicroscopio-experimental">4. La plataforma: TEM-view como criomicroscopio experimental</h2>
+<h3 id="41-el-pipeline-spa-verificado-en-jsspajs-617-lineas">4.1 El pipeline SPA (verificado en <code>js/spa.js</code>, 617 líneas)</h3>
+<pre><code>micrografía (~40 partículas en hielo vítreo): proyecciones + textura de hielo
+   + CTF (desfoco, Cs, placa de fase, envolventes) + DAÑO POR RADIACIÓN
+   + ruido de disparo tras el filtro de energía
+  → ajuste CTF (anillos de Thon)
+  → picking por plantillas (los falsos positivos = hielo entran como basura)
+  → clases 2D por dirección de vista (rechazo de basura)
+  → reconstrucción 3D con simetría (apoferritina O · β-gal D2)
+  → FSC de dos half-maps → resolución a 0.143
+</code></pre>
+<p>Cada etapa cita su literatura en el código (Crowther/DeRosier/Klug 1970,
+Rosenthal &amp; Henderson 2003, Scheres 2012). El modelo de daño, tal como vive en
+<code>sim.js</code>:</p>
+<pre><code>Dc(kV, T) = Dc300 · (β(kV)/β(300))² · f_radiólisis(T)
+</code></pre>
+<p>y además: si el portamuestras supera el límite térmico del espécimen, <strong>la muestra se
+degrada incluso sin haz</strong>. La criogenia es mecánica del juego, no decoración.</p>
+<h3 id="42-por-que-es-el-banco-perfecto">4.2 Por qué es el banco perfecto</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Propiedad</th>
+<th>Evidencia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Headless (sin navegador)</td>
+<td>driver JSON-lines de <code>temview-py</code>; nuestro agente habla con el simulador por stdin/stdout (<a href="19-tem-view-python.html">doc 19</a>)</td>
+</tr>
+<tr>
+<td>Rápido</td>
+<td><strong>~3 s por episodio completo</strong> (medido: micrografías → clases → 3D → FSC)</td>
+</tr>
+<tr>
+<td>Recompensa en una llamada</td>
+<td><code>acquire</code> devuelve <code>resolution_A</code>, <code>kept</code>, la curva FSC y los dos half-maps</td>
+</tr>
+<tr>
+<td>Determinista</td>
+<td>RNG con semilla interna (mulberry32): mismo experimento → mismo resultado</td>
+</tr>
+<tr>
+<td>Knobs completos</td>
+<td>dosis 2–300 · partículas 100–20000 · kV 80/200/300 · temperatura por criostato (<code>holder.js</code>, rangos válidos) · hielo · Zernike · binning · desfoco</td>
+</tr>
+<tr>
+<td>Sin riesgo físico</td>
+<td>mil muestras «quemadas» antes del desayuno</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="43-limites-honestos-los-que-diremos-si-preguntan">4.3 Límites honestos (los que diremos si preguntan)</h3>
+<p>CTF analítico, picking por plantillas, hielo ideal — no es Relion/cryoSPAR completos.
+El óptimo que encontremos es <strong>óptimo relativo a este modelo</strong>. Pero el modelo reproduce
+las tendencias publicadas (daño con T y kV, promediado ∝ √N), es determinista, y su
+función es <strong>comparar políticas entre sí</strong>, no certificar Å absolutos. Exactamente para
+eso sirve un gemelo (<a href="20-tem-view-realismo.html">doc 20</a>).</p>
+<h2 id="5-el-plan-en-5-fases-hoy-4-dic-retos-el-14-dic">5. El plan en 5 fases (hoy 4-dic → retos el 14-dic)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Fase</th>
+<th>Días</th>
+<th>Entregable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>0 · Caracterización</strong></td>
+<td>5–6 dic</td>
+<td>mapa res(D) por condición; <strong>verificación de cordura</strong>: ¿responde a T como f_radiólisis y a kV como β²? Si no, el benchmark no vale y se detecta antes de optimizar</td>
+</tr>
+<tr>
+<td><strong>1 · Arnés</strong></td>
+<td>5–6 dic</td>
+<td>adaptador headless estilo Gymnasium (<code>reset(condiciones)</code> / <code>step(acción)</code>) + runner de barridos a JSONL + figuras — código propio MIT en el workspace, sin tocar upstream</td>
+</tr>
+<tr>
+<td><strong>2 · Baselines</strong></td>
+<td>6–7 dic</td>
+<td>(1) default del exhibit (D=40, N=2000), (2) dosis fija + partículas máximas (heurística del operador), (3) límite de Henderson conservador, (4) aleatorio</td>
+</tr>
+<tr>
+<td><strong>3 · Optimización</strong></td>
+<td>8–10 dic</td>
+<td>optimización bayesiana sobre (D, N, zpp, binning, desfoco) bajo presupuesto B; luego <strong>política secuencial</strong>: observar señales intermedias (kept, calidad de clases) y decidir escalar/parar — autonomía experimental</td>
+</tr>
+<tr>
+<td><strong>4 · Experimentos estrella</strong></td>
+<td>10–12 dic</td>
+<td>los cuatro de abajo</td>
+</tr>
+<tr>
+<td><strong>5 · Empaquetado</strong></td>
+<td>12–13 dic</td>
+<td>figuras finales, <code>docs/23</code> con resultados, demo en vivo</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="6-los-experimentos-estrella">6. Los experimentos estrella</h2>
+<ol>
+<li><strong>El óptimo desplazado</strong>: curvas res(D) a temperatura ambiente vs N₂ líquido — la
+   radiólisis se frena al enfriar → la dosis óptima <strong>sube</strong>. La figura que demuestra
+   que la política debe ser adaptativa (y que la nuestra lo es).</li>
+<li><strong>Dependencia de kV</strong> (80/200/300): la predicción β² puesta a prueba.</li>
+<li><strong>Transferencia apo → β-gal</strong>: política afinada en una proteína aplicada a otra sin
+   re-entrenar — respuesta a la objeción «entrenaste en tu propio juguete».</li>
+<li><strong>Ahorro de presupuesto</strong>: dosis total necesaria para llegar a un objetivo (p. ej.
+   10 Å) con la política óptima vs el default. Un % que cualquier laboratorio entiende.</li>
+</ol>
+<h2 id="7-que-entregaremos-en-una-frase">7. Qué entregaremos (en una frase)</h2>
+<blockquote>
+<p><strong>Una política que, dada una muestra criogénica y un presupuesto de dosis, decide
+cuánta dosis por micrografía y cuántas partículas promediar — y demuestra sobre un
+gemelo con física real que supera a las heurísticas del operador y que su estrategia
+se adapta a temperatura, voltaje y espécimen.</strong></p>
+</blockquote>
+<p>Figuras planificadas: curva dosis-resolución por condición · óptimo desplazado room vs
+N₂ · res vs N (√N) · Pareto resolución-presupuesto · tabla de transferencia.</p>
+<h2 id="8-riesgos-y-mitigaciones">8. Riesgos y mitigaciones</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Riesgo</th>
+<th>Mitigación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Óptimo plano (diferencias ~0.1 Å)</td>
+<td>mediana sobre varias condiciones + reportar <code>kept</code> y curva FSC; si es plano en ambiente pero se abre en crio, esa <em>es</em> la conclusión</td>
+</tr>
+<tr>
+<td>El simulador no responde a T/kV según la física</td>
+<td>Fase 0 lo detecta antes de optimizar; se reporta como hallazgo sobre el gemelo</td>
+</tr>
+<tr>
+<td>Licencia Northwestern (all-rights-reserved)</td>
+<td>código nuestro en nuestro workspace, uso interno; misma estrategia de PRs ya acordada (<a href="18-tem-view-proyecto.html">doc 18 §6</a>)</td>
+</tr>
+<tr>
+<td>Tiempo (retos el 14-dic)</td>
+<td>fases 0–2 obligatorias y cortas; 3–4 se recortan si aprieta</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-conexion-con-el-resto-del-proyecto">9. Conexión con el resto del proyecto</h2>
+<ul>
+<li><strong>Mismo arnés</strong> que serviría para los retos #1 (alineación) y #4 (SINDy vs radiólisis).</li>
+<li><strong>Copiloto MCP</strong> (Ollama qwen3-vl, puerto 11434 — restaurado hoy): demo en vivo
+  explicando las decisiones de dosis en español.</li>
+<li><strong>Narrativa gemelo digital</strong>: este reto materializa la capa de decisión que cierra el
+  bucle sobre el gemelo (<a href="18-tem-view-proyecto.html">doc 18 §2</a>); las trazas de
+  decisiones humanas del dataset de alineación (<a href="21-tem-view-telemetria.html">doc 21</a>)
+  son el complemento natural como baseline de comportamiento.</li>
+</ul>
+<h2 id="10-estado">10. Estado</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fecha</td>
+<td>4 dic 2026</td>
+</tr>
+<tr>
+<td>Decisión</td>
+<td>reto #3 <strong>elegido por el equipo</strong>; plan aprobado</td>
+</tr>
+<tr>
+<td>Verificado</td>
+<td>pipeline SPA headless (~3 s/episodio), recompensa en una llamada, tradeoff no monótono medido</td>
+</tr>
+<tr>
+<td>Siguiente paso</td>
+<td>Fase 0 (caracterización) + Fase 1 (arnés), previa orden del equipo</td>
+</tr>
+<tr>
+<td>Pendiente transversal</td>
+<td>commit del trabajo en TEM-view + PRs al upstream (licencia)</td>
+</tr>
+</tbody>
+</table></div>
+<nav class="pager">
+<a href="../docs/21-tem-view-telemetria.html"><span class="dir">← Anterior</span><br><span class="ttl">TEM-view: telemetría anónima y dataset</span></a>
+<a class="next" href="../docs/17-enlaces-de-interes.html"><span class="dir">Siguiente →</span><br><span class="ttl">Enlaces de interés</span></a>
+</nav>
+</article>
+<aside class="toc"><div class="toc-title">En esta página</div>
+<a class="lvl2" href="#1-de-donde-sale-este-reto">1. De dónde sale este reto</a>
+<a class="lvl2" href="#2-el-problema-la-dosis-destruye-lo-que-la-dosis-revela">2. El problema: la dosis destruye lo que la dosis revela</a>
+<a class="lvl3" href="#21-el-dilema-fisico">2.1 El dilema físico</a>
+<a class="lvl3" href="#22-el-triangulo-de-compromisos">2.2 El triángulo de compromisos</a>
+<a class="lvl3" href="#23-evidencia-el-tradeoff-ya-medido-en-el-simulador">2.3 Evidencia: el tradeoff ya medido en el simulador</a>
+<a class="lvl2" href="#3-formalizacion-del-problema">3. Formalización del problema</a>
+<a class="lvl2" href="#4-la-plataforma-tem-view-como-criomicroscopio-experimental">4. La plataforma: TEM-view como criomicroscopio experimental</a>
+<a class="lvl3" href="#41-el-pipeline-spa-verificado-en-jsspajs-617-lineas">4.1 El pipeline SPA (verificado en js/spa.js, 617 líneas)</a>
+<a class="lvl3" href="#42-por-que-es-el-banco-perfecto">4.2 Por qué es el banco perfecto</a>
+<a class="lvl3" href="#43-limites-honestos-los-que-diremos-si-preguntan">4.3 Límites honestos (los que diremos si preguntan)</a>
+<a class="lvl2" href="#5-el-plan-en-5-fases-hoy-4-dic-retos-el-14-dic">5. El plan en 5 fases (hoy 4-dic → retos el 14-dic)</a>
+<a class="lvl2" href="#6-los-experimentos-estrella">6. Los experimentos estrella</a>
+<a class="lvl2" href="#7-que-entregaremos-en-una-frase">7. Qué entregaremos (en una frase)</a>
+<a class="lvl2" href="#8-riesgos-y-mitigaciones">8. Riesgos y mitigaciones</a>
+<a class="lvl2" href="#9-conexion-con-el-resto-del-proyecto">9. Conexión con el resto del proyecto</a>
+<a class="lvl2" href="#10-estado">10. Estado</a>
+</aside>
+</div></div>
+<div class="search-overlay" id="search-overlay">
+  <div class="search-panel">
+    <input id="search-input" type="search" placeholder="Buscar conceptos, resultados, comandos…" autocomplete="off">
+    <div class="search-results" id="search-results"></div>
+    <div class="search-hint"><span><kbd>↵</kbd> abrir</span><span><kbd>↑</kbd><kbd>↓</kbd> navegar</span><span><kbd>Esc</kbd> cerrar</span></div>
+  </div>
+</div>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>
