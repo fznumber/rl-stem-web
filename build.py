@@ -111,6 +111,18 @@ META = {
     "22-reto-dosis-crio": dict(num="22", title="Reto: dosis mínima, resolución máxima", group="temview",
                       desc="El reto elegido para el hackathon: la criomicroscopía como problema de decisión (dosis vs daño vs promediado), TEM-view como banco experimental verificado y el plan de 5 fases.",
                       badge=("Reto elegido", "teal")),
+    "23-sintesis-investigacion-llm": dict(num="23", title="Síntesis multi-LLM", group="hack3",
+                      desc="Matriz de ~50 pitches de 6 LLMs, clústeres de convergencia 5/6 y ranking de consenso: MCP-Bench/TEM-view, denoising FRC, tuning RL/BO, adquisición activa y unmixing UQ.",
+                      badge=("Hackathon 3", "teal")),
+    "24-retos-probables-sponsors": dict(num="24", title="Retos probables por sponsor", group="hack3",
+                      desc="12 retos deducidos de las categorías de premio y del pool 2025, con probabilidad, clúster y ventaja nuestra.",
+                      badge=("Hackathon 3", "teal")),
+    "25-edmore-analisis-retos": dict(num="25", title="EDMORE: la app oficial", group="hack3",
+                      desc="Inventario de la app oficial (TEM/SEM, MCP, AutoScript/SmartSEM, ground truth, reto 2.4), cobertura de los 12 retos y plan de preparación.",
+                      badge=("EDMORE", "green")),
+    "26-reto-2.4-ingenieria-inversa-columna": dict(num="26", title="Reto 2.4: ingeniería inversa", group="hack3",
+                      desc="Análisis profundo del reto público: columna TEM as-built, 18/33/52 parámetros, CRB, scoring 0,6/0,4, intervalo honesto y plan de solución.",
+                      badge=("Reto público", "amber")),
 }
 ORDER = ["README",
          "00-conceptos-microscopia",
@@ -126,7 +138,9 @@ ORDER = ["README",
          "16-del-microscopio-al-modelo",
          "18-tem-view-proyecto", "19-tem-view-python", "20-tem-view-realismo",
          "21-tem-view-telemetria", "22-reto-dosis-crio",
-         "17-enlaces-de-interes"]
+         "17-enlaces-de-interes",
+         "23-sintesis-investigacion-llm", "24-retos-probables-sponsors",
+         "25-edmore-analisis-retos", "26-reto-2.4-ingenieria-inversa-columna"]
 
 GROUPS = [
     ("Portada", ["README"]),
@@ -145,6 +159,10 @@ GROUPS = [
     ("TEM-view", ["18-tem-view-proyecto", "19-tem-view-python",
                   "20-tem-view-realismo", "21-tem-view-telemetria",
                   "22-reto-dosis-crio"]),
+    ("Hackathon 3", ["26-reto-2.4-ingenieria-inversa-columna",
+                     "25-edmore-analisis-retos",
+                     "24-retos-probables-sponsors",
+                     "23-sintesis-investigacion-llm"]),
 ]
 
 FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' "

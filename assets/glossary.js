@@ -122,7 +122,32 @@
     INIT_RANGES: 'INIT_RANGES: rangos de valor inicial de cada perno al empezar un episodio (p.ej. C1 ∈ [-20, 20]).',
 
     /* — Colab — */
-    L4: 'L4: GPU NVIDIA L4 de Google Colab (tier usado para entrenar el RL en ~2 h).'
+    L4: 'L4: GPU NVIDIA L4 de Google Colab (tier usado para entrenar el RL en ~2 h).',
+
+    /* — Hackathon 3: EDMORE y el reto 2.4 — */
+    EDMORE: 'EDMORE · Event-Driven Multi-agent Orchestration for Research Microscopy: la app oficial del hackathon, con gemelos TEM/SEM, MCP, AutoScript/SmartSEM y ground truth (Apache-2.0).',
+    AutoScript: 'AutoScript · API de Thermo Fisher/FEI para controlar el TEM; en el gemelo, puerto 7524. El reto 2.4 se conduce con twin.column.',
+    SmartSEM: 'SmartSEM · API de ZEISS para controlar el SEM; en el gemelo, puerto 8300.',
+    'BM-Ceta': 'BM-Ceta · cámara CMOS del TEM twin: 4096 × 4096 px de 14 µm; las imágenes del reto 2.4 salen de aquí.',
+    emtwin: 'emtwin · motor de trazado de rayos de EDMORE (Runge-Kutta, lentes Glaser, multipolos); base del fullsim y del oráculo del reto 2.4.',
+    abTEM: 'abTEM · librería Python de simulación TEM/STEM (multislice); usada por TEM-view y el fullsim de EDMORE.',
+    CRB: 'CRB · Cramér-Rao Bound: cota inferior de la desviación estándar de un estimador; en el reto, <0,1 = well, <0,5 = coarse, ≥0,5 = not.',
+    Fisher: 'Fisher · información de Fisher: matriz JᵀWJ que mide cuánto cambia el observable al mover cada parámetro; con el prior da el CRB.',
+    'as-built': 'as-built · geometría realmente construida de la columna (frente al diseño nominal); es lo que hay que estimar en el reto 2.4.',
+    Glaser: 'Glaser · modelo de campo axial de lente en forma de campana; sus parámetros ocultos son z_mm y half_width_mm.',
+    'histéresis': 'histéresis · dependencia del campo con la dirección del último cambio de excitación; solo en L3, 0,05-0,5 % del campo.',
+    NeXus: 'NeXus · formato de descripción de instrumentos (YAML/NeXus) del gemelo; la columna nominal del reto está en titan_3217_tem.yaml.',
+    FRC: 'FRC · Fourier Ring Correlation: correlación de anillos de Fourier entre dos mitades de los datos; mide la resolución efectiva en denoising/crio.',
+    UQ: 'UQ · Uncertainty Quantification: cuantificación y calibración de la incertidumbre; que el intervalo ±2σ cubra la verdad ~95 %.',
+    SBC: 'SBC · Simulation-Based Calibration: genera verdades del prior, simula datos y comprueba que el posterior las cubre; calibra las σ.',
+    MAP: 'MAP · Maximum A Posteriori: estimación puntual que maximiza likelihood × prior.',
+    MCMC: 'MCMC · Markov Chain Monte Carlo: muestreo del posterior para obtener σ y correlaciones.',
+    'D-optimal': 'D-optimal · diseño D-óptimo: elige los experimentos que maximizan el determinante de la información de Fisher; base del diseño activo.',
+    BO: 'BO · Bayesian Optimization: optimización de una función cara con un surrogate y una regla de adquisición; base de MOBO.',
+    'TEM twin': 'TEM twin · gemelo digital del TEM de EDMORE; acepta AutoScript (7524), MCP (8000) y Workbench (8780). El reto 2.4 usa su control libre de lentes (twin.column).',
+    'SEM twin': 'SEM twin · gemelo digital del SEM GeminiSEM 500; SmartSEM (8300), MCP (8001), Workbench (8320) y página (8310).',
+    'free lens control': 'free lens control · modo del TEM twin que sustituye las ópticas de operador por el oráculo y permite mover cada lente/deflector; se activa con twin.column.',
+    'interval score': 'interval score · regla de puntuación propia (Gneiting & Raftery, 2007) para intervalos; el reto usa IS = 4s + 40·max(0, abs(error)−2s), normalizado por el prior.'
   };
 
   /* patrones especiales (variantes con versión): [regexFuente, definición] */

@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>24 · Retos probables por sponsor — RL_STEM++</title>
+<meta name="description" content="12 retos deducidos de las categorías de premio y del pool 2025, con probabilidad, clúster y ventaja nuestra.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d9488'/%3E%3Ctext x='16' y='22' font-size='16' font-family='monospace' font-weight='bold' fill='white' text-anchor='middle'%3ER%2C%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css?v=1795545977">
+<script>(function(){try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+<script>window.__BASE__="../";</script>
+<header class="topbar">
+  <button class="icon-btn hamburger" id="hamburger" aria-label="Menú">☰</button>
+  <a class="brand" href="../index.html">
+    <span class="logo">R</span>
+    <span>RL_STEM<span style="color:var(--accent)">++</span> <span class="sub">· documentación</span></span>
+  </a>
+  <span class="spacer"></span>
+  <a class="icon-btn" href="../demo.html" title="Reproductor interactivo del episodio 15">🎬 <span class="label">Demo interactiva</span></a>
+  <a class="icon-btn" href="../temview/" title="TEM-view: microscopio electrónico interactivo (ES/EN)">🔬 <span class="label">Microscopio TEM</span></a>
+  <button class="icon-btn search-btn" id="search-button">
+    🔍 <span class="label">Buscar en la documentación</span> <kbd>Ctrl K</kbd>
+  </button>
+  <button class="icon-btn" id="theme-toggle" aria-label="Cambiar tema">🌙</button>
+</header>
+<div class="sidebar-backdrop"></div>
+<div class="layout">
+<nav class="sidebar">
+<div class="group">Portada</div>
+<a href="../docs/index.html"><span class="num">⌂</span><span>Índice</span></a>
+<div class="group">Curso</div>
+<a href="../docs/00-conceptos-microscopia.html"><span class="num">00</span><span>Conceptos de microscopía</span></a>
+<a href="../docs/10-glosario-acronimos.html"><span class="num">10</span><span>Glosario de acrónimos</span></a>
+<div class="group">Investigación</div>
+<a href="../docs/01-competicion.html"><span class="num">01</span><span>La competición</span></a>
+<a href="../docs/02-ganadores-2024-2025.html"><span class="num">02</span><span>Ganadores 2024-2025</span></a>
+<a href="../docs/03-analisis-proyectos.html"><span class="num">03</span><span>Análisis del podio 2025</span></a>
+<a href="../docs/04-patrones-y-estrategia.html"><span class="num">04</span><span>Patrones y estrategia</span></a>
+<a href="../docs/05-recursos-y-preparacion.html"><span class="num">05</span><span>Recursos y preparación</span></a>
+<a href="../docs/06-questions-slack.html"><span class="num">06</span><span>Cuestionario Slack</span></a>
+<a href="../docs/11-vanguardia-digital-twins-2026.html"><span class="num">11</span><span>Vanguardia 2026: digital twins</span></a>
+<a href="../docs/16-del-microscopio-al-modelo.html"><span class="num">16</span><span>Del microscopio al modelo</span></a>
+<a href="../docs/17-enlaces-de-interes.html"><span class="num">17</span><span>Enlaces de interés</span></a>
+<div class="group">RL_STEM++</div>
+<a href="../docs/07-auditoria-sindy-rl-stem.html"><span class="num">07</span><span>Auditoría SINDy a RL_STEM</span></a>
+<a href="../docs/08-fase3-agentes.html"><span class="num">08</span><span>Benchmark de agentes</span></a>
+<a href="../docs/09-plantilla-entrega.html"><span class="num">09</span><span>Plantilla de entrega</span></a>
+<a href="../docs/12-el-problema-exacto.html"><span class="num">12</span><span>El problema exacto</span></a>
+<a href="../docs/13-lecciones-diagnostico.html"><span class="num">13</span><span>Diagnóstico: techo y guardas</span></a>
+<a href="../docs/14-comparativa-solucion-vs-competencia.html"><span class="num">14</span><span>Nosotros vs. H-051</span></a>
+<a href="../docs/15-copiloto-conversacional.html"><span class="num">15</span><span>Copiloto conversacional</span></a>
+<div class="group">TEM-view</div>
+<a href="../docs/18-tem-view-proyecto.html"><span class="num">18</span><span>TEM-view: el microscopio interactivo</span></a>
+<a href="../docs/19-tem-view-python.html"><span class="num">19</span><span>TEM-view: Python por dentro</span></a>
+<a href="../docs/20-tem-view-realismo.html"><span class="num">20</span><span>TEM-view: ¿cuánta física hay?</span></a>
+<a href="../docs/21-tem-view-telemetria.html"><span class="num">21</span><span>TEM-view: telemetría anónima y dataset</span></a>
+<a href="../docs/22-reto-dosis-crio.html"><span class="num">22</span><span>Reto: dosis mínima, resolución máxima</span></a>
+<div class="group">Hackathon 3</div>
+<a href="../docs/26-reto-2.4-ingenieria-inversa-columna.html"><span class="num">26</span><span>Reto 2.4: ingeniería inversa</span></a>
+<a href="../docs/25-edmore-analisis-retos.html"><span class="num">25</span><span>EDMORE: la app oficial</span></a>
+<a href="../docs/24-retos-probables-sponsors.html" class="active"><span class="num">24</span><span>Retos probables por sponsor</span></a>
+<a href="../docs/23-sintesis-investigacion-llm.html"><span class="num">23</span><span>Síntesis multi-LLM</span></a>
+</nav>
+<div class="main"><article class="prose">
+<div class="doc-meta"><span class="badge teal">Hackathon 3</span><span>docs/24-retos-probables-sponsors.md</span><span>·</span><span>ML for Microscopy Hackathon 3</span></div>
+<h1 id="24-retos-probables-por-sponsor-deduccion-pre-14-dic">24 · Retos probables por sponsor (deducción pre-14-dic)</h1>
+<blockquote>
+<p><strong>Fecha:</strong> 5 dic 2026 · <strong>Insumos:</strong> tabla oficial de premios (<code>01-competicion.md</code> §6, act. 2 dic) + matrices sponsor→reto de Gemini y ChatGPT (<code>investigacion-llm/</code>) + quick-picks de Kimi + pool de 2025 (<code>02</code>, <code>04</code>) + clústeres del consenso (<code>23-sintesis</code>).
+<strong>Advertencia:</strong> son <em>hipótesis informadas</em>, no información filtrada. Los retos se publican en el Miro el 14 dic. Sirven para decidir <strong>qué preparar ahora</strong>, no para pre-solver un reto.</p>
+</blockquote>
+<h2 id="1-metodo-de-deduccion-3-senales-por-orden-de-fuerza">1. Método de deducción (3 señales, por orden de fuerza)</h2>
+<ol>
+<li><strong>Categorías de premio YA anunciadas por el sponsor</strong> — si Oxford Instruments pone $1,500 a "Best AFM/SPM Project", casi seguro habrá reto(s) SPM/AFM a los que esa categoría aplica. Es la señal más dura.</li>
+<li><strong>Lo que el sponsor vende × su dolor operativo</strong> — los retos históricamente piden "automatiza/quantifica el paso que a este vendor le duele" (AutoScript→alineación autónoma; DigitalMicrograph→EELS en vivo; holders in-situ→vídeo con drift).</li>
+<li><strong>El pool de 2025</strong> — retos recurrentes tienden a volver con variación (denoising, defectos, aberraciones, EBSD autónoma, gemelos SPM, histéresis, AFM–SEM, agentes MCP).</li>
+</ol>
+<p>Patrón 2025 relevante: varios equipos trabajaron <strong>el mismo dataset</strong> (foam ×3, MoWSSe ×2, CdTe/SrTiO₃ ×2, NMC811) → los retos vienen <strong>con dataset o gemelo adjunto</strong>. Nuestro TEM-view es activo directo cuando el reto sea tipo gemelo.</p>
+<h2 id="2-senales-ya-confirmadas-en-la-tabla-oficial-de-premios">2. Señales ya confirmadas en la tabla oficial de premios</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Sponsor</th>
+<th>Premio</th>
+<th>Categoría anunciada</th>
+<th>⇒ Reto probable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Oxford Instruments–Asylum</td>
+<td>$1,500</td>
+<td><strong>Best AFM/SPM Project</strong></td>
+<td>Habrá reto(s) SPM/AFM explícitos (PFM, curvas de fuerza, punta)</td>
+</tr>
+<tr>
+<td>Zurich Instruments</td>
+<td>$1,000</td>
+<td><strong>Cross-Correlative Measurements &amp; Control in Microscopy</strong></td>
+<td>Habrá reto de <strong>registro cross-modal</strong> y/o <strong>control de medida</strong> (lock-in, band-excitation)</td>
+</tr>
+<tr>
+<td>Theia Scientific</td>
+<td>$1,000</td>
+<td><strong>Outstanding application of AI to microscopy</strong></td>
+<td>Habrá reto de detección/segmentación en producción (su producto es edge-AI para TEM/SEM)</td>
+</tr>
+<tr>
+<td>DENS Solutions</td>
+<td>mystery</td>
+<td><strong>"Gin-Situ"</strong> (juego con <em>in situ</em>)</td>
+<td>Habrá reto <strong>in-situ</strong> (vídeo con drift/burbujas/temperatura)</td>
+</tr>
+<tr>
+<td>MSA Student Council</td>
+<td>$500</td>
+<td>Best student team</td>
+<td>—</td>
+</tr>
+<tr>
+<td>EPFL / UIUC / COMMAT / Hitachi Canada</td>
+<td>varios</td>
+<td>Best local/regional</td>
+<td>No condiciona el pool</td>
+</tr>
+<tr>
+<td>Quantum Design</td>
+<td>$7,000 + $3,000 TBA</td>
+<td>Overall Winner + TBA</td>
+<td>El $3k TBA puede ser temático (cryo/multimodal: FusionScope = AFM+SEM correlativo)</td>
+</tr>
+<tr>
+<td>NTT DATA</td>
+<td>$5,000</td>
+<td>TBA</td>
+<td>Posible reto de orquestación/procedencia (su matriz lo sugiere)</td>
+</tr>
+<tr>
+<td>Anthropic</td>
+<td>TBA</td>
+<td>TBA — <strong>sin categoría GenAI confirmada</strong></td>
+<td>No asumir reto LLM por parte de Anthropic; el eje agente lo sostienen Valency (MCP) y JEOL (scripting cross-vendor)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3-los-12-retos-probables-rankeados">3. Los 12 retos probables, rankeados</h2>
+<p>Probabilidad = señal de sponsor × precedente 2025 × "dolor" del vendor. <code>Clúster</code> = familia del consenso en <code>23-sintesis</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Reto probable (como se leería en el Miro)</th>
+<th>Señal</th>
+<th>2025</th>
+<th>Área</th>
+<th>Prob.</th>
+<th>Clúster</th>
+<th>Nuestra ventaja</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Denoising/inpainting low-dose de series STEM/TEM</strong> con métrica física (FRC, detección a dosis igualada)</td>
+<td>Gatan (K3/Metro, live EELS), DECTRIS (low-dose), Thermo (SmartEM)</td>
+<td>✔ denoising/inpainting en pool</td>
+<td>Imaging</td>
+<td><strong>Alta</strong></td>
+<td>B</td>
+<td>Métrica FRC + dosis diseñada; series sintéticas en TEM-view; datasets NIST/Annys cacheados</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Detección/segmentación de defectos robusta a domain shift</strong> (datos nuevos, sin labels)</td>
+<td>Theia (edge-AI), Covalent (QA metrology)</td>
+<td>✔ STEM defect detection</td>
+<td>Imaging</td>
+<td><strong>Alta</strong></td>
+<td>F</td>
+<td>MicroSAM + UQ epistémica + auditoría OOD; TEM-view para sim-to-real</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Agente LLM+MCP que opere el microscopio con validación física</strong> (task cards, guardrails)</td>
+<td>Anthropic (MCP), Valency (MCP Bond), JEOL (PyJEM cross-vendor)</td>
+<td>✔ MCP servers en pool; Microscopy-LLM, GridScope</td>
+<td>Automation</td>
+<td><strong>Media-alta</strong></td>
+<td>A</td>
+<td><strong>TEM-view listado oficial + MCP nuestro</strong>; guardrails Pydantic + harness de benchmark</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Ajuste physics-informed de curvas PFM/histéresis</strong> (ferroeléctricos, switching)</td>
+<td>Oxford-Asylum (PFM/BlueDrive), Park (PinPoint/KPFM), Zurich (lock-in) + agenda propia del grupo Kalinin</td>
+<td>✔ hysteresis curve fitting</td>
+<td>Spectroscopy</td>
+<td><strong>Media-alta</strong></td>
+<td>K (Z.ai #4)</td>
+<td>Física de ciclos; DTMicroscope/asyncroscopy; fitting amortizado con UQ</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Tracking/denoising de vídeo in-situ</strong> (burbujas, nanopartículas, drift térmico)</td>
+<td>DENS ("Gin-Situ"), Gatan, Waviks (transientes láser)</td>
+<td>— (nuevo en 2026, quizá variante de denoising)</td>
+<td>Imaging</td>
+<td><strong>Media-alta</strong></td>
+<td>B/D (Gemini #6)</td>
+<td>TEM-view tiene benchmark in-situ (He-bubble, liquid-cell); scan-noise-aware video N2*</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Registro cross-modal AFM–SEM/TEM + fusión de datos correlativos</strong></td>
+<td>Zurich (¡categoría textual!), Quantum Design (FusionScope)</td>
+<td>✔ AFM–SEM alignment</td>
+<td>Imaging/Automation</td>
+<td><strong>Media-alta</strong></td>
+<td>I</td>
+<td>Alineación contrastiva; UQ calibrada; CrystalNN-free features</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Corrección de aberraciones / auto-tuning autónomo</strong> (ronchigram, stigmation, coma)</td>
+<td>Thermo (SmartEM), JEOL (NEOARM)</td>
+<td>✔ ronchigram tuning agents; <strong>ganador $7k 2025</strong></td>
+<td>Automation</td>
+<td><strong>Media</strong> (puede rotar tras 2025)</td>
+<td>C</td>
+<td>RL-DR nuestro + TEM-view; diferenciarse con interpretabilidad/safety</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Adquisición activa con presupuesto de dosis/tiempo</strong> (adaptive sampling, next-point selection)</td>
+<td>DECTRIS (adaptive acquisition), DENS (dose-aware), agenda gpCAM (organizadores)</td>
+<td>✔ autonomous EBSD acquisition</td>
+<td>Automation</td>
+<td><strong>Media</strong></td>
+<td>D</td>
+<td>BO/GP-UCB sobre TEM-view; EBSD variante con kikuchipy</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Cuantificación EELS/EDS con incertidumbre calibrada</strong> (unmixing, fine structure)</td>
+<td>Gatan (Continuum EELS), DECTRIS</td>
+<td>✔ inelastic scattering prediction</td>
+<td>Spectroscopy</td>
+<td><strong>Media</strong></td>
+<td>E</td>
+<td>Poisson NMF + calibración (ECE); Annys 736k cacheado</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Procedencia/metadata/reproducibilidad de experimentos autónomos</strong></td>
+<td>NTT DATA ($5k TBA), Covalent (ISO-17025)</td>
+<td>— (tema cross-cutting explícito)</td>
+<td>Cross</td>
+<td><strong>Media</strong></td>
+<td>J</td>
+<td>Logger MCP-proxy RO-crate; add-on barato que multiplica cualquier otro pitch</td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>Reconstrucción 4D-STEM / ptychography con muestreo esparso</strong></td>
+<td>DECTRIS (ARINA/ELA), Gatan</td>
+<td>—</td>
+<td>Imaging</td>
+<td><strong>Media-baja</strong> (duro en 3 días)</td>
+<td>L</td>
+<td>Tenemos multislice (abTEM); differentiable prior = riesgo alto</td>
+</tr>
+<tr>
+<td>12</td>
+<td><strong>Surrogate rápido de simulación (multislice/DFT) para generar datos</strong></td>
+<td>agenda del grupo organizador (white space Z.ai)</td>
+<td>— (helper en 2025)</td>
+<td>Cross</td>
+<td><strong>Baja-media</strong> (rara vez reto puro)</td>
+<td>G</td>
+<td>Nuestro background multislice directo</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="4-lectura-estrategica">4. Lectura estratégica</h2>
+<ol>
+<li><strong>Imaging domina el pool probable</strong> (retos 1, 2, 5, 6, 9, 11 = 6 de 12): los sponsors con detector/datos son los que más retos aportan. Nuestro plan B de segmentación (clúster F) es más probable que se necesite de lo que sugería su posición 6 en el consenso.</li>
+<li><strong>Automation tiene 3 retos probables</strong> (3, 7, 8) y es donde nuestra ventaja estructural (TEM-view + MCP + RL-DR) es máxima. El reto 3 (agente MCP) es el único donde <em>somos</em> proveedores del entorno: si aparece, es nuestra mejor relación ventaja/competencia.</li>
+<li><strong>El eje Anthropic-LLM no está garantizado</strong>: su premio sigue TBA y la tabla oficial no confirma categoría GenAI. No apuestar el día 14 solo a eso; el clúster A debe venderse como "control robusto de instrumento" (Zurich: <em>Measurements &amp; Control</em>), no como "proyecto GenAI".</li>
+<li><strong>Retos "con dataset adjunto"</strong>: si el reto trae dataset de sponsor (patrón 2025), el trabajo del día 1 es el <em>pipeline de ingesta + métricas físicas</em>, no la arquitectura — nuestra plantilla de métricas (PSNR/SSIM/FRC/IoU/ECE + eje de dosis) es el preparativo correcto.</li>
+<li><strong>Combinación de máxima cobertura</strong>: preparar el módulo del clúster B (denoising + FRC) y el del clúster A (guardrails MCP + task-cards) cubre los 4 escenarios más probables (1, 2, 3, 5) con el mismo repo base de métricas.</li>
+</ol>
+<h2 id="5-que-preparar-hoy-por-escenario-checklist-derivada">5. Qué preparar HOY por escenario (checklist derivada)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Si el reto del 14 dic es…</th>
+<th>Módulo pre-preparable</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Denoising low-dose (1/5)</td>
+<td>Pipeline Noise2* + FRC 1/7-bit + ensembles + NIST/Annys cacheados</td>
+<td>por hacer (día 6–13 dic)</td>
+</tr>
+<tr>
+<td>Defectos/segmentación (2)</td>
+<td>MicroSAM zero-shot + APG auto-prompt + UQ/OOD flags</td>
+<td>por hacer</td>
+</tr>
+<tr>
+<td>Agente MCP (3)</td>
+<td>Guardrails Pydantic + task-cards JSON + harness de 40 tareas sobre TEM-view</td>
+<td>parcial (TEM-view existe; falta harness)</td>
+</tr>
+<tr>
+<td>PFM/histéresis (4)</td>
+<td>Fitting amortizado de loops con UQ + DTMicroscope/asyncroscopy notebooks</td>
+<td>por hacer</td>
+</tr>
+<tr>
+<td>Cross-modal (6)</td>
+<td>Registration contrastiva + métrica de error de registro</td>
+<td>por hacer (baja prioridad)</td>
+</tr>
+<tr>
+<td>Aberraciones (7)</td>
+<td>Nuestro RL-DR + ronchigram observer ya validado</td>
+<td>✅ existe (<code>beat_rl_stem</code>, <code>docs/13–15</code>)</td>
+</tr>
+<tr>
+<td>Adquisición activa (8)</td>
+<td>GP-UCB/BAX + utilidad U(x) sobre TEM-view</td>
+<td>por hacer</td>
+</tr>
+<tr>
+<td>EELS/EDS UQ (9)</td>
+<td>Poisson NMF + bootstrap + curva de calibración + HyperSpy demos</td>
+<td>por hacer</td>
+</tr>
+<tr>
+<td>Cualquiera</td>
+<td>Logger de procedencia MCP→RO-crate (add-on transversal)</td>
+<td>por hacer (barato)</td>
+</tr>
+<tr>
+<td>Cualquiera</td>
+<td>Plantilla entrega (doc 2 págs + storyboard vídeo)</td>
+<td>✅ existe (<code>docs/09</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="6-fuentes-por-afirmacion">6. Fuentes por afirmación</h2>
+<ul>
+<li>Categorías de premio anunciadas: <code>01-competicion.md</code> §6 (página oficial de awards, 2 dic 2026).</li>
+<li>Matriz sponsor→producto→reto→oportunidad (16 sponsors): <code>investigacion-llm/gemini-aistudio.md</code> §"Sponsor Alignment Matrix".</li>
+<li>Mapping alternativo + advertencia de hipótesis: <code>investigacion-llm/chatgpt.md</code> §6.</li>
+<li>Quick-picks por sponsor: <code>investigacion-llm/kimi-reporte-artefacto.md</code> (final).</li>
+<li>Pool 2025 y datasets compartidos: <code>02-ganadores-2024-2025.md</code>, <code>04-patrones-y-estrategia.md</code>, y sección 0 de Kimi.</li>
+<li>Correcciones (Z.ai): attocube ≠ Quantum Design (WITTENSTEIN); Prismatic sin mantenimiento→abTEM; gpCAM = Marcus Noack (LBNL).</li>
+</ul>
+<nav class="pager">
+<a href="../docs/23-sintesis-investigacion-llm.html"><span class="dir">← Anterior</span><br><span class="ttl">Síntesis multi-LLM</span></a>
+<a class="next" href="../docs/25-edmore-analisis-retos.html"><span class="dir">Siguiente →</span><br><span class="ttl">EDMORE: la app oficial</span></a>
+</nav>
+</article>
+<aside class="toc"><div class="toc-title">En esta página</div>
+<a class="lvl2" href="#1-metodo-de-deduccion-3-senales-por-orden-de-fuerza">1. Método de deducción (3 señales, por orden de fuerza)</a>
+<a class="lvl2" href="#2-senales-ya-confirmadas-en-la-tabla-oficial-de-premios">2. Señales ya confirmadas en la tabla oficial de premios</a>
+<a class="lvl2" href="#3-los-12-retos-probables-rankeados">3. Los 12 retos probables, rankeados</a>
+<a class="lvl2" href="#4-lectura-estrategica">4. Lectura estratégica</a>
+<a class="lvl2" href="#5-que-preparar-hoy-por-escenario-checklist-derivada">5. Qué preparar HOY por escenario (checklist derivada)</a>
+<a class="lvl2" href="#6-fuentes-por-afirmacion">6. Fuentes por afirmación</a>
+</aside>
+</div></div>
+<div class="search-overlay" id="search-overlay">
+  <div class="search-panel">
+    <input id="search-input" type="search" placeholder="Buscar conceptos, resultados, comandos…" autocomplete="off">
+    <div class="search-results" id="search-results"></div>
+    <div class="search-hint"><span><kbd>↵</kbd> abrir</span><span><kbd>↑</kbd><kbd>↓</kbd> navegar</span><span><kbd>Esc</kbd> cerrar</span></div>
+  </div>
+</div>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1471 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>26 · Reto 2.4: ingeniería inversa — RL_STEM++</title>
+<meta name="description" content="Análisis profundo del reto público: columna TEM as-built, 18/33/52 parámetros, CRB, scoring 0,6/0,4, intervalo honesto y plan de solución.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d9488'/%3E%3Ctext x='16' y='22' font-size='16' font-family='monospace' font-weight='bold' fill='white' text-anchor='middle'%3ER%2C%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css?v=1795545977">
+<script>(function(){try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+<script>window.__BASE__="../";</script>
+<header class="topbar">
+  <button class="icon-btn hamburger" id="hamburger" aria-label="Menú">☰</button>
+  <a class="brand" href="../index.html">
+    <span class="logo">R</span>
+    <span>RL_STEM<span style="color:var(--accent)">++</span> <span class="sub">· documentación</span></span>
+  </a>
+  <span class="spacer"></span>
+  <a class="icon-btn" href="../demo.html" title="Reproductor interactivo del episodio 15">🎬 <span class="label">Demo interactiva</span></a>
+  <a class="icon-btn" href="../temview/" title="TEM-view: microscopio electrónico interactivo (ES/EN)">🔬 <span class="label">Microscopio TEM</span></a>
+  <button class="icon-btn search-btn" id="search-button">
+    🔍 <span class="label">Buscar en la documentación</span> <kbd>Ctrl K</kbd>
+  </button>
+  <button class="icon-btn" id="theme-toggle" aria-label="Cambiar tema">🌙</button>
+</header>
+<div class="sidebar-backdrop"></div>
+<div class="layout">
+<nav class="sidebar">
+<div class="group">Portada</div>
+<a href="../docs/index.html"><span class="num">⌂</span><span>Índice</span></a>
+<div class="group">Curso</div>
+<a href="../docs/00-conceptos-microscopia.html"><span class="num">00</span><span>Conceptos de microscopía</span></a>
+<a href="../docs/10-glosario-acronimos.html"><span class="num">10</span><span>Glosario de acrónimos</span></a>
+<div class="group">Investigación</div>
+<a href="../docs/01-competicion.html"><span class="num">01</span><span>La competición</span></a>
+<a href="../docs/02-ganadores-2024-2025.html"><span class="num">02</span><span>Ganadores 2024-2025</span></a>
+<a href="../docs/03-analisis-proyectos.html"><span class="num">03</span><span>Análisis del podio 2025</span></a>
+<a href="../docs/04-patrones-y-estrategia.html"><span class="num">04</span><span>Patrones y estrategia</span></a>
+<a href="../docs/05-recursos-y-preparacion.html"><span class="num">05</span><span>Recursos y preparación</span></a>
+<a href="../docs/06-questions-slack.html"><span class="num">06</span><span>Cuestionario Slack</span></a>
+<a href="../docs/11-vanguardia-digital-twins-2026.html"><span class="num">11</span><span>Vanguardia 2026: digital twins</span></a>
+<a href="../docs/16-del-microscopio-al-modelo.html"><span class="num">16</span><span>Del microscopio al modelo</span></a>
+<a href="../docs/17-enlaces-de-interes.html"><span class="num">17</span><span>Enlaces de interés</span></a>
+<div class="group">RL_STEM++</div>
+<a href="../docs/07-auditoria-sindy-rl-stem.html"><span class="num">07</span><span>Auditoría SINDy a RL_STEM</span></a>
+<a href="../docs/08-fase3-agentes.html"><span class="num">08</span><span>Benchmark de agentes</span></a>
+<a href="../docs/09-plantilla-entrega.html"><span class="num">09</span><span>Plantilla de entrega</span></a>
+<a href="../docs/12-el-problema-exacto.html"><span class="num">12</span><span>El problema exacto</span></a>
+<a href="../docs/13-lecciones-diagnostico.html"><span class="num">13</span><span>Diagnóstico: techo y guardas</span></a>
+<a href="../docs/14-comparativa-solucion-vs-competencia.html"><span class="num">14</span><span>Nosotros vs. H-051</span></a>
+<a href="../docs/15-copiloto-conversacional.html"><span class="num">15</span><span>Copiloto conversacional</span></a>
+<div class="group">TEM-view</div>
+<a href="../docs/18-tem-view-proyecto.html"><span class="num">18</span><span>TEM-view: el microscopio interactivo</span></a>
+<a href="../docs/19-tem-view-python.html"><span class="num">19</span><span>TEM-view: Python por dentro</span></a>
+<a href="../docs/20-tem-view-realismo.html"><span class="num">20</span><span>TEM-view: ¿cuánta física hay?</span></a>
+<a href="../docs/21-tem-view-telemetria.html"><span class="num">21</span><span>TEM-view: telemetría anónima y dataset</span></a>
+<a href="../docs/22-reto-dosis-crio.html"><span class="num">22</span><span>Reto: dosis mínima, resolución máxima</span></a>
+<div class="group">Hackathon 3</div>
+<a href="../docs/26-reto-2.4-ingenieria-inversa-columna.html" class="active"><span class="num">26</span><span>Reto 2.4: ingeniería inversa</span></a>
+<a href="../docs/25-edmore-analisis-retos.html"><span class="num">25</span><span>EDMORE: la app oficial</span></a>
+<a href="../docs/24-retos-probables-sponsors.html"><span class="num">24</span><span>Retos probables por sponsor</span></a>
+<a href="../docs/23-sintesis-investigacion-llm.html"><span class="num">23</span><span>Síntesis multi-LLM</span></a>
+</nav>
+<div class="main"><article class="prose">
+<div class="doc-meta"><span class="badge amber">Reto público</span><span>docs/26-reto-2.4-ingenieria-inversa-columna.md</span><span>·</span><span>ML for Microscopy Hackathon 3</span></div>
+<h1 id="26-reto-24-ingenieria-inversa-de-la-columna-tem">26 · Reto 2.4: ingeniería inversa de la columna TEM</h1>
+<blockquote>
+<p><strong>Para quién es</strong>: para el equipo del hackathon y para cualquier persona que quiera
+entender el reto público <strong>2.4</strong> de EDMORE sin perderse en la física. Se explican
+qué se esconde, qué se puede medir, qué se puede demostrar que <strong>no</strong> se puede
+determinar y cómo se gana el score.</p>
+<p><strong>Estado</strong>: investigación cerrada el <strong>7 dic 2026</strong> sobre el kit público
+<code>EDMORE/challenges/column-reverse-engineering</code> (Apache-2.0, commit del 4 dic
+<code>0954d22</code>; app EDMORE v0.4.1 del 6 dic). Hemos ejecutado el <em>quickstart</em> y el
+oráculo en local; las tablas de CRB y el baseline son las salidas de referencia
+incluidas en el propio kit.</p>
+<p><strong>Idea en una frase</strong>: no es un reto de <em>machine learning</em> clásico; es un problema
+de <strong>identificación de sistemas</strong> —diseñar experimentos, medir imágenes, estimar
+18–52 parámetros y, sobre todo, decir con honestidad <strong>cuáles no se pueden saber</strong>.</p>
+</blockquote>
+<hr />
+<h2 id="0-resumen-ejecutivo">0. Resumen ejecutivo</h2>
+<p>El reto entrega una columna de microscopio electrónico de transmisión (TEM) cuya
+geometría <strong>as-built</strong> (la realmente construida) es desconocida. La geometría
+nominal de diseño es pública. Solo se puede interactuar cambiando excitaciones de
+lentes y deflectores, insertando o quitando una muestra de calibración, moviendo
+ligeramente el alto voltaje y tomando imágenes de cámara. A partir de esas imágenes
+hay que estimar posiciones, anchuras de campo, ganancias, rotaciones de bobina y
+—en el nivel más alto— histéresis, con una incertidumbre de 1σ por parámetro, y
+además emitir un <strong>mapa de identificabilidad</strong> (<code>well</code> / <code>coarse</code> / <code>not</code>).</p>
+<p>Los números que definen el juego:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Pieza</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Niveles</td>
+<td><strong>L1</strong> 18 parámetros · <strong>L2</strong> 33 · <strong>L3</strong> 52</td>
+</tr>
+<tr>
+<td>Presupuesto</td>
+<td><strong>3000 adquisiciones por nivel</strong> (planificado)</td>
+</tr>
+<tr>
+<td>Score total</td>
+<td><strong>0,6 · accuracy + 0,4 · interval score</strong></td>
+</tr>
+<tr>
+<td>Baseline (nominal)</td>
+<td><strong>0,412</strong> en L1 seed 3 (accuracy 0,366; interval 0,480)</td>
+</tr>
+<tr>
+<td>Semillas</td>
+<td><code>&lt; 1000</code> = práctica (verdad visible); evaluación con semillas secretas</td>
+</tr>
+<tr>
+<td>CRB de referencia</td>
+<td>L1: 18/18 <code>well</code>; L2: 31 <code>well</code> + 2 <code>coarse</code>; L3: 37 <code>well</code> + 10 <code>coarse</code> + 5 <code>not</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>La conclusión estratégica es clara: <strong>L1 es abordable con medidas casi de libro</strong>
+(magnificación, rotación y respuesta de deflectores); <strong>L2 es una extensión
+razonable</strong>; <strong>L3 contiene degeneraciones físicas reales</strong> que ningún ajuste
+ciego va a romper. El equipo que gane no será el que más parámetros estime, sino el
+que estime bien los que se pueden estimar y <strong>calibre las incertidumbres</strong> de los
+que no. El CRB del kit es, a la vez, la guía de diseño experimental y la prueba
+para el mapa de identificabilidad que pide el jurado.</p>
+<hr />
+<h2 id="1-que-es-exactamente-el-reto">1. Qué es exactamente el reto</h2>
+<h3 id="11-la-tarea">1.1. La tarea</h3>
+<p>Se dispone de una columna <strong>Titan 300 (3217)</strong> a <strong>300 kV</strong>, la del gemelo digital
+de TEM de EDMORE (<code>vendor/talos-twin/nexus/titan_3217_tem.yaml</code>). La columna
+nominal es pública; la columna real del reto es una copia <em>as-built</em> con
+desviaciones ocultas. Las imágenes se calculan con <strong>emtwin</strong>, el trazador de rayos
+Runge-Kutta que hay detrás de la simulación completa del gemelo: campos de lente
+de tipo Glaser y deflectores multipolo.</p>
+<p>Hay tres formas de llegar al mismo oráculo, con las mismas llamadas y las mismas
+imágenes:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Vía</th>
+<th>Cómo</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>AutoScript</strong></td>
+<td><code>twin.column</code> en el servidor AutoScript del gemelo TEM (puerto <strong>7524</strong>), y <code>acquire_camera_image(CameraType.BM_CETA, …)</code></td>
+<td>Practicar dentro de la app EDMORE, como un operador</td>
+</tr>
+<tr>
+<td><strong>Servidor HTTP</strong></td>
+<td><code>python -m tem_twin3.column_oracle.server</code> (por defecto <code>127.0.0.1:8790</code>)</td>
+<td>Protocolo de evaluación: <code>POST /call</code> con JSON</td>
+</tr>
+<tr>
+<td><strong>En proceso</strong></td>
+<td><code>ColumnOracle("L1", seed=3)</code></td>
+<td>Notebook y experimentos locales rápidos</td>
+</tr>
+</tbody>
+</table></div>
+<p>Las tres vías devuelven exactamente las mismas imágenes y aceptan las mismas
+llamadas. La evaluación final usa el servidor con semillas secretas y un
+presupuesto de adquisiciones; el código de nuestro equipo debe hablar por el
+cliente (<code>ColumnClient</code>) o por AutoScript, <strong>nunca</strong> leyendo el estado interno del
+oráculo.</p>
+<h3 id="12-que-se-puede-hacer-y-que-no">1.2. Qué se puede hacer y qué no</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Llamada permitida</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>elements()</code></td>
+<td>Elementos controlables, rango de comando y si están ocultos en el nivel</td>
+</tr>
+<tr>
+<td><code>nominal()</code></td>
+<td>Diseño público: posiciones, anchuras de campo y ganancias nominales</td>
+</tr>
+<tr>
+<td><code>hidden_parameters()</code></td>
+<td>Nombres de los parámetros a estimar (sin valores)</td>
+</tr>
+<tr>
+<td><code>set_lens(name, excitation)</code></td>
+<td>Excitación relativa al diseño, de <strong>0 a 2</strong> (1 = columna nominal enfocada, ~1100×)</td>
+</tr>
+<tr>
+<td><code>set_deflector(name, x, y)</code></td>
+<td>Corriente en unidades de <strong>0,1 mT</strong> nominales, de <strong>−10 a +10</strong></td>
+</tr>
+<tr>
+<td><code>set_specimen(bool)</code></td>
+<td>Mete o saca la muestra de calibración</td>
+</tr>
+<tr>
+<td><code>set_ht_offset(volts)</code></td>
+<td>Desplaza el alto voltaje <strong>±20 V</strong> (efectos cromáticos)</td>
+</tr>
+<tr>
+<td><code>reset()</code></td>
+<td>Vuelve a la excitación nominal; la columna oculta y la histéresis se mantienen</td>
+</tr>
+<tr>
+<td><code>acquire(exposure_s, binning)</code></td>
+<td>Imagen BM-Ceta (4096 × 4096 px de 14 µm; binning 1, 2, 4, 8 o 16) + corriente de haz</td>
+</tr>
+<tr>
+<td><code>state()</code></td>
+<td>Comandos actuales y número de adquisiciones (no revela la verdad)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Permitido</strong>: construir un modelo propio de la columna a partir del diseño
+público, con emtwin o con cualquier otra herramienta. El README lo dice
+explícitamente: <em>“Building your own model of the column, from the public design
+and with emtwin or anything else, is allowed and encouraged.”</em></p>
+<p><strong>Prohibido</strong>: leer el estado interno del oráculo, su generador aleatorio o los
+objetos de emtwin para sacar la verdad. Las semillas de práctica (<code>&lt; 1000</code>) sí
+permiten consultar <code>truth()</code>; las secretas (<code>≥ 1000</code>) no, salvo que el servidor se
+arranque con <code>--allow-truth</code> (solo organizadores).</p>
+<h3 id="13-por-que-este-reto-es-realista">1.3. Por qué este reto es realista</h3>
+<p>En un microscopio real, la columna no coincide exactamente con el plano: las lentes
+se montan con tolerancias, los campos magnéticos no son perfectamente simétricos,
+las bobinas de los deflectores tienen rotaciones, y el hierro de las lentes
+presenta histéresis. Los ingenieros de servicio y los laboratorios calibran esos
+parámetros para que las ópticas, la corrección de aberraciones y los gemelos
+digitales funcionen. El reto empaqueta esa tarea en un entorno controlado, con
+verdad conocida y una métrica de incertidumbre. Es un problema de <strong>dominio</strong>, no
+de fuerza bruta: por eso encaja con la rúbrica del hackathon.</p>
+<hr />
+<h2 id="2-el-modelo-fisico-en-lo-que-importa-para-el-reto">2. El modelo físico, en lo que importa para el reto</h2>
+<h3 id="21-lentes-campo-de-glaser">2.1. Lentes: campo de Glaser</h3>
+<p>Cada lente se modela con un campo axial de tipo <strong>Glaser</strong>: una campana suave
+alrededor de su posición <code>z_mm</code>, con una <strong>anchura media</strong> <code>half_width_mm</code> y un
+campo pico proporcional a la excitación. Los parámetros ocultos por lente son:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Parámetro</th>
+<th>Unidad</th>
+<th>Prior (1σ)</th>
+<th>Qué controla</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>z_mm</code></td>
+<td>mm desde la fuente</td>
+<td><strong>2 mm</strong></td>
+<td>Dónde está realmente la lente a lo largo de la columna</td>
+</tr>
+<tr>
+<td><code>half_width_mm</code></td>
+<td>mm</td>
+<td><strong>15 % relativo</strong></td>
+<td>Anchura de la campana de campo (pole piece)</td>
+</tr>
+<tr>
+<td><code>gain</code></td>
+<td>adimensional</td>
+<td><strong>5 %</strong></td>
+<td>Ganancia de la excitación (1 = nominal)</td>
+</tr>
+<tr>
+<td><code>hysteresis</code></td>
+<td>fracción</td>
+<td><strong>0,2 %</strong> (solo L3)</td>
+<td>Campo extra según la dirección del último cambio</td>
+</tr>
+</tbody>
+</table></div>
+<p>La excitación que se pide por API es <strong>relativa</strong>: <code>1.0</code> es la excitación que
+enfoca la columna nominal para imagen TEM. El oráculo multiplica el campo nominal
+por la excitación, por la ganancia oculta y, en L3, por <code>(1 + h · dir)</code>, donde
+<code>dir = +1</code> si la última vez que se movió esa lente fue hacia arriba y <code>−1</code> si fue
+hacia abajo. La histéresis no es un parámetro estático más: es un <strong>estado</strong> que
+depende del historial de comandos. <code>reset()</code> devuelve las excitaciones a 1, pero
+<strong>no borra</strong> la columna oculta ni el historial; el campo después de un <code>reset()</code>
+puede quedar ligeramente por encima o por debajo del nominal según cómo se llegó.</p>
+<h3 id="22-deflectores-multipolo-con-rotacion">2.2. Deflectores: multipolo con rotación</h3>
+<p>Cada deflector tiene tres parámetros ocultos:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Parámetro</th>
+<th>Unidad</th>
+<th>Prior (1σ)</th>
+<th>Qué controla</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>z_mm</code></td>
+<td>mm</td>
+<td><strong>2 mm</strong></td>
+<td>Posición a lo largo de la columna</td>
+</tr>
+<tr>
+<td><code>gain_mT_per_unit</code></td>
+<td>mT por unidad</td>
+<td><strong>10 % relativo</strong></td>
+<td>Cuánto campo produce cada unidad de comando</td>
+</tr>
+<tr>
+<td><code>rotation_deg</code></td>
+<td>grados</td>
+<td><strong>5°</strong></td>
+<td>Rotación de la bobina respecto a los ejes de la columna</td>
+</tr>
+</tbody>
+</table></div>
+<p>El comando <code>(x, y)</code> se interpreta en unidades de 0,1 mT nominales; el oráculo
+aplica la ganancia y la rotación ocultas y convierte el par en un campo
+transversal. Un deflector “bien alineado” en el diseño puede estar girado 5° en la
+columna real, y eso cambia la dirección del desplazamiento de la imagen o del haz.</p>
+<h3 id="23-trazado-de-rayos-e-imagenes">2.3. Trazado de rayos e imágenes</h3>
+<p>Para cada conjunto de comandos, el oráculo:</p>
+<ol>
+<li>Traza unos cientos de rayos por la columna oculta con emtwin (Runge-Kutta).</li>
+<li>Ajusta <strong>mapas de transferencia de tercer orden</strong> fuente → muestra y muestra →
+   cámara, con términos cromáticos lineales.</li>
+<li>Forma la imagen con hasta <strong>un millón de electrones simulados</strong> empujados por
+   esos mapas; la dosis extra se escala con ruido de shot.</li>
+<li>Devuelve una imagen <code>uint32</code> de la BM-Ceta, el tamaño de píxel, la exposición,
+   los electrones y la corriente de haz.</li>
+</ol>
+<p>Un conjunto nuevo de comandos cuesta aproximadamente <strong>0,5–1 s</strong>; una adquisición
+repetida con los mismos comandos es rápida porque los mapas se cachean. Una
+adquisición adicional con esos mismos comandos cuesta alrededor de <strong>1 s</strong> más (la
+formación de la imagen). Con 3000 adquisiciones por nivel, el presupuesto es
+holgado: el cuello de botella no es el tiempo de simulación, sino el <strong>diseño de
+los experimentos</strong> y el análisis.</p>
+<h3 id="24-la-muestra-de-calibracion">2.4. La muestra de calibración</h3>
+<p>La muestra es una <strong>rejilla de cruz de 463 nm de período</strong> (2160 líneas/mm) sobre
+una película de oro [001], con barras del 35 % y una probabilidad del 25 % de
+dispersar cada electrón a las cuatro reflexiones {200}. Es una muestra de
+calibración ideal porque su período es conocido:</p>
+<ul>
+<li>la <strong>periodicidad en la imagen</strong> da la magnificación (período en cámara /
+  463 nm);</li>
+<li>la <strong>dirección</strong> de la rejilla da la rotación de la imagen (módulo 90°, porque la
+  rejilla es cuadrada);</li>
+<li>las <strong>distorsiones locales</strong> de las celdas de la rejilla dan información sobre
+  las lentes y el plano de imagen.</li>
+</ul>
+<p>La apertura <code>c2_aperture</code> de <strong>70 µm</strong> está siempre dentro; las aperturas de
+objetivo y de área seleccionada están retraídas. La corriente de haz a través de
+la apertura sigue el ángulo sólido de la fuente que acepta, así que <strong>cambia con
+las lentes condensadoras</strong>: es un observable de primer nivel para L3.</p>
+<h3 id="25-camara-y-ruido">2.5. Cámara y ruido</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Dato</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sensor</td>
+<td>BM-Ceta, <strong>4096 × 4096 px</strong> de <strong>14 µm</strong></td>
+</tr>
+<tr>
+<td>Binning</td>
+<td>1, 2, 4, 8, 16 (256–4096 px)</td>
+</tr>
+<tr>
+<td>Imagen</td>
+<td>Cuentas <code>uint32</code>; ruido de shot poissoniano</td>
+</tr>
+<tr>
+<td>Corriente nominal</td>
+<td><strong>1 nA</strong> a través de <code>c2_aperture</code></td>
+</tr>
+<tr>
+<td>Electrones</td>
+<td>Hasta <strong>10⁶</strong> simulados por imagen; la dosis se escala</td>
+</tr>
+<tr>
+<td>Exposición</td>
+<td>Típica 0,01 s; ajustable</td>
+</tr>
+</tbody>
+</table></div>
+<p>La imagen viene con la nota de orientación: las filas van hacia abajo (−y), las
+columnas hacia +x, y el centro de la cámara está sobre el eje de la columna. Es
+importante para no confundir el signo de las rotaciones y de los desplazamientos.</p>
+<hr />
+<h2 id="3-que-esta-oculto-en-cada-nivel">3. Qué está oculto en cada nivel</h2>
+<h3 id="31-mapa-de-niveles">3.1. Mapa de niveles</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Nivel</th>
+<th>Qué añade</th>
+<th>Lentes ocultas</th>
+<th>Deflectores ocultos</th>
+<th>Aperturas</th>
+<th>Parámetros</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>L1</strong></td>
+<td>Sistema de proyección</td>
+<td><code>diffraction_lens</code>, <code>intermediate_lens</code>, <code>projector_lens_1</code>, <code>projector_lens_2</code></td>
+<td><code>image_deflector_upper</code>, <code>image_deflector_lower</code></td>
+<td>—</td>
+<td><strong>18</strong></td>
+</tr>
+<tr>
+<td><strong>L2</strong></td>
+<td>L1 + objetivo, <code>c3_lens</code>, mini-condensador y deflectores de haz</td>
+<td>las 4 de L1 + <code>objective_lens</code>, <code>c3_lens</code>, <code>mini_condenser</code></td>
+<td>las 2 de L1 + <code>beam_deflector_upper</code>, <code>beam_deflector_lower</code></td>
+<td>—</td>
+<td><strong>33</strong></td>
+</tr>
+<tr>
+<td><strong>L3</strong></td>
+<td>Columna completa + <code>c1_lens</code>, <code>c2_lens</code>, altura de <code>c2_aperture</code>, deflector de cañón e histéresis</td>
+<td>las 7 de L2 + <code>c1_lens</code>, <code>c2_lens</code> (9 lentes)</td>
+<td>los 4 de L2 + <code>gun_deflector</code> (5 deflectores)</td>
+<td><code>c2_aperture</code></td>
+<td><strong>52</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Conteo: L1 = 4 lentes × 3 + 2 deflectores × 3 = 12 + 6 = <strong>18</strong>; L2 = 7 × 3 + 4 × 3
+= 21 + 12 = <strong>33</strong>; L3 = 9 lentes × 4 (incluye histéresis) + 5 deflectores × 3 +
+1 apertura = 36 + 15 + 1 = <strong>52</strong>.</p>
+<p>El README menciona además una variante <strong>SEM</strong> planificada (la misma tarea para
+la columna del GeminiSEM 500, con <code>--column</code>), pero la evaluación publicada del
+2.4 es la del TEM. La dejamos fuera del alcance hasta que los organizadores la
+confirmen.</p>
+<h3 id="32-como-se-genera-la-verdad">3.2. Cómo se genera la verdad</h3>
+<p>La verdad de cada par <code>(nivel, semilla)</code> se deriva de un hash SHA-256 de
+<code>"nivel|semilla"</code>; no hay forma de adivinarla desde los comandos. Las posiciones,
+anchuras, ganancias y rotaciones se sortean de una normal con los priors de la
+tabla, <strong>truncada a 2,5σ</strong>; la histéresis, de una uniforme del 0,05 al 0,5 %. Las
+semillas <code>&lt; 1000</code> son de práctica y permiten comparar con <code>truth()</code>; las <code>≥ 1000</code>
+son secretas. Un detalle que sorprende a muchos: <strong>la misma semilla en L1 y en L2
+no comparte verdad</strong>, porque el hash incluye el nivel. No se puede “trasladar” la
+verdad de L1 a L2; solo se traslada el método.</p>
+<h3 id="33-un-ejemplo-real-seed-3-l1">3.3. Un ejemplo real: seed 3, L1</h3>
+<p>Estos son valores reales obtenidos al ejecutar el oráculo en local (no son una
+tabla inventada; sirven para ver la escala de las desviaciones):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Parámetro</th>
+<th style="text-align: right;">Nominal</th>
+<th style="text-align: right;">Verdad (seed 3)</th>
+<th style="text-align: right;">Desviación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>intermediate_lens.z_mm</code></td>
+<td style="text-align: right;">1154,2</td>
+<td style="text-align: right;">1157,4</td>
+<td style="text-align: right;"><strong>+3,2 mm</strong></td>
+</tr>
+<tr>
+<td><code>intermediate_lens.half_width_mm</code></td>
+<td style="text-align: right;">5,0</td>
+<td style="text-align: right;">5,182</td>
+<td style="text-align: right;"><strong>+3,65 %</strong></td>
+</tr>
+<tr>
+<td><code>intermediate_lens.gain</code></td>
+<td style="text-align: right;">1,0</td>
+<td style="text-align: right;">1,075</td>
+<td style="text-align: right;"><strong>+7,5 %</strong></td>
+</tr>
+<tr>
+<td><code>projector_lens_1.z_mm</code></td>
+<td style="text-align: right;">1200,0</td>
+<td style="text-align: right;">1200,5</td>
+<td style="text-align: right;"><strong>+0,5 mm</strong></td>
+</tr>
+<tr>
+<td><code>projector_lens_1.gain</code></td>
+<td style="text-align: right;">1,0</td>
+<td style="text-align: right;">0,9746</td>
+<td style="text-align: right;"><strong>−2,5 %</strong></td>
+</tr>
+<tr>
+<td><code>image_deflector_lower.z_mm</code></td>
+<td style="text-align: right;">993,3</td>
+<td style="text-align: right;">992,5</td>
+<td style="text-align: right;"><strong>−0,8 mm</strong></td>
+</tr>
+<tr>
+<td><code>image_deflector_lower.gain_mT_per_unit</code></td>
+<td style="text-align: right;">0,1</td>
+<td style="text-align: right;">0,1122</td>
+<td style="text-align: right;"><strong>+12,2 %</strong></td>
+</tr>
+<tr>
+<td><code>image_deflector_lower.rotation_deg</code></td>
+<td style="text-align: right;">0,0</td>
+<td style="text-align: right;">6,18</td>
+<td style="text-align: right;"><strong>+6,18°</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>La desviación de la ganancia del deflector (12 %) es mayor que el prior (10 %)
+porque el sorteo llegó a 1,2σ; no es un error del ejemplo. La consecuencia
+práctica: <strong>no se puede asumir que la verdad está cerca del nominal</strong>. El prior es
+la escala, no el valor.</p>
+<hr />
+<h2 id="4-que-se-puede-medir-desde-las-imagenes">4. Qué se puede medir desde las imágenes</h2>
+<h3 id="41-magnificacion-y-rotacion-con-la-rejilla">4.1. Magnificación y rotación con la rejilla</h3>
+<p>El método del <em>quickstart</em> es el punto de partida:</p>
+<ol>
+<li>Bajar <code>c3_lens</code> a ~0,5 para extender el haz sobre la rejilla.</li>
+<li>Tomar una imagen con la muestra dentro.</li>
+<li>Calcular la transformada de Fourier, buscar el pico más fuerte de la rejilla,
+   refinar con una parábola y convertir el vector de frecuencia en período y
+   ángulo.</li>
+</ol>
+<p>En nuestra ejecución local del <em>quickstart</em> (L1, seed 3):</p>
+<pre><code>grating period on the camera 0.675 mm -&gt; magnification 1457, image rotation 81.7 deg (mod 90)
+image deflector lower, x = 0.5 unit: image moves (-0.123, 0.218) mm on the camera
+</code></pre>
+<p>La magnificación nominal del diseño es ~1100×, pero la columna <em>as-built</em> y la
+excitación concreta dan 1457×. La rotación está medida <strong>módulo 90°</strong>; hay que
+resolver la ambigüedad con la dirección de las celdas o con un cambio conocido de
+la lente.</p>
+<h3 id="42-el-sesgo-de-la-proyeccion-en-sombra">4.2. El sesgo de la proyección en sombra</h3>
+<p>La cámara no está exactamente en el plano de imagen. Por eso la “magnificación”
+medida por el período de la rejilla es la de una <strong>proyección en sombra</strong>: incluye
+la convergencia de la iluminación. El notebook del kit lo muestra con datos:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Excitación de <code>intermediate_lens</code></th>
+<th style="text-align: right;">M medida</th>
+<th style="text-align: right;">M verdadera</th>
+<th style="text-align: right;">Rotación medida</th>
+<th style="text-align: right;">Rotación verdadera</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0,90</td>
+<td style="text-align: right;">1389</td>
+<td style="text-align: right;">1361</td>
+<td style="text-align: right;">72,5°</td>
+<td style="text-align: right;">72,4°</td>
+</tr>
+<tr>
+<td style="text-align: right;">1,00</td>
+<td style="text-align: right;">1456</td>
+<td style="text-align: right;">1469</td>
+<td style="text-align: right;">81,6°</td>
+<td style="text-align: right;">81,6°</td>
+</tr>
+<tr>
+<td style="text-align: right;">1,10</td>
+<td style="text-align: right;">1428</td>
+<td style="text-align: right;">1559</td>
+<td style="text-align: right;">0,7°</td>
+<td style="text-align: right;">0,7°</td>
+</tr>
+</tbody>
+</table></div>
+<p>A 1,10 la cámara está lejos del plano de imagen y la proyección está fuertemente
+distorsionada: el valor paraxial en el centro es ~1520×, pero el espectro de
+potencias promedia todo el disco y baja a ~1400×. <strong>Conclusión metodológica</strong>: no
+basta con un pico global de Fourier; hay que ajustar las posiciones de las celdas
+localmente. La distorsión no es solo un problema: también <strong>contiene información</strong>
+sobre las lentes.</p>
+<h3 id="43-otros-observables">4.3. Otros observables</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Observable</th>
+<th>Cómo se mide</th>
+<th>Qué informa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Centro del haz en la muestra</td>
+<td>Centroide de la imagen / ajuste de disco</td>
+<td>Posición y tilt del haz; deflectores de haz</td>
+</tr>
+<tr>
+<td>Radio del spot en la muestra</td>
+<td>Tamaño del disco iluminado</td>
+<td>Condensadoras, apertura, enfoque</td>
+</tr>
+<tr>
+<td>Centro y radio del spot en cámara</td>
+<td>Imagen sin muestra</td>
+<td>Posición en cámara, magnificación, desenfoque</td>
+</tr>
+<tr>
+<td>Corriente de haz</td>
+<td><code>beam_current_A</code> que devuelve <code>acquire</code></td>
+<td>Ángulo sólido aceptado por <code>c2_aperture</code>; <code>c1_lens</code>/<code>c2_lens</code></td>
+</tr>
+<tr>
+<td>Desplazamiento con deflector</td>
+<td>Diferencia de centroides al excitar x/y</td>
+<td>Ganancia, rotación y <code>z</code> del deflector</td>
+</tr>
+<tr>
+<td>Cambio con <code>set_ht_offset</code></td>
+<td>Borrosidad/desplazamiento al variar ±20 V</td>
+<td>Términos cromáticos; separa efectos</td>
+</tr>
+<tr>
+<td>Distorsión de la rejilla</td>
+<td>Ajuste local de celdas</td>
+<td>Posiciones y anchuras de las lentes de proyección</td>
+</tr>
+</tbody>
+</table></div>
+<p>La precisión típica de las medidas “buenas” (cerca del nominal) es <strong>1–2 % en
+magnificación</strong> y <strong>unas décimas de grado en rotación</strong>; el CRB usa un modelo de
+ruido más fino (2 px en la muestra, 1e-5 rad en tilt, 28 µm en cámara, 0,1 % en
+magnificación, 1e-3 rad en rotación, 2 nm o 1 % en desenfoque). La diferencia
+entre “lo que mide un script sencillo” y “lo que permite el CRB” es exactamente el
+margen de mejora.</p>
+<hr />
+<h2 id="5-identificabilidad-el-crb-es-la-brujula">5. Identificabilidad: el CRB es la brújula</h2>
+<h3 id="51-que-calcula-el-kit">5.1. Qué calcula el kit</h3>
+<p><code>tem_twin3.column_oracle.identifiability.fisher(level)</code> construye un modelo
+<strong>nominal</strong> (la física del oráculo con todos los parámetros en el diseño público),
+elige un diseño de experimentos y calcula la <strong>cota de Cramér-Rao con prior</strong>
+(cota bayesiana de Laplace) de cada parámetro. No es una cota de un estimador
+concreto: es la menor desviación estándar que puede alcanzar un estimador que
+parte de ese prior, con esas medidas. La fórmula, en forma compacta:</p>
+<pre><code>C = (Jᵀ W J + diag(1/σ_prior²))⁻¹
+ratio = sqrt(C_ii) / σ_prior
+</code></pre>
+<p>donde <code>J</code> es el jacobiano de los observables respecto a los parámetros, <code>W</code> la
+matriz de pesos (1/σ² de cada observable) y el término diagonal introduce el prior
+gaussiano. El veredicto es:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th><code>ratio</code></th>
+<th>Veredicto</th>
+<th>Lectura</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt; 0,1</code></td>
+<td><strong>well</strong></td>
+<td>La medida reduce la incertidumbre a menos del 10 % del prior</td>
+</tr>
+<tr>
+<td><code>0,1–0,5</code></td>
+<td><strong>coarse</strong></td>
+<td>Se puede decir algo, pero no con precisión</td>
+</tr>
+<tr>
+<td><code>≥ 0,5</code></td>
+<td><strong>not</strong></td>
+<td>El dato no mejora sustancialmente el prior</td>
+</tr>
+</tbody>
+</table></div>
+<p>El diseño por defecto del kit escalona cada lente oculta un ±3 % y un ±10 %, y
+excita cada deflector en x e y, solo y con sus lentes vecinas cambiadas. Genera
+<strong>37 ajustes en L1, 69 en L2 y 87 en L3</strong>, con <strong>444, 768 y 984 observables</strong>
+respectivamente. Los observables son los que se pueden medir de las imágenes:
+posición y tilt del haz en la muestra, posición y tamaño en cámara, área
+iluminada, convergencia, magnificación, rotación y desenfoque.</p>
+<h3 id="52-resultado-de-referencia">5.2. Resultado de referencia</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Nivel</th>
+<th style="text-align: right;">Ajustes</th>
+<th style="text-align: right;">Observables</th>
+<th style="text-align: right;"><code>well</code></th>
+<th style="text-align: right;"><code>coarse</code></th>
+<th style="text-align: right;"><code>not</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>L1</strong></td>
+<td style="text-align: right;">37</td>
+<td style="text-align: right;">444</td>
+<td style="text-align: right;"><strong>18</strong></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td><strong>L2</strong></td>
+<td style="text-align: right;">69</td>
+<td style="text-align: right;">768</td>
+<td style="text-align: right;"><strong>31</strong></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td><strong>L3</strong></td>
+<td style="text-align: right;">87</td>
+<td style="text-align: right;">984</td>
+<td style="text-align: right;"><strong>37</strong></td>
+<td style="text-align: right;"><strong>10</strong></td>
+<td style="text-align: right;"><strong>5</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>En L1 el peor <code>ratio</code> es <strong>0,020</strong> (rotación del deflector de imagen inferior):
+hay un factor 5 de margen hasta el umbral <code>well</code>. En L2 el peor <code>well</code> es 0,070
+(ganancia de <code>c3_lens</code>). En L3 el peor <code>well</code> es 0,058. Es decir: los parámetros
+“buenos” no están al borde del umbral; o son muy buenos, o directamente caen en
+<code>coarse</code>/<code>not</code>.</p>
+<p>Los casos no triviales:</p>
+<ul>
+<li><strong>L2 <code>coarse</code></strong>: <code>beam_deflector_lower.z_mm</code> (ratio 0,108) y
+  <code>beam_deflector_upper.z_mm</code> (0,194). La posición del deflector de haz se
+  confunde parcialmente con su efecto de patada sobre el haz; se puede acotar,
+  pero no afinar.</li>
+<li><strong>L3 <code>coarse</code> (10)</strong>: <code>beam_deflector_lower.z_mm</code>, <code>beam_deflector_upper.z_mm</code>,
+  <code>c1_lens.gain</code>, <code>c1_lens.half_width_mm</code>, <code>c1_lens.hysteresis</code>,
+  <code>c2_lens.half_width_mm</code>, <code>c2_lens.hysteresis</code>, <code>c3_lens.z_mm</code>,
+  <code>c3_lens.hysteresis</code>, <code>gun_deflector.rotation_deg</code>.</li>
+<li><strong>L3 <code>not</code> (5)</strong>: <code>c1_lens.z_mm</code> (ratio 0,643), <code>c2_lens.z_mm</code> (0,869),
+  <code>c2_lens.gain</code> (0,778), <code>c2_aperture.z_mm</code> (0,582) y
+  <code>gun_deflector.z_mm</code> (0,583).</li>
+</ul>
+<h3 id="53-por-que-esos-parametros-no-se-pueden-determinar">5.3. Por qué esos parámetros no se pueden determinar</h3>
+<p>La interpretación física es la parte que el jurado valora; estas son las
+degeneraciones que explica el propio diseño:</p>
+<ol>
+<li><strong>Posiciones de <code>c1_lens</code> y <code>c2_lens</code></strong>: en la parte iluminadora, un
+   desplazamiento de la lente a lo largo del eje se compensa en gran medida con su
+   ganancia y con la excitación de la otra condensadora. El haz que llega a la
+   muestra solo “ve” una combinación; el telescopio condensador tiene una simetría
+   aproximada que hace que mover una lente y reajustar la otra produzca casi la
+   misma imagen. El CRB lo detecta como una dirección casi plana.</li>
+<li><strong>Ganancia de <code>c2_lens</code></strong>: está acoplada a la posición y a la apertura; el
+   tamaño del spot y la corriente cambian, pero no de forma independiente.</li>
+<li><strong>Altura de <code>c2_aperture</code></strong>: la apertura de 70 µm está siempre dentro; su
+   posición solo cambia el recorte del haz y la corriente de forma suave. Es un
+   efecto de segundo orden frente al tamaño del spot.</li>
+<li><strong>Posición de <code>gun_deflector</code></strong>: el deflector de cañón mueve la fuente; su
+   posición a lo largo de la columna es casi indistinguible de un tilt de la
+   fuente o de un desplazamiento del haz, porque lo que importa es el ángulo con
+   que sale, no dónde se aplicó.</li>
+<li><strong>Histéresis</strong>: es un efecto pequeño (0,05–0,5 % del campo) y solo se ve al
+   comparar el mismo comando alcanzado desde arriba y desde abajo. Incluso con
+   experimentos dedicados, el CRB la deja <code>coarse</code> para <code>c1_lens</code>, <code>c2_lens</code> y
+   <code>c3_lens</code>.</li>
+</ol>
+<p><strong>Matiz importante</strong>: estas cotas son para <strong>un</strong> diseño de experimentos (el
+“default” del kit) y una <strong>linealización</strong> alrededor del nominal. Un diseño mejor
+puede bajar las cotas; un análisis de imagen real suele subirlas. El reto pide
+explícitamente averiguar “cómo de cerca se puede llegar”. El mapa de
+identificabilidad no es una profecía: es una hipótesis que hay que defender con
+datos.</p>
+<h3 id="54-como-usar-el-crb-en-nuestro-favor">5.4. Cómo usar el CRB en nuestro favor</h3>
+<p>El CRB no es solo el veredicto final; es una herramienta de <strong>diseño</strong>:</p>
+<ul>
+<li>Si un parámetro sale <code>well</code> con el diseño por defecto, no hace falta gastar
+  presupuesto en él: basta con un diseño mínimo y buenas medidas.</li>
+<li>Si sale <code>coarse</code>, se puede intentar un diseño dirigido (más pasos, pares
+  arriba/abajo, deflectores vecinos, cambios de HT) y volver a calcular el CRB
+  antes de gastar adquisiciones.</li>
+<li>Si sale <code>not</code>, lo racional es <strong>no sobreajustar</strong>: reportar el prior (o una
+  estimación muy somera) con una incertidumbre ancha y declararlo <code>not</code> en el
+  mapa. El score premia la honestidad; el jurado también.</li>
+</ul>
+<p>El notebook incluye un ejemplo de diseño mínimo para L1: <strong>13 ajustes</strong> ya
+determinan los 18 parámetros, aunque con cotas más anchas que el diseño por
+defecto (por ejemplo, <code>diffraction_lens.z_mm</code>: 0,124 mm frente a 0,00114 mm de
+CRB). Es la prueba de que no hacen falta 3000 adquisiciones para L1: hacen falta
+las <strong>buenas</strong>.</p>
+<hr />
+<h2 id="6-scoring-como-se-gana-y-como-se-pierde">6. Scoring: cómo se gana (y cómo se pierde)</h2>
+<h3 id="61-el-json-de-entrega">6.1. El JSON de entrega</h3>
+<pre><code class="language-json">{
+  &quot;team&quot;: &quot;Tiksi&quot;,
+  &quot;level&quot;: &quot;L1&quot;,
+  &quot;seed&quot;: 3,
+  &quot;acquisitions&quot;: 812,
+  &quot;estimates&quot;: {
+    &quot;intermediate_lens&quot;: {
+      &quot;z_mm&quot;: [1157.2, 0.3],
+      &quot;half_width_mm&quot;: [5.18, 0.05],
+      &quot;gain&quot;: [1.075, 0.002]
+    }
+  },
+  &quot;identifiability&quot;: {
+    &quot;intermediate_lens.z_mm&quot;: &quot;well&quot;,
+    &quot;projector_lens_2.half_width_mm&quot;: &quot;coarse&quot;
+  }
+}
+</code></pre>
+<p>Cada estimación es <code>[valor, incertidumbre 1σ]</code>. Hay que enviar <strong>todos</strong> los
+parámetros del nivel; uno ausente puntúa <strong>0</strong> en accuracy y en interval. El
+número de adquisiciones se usa como desempate, no como término del score.</p>
+<h3 id="62-accuracy-60">6.2. Accuracy (60 %)</h3>
+<pre><code>accuracy = max(0, 1 − |error| / σ_prior)
+</code></pre>
+<p>El error se mide contra la verdad oculta y se normaliza por el prior del
+parámetro. Si se acierta exacto, 1; si se falla por el prior, 0. Para un prior
+gaussiano, adivinar siempre el nominal da en expectativa
+<code>1 − E|Z| = 1 − sqrt(2/π) ≈ 0,20</code>; el README lo redondea a “about 0.2”. En la
+seed 3 el baseline da 0,366 porque la muestra concreta tiene desviaciones menores
+que la media y el sorteo está truncado a 2,5σ.</p>
+<p>Consecuencia: <strong>el valor puntual importa</strong>, y para los parámetros <code>not</code> el
+nominal es el mejor punto de partida en expectativa. Para los <code>well</code>, hay que
+apurar la estimación; para los <code>coarse</code>, se puede mejorar el nominal, pero con
+cuidado.</p>
+<h3 id="63-interval-score-40">6.3. Interval score (40 %)</h3>
+<p>Para cada parámetro se construye el intervalo <code>±2s</code> (con la <code>s</code> que declaramos) y
+se calcula el <strong>interval score</strong> de Gneiting &amp; Raftery (2007), normalizado:</p>
+<pre><code>IS = 4s + 40 · max(0, |error| − 2s)
+interval = 1 / (1 + IS / (4σ_prior))
+</code></pre>
+<p>El primer término castiga intervalos anchos; el segundo castiga con <strong>40×</strong> que la
+verdad caiga fuera del intervalo. Después se transforma monótonamente a <code>[0, 1]</code>.
+Ejemplos con <code>σ_prior = 1</code> para fijar ideas:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Situación</th>
+<th style="text-align: right;"><code>s</code></th>
+<th style="text-align: right;"><code>error</code></th>
+<th style="text-align: right;"><code>IS</code></th>
+<th style="text-align: right;"><code>interval</code></th>
+<th style="text-align: right;"><code>total</code> (con accuracy)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Perfecto y seguro</td>
+<td style="text-align: right;">→0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">→1</td>
+<td style="text-align: right;">→1</td>
+</tr>
+<tr>
+<td>Exacto, intervalo estrecho</td>
+<td style="text-align: right;">0,1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0,4</td>
+<td style="text-align: right;">0,909</td>
+<td style="text-align: right;">0,964</td>
+</tr>
+<tr>
+<td>Exacto, intervalo honesto</td>
+<td style="text-align: right;">1,0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4,0</td>
+<td style="text-align: right;">0,500</td>
+<td style="text-align: right;">0,800</td>
+</tr>
+<tr>
+<td>Exacto, intervalo demasiado ancho</td>
+<td style="text-align: right;">2,0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">8,0</td>
+<td style="text-align: right;">0,333</td>
+<td style="text-align: right;">0,733</td>
+</tr>
+<tr>
+<td>Honesto pero con error</td>
+<td style="text-align: right;">1,0</td>
+<td style="text-align: right;">1,0</td>
+<td style="text-align: right;">4,0</td>
+<td style="text-align: right;">0,500</td>
+<td style="text-align: right;">0,200 (accuracy 0)</td>
+</tr>
+<tr>
+<td>Honesto, error en el borde 2σ</td>
+<td style="text-align: right;">1,0</td>
+<td style="text-align: right;">2,0</td>
+<td style="text-align: right;">4,0</td>
+<td style="text-align: right;">0,500</td>
+<td style="text-align: right;">0,200</td>
+</tr>
+<tr>
+<td>Honesto, error 3σ</td>
+<td style="text-align: right;">1,0</td>
+<td style="text-align: right;">3,0</td>
+<td style="text-align: right;">44,0</td>
+<td style="text-align: right;">0,083</td>
+<td style="text-align: right;">0,033</td>
+</tr>
+<tr>
+<td><strong>Sobreconfiado y equivocado</strong></td>
+<td style="text-align: right;">0,0</td>
+<td style="text-align: right;">1,0</td>
+<td style="text-align: right;">40,0</td>
+<td style="text-align: right;">0,091</td>
+<td style="text-align: right;">0,036</td>
+</tr>
+<tr>
+<td><strong>Sobreconfiado y muy equivocado</strong></td>
+<td style="text-align: right;">0,1</td>
+<td style="text-align: right;">2,0</td>
+<td style="text-align: right;">72,4</td>
+<td style="text-align: right;">0,052</td>
+<td style="text-align: right;">0,021</td>
+</tr>
+</tbody>
+</table></div>
+<p>La lectura es directa: <strong>mentir sobre la incertidumbre sale caro</strong>. Declarar un
+intervalo estrecho cuando el error es grande destruye el 40 % del score; declarar
+un intervalo ancho cuando se acierta desperdicia puntos, pero no es catastrófico.
+La estrategia óptima, si el posterior está bien calibrado, es reportar
+<code>s ≈ σ_posterior</code>; para una gaussiana, el <code>s</code> que minimiza el <code>IS</code> esperado es
+aproximadamente el <code>σ</code> verdadero (la condición es <code>P(|error| &gt; 2s) = 5 %</code>, es
+decir, <code>2s ≈ 1,96σ</code>).</p>
+<h3 id="64-el-baseline-y-el-objetivo">6.4. El baseline y el objetivo</h3>
+<p>El baseline “responder el nominal con <code>s = σ_prior</code>” da, en L1 seed 3:</p>
+<pre><code>score 0.412  (accuracy 0.366, interval 0.480)
+</code></pre>
+<p>Es un listón bajo, pero no trivial: para superarlo con margen hay que mejorar el
+valor puntual <strong>y</strong> mantener intervalos honestos. El score final se promedia
+sobre las semillas secretas. Un objetivo interno razonable para L1 es <strong>0,7–0,9</strong>
+en semillas de práctica; para L2 y L3, más vale asegurar los <code>well</code> y no romper
+los <code>coarse</code>/<code>not</code> que perseguir un número alto a costa de sobreconfianza. El
+techo lo marca el CRB, no nuestra imaginación.</p>
+<h3 id="65-el-mapa-de-identificabilidad">6.5. El mapa de identificabilidad</h3>
+<p>El mapa (<code>well</code> / <code>coarse</code> / <code>not</code> por parámetro) se compara con el análisis de
+referencia de los organizadores y <strong>lo juzga el jurado</strong>. No entra en la fórmula
+0,6/0,4, pero es parte de la entrega y del relato. Debe ser <strong>coherente con
+nuestras incertidumbres</strong>: si declaramos <code>well</code>, la <code>s</code> debe ser pequeña; si
+declaramos <code>not</code>, la <code>s</code> debe ser ancha. Un mapa que dice <code>well</code> en todo y luego
+falla es peor que un mapa honesto con cinco <code>not</code>.</p>
+<hr />
+<h2 id="7-estrategia-de-solucion-propuesta">7. Estrategia de solución propuesta</h2>
+<h3 id="71-arquitectura">7.1. Arquitectura</h3>
+<pre><code>imágenes + comandos
+        │
+        ▼
+[1] medidas robustas      período/ángulo de la rejilla, centro/radio del spot,
+        │                 corriente, desplazamientos, distorsión local
+        ▼
+[2] modelo propio         emtwin / NominalModel  ──►  observables predichos
+        │                 (o surrogate entrenado con emtwin)
+        ▼
+[3] inferencia            MAP + Laplace / MCMC  ──►  θ, σ, correlaciones
+        │
+        ├──► [4] diseño activo   siguiente experimento D-optimal / información
+        │
+        └──► [5] mapa           well / coarse / not + validación
+</code></pre>
+<p>La clave es que los pasos 1–3 se pueden prototipar <strong>ahora</strong> con semillas de
+práctica, y el paso 4 se puede automatizar para gastar las 3000 adquisiciones de
+forma adaptativa durante la evaluación.</p>
+<h3 id="72-fase-0-infraestructura-y-medidas">7.2. Fase 0 — infraestructura y medidas</h3>
+<ul>
+<li>Envolver el oráculo en un cliente con <strong>logging</strong> de cada llamada, contador de
+  adquisiciones y cache de imágenes. El mismo wrapper debe funcionar con
+  <code>ColumnClient</code> (servidor), <code>ColumnOracle</code> (local) y AutoScript.</li>
+<li>Implementar las medidas de imagen: FFT con ventana y zero-padding, refinamiento
+  parabólico, ajuste local de celdas, centroides, tamaños de spot y corriente.</li>
+<li>Validar con el <em>quickstart</em> y con las semillas 0–9: la magnificación y la
+  rotación deben reproducir las verdades dentro de la precisión esperada.</li>
+<li>Medir el coste real por adquisición (binning 8/16, exposición 0,01 s) y el
+  tiempo de análisis; el presupuesto de 3000 debe caber con margen.</li>
+</ul>
+<h3 id="73-fase-1-l1-el-sistema-de-proyeccion">7.3. Fase 1 — L1: el sistema de proyección</h3>
+<p>L1 es el nivel “de libro”. Receta:</p>
+<ol>
+<li>Diseño base: el <code>default_design(rich=True)</code> de L1 (37 ajustes) o el mínimo de
+   13; empezar por el mínimo y añadir pares si el CRB empírico lo pide.</li>
+<li>Para cada ajuste, medir magnificación, rotación y desplazamiento del spot.</li>
+<li>Ajustar los 18 parámetros con mínimos cuadrados no lineales con priors
+   (MAP), usando el modelo nominal + emtwin como forward.</li>
+<li>Calcular el posterior Laplace (o MCMC corto) para obtener <code>σ</code> y
+   correlaciones; comparar con el CRB.</li>
+<li>Validar en 10 semillas: score, cobertura de ±1σ/±2σ y mapa.</li>
+</ol>
+<p>El notebook ya demuestra que un diseño mínimo de 13 ajustes determina los 18
+parámetros; el trabajo es hacerlo <strong>robusto</strong> y <strong>calibrado</strong>, no descubrir la
+física.</p>
+<h3 id="74-fase-2-l2-objetivo-c3_lens-y-deflectores-de-haz">7.4. Fase 2 — L2: objetivo, <code>c3_lens</code> y deflectores de haz</h3>
+<p>L2 añade 15 parámetros y, sobre todo, la parte iluminadora. Receta:</p>
+<ul>
+<li>Reutilizar el pipeline de L1 para la proyección; no reestimar desde cero.</li>
+<li>Añadir experimentos con <code>c3_lens</code> bajo (haz ancho), <code>mini_condenser</code>,
+  <code>objective_lens</code> y los deflectores de haz; medir posición y tilt del haz en la
+  muestra, y el spot en cámara con la muestra fuera.</li>
+<li>Ajustar en dos bloques alternos (proyección / iluminación) y luego un refit
+  conjunto; las correlaciones entre bloques son manejables.</li>
+<li>Prestar atención a los dos <code>coarse</code> (<code>beam_deflector_*_z_mm</code>): no forzar una
+  precisión que el dato no da; reportar <code>coarse</code> y una <code>s</code> coherente.</li>
+</ul>
+<h3 id="75-fase-3-l3-la-columna-completa-y-la-histeresis">7.5. Fase 3 — L3: la columna completa y la histéresis</h3>
+<p>L3 es el nivel que decide la calidad del mapa. Receta:</p>
+<ul>
+<li><strong><code>c1_lens</code>/<code>c2_lens</code>/altura de apertura</strong>: usar la corriente de haz (<code>beam_current_A</code>) y el
+  tamaño del spot como observables; variar <code>c1_lens</code>, <code>c2_lens</code> y el HT. El CRB
+  dice que las posiciones y la ganancia de <code>c2_lens</code> y la altura de la apertura
+  son <code>not</code>; no obstante, se puede intentar un diseño dirigido y <strong>volver a
+  calcular el CRB</strong> para ver si alguna degeneración se rompe.</li>
+<li><strong>Histéresis</strong>: para cada lente relevante, medir el mismo valor de excitación
+  alcanzado desde arriba y desde abajo (p. ej. 1,0 → 1,05 → 1,0 y 1,0 → 0,95 →
+  1,0). La diferencia de campo es la señal; sin pares direccionales, la
+  histéresis es indistinguible de una ganancia efectiva. Ojo: <code>reset()</code> no borra
+  el historial, así que el orden de los experimentos importa.</li>
+<li><strong>Deflector de cañón</strong>: excitar x/y y medir el desplazamiento/tilt de la
+  fuente; la rotación es <code>coarse</code>, la posición <code>not</code>.</li>
+<li><strong>Mapa</strong>: combinar el CRB (con nuestro diseño) y las anchuras posteriores
+  empíricas; declarar <code>not</code> donde ambos coincidan, <code>coarse</code> donde haya señal
+  débil, <code>well</code> donde la cobertura lo respalde.</li>
+</ul>
+<h3 id="76-fase-4-calibracion-de-incertidumbres">7.6. Fase 4 — calibración de incertidumbres</h3>
+<p>El 40 % del score depende de que las <code>s</code> sean honestas. Plan:</p>
+<ul>
+<li><strong>Simulation-based calibration (SBC)</strong>: generar verdades sintéticas del prior,
+  simular observables con el modelo, ajustar y comprobar que el rango del
+  posterior es uniforme. Si no lo es, corregir el modelo de ruido o inflar las
+  <code>s</code>.</li>
+<li><strong>Cobertura empírica</strong> en semillas de práctica: ±1σ ≈ 68 %, ±2σ ≈ 95 %. Ajustar
+  un factor global de calibración si hace falta.</li>
+<li><strong>Validación cruzada de experimentos</strong>: estimar con un subconjunto de ajustes y
+  predecir los demás; el error de predicción detecta sobreajuste.</li>
+<li><strong>Casos límite</strong>: semillas con desviaciones cerca de 2,5σ; ahí el prior
+  truncado y la no linealidad hacen más daño. Incluirlas en la validación.</li>
+</ul>
+<h3 id="77-fase-5-presupuesto-y-diseno-activo">7.7. Fase 5 — presupuesto y diseño activo</h3>
+<p>Con 3000 adquisiciones por nivel, un reparto posible:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bloque</th>
+<th style="text-align: right;">Adquisiciones</th>
+<th>Para qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Diseño base</td>
+<td style="text-align: right;">40–80</td>
+<td>Cubrir todos los parámetros con pasos ±3/±10 %</td>
+</tr>
+<tr>
+<td>Pares de histéresis (L3)</td>
+<td style="text-align: right;">40–80</td>
+<td>Direcciones arriba/abajo en las lentes relevantes</td>
+</tr>
+<tr>
+<td>Refinamiento activo</td>
+<td style="text-align: right;">100–300</td>
+<td>D-optimalidad / máxima información esperada</td>
+</tr>
+<tr>
+<td>Validación y réplicas</td>
+<td style="text-align: right;">100–200</td>
+<td>Ruido, binning, exposiciones, chequeos</td>
+</tr>
+<tr>
+<td>Reserva</td>
+<td style="text-align: right;">resto</td>
+<td>Semillas difíciles, repeticiones, imprevistos</td>
+</tr>
+</tbody>
+</table></div>
+<p>No hace falta gastar 3000: el desempate por adquisiciones solo importa si el score
+está empatado. Mejor <strong>menos experimentos y mejores</strong> que un barrido exhaustivo.
+Si el servidor impone el presupuesto, el wrapper debe parar antes del límite y
+dejar margen para las réplicas.</p>
+<h3 id="78-que-no-hacer">7.8. Qué NO hacer</h3>
+<ul>
+<li>No leer <code>truth()</code> en la ruta de evaluación (solo práctica, y con registro).</li>
+<li>No asumir que la verdad está cerca del nominal: el prior es 1σ, no un límite.</li>
+<li>No declarar <code>well</code> un parámetro que el CRB y la cobertura desmienten.</li>
+<li>No reportar <code>s</code> minúsculas para “parecer preciso”: el interval score castiga
+  la sobreconfianza.</li>
+<li>No confundir la rotación módulo 90° de la rejilla con la rotación real.</li>
+<li>No ignorar la dirección de la histéresis: el mismo comando no da el mismo campo.</li>
+<li>No entrenar un modelo de caja negra que no se pueda auditar; el jurado valora
+  el dominio y la interpretabilidad.</li>
+</ul>
+<hr />
+<h2 id="8-como-encaja-con-nuestros-activos">8. Cómo encaja con nuestros activos</h2>
+<h3 id="81-tem-view">8.1. TEM-view</h3>
+<p>TEM-view es nuestro simulador interactivo de TEM en el navegador. No usa el mismo
+motor que el oráculo (abTEM/emtwin, según la ruta), pero comparte la intuición
+física: lentes, aperturas, deflectores, magnificación, difracción. Sirve para:</p>
+<ul>
+<li><strong>prototipar la interfaz</strong> de un “calibrador asistido” (mover lentes, ver la
+  imagen, leer el mapa de identificabilidad);</li>
+<li><strong>comunicar</strong> el reto en el video de 2 minutos sin depender de una instalación
+  pesada;</li>
+<li><strong>enseñar</strong> al equipo y al jurado qué significa mover una lente o un deflector.</li>
+</ul>
+<p>No sustituye al oráculo: para el score hay que usar el kit de EDMORE. Pero es un
+activo de demostración y de comprensión que pocos equipos tendrán.</p>
+<h3 id="82-docs-2325">8.2. Docs 23–25</h3>
+<ul>
+<li>El doc 23 (síntesis multi-LLM) sitúa el reto en el clúster de <strong>automatización
+  y agentes</strong>: un agente que diseña experimentos y calibra encaja con el pitch
+  “MCP-Bench / agente con herramientas”.</li>
+<li>El doc 24 (retos probables) ya identificaba EDMORE como base de varios retos;
+  el 2.4 es la confirmación pública de que el pool va por ahí.</li>
+<li>El doc 25 (EDMORE) inventaría las capacidades y el plan de migración; este doc
+  26 es el <strong>bajado a tierra</strong> de una de esas capacidades.</li>
+</ul>
+<h3 id="83-nuestro-harness-y-el-angulo-agente">8.3. Nuestro harness y el ángulo agente</h3>
+<p>El reto se puede resolver con un pipeline numérico clásico; no hace falta un LLM.
+Pero un <strong>agente de calibración</strong> bien acotado puede aportar:</p>
+<ul>
+<li>elegir el siguiente experimento con una política explicable;</li>
+<li>leer las imágenes y decidir si la medida es fiable;</li>
+<li>mantener un registro de comandos, adquisiciones y supuestos;</li>
+<li>generar el JSON, el mapa y el write-up de forma reproducible;</li>
+<li>narrar el proceso en el video.</li>
+</ul>
+<p>La regla de oro: <strong>el agente no sustituye al modelo físico ni a la estadística</strong>.
+Si el agente alucina una lente, el score lo castiga. La arquitectura ganadora es
+la del doc 23: herramienta física + agente que orquesta + validación.</p>
+<h3 id="84-la-regla-del-evento">8.4. La regla del evento</h3>
+<p>El reto 2.4 es material <strong>público y oficial</strong> (Apache-2.0), pero la regla de “no
+presentar trabajo previo” sigue aplicando. Plan:</p>
+<ul>
+<li><strong>Antes del evento</strong>: investigar, preparar el método, el código y los
+  experimentos de práctica; documentar lo que se aprende.</li>
+<li><strong>Durante el evento</strong>: ejecutar sobre las semillas de evaluación, narrar las
+  decisiones y generar las entregas; no presentar los resultados de práctica como
+  si fueran del evento.</li>
+<li><strong>Confirmar en Slack</strong> la etiqueta exacta del reto y el protocolo de evaluación
+  antes de invertir las 3000 adquisiciones.</li>
+</ul>
+<hr />
+<h2 id="9-plan-de-ejecucion">9. Plan de ejecución</h2>
+<h3 id="91-antes-del-evento-813-dic">9.1. Antes del evento (8–13 dic)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Fecha</th>
+<th>Entregable</th>
+<th>Criterio de “hecho”</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8 dic</td>
+<td>Wrapper + medidas de imagen</td>
+<td>Quickstart reproducido; mag/rot dentro de 1–2 % / 0,5° en 3 semillas</td>
+</tr>
+<tr>
+<td>9 dic</td>
+<td>Modelo forward + CRB propio</td>
+<td><code>fisher</code> corre en L1 y L2; cotas coherentes con el kit</td>
+</tr>
+<tr>
+<td>10 dic</td>
+<td>Inferencia L1 + calibración</td>
+<td>Score &gt; 0,6 en 10 semillas; cobertura ±2σ ≈ 95 %</td>
+</tr>
+<tr>
+<td>11 dic</td>
+<td>L2</td>
+<td>Score &gt; 0,55; los 31 <code>well</code> recuperados; 2 <code>coarse</code> declarados</td>
+</tr>
+<tr>
+<td>12 dic</td>
+<td>L3 + histéresis</td>
+<td>Pares direccionales funcionando; mapa defendible</td>
+</tr>
+<tr>
+<td>13 dic</td>
+<td>Ensayo general</td>
+<td>3000 adquisiciones simuladas &lt; 2 h; JSON válido; write-up</td>
+</tr>
+<tr>
+<td>14 dic</td>
+<td>Pool reveal</td>
+<td>Confirmar 2.4, reglas y protocolo; ajustar el plan</td>
+</tr>
+</tbody>
+</table></div>
+<p>Los umbrales son objetivos internos, no promesas: sirven para decidir si el
+pipeline está listo o si conviene reducir el alcance (por ejemplo, L1 + mapa
+honesto) antes que entregar algo frágil.</p>
+<h3 id="92-durante-el-evento-1517-dic">9.2. Durante el evento (15–17 dic)</h3>
+<ol>
+<li><strong>Día 1</strong>: arrancar el servidor/cliente, verificar presupuesto y semillas;
+   ejecutar L1 y L2; guardar JSON, logs y figuras.</li>
+<li><strong>Día 2</strong>: L3, histéresis y mapa; validación de cobertura; reejecutar los casos
+   que fallen.</li>
+<li><strong>Día 3</strong>: congelar resultados, generar el doc de 2 páginas, el video de 2
+   minutos y el README del repo; comprobar que todo es open source y que el JSON
+   cumple el esquema.</li>
+</ol>
+<h3 id="93-entregables">9.3. Entregables</h3>
+<ul>
+<li><strong>Código</strong>: wrapper, medidas, modelo, inferencia, diseño de experimentos,
+  scripts de evaluación y tests.</li>
+<li><strong>JSON por nivel y semilla</strong>: estimaciones, <code>σ</code>, mapa y número de adquisiciones.</li>
+<li><strong>Write-up de 2 páginas</strong>: método, identificabilidad, resultados, límites.</li>
+<li><strong>Video de 2 minutos</strong>: el problema, la idea, una demo de imágenes y el mapa;
+  narrativa de dominio, no de librerías.</li>
+<li><strong>README</strong>: cómo reproducir, licencia, dependencias, tiempo de ejecución.</li>
+</ul>
+<hr />
+<h2 id="10-riesgos-y-preguntas-abiertas">10. Riesgos y preguntas abiertas</h2>
+<h3 id="101-riesgos">10.1. Riesgos</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Riesgo</th>
+<th>Prob.</th>
+<th>Impacto</th>
+<th>Mitigación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Semillas secretas con desviaciones extremas</td>
+<td>Media</td>
+<td>Alto</td>
+<td>Validar con colas del prior; priors truncados; no sobreajustar</td>
+</tr>
+<tr>
+<td>L3 demasiado degenerado</td>
+<td>Alta</td>
+<td>Medio</td>
+<td>Declarar <code>not</code>/<code>coarse</code>; no gastar presupuesto en lo imposible</td>
+</tr>
+<tr>
+<td>Análisis de imagen más ruidoso que el CRB</td>
+<td>Alta</td>
+<td>Medio</td>
+<td>Modelo de ruido empírico; SBC; intervalos calibrados</td>
+</tr>
+<tr>
+<td>Histéresis mal modelada</td>
+<td>Media</td>
+<td>Alto</td>
+<td>Pares arriba/abajo; orden de comandos controlado; tests</td>
+</tr>
+<tr>
+<td>Protocolo de evaluación distinto</td>
+<td>Media</td>
+<td>Alto</td>
+<td>Probar cliente, servidor y AutoScript; preguntar en Slack</td>
+</tr>
+<tr>
+<td>Sobrepasar el presupuesto</td>
+<td>Baja</td>
+<td>Alto</td>
+<td>Contador en el wrapper; reserva; parada anticipada</td>
+</tr>
+<tr>
+<td>Sobreconfianza en el JSON</td>
+<td>Media</td>
+<td>Alto</td>
+<td>Cobertura empírica; inflar <code>σ</code> si falta calibración</td>
+</tr>
+<tr>
+<td>Tiempo de cómputo</td>
+<td>Baja</td>
+<td>Medio</td>
+<td>Binning, cache, precomputar mapas, paralelizar análisis</td>
+</tr>
+<tr>
+<td>Regla de “trabajo previo”</td>
+<td>Media</td>
+<td>Alto</td>
+<td>Preparar método, ejecutar en el evento, confirmar etiqueta</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="102-preguntas-para-slack">10.2. Preguntas para Slack</h3>
+<ol>
+<li>¿La evaluación final ejecuta <strong>nuestro código</strong> contra un servidor con semillas
+   secretas, o nosotros conectamos durante el evento a un servidor de los
+   organizadores?</li>
+<li>¿El presupuesto de <strong>3000 adquisiciones por nivel</strong> es un límite duro del
+   servidor? ¿Se reinicia por semilla o por intento?</li>
+<li>¿<code>truth()</code> para semillas de práctica está permitido también a través del
+   servidor, o solo en proceso?</li>
+<li>¿El mapa de identificabilidad se puntúa por separado o solo lo juzga el
+   jurado? ¿Hay una plantilla/umbral oficial?</li>
+<li>¿L1, L2 y L3 son leaderboards separados o un único score agregado? ¿Cómo se
+   desempata exactamente?</li>
+<li>¿Se permite modificar/ejecutar emtwin para construir nuestro modelo propio
+   (el README dice que sí; conviene confirmarlo por escrito)?</li>
+<li>¿El reto 2.4 incluye la variante SEM (<code>--column</code>) o es solo TEM?</li>
+<li>¿Hay restricciones de cómputo (CPU/GPU, tiempo por ejecución) además de las
+   adquisiciones?</li>
+</ol>
+<hr />
+<h2 id="11-referencias-y-reproduccion">11. Referencias y reproducción</h2>
+<h3 id="111-archivos-del-kit">11.1. Archivos del kit</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Ruta</th>
+<th>Qué contiene</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EDMORE/challenges/column-reverse-engineering/README.md</code></td>
+<td>Especificación completa: niveles, llamadas, scoring, reglas y CRB</td>
+</tr>
+<tr>
+<td><code>.../notebooks/starter.ipynb</code></td>
+<td>Imágenes, medidas, CRB, scoring y salidas de ejemplo</td>
+</tr>
+<tr>
+<td><code>.../examples/quickstart.py</code></td>
+<td>Magnificación y respuesta de un deflector</td>
+</tr>
+<tr>
+<td><code>.../reference/identifiability_L{1,2,3}.json</code></td>
+<td>CRB de referencia por nivel</td>
+</tr>
+<tr>
+<td><code>EDMORE/vendor/talos-twin/tem_twin3/column_oracle/oracle.py</code></td>
+<td>Columna oculta, comandos, mapas e imágenes</td>
+</tr>
+<tr>
+<td><code>.../column_oracle/identifiability.py</code></td>
+<td>Fisher/CRB y diseño por defecto</td>
+</tr>
+<tr>
+<td><code>.../column_oracle/score.py</code></td>
+<td>Accuracy, interval score y score total</td>
+</tr>
+<tr>
+<td><code>.../column_oracle/server.py</code>, <code>client.py</code></td>
+<td>Servidor HTTP y cliente de evaluación</td>
+</tr>
+<tr>
+<td><code>EDMORE/vendor/talos-twin/tem_twin3/column_mode.py</code></td>
+<td><code>twin.column</code> en AutoScript</td>
+</tr>
+<tr>
+<td><code>EDMORE/docs/cookbook/9-free-lens-control.md</code></td>
+<td>Uso práctico desde la app y desde scripts</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="112-comandos-utiles">11.2. Comandos útiles</h3>
+<p>Desde <code>EDMORE/vendor/talos-twin</code>:</p>
+<pre><code class="language-sh"># servidor de práctica
+python -m tem_twin3.column_oracle.server --level L1 --seed 3
+
+# quickstart contra el servidor (o --local)
+python ../../challenges/column-reverse-engineering/examples/quickstart.py
+
+# scoring de una entrega de práctica
+python -m tem_twin3.column_oracle.score submission.json
+</code></pre>
+<p>Desde <code>EDMORE/challenges/column-reverse-engineering</code>:</p>
+<pre><code class="language-sh"># regenerar las cotas de referencia
+python examples/reference_identifiability.py
+</code></pre>
+<h3 id="113-documentos-relacionados">11.3. Documentos relacionados</h3>
+<ul>
+<li><code>docs/23-sintesis-investigacion-llm.md</code> — clústeres y ranking de pitches.</li>
+<li><code>docs/24-retos-probables-sponsors.md</code> — 12 retos probables y señales.</li>
+<li><code>docs/25-edmore-analisis-retos.md</code> — la app oficial y su cobertura.</li>
+<li><code>docs/10-glosario-acronimos.md</code> — acrónimos (EDMORE, CRB, BM-Ceta, emtwin…).</li>
+</ul>
+<hr />
+<h2 id="12-conclusion">12. Conclusión</h2>
+<p>El reto 2.4 es, en apariencia, “estimar 52 números”. En realidad es un ejercicio
+de <strong>método científico</strong>: construir un modelo, diseñar experimentos, medir con
+error, inferir con priors y comunicar lo que no se sabe. L1 y L2 son alcanzables
+con un pipeline ordenado; L3 separa a los equipos que entienden la física de los
+que solo ajustan. Nuestra ventaja no debe ser un modelo más grande, sino un
+<strong>proceso reproducible y calibrado</strong>: CRB para diseñar, emtwin para simular,
+inferencia bayesiana para estimar, SBC para calibrar y un mapa honesto para el
+jurado.</p>
+<p>Si el evento confirma el 2.4, llegamos con el método y la infraestructura hechos;
+lo que se ejecuta y se narra en diciembre es la aplicación a las semillas de
+evaluación. Esa es exactamente la preparación que la regla de “no presentar
+trabajo previo” permite y que la rúbrica premia: <strong>dominio, significancia física y
+robustez</strong>, no una caja negra.</p>
+<nav class="pager">
+<a href="../docs/25-edmore-analisis-retos.html"><span class="dir">← Anterior</span><br><span class="ttl">EDMORE: la app oficial</span></a>
+</nav>
+</article>
+<aside class="toc"><div class="toc-title">En esta página</div>
+<a class="lvl2" href="#0-resumen-ejecutivo">0. Resumen ejecutivo</a>
+<a class="lvl2" href="#1-que-es-exactamente-el-reto">1. Qué es exactamente el reto</a>
+<a class="lvl3" href="#11-la-tarea">1.1. La tarea</a>
+<a class="lvl3" href="#12-que-se-puede-hacer-y-que-no">1.2. Qué se puede hacer y qué no</a>
+<a class="lvl3" href="#13-por-que-este-reto-es-realista">1.3. Por qué este reto es realista</a>
+<a class="lvl2" href="#2-el-modelo-fisico-en-lo-que-importa-para-el-reto">2. El modelo físico, en lo que importa para el reto</a>
+<a class="lvl3" href="#21-lentes-campo-de-glaser">2.1. Lentes: campo de Glaser</a>
+<a class="lvl3" href="#22-deflectores-multipolo-con-rotacion">2.2. Deflectores: multipolo con rotación</a>
+<a class="lvl3" href="#23-trazado-de-rayos-e-imagenes">2.3. Trazado de rayos e imágenes</a>
+<a class="lvl3" href="#24-la-muestra-de-calibracion">2.4. La muestra de calibración</a>
+<a class="lvl3" href="#25-camara-y-ruido">2.5. Cámara y ruido</a>
+<a class="lvl2" href="#3-que-esta-oculto-en-cada-nivel">3. Qué está oculto en cada nivel</a>
+<a class="lvl3" href="#31-mapa-de-niveles">3.1. Mapa de niveles</a>
+<a class="lvl3" href="#32-como-se-genera-la-verdad">3.2. Cómo se genera la verdad</a>
+<a class="lvl3" href="#33-un-ejemplo-real-seed-3-l1">3.3. Un ejemplo real: seed 3, L1</a>
+<a class="lvl2" href="#4-que-se-puede-medir-desde-las-imagenes">4. Qué se puede medir desde las imágenes</a>
+<a class="lvl3" href="#41-magnificacion-y-rotacion-con-la-rejilla">4.1. Magnificación y rotación con la rejilla</a>
+<a class="lvl3" href="#42-el-sesgo-de-la-proyeccion-en-sombra">4.2. El sesgo de la proyección en sombra</a>
+<a class="lvl3" href="#43-otros-observables">4.3. Otros observables</a>
+<a class="lvl2" href="#5-identificabilidad-el-crb-es-la-brujula">5. Identificabilidad: el CRB es la brújula</a>
+<a class="lvl3" href="#51-que-calcula-el-kit">5.1. Qué calcula el kit</a>
+<a class="lvl3" href="#52-resultado-de-referencia">5.2. Resultado de referencia</a>
+<a class="lvl3" href="#53-por-que-esos-parametros-no-se-pueden-determinar">5.3. Por qué esos parámetros no se pueden determinar</a>
+<a class="lvl3" href="#54-como-usar-el-crb-en-nuestro-favor">5.4. Cómo usar el CRB en nuestro favor</a>
+<a class="lvl2" href="#6-scoring-como-se-gana-y-como-se-pierde">6. Scoring: cómo se gana (y cómo se pierde)</a>
+<a class="lvl3" href="#61-el-json-de-entrega">6.1. El JSON de entrega</a>
+<a class="lvl3" href="#62-accuracy-60">6.2. Accuracy (60 %)</a>
+<a class="lvl3" href="#63-interval-score-40">6.3. Interval score (40 %)</a>
+<a class="lvl3" href="#64-el-baseline-y-el-objetivo">6.4. El baseline y el objetivo</a>
+<a class="lvl3" href="#65-el-mapa-de-identificabilidad">6.5. El mapa de identificabilidad</a>
+<a class="lvl2" href="#7-estrategia-de-solucion-propuesta">7. Estrategia de solución propuesta</a>
+<a class="lvl3" href="#71-arquitectura">7.1. Arquitectura</a>
+<a class="lvl3" href="#72-fase-0-infraestructura-y-medidas">7.2. Fase 0 — infraestructura y medidas</a>
+<a class="lvl3" href="#73-fase-1-l1-el-sistema-de-proyeccion">7.3. Fase 1 — L1: el sistema de proyección</a>
+<a class="lvl3" href="#74-fase-2-l2-objetivo-c3_lens-y-deflectores-de-haz">7.4. Fase 2 — L2: objetivo, c3_lens y deflectores de haz</a>
+<a class="lvl3" href="#75-fase-3-l3-la-columna-completa-y-la-histeresis">7.5. Fase 3 — L3: la columna completa y la histéresis</a>
+<a class="lvl3" href="#76-fase-4-calibracion-de-incertidumbres">7.6. Fase 4 — calibración de incertidumbres</a>
+<a class="lvl3" href="#77-fase-5-presupuesto-y-diseno-activo">7.7. Fase 5 — presupuesto y diseño activo</a>
+<a class="lvl3" href="#78-que-no-hacer">7.8. Qué NO hacer</a>
+<a class="lvl2" href="#8-como-encaja-con-nuestros-activos">8. Cómo encaja con nuestros activos</a>
+<a class="lvl3" href="#81-tem-view">8.1. TEM-view</a>
+<a class="lvl3" href="#82-docs-2325">8.2. Docs 23–25</a>
+<a class="lvl3" href="#83-nuestro-harness-y-el-angulo-agente">8.3. Nuestro harness y el ángulo agente</a>
+<a class="lvl3" href="#84-la-regla-del-evento">8.4. La regla del evento</a>
+<a class="lvl2" href="#9-plan-de-ejecucion">9. Plan de ejecución</a>
+<a class="lvl3" href="#91-antes-del-evento-813-dic">9.1. Antes del evento (8–13 dic)</a>
+<a class="lvl3" href="#92-durante-el-evento-1517-dic">9.2. Durante el evento (15–17 dic)</a>
+<a class="lvl3" href="#93-entregables">9.3. Entregables</a>
+<a class="lvl2" href="#10-riesgos-y-preguntas-abiertas">10. Riesgos y preguntas abiertas</a>
+<a class="lvl3" href="#101-riesgos">10.1. Riesgos</a>
+<a class="lvl3" href="#102-preguntas-para-slack">10.2. Preguntas para Slack</a>
+<a class="lvl2" href="#11-referencias-y-reproduccion">11. Referencias y reproducción</a>
+<a class="lvl3" href="#111-archivos-del-kit">11.1. Archivos del kit</a>
+<a class="lvl3" href="#112-comandos-utiles">11.2. Comandos útiles</a>
+<a class="lvl3" href="#113-documentos-relacionados">11.3. Documentos relacionados</a>
+<a class="lvl2" href="#12-conclusion">12. Conclusión</a>
+</aside>
+</div></div>
+<div class="search-overlay" id="search-overlay">
+  <div class="search-panel">
+    <input id="search-input" type="search" placeholder="Buscar conceptos, resultados, comandos…" autocomplete="off">
+    <div class="search-results" id="search-results"></div>
+    <div class="search-hint"><span><kbd>↵</kbd> abrir</span><span><kbd>↑</kbd><kbd>↓</kbd> navegar</span><span><kbd>Esc</kbd> cerrar</span></div>
+  </div>
+</div>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

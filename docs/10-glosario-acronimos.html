@@ -57,6 +57,11 @@
 <a href="../docs/20-tem-view-realismo.html"><span class="num">20</span><span>TEM-view: ¿cuánta física hay?</span></a>
 <a href="../docs/21-tem-view-telemetria.html"><span class="num">21</span><span>TEM-view: telemetría anónima y dataset</span></a>
 <a href="../docs/22-reto-dosis-crio.html"><span class="num">22</span><span>Reto: dosis mínima, resolución máxima</span></a>
+<div class="group">Hackathon 3</div>
+<a href="../docs/26-reto-2.4-ingenieria-inversa-columna.html"><span class="num">26</span><span>Reto 2.4: ingeniería inversa</span></a>
+<a href="../docs/25-edmore-analisis-retos.html"><span class="num">25</span><span>EDMORE: la app oficial</span></a>
+<a href="../docs/24-retos-probables-sponsors.html"><span class="num">24</span><span>Retos probables por sponsor</span></a>
+<a href="../docs/23-sintesis-investigacion-llm.html"><span class="num">23</span><span>Síntesis multi-LLM</span></a>
 </nav>
 <div class="main"><article class="prose">
 <div class="doc-meta"><span class="badge blue">Glosario</span><span>docs/10-glosario-acronimos.md</span><span>·</span><span>ML for Microscopy Hackathon 3</span></div>
@@ -544,7 +549,167 @@ C1→<strong>C10</strong>, A1→<strong>C12</strong>, B2→<strong>C21</strong>,
 </tr>
 </tbody>
 </table></div>
-<h2 id="7-identificadores-del-codigo-entorno-de-rl_stem">7. Identificadores del código (entorno de RL_STEM)</h2>
+<h2 id="7-hackathon-3-edmore-y-el-reto-24">7. Hackathon 3: EDMORE y el reto 2.4</h2>
+<p>Términos que aparecen sobre todo en los docs <code>23</code>–<code>26</code> y en el kit público del
+reto de ingeniería inversa de la columna. Los nombres de parámetros van en
+<code>código</code> para no confundirlos con las aberraciones de §2.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Término</th>
+<th>Significado</th>
+<th>Dónde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>EDMORE</strong></td>
+<td><em>Event-Driven Multi-agent Orchestration for Research Microscopy</em> — la app oficial del hackathon: dos gemelos digitales (TEM Titan 300/Talos F200X y SEM GeminiSEM 500), MCP, AutoScript/SmartSEM y <em>ground truth</em>; Apache-2.0</td>
+<td><code>25</code>, <code>26</code></td>
+</tr>
+<tr>
+<td><strong>TEM twin</strong></td>
+<td>Gemelo digital del TEM de EDMORE; acepta AutoScript (<code>7524</code>), MCP (<code>8000</code>) y Workbench (<code>8780</code>). El reto 2.4 usa su <strong>control libre de lentes</strong> (<code>twin.column</code>)</td>
+<td><code>25</code>, <code>26</code></td>
+</tr>
+<tr>
+<td><strong>SEM twin</strong></td>
+<td>Gemelo digital del SEM GeminiSEM 500; SmartSEM (<code>8300</code>), MCP (<code>8001</code>), Workbench (<code>8320</code>) y página (<code>8310</code>)</td>
+<td><code>25</code></td>
+</tr>
+<tr>
+<td><strong>AutoScript</strong></td>
+<td>API de Thermo Fisher/FEI para controlar un TEM; en el gemelo, el puerto <code>7524</code>. El reto se conduce con <code>twin.column</code></td>
+<td><code>25</code>, <code>26</code></td>
+</tr>
+<tr>
+<td><strong>SmartSEM</strong></td>
+<td>API de ZEISS para controlar un SEM; en el gemelo, el puerto <code>8300</code></td>
+<td><code>25</code></td>
+</tr>
+<tr>
+<td><strong>BM-Ceta</strong></td>
+<td>Cámara CMOS del TEM twin: <strong>4096 × 4096 px de 14 µm</strong>; las imágenes del reto 2.4 salen de aquí (binning 1–16)</td>
+<td><code>26</code></td>
+</tr>
+<tr>
+<td><strong>emtwin</strong></td>
+<td>Motor de <strong>trazado de rayos</strong> de EDMORE (Runge-Kutta, lentes de tipo Glaser, multipolos); base del <em>fullsim</em> y del oráculo del reto 2.4</td>
+<td><code>25</code>, <code>26</code></td>
+</tr>
+<tr>
+<td><strong>abTEM</strong></td>
+<td>Librería Python de simulación TEM/STEM (<em>multislice</em>); usada por TEM-view y por el <em>fullsim</em> de EDMORE</td>
+<td><code>19</code>, <code>20</code>, <code>25</code>, <code>26</code></td>
+</tr>
+<tr>
+<td><strong>CRB</strong></td>
+<td><em>Cramér-Rao Bound</em> — cota inferior de la desviación estándar de un estimador; en el reto se compara con el prior: <code>&lt; 0,1</code> = <code>well</code>, <code>&lt; 0,5</code> = <code>coarse</code>, <code>≥ 0,5</code> = <code>not</code></td>
+<td><code>26</code></td>
+</tr>
+<tr>
+<td><strong>Fisher</strong></td>
+<td>Información de Fisher — matriz <code>JᵀWJ</code> que mide cuánto cambia el observable al mover cada parámetro; su inversa (con prior) da el CRB</td>
+<td><code>26</code></td>
+</tr>
+<tr>
+<td><strong>as-built</strong></td>
+<td>Geometría <strong>realmente construida</strong> de la columna (frente al diseño nominal); es lo que hay que estimar en el reto 2.4</td>
+<td><code>25</code>, <code>26</code></td>
+</tr>
+<tr>
+<td><strong>oráculo</strong></td>
+<td>En el reto, el simulador de la columna oculta que solo expone las llamadas permitidas; no revela posiciones, campos ni la verdad</td>
+<td><code>26</code></td>
+</tr>
+<tr>
+<td><strong>L1 / L2 / L3</strong></td>
+<td>Niveles del reto 2.4: <strong>18 / 33 / 52</strong> parámetros ocultos (proyección; + iluminación; + columna completa e histéresis)</td>
+<td><code>26</code></td>
+</tr>
+<tr>
+<td><strong>Glaser</strong></td>
+<td>Modelo de campo axial de lente en forma de campana; sus parámetros ocultos son <code>z_mm</code> y <code>half_width_mm</code></td>
+<td><code>26</code></td>
+</tr>
+<tr>
+<td><strong>multipolo</strong></td>
+<td>Deflector con varios polos; en el reto se reduce a ganancia (<code>gain_mT_per_unit</code>) y rotación (<code>rotation_deg</code>)</td>
+<td><code>26</code></td>
+</tr>
+<tr>
+<td><strong>histéresis</strong></td>
+<td>Dependencia del campo con la <strong>dirección</strong> del último cambio de excitación; solo en L3, 0,05–0,5 % del campo</td>
+<td><code>26</code></td>
+</tr>
+<tr>
+<td><strong><code>c1_lens</code> / <code>c2_lens</code> / <code>c3_lens</code></strong></td>
+<td>Lentes <strong>condensadoras</strong> de la columna del reto 2.4; no confundir con las aberraciones <code>C1</code>/<code>C3</code> de §2</td>
+<td><code>26</code></td>
+</tr>
+<tr>
+<td><strong><code>c2_aperture</code></strong></td>
+<td>Apertura condensadora de <strong>70 µm</strong>, siempre dentro; su altura es un parámetro oculto de L3</td>
+<td><code>26</code></td>
+</tr>
+<tr>
+<td><strong>free lens control</strong></td>
+<td>Modo del TEM twin que sustituye las ópticas de operador por el oráculo y permite mover cada lente/deflector; se activa con <code>twin.column</code></td>
+<td><code>26</code></td>
+</tr>
+<tr>
+<td><strong>interval score</strong></td>
+<td>Regla de puntuación propia (Gneiting &amp; Raftery, 2007) para intervalos; el reto usa <code>IS = 4s + 40·max(0, abs(error)−2s)</code> y lo normaliza por el prior</td>
+<td><code>26</code></td>
+</tr>
+<tr>
+<td><strong>prior σ</strong></td>
+<td>Escala de la desviación <em>as-built</em> y del scoring: 2 mm (z), 15 % (anchura), 5 % (ganancia de lente), 10 % (ganancia de deflector), 5° (rotación)</td>
+<td><code>26</code></td>
+</tr>
+<tr>
+<td><strong>NeXus</strong></td>
+<td>Formato de descripción de instrumentos (YAML/NeXus) del gemelo; la columna nominal del reto está en <code>titan_3217_tem.yaml</code></td>
+<td><code>26</code></td>
+</tr>
+<tr>
+<td><strong>FRC</strong></td>
+<td><em>Fourier Ring Correlation</em> — correlación de anillos de Fourier entre dos mitades de los datos; mide la resolución efectiva en denoising/crio</td>
+<td><code>23</code>, <code>26</code></td>
+</tr>
+<tr>
+<td><strong>UQ</strong></td>
+<td><em>Uncertainty Quantification</em> — cuantificación y <strong>calibración</strong> de la incertidumbre; en el reto, que el intervalo <code>±2σ</code> cubra la verdad ~95 %</td>
+<td><code>23</code>, <code>26</code></td>
+</tr>
+<tr>
+<td><strong>SBC</strong></td>
+<td><em>Simulation-Based Calibration</em> — se generan verdades del prior, se simulan datos y se comprueba que el posterior las cubre; calibra las <code>σ</code></td>
+<td><code>26</code></td>
+</tr>
+<tr>
+<td><strong>MAP</strong></td>
+<td><em>Maximum A Posteriori</em> — estimación puntual que maximiza <code>likelihood × prior</code></td>
+<td><code>26</code></td>
+</tr>
+<tr>
+<td><strong>MCMC</strong></td>
+<td><em>Markov Chain Monte Carlo</em> — muestreo del posterior para obtener <code>σ</code> y correlaciones</td>
+<td><code>26</code></td>
+</tr>
+<tr>
+<td><strong>D-optimal</strong></td>
+<td>Diseño <strong>D-óptimo</strong> — elige los experimentos que maximizan el determinante de la información de Fisher; base del diseño activo</td>
+<td><code>26</code></td>
+</tr>
+<tr>
+<td><strong>BO</strong></td>
+<td><em>Bayesian Optimization</em> — optimización de una función cara con un surrogate y una regla de adquisición; base de MOBO</td>
+<td><code>23</code>, <code>26</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="8-identificadores-del-codigo-entorno-de-rl_stem">8. Identificadores del código (entorno de RL_STEM)</h2>
 <p>Aparecen en el código de <code>RL_STEM/</code> y en la demo de acoplamientos del doc 00:</p>
 <div class="table-wrap"><table>
 <thead>
@@ -584,7 +749,7 @@ C1→<strong>C10</strong>, A1→<strong>C12</strong>, B2→<strong>C21</strong>,
 <h2 id="como-se-generan-los-tooltips-del-sitio">Cómo se generan los tooltips del sitio</h2>
 <p>El subrayado punteado de los acrónimos lo inyecta <code>web/assets/glossary.js</code> al
 cargar cada página: recorre el texto (sin tocar bloques de código ni enlaces) y
-envuelve las ~70 palabras del glosario en <code>&lt;abbr class="gterm" data-def="…"&gt;</code>;
+envuelve el centenar de palabras del glosario en <code>&lt;abbr class="gterm" data-def="…"&gt;</code>;
 el tooltip es CSS puro (<code>::after</code> con <code>attr(data-def)</code>) en <code>web/assets/style.css</code>.
 Para añadir un término basta con una línea nueva en el diccionario <code>TERMS</code> de ese
 JS y, si es un acrónimo nuevo, una fila en este documento.</p>
@@ -602,7 +767,8 @@ JS y, si es un acrónimo nuevo, una fila en este documento.</p>
 <a class="lvl2" href="#4-metricas-y-estadistica">4. Métricas y estadística</a>
 <a class="lvl2" href="#5-unidades-y-simbolos">5. Unidades y símbolos</a>
 <a class="lvl2" href="#6-competicion-licencias-y-proyectos">6. Competición, licencias y proyectos</a>
-<a class="lvl2" href="#7-identificadores-del-codigo-entorno-de-rl_stem">7. Identificadores del código (entorno de RL_STEM)</a>
+<a class="lvl2" href="#7-hackathon-3-edmore-y-el-reto-24">7. Hackathon 3: EDMORE y el reto 2.4</a>
+<a class="lvl2" href="#8-identificadores-del-codigo-entorno-de-rl_stem">8. Identificadores del código (entorno de RL_STEM)</a>
 <a class="lvl2" href="#como-se-generan-los-tooltips-del-sitio">Cómo se generan los tooltips del sitio</a>
 </aside>
 </div></div>

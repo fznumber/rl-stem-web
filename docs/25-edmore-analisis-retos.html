@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>25 · EDMORE: la app oficial — RL_STEM++</title>
+<meta name="description" content="Inventario de la app oficial (TEM/SEM, MCP, AutoScript/SmartSEM, ground truth, reto 2.4), cobertura de los 12 retos y plan de preparación.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d9488'/%3E%3Ctext x='16' y='22' font-size='16' font-family='monospace' font-weight='bold' fill='white' text-anchor='middle'%3ER%2C%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css?v=1795545977">
+<script>(function(){try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+<script>window.__BASE__="../";</script>
+<header class="topbar">
+  <button class="icon-btn hamburger" id="hamburger" aria-label="Menú">☰</button>
+  <a class="brand" href="../index.html">
+    <span class="logo">R</span>
+    <span>RL_STEM<span style="color:var(--accent)">++</span> <span class="sub">· documentación</span></span>
+  </a>
+  <span class="spacer"></span>
+  <a class="icon-btn" href="../demo.html" title="Reproductor interactivo del episodio 15">🎬 <span class="label">Demo interactiva</span></a>
+  <a class="icon-btn" href="../temview/" title="TEM-view: microscopio electrónico interactivo (ES/EN)">🔬 <span class="label">Microscopio TEM</span></a>
+  <button class="icon-btn search-btn" id="search-button">
+    🔍 <span class="label">Buscar en la documentación</span> <kbd>Ctrl K</kbd>
+  </button>
+  <button class="icon-btn" id="theme-toggle" aria-label="Cambiar tema">🌙</button>
+</header>
+<div class="sidebar-backdrop"></div>
+<div class="layout">
+<nav class="sidebar">
+<div class="group">Portada</div>
+<a href="../docs/index.html"><span class="num">⌂</span><span>Índice</span></a>
+<div class="group">Curso</div>
+<a href="../docs/00-conceptos-microscopia.html"><span class="num">00</span><span>Conceptos de microscopía</span></a>
+<a href="../docs/10-glosario-acronimos.html"><span class="num">10</span><span>Glosario de acrónimos</span></a>
+<div class="group">Investigación</div>
+<a href="../docs/01-competicion.html"><span class="num">01</span><span>La competición</span></a>
+<a href="../docs/02-ganadores-2024-2025.html"><span class="num">02</span><span>Ganadores 2024-2025</span></a>
+<a href="../docs/03-analisis-proyectos.html"><span class="num">03</span><span>Análisis del podio 2025</span></a>
+<a href="../docs/04-patrones-y-estrategia.html"><span class="num">04</span><span>Patrones y estrategia</span></a>
+<a href="../docs/05-recursos-y-preparacion.html"><span class="num">05</span><span>Recursos y preparación</span></a>
+<a href="../docs/06-questions-slack.html"><span class="num">06</span><span>Cuestionario Slack</span></a>
+<a href="../docs/11-vanguardia-digital-twins-2026.html"><span class="num">11</span><span>Vanguardia 2026: digital twins</span></a>
+<a href="../docs/16-del-microscopio-al-modelo.html"><span class="num">16</span><span>Del microscopio al modelo</span></a>
+<a href="../docs/17-enlaces-de-interes.html"><span class="num">17</span><span>Enlaces de interés</span></a>
+<div class="group">RL_STEM++</div>
+<a href="../docs/07-auditoria-sindy-rl-stem.html"><span class="num">07</span><span>Auditoría SINDy a RL_STEM</span></a>
+<a href="../docs/08-fase3-agentes.html"><span class="num">08</span><span>Benchmark de agentes</span></a>
+<a href="../docs/09-plantilla-entrega.html"><span class="num">09</span><span>Plantilla de entrega</span></a>
+<a href="../docs/12-el-problema-exacto.html"><span class="num">12</span><span>El problema exacto</span></a>
+<a href="../docs/13-lecciones-diagnostico.html"><span class="num">13</span><span>Diagnóstico: techo y guardas</span></a>
+<a href="../docs/14-comparativa-solucion-vs-competencia.html"><span class="num">14</span><span>Nosotros vs. H-051</span></a>
+<a href="../docs/15-copiloto-conversacional.html"><span class="num">15</span><span>Copiloto conversacional</span></a>
+<div class="group">TEM-view</div>
+<a href="../docs/18-tem-view-proyecto.html"><span class="num">18</span><span>TEM-view: el microscopio interactivo</span></a>
+<a href="../docs/19-tem-view-python.html"><span class="num">19</span><span>TEM-view: Python por dentro</span></a>
+<a href="../docs/20-tem-view-realismo.html"><span class="num">20</span><span>TEM-view: ¿cuánta física hay?</span></a>
+<a href="../docs/21-tem-view-telemetria.html"><span class="num">21</span><span>TEM-view: telemetría anónima y dataset</span></a>
+<a href="../docs/22-reto-dosis-crio.html"><span class="num">22</span><span>Reto: dosis mínima, resolución máxima</span></a>
+<div class="group">Hackathon 3</div>
+<a href="../docs/26-reto-2.4-ingenieria-inversa-columna.html"><span class="num">26</span><span>Reto 2.4: ingeniería inversa</span></a>
+<a href="../docs/25-edmore-analisis-retos.html" class="active"><span class="num">25</span><span>EDMORE: la app oficial</span></a>
+<a href="../docs/24-retos-probables-sponsors.html"><span class="num">24</span><span>Retos probables por sponsor</span></a>
+<a href="../docs/23-sintesis-investigacion-llm.html"><span class="num">23</span><span>Síntesis multi-LLM</span></a>
+</nav>
+<div class="main"><article class="prose">
+<div class="doc-meta"><span class="badge green">EDMORE</span><span>docs/25-edmore-analisis-retos.md</span><span>·</span><span>ML for Microscopy Hackathon 3</span></div>
+<h1 id="25-edmore-como-base-para-resolver-los-retos">25 · EDMORE como base para resolver los retos</h1>
+<blockquote>
+<p><strong>Fecha:</strong> 7 dic 2026 · <strong>Proyecto:</strong> <code>EDMORE/</code> (clon de <code>github.com/ben-mengz/EDMORE</code>, Apache-2.0; autores Meng Zhao, Manish Kumar, Tolga Wagner, Hüseyin Çelik, Anton Gladyshev, Sherjeel Shabih, Christoph T. Koch — HU Berlin).
+<strong>Qué es:</strong> la app oficial del Hackathon 3: asistente de microscopía en una app de escritorio con <strong>dos gemelos digitales</strong> — TEM Thermo Fisher Titan 300 (o Talos F200X) y SEM ZEISS GeminiSEM 500 — construida sobre EDMORE (Event-Driven Multi-agent Orchestration for Research Microscopy) y DeepSeek Harness. Cada gemelo trae <strong>servidor MCP propio</strong>, APIs reales (AutoScript para TEM, SmartSEM EM API para SEM), Python Workbench, plugins y skills. Incluye además un <strong>reto de hackathon ya publicado y puntuable</strong> (2.4: ingeniería inversa de la columna).</p>
+<p><strong>Verificación (7 dic 2026):</strong> la página oficial de digital twins lista EDMORE como <em>"Microscopy Hackathon 3 exclusive Playground App"</em> (autores Meng Zhao, Manish Kumar, Christoph Koch, HU Berlin — sede oficial del evento). El kit del reto 2.4 se publicó en commits del <strong>4 dic 2026</strong> (<code>0954d22</code>), con scorer, CRB y notebook; la evaluación final usa <strong>semillas secretas en el servidor de los organizadores</strong>. El pool numerado completo (2.x y otras áreas) sigue confidencial hasta el <strong>14 dic</strong>: solo el 2.4 es público, por decisión de sus autores como parte del recurso. No es filtración.</p>
+</blockquote>
+<h2 id="1-inventario-de-capacidades-lo-que-edmore-nos-da">1. Inventario de capacidades (lo que EDMORE nos da)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Capacidad</th>
+<th>Detalle</th>
+<th>Valor para retos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>TEM twin Titan 300 / Talos F200X</strong></td>
+<td>AutoScript real (puerto 7524), calibrado contra un Talos F200X real (FOV, rotación, backlash, stigmator, drift)</td>
+<td>Entorno de control idéntico al de un microscopio real</td>
+</tr>
+<tr>
+<td><strong>Desalineaciones ocultas + drift</strong></td>
+<td>Gun, beam, aperturas, astigmatismo de condensador/objetivo, eucentric, rotation centre, histéresis y drift; selector <code>perfect→slight→realistic→poor→severe</code></td>
+<td><strong>Reward denso</strong> para auto-alineación: <code>twin_ground_truth</code> (twin.metrics) da los errores verdaderos</td>
+</tr>
+<tr>
+<td><strong>Cámara BM-Ceta modelada</strong></td>
+<td>Ruido, dosis, respuesta del detector, 4096×4096</td>
+<td>Series de dosis con GT para denoising (clúster B)</td>
+</tr>
+<tr>
+<td><strong>STEM + EDS</strong></td>
+<td>HAADF, BF, DF, Panther segments, DPC; Super-X EDS (no calibrado contra hardware)</td>
+<td>Detección/segmentación, EDS, adquisición activa</td>
+</tr>
+<tr>
+<td><strong>EELS</strong></td>
+<td><strong>No modelado</strong> en el twin</td>
+<td>Retos EELS puros: no cubiertos</td>
+</tr>
+<tr>
+<td><strong>Auto-funciones</strong></td>
+<td>beam-tilt autofocus (MCP); internos: rotation centre, objective autostigmator, measure astigmatism, alignment steps con tolerancias</td>
+<td>Base del clúster C (tuning autónomo)</td>
+</tr>
+<tr>
+<td><strong>Control libre de columna (reto 2.4)</strong></td>
+<td>Oráculo con geometría as-built oculta; L1 (18 params), L2 (33), L3 (52); 3000 adquisiciones/nivel; scorer + Cramér-Rao de referencia; seeds práctica &lt;1000</td>
+<td><strong>Reto público listo para preparar</strong></td>
+</tr>
+<tr>
+<td><strong>Fullsim realista</strong></td>
+<td>emtwin (Runge-Kutta por campos Glaser) + abTEM multislice, opcional</td>
+<td>Datos realistas + <strong>surrogate</strong> (clúster G; es su problema abierto #1)</td>
+</tr>
+<tr>
+<td><strong>SEM twin GeminiSEM 500</strong></td>
+<td>SmartSEM API, SE/BSE (EsB, InLens), stage mosaics, focus/stigmation/aperture, drift; <strong>sin EBSD</strong></td>
+<td>Retos SEM de imaging/automatización; no EBSD</td>
+</tr>
+<tr>
+<td><strong>MCP + harness</strong></td>
+<td>Servidores MCP por gemelo; tools editables; plugins JS; skills Markdown; sesiones; Tango; conectable a Claude Code/Codex/agente propio</td>
+<td><strong>Clúster A</strong> (agentes+guardrails+benchmark) y clústeres J (procedencia/memoria)</td>
+</tr>
+<tr>
+<td><strong>Ground truth + seeds</strong></td>
+<td><code>twin_randomize</code> (semilla reproducible), <code>twin_ground_truth</code>, <code>free_lens_control</code></td>
+<td>Benchmarks deterministas con verdad oculta</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="2-cobertura-de-los-12-retos-probables-24-retos-probables-sponsorsmd">2. Cobertura de los 12 retos probables (<code>24-retos-probables-sponsors.md</code>)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Reto probable</th>
+<th>¿EDMORE lo soporta?</th>
+<th>Cómo se resolvería con EDMORE</th>
+<th>Veredicto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2.4</td>
+<td><strong>Ingeniería inversa de columna</strong> (publicado en el repo)</td>
+<td>✅ Total — es el reto oficial</td>
+<td>Oráculo L1–L3, presupuesto 3000 adquisiciones, scorer incluido; modelar con emtwin y optimizar; mapa de identificabilidad CRB</td>
+<td><strong>Directo</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Agente LLM+MCP con guardrails</strong></td>
+<td>✅ Total</td>
+<td>Los 2 MCP servers (8000/8001), tools editables, task-cards, validación física, seeds, GT para evaluar; benchmark TEM+SEM</td>
+<td><strong>Directo</strong></td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Auto-tuning/aberraciones</strong></td>
+<td>✅ Total</td>
+<td><code>twin_randomize</code> + <code>twin_ground_truth</code> como reward; pasos de alineación; BO/RL con domain randomization; transferencia AutoScript</td>
+<td><strong>Directo</strong></td>
+</tr>
+<tr>
+<td>1</td>
+<td><strong>Denoising low-dose</strong></td>
+<td>✅ Alto</td>
+<td>Cámara con dosis/ruido; pares limpio/ruidoso vía dosis; fast path para volumen + fullsim para validación; FRC</td>
+<td><strong>Directo</strong></td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Adquisición activa (dosis/tiempo)</strong></td>
+<td>✅ Alto</td>
+<td>Control de exposición, stage, beam, measure_beam; GT para regret/curvas</td>
+<td><strong>Directo</strong></td>
+</tr>
+<tr>
+<td>12</td>
+<td><strong>Surrogate multislice</strong></td>
+<td>✅ Alto</td>
+<td>Es <strong>su problema abierto #1</strong> ("faster simulation"): surrogate del fullsim emtwin+abTEM</td>
+<td><strong>Directo</strong></td>
+</tr>
+<tr>
+<td>—</td>
+<td><strong>Workflow (buscar área/zone axis)</strong></td>
+<td>✅ Alto (problemas abiertos del repo)</td>
+<td>Catálogo de especímenes + CIF + exit waves; "find MgO cube 10 nm / nanotube 3 nm + zone axis" son problemas listados</td>
+<td><strong>Directo</strong></td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Procedencia/metadata</strong></td>
+<td>🟡 Medio</td>
+<td>Sesiones del harness + plugin MCP-proxy logging; no hay logger RO-crate nativo</td>
+<td>Parcial</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Defectos/segmentación domain-shift</strong></td>
+<td>🟡 Medio</td>
+<td>STEM/HAADF con drift/misalignment como domain shift; especímenes limitados (CIF/exit waves); GT de alineación, no de defectos</td>
+<td>Parcial</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>EDS/EELS UQ</strong></td>
+<td>🟡 Medio</td>
+<td>EDS sí; <strong>EELS no modelado</strong> → solo EDS o datos externos</td>
+<td>Parcial</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Vídeo in-situ (burbujas/temperatura)</strong></td>
+<td>🟡 Bajo-medio</td>
+<td>Drift/thermal/histéresis sí; <strong>holders in-situ no</strong> (solo SingleTilt) → dinámica de burbujas no simulada</td>
+<td>Parcial</td>
+</tr>
+<tr>
+<td>4/6</td>
+<td><strong>PFM/histéresis AFM y cross-modal AFM–SEM</strong></td>
+<td>❌ No</td>
+<td>EDMORE es TEM/SEM; sin AFM/SPM</td>
+<td>No cubierto</td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>4D-STEM/ptychography</strong></td>
+<td>❌ No (parcial)</td>
+<td>Detectores STEM por segmentos y DPC, pero no cubo 4D completo</td>
+<td>No cubierto</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Resumen:</strong> EDMORE cubre <strong>7 retos de forma directa</strong>, <strong>4 parcial</strong> y <strong>2 no</strong>. Los directos incluyen justo los clústeres donde tenemos ventaja (A, B, C, D, G) — y el reto 2.4 ya está publicado.</p>
+<h2 id="3-senal-estrategica-los-retos-que-el-propio-edmore-publica">3. Señal estratégica: los retos que el propio EDMORE publica</h2>
+<p>El repo lista como <strong>problemas abiertos</strong> (docs/problems-to-solve.md) exactamente los temas que el pool 2026 probablemente explore (grupo Koch/HU Berlin es organizador):</p>
+<ol>
+<li><strong>Simulación más rápida</strong> (surrogate del fullsim) → reto ML clásico.</li>
+<li><strong>Ingeniería inversa de columna</strong> → reto 2.4 (ya público).</li>
+<li><strong>Alineación automática por GUI</strong> → agentes que operan la UI.</li>
+<li><strong>Buscar un área descrita por el usuario</strong> (MgO 10 nm, nanotubo 3 nm) y <strong>su zone axis</strong> → percepción + control.</li>
+<li><strong>Skills: grabar y reutilizar robustamente</strong>, destilar conversaciones/memoria, conocimiento por instrumento, UX del harness → clúster A/J.</li>
+</ol>
+<p>Esto no es filtración: es material <strong>público y oficial</strong>. Pero cambia la lectura: los retos "probables" ya no son solo deducción de sponsors — el recurso oficial insinúa la dirección técnica del pool (automation/harness + twinning).</p>
+<h2 id="4-implicaciones-para-nuestra-estrategia">4. Implicaciones para nuestra estrategia</h2>
+<ol>
+<li><strong>EDMORE es probablemente EL entorno de referencia del evento</strong> (ya trae un reto numerado). Nuestro TEM-view sigue siendo activo propio, pero la práctica debe migrar a EDMORE: es público, Apache-2.0, y sus APIs (AutoScript/MCP) son las que verá el jurado.</li>
+<li><strong>Nuestros scripts AutoScript y herramientas MCP son portables</strong>: mismo protocolo AutoScript y MCP estándar. La inversión en <code>beat_rl_stem</code>, copiloto y métricas no se pierde — se re-apunta a EDMORE.</li>
+<li><strong>El reto 2.4 es la oportunidad de mayor ROI</strong>: público, puntuable, con notebook de inicio, scorer y análisis CRB de referencia. Prepararlo (no "pre-entregarlo") nos da días de ventaja si aparece en el Miro. <strong>Verificar en Slack la etiqueta</strong>: el repo lo publica como challenge kit oficial; aun así, la regla del evento es no presentar trabajo previo como proyecto del hackathon → construir infraestructura y método ahora, ejecutar y narrar durante el evento.</li>
+<li><strong>Cuidado con el ground truth</strong>: en benchmarks, usar <code>twin_ground_truth</code> solo para entrenamiento/evaluación, nunca en inferencia (los retos reales no lo tendrán). Espejar las reglas del 2.4 ("reading internal state not allowed").</li>
+<li><strong>Lo que EDMORE no cubre abre una decisión</strong>: retos SPM/AFM (Oxford/Park/Zurich) y EELS puros necesitarán datasets de sponsor/DTMicroscope/OpenSPM; nuestro TEM-view tampoco los cubre. Si el pool cae ahí, el plan es método + datos externos, no twin.</li>
+<li><strong>Encaje con el consenso multi-LLM (<code>23</code>)</strong>:
+   - Clúster A (MCP-Bench) → construir el benchmark <strong>sobre los dos gemelos EDMORE</strong> (mejor que sobre TEM-view: es el entorno oficial).
+   - Clúster C (tuning) → RL/BO con <code>twin.metrics</code> como reward; los pasos de autoalign ya existen como baseline.
+   - Clúster B (denoising) → generador de series de dosis con GT exacto (fast path) + validación fullsim.
+   - Clúster G (surrogate) → atacar su problema abierto #1 es un pitch natural y diferenciado.</li>
+</ol>
+<h2 id="5-plan-de-preparacion-recomendado-813-dic">5. Plan de preparación recomendado (8–13 dic)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Paso</th>
+<th>Acción</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Instalar EDMORE (<code>run-linux.sh</code>), abrir app, ambos gemelos en verde</td>
+<td>Entorno oficial operativo</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Script AutoScript mínimo contra puerto 7524 (status → holder → beam → acquire)</td>
+<td>Validar que nuestro stack conecta</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Conectar nuestro harness/agente a los MCP 8000/8001; portar task-cards</td>
+<td>Benchmark A listo</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Correr el <strong>starter del reto 2.4</strong> (L1 seed 3) y el <code>quickstart.py</code>; estudiar CRB</td>
+<td>Método 2.4 iniciado</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Armar loop BO/RL con <code>twin_randomize</code>+<code>twin_ground_truth</code> (autoalign)</td>
+<td>Baseline C medible</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Generador de series de dosis (exposure/binning) + métrica FRC</td>
+<td>Pipeline B listo</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Scaffold de surrogate sobre <code>twin.fullsim</code> (emtwin+abTEM)</td>
+<td>Semilla G</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Leer <code>docs/problems-to-solve.md</code> y mapear cada problema a un módulo nuestro</td>
+<td>Cobertura de imprevistos</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="6-conclusion">6. Conclusión</h2>
+<p><strong>Sí: con EDMORE podemos resolver directamente 7 de los 12 retos probables — incluido el único reto ya publicado (2.4) — y atacar 4 más de forma parcial.</strong> Es más que un recurso: es el entorno oficial sobre el que probablemente se evalúe, y sus problemas abiertos públicos anticipan la dirección del pool. La apuesta correcta es <strong>migrar la práctica a EDMORE ya</strong>, preparar el 2.4 y el harness de agentes como módulos estrella, y mantener los pipelines de denoising/surrogate como cobertura. Los retos SPM/AFM quedan fuera de EDMORE: si caen, se resuelven con datos de sponsor, no con twin.</p>
+<nav class="pager">
+<a href="../docs/24-retos-probables-sponsors.html"><span class="dir">← Anterior</span><br><span class="ttl">Retos probables por sponsor</span></a>
+<a class="next" href="../docs/26-reto-2.4-ingenieria-inversa-columna.html"><span class="dir">Siguiente →</span><br><span class="ttl">Reto 2.4: ingeniería inversa</span></a>
+</nav>
+</article>
+<aside class="toc"><div class="toc-title">En esta página</div>
+<a class="lvl2" href="#1-inventario-de-capacidades-lo-que-edmore-nos-da">1. Inventario de capacidades (lo que EDMORE nos da)</a>
+<a class="lvl2" href="#2-cobertura-de-los-12-retos-probables-24-retos-probables-sponsorsmd">2. Cobertura de los 12 retos probables (24-retos-probables-sponsors.md)</a>
+<a class="lvl2" href="#3-senal-estrategica-los-retos-que-el-propio-edmore-publica">3. Señal estratégica: los retos que el propio EDMORE publica</a>
+<a class="lvl2" href="#4-implicaciones-para-nuestra-estrategia">4. Implicaciones para nuestra estrategia</a>
+<a class="lvl2" href="#5-plan-de-preparacion-recomendado-813-dic">5. Plan de preparación recomendado (8–13 dic)</a>
+<a class="lvl2" href="#6-conclusion">6. Conclusión</a>
+</aside>
+</div></div>
+<div class="search-overlay" id="search-overlay">
+  <div class="search-panel">
+    <input id="search-input" type="search" placeholder="Buscar conceptos, resultados, comandos…" autocomplete="off">
+    <div class="search-results" id="search-results"></div>
+    <div class="search-hint"><span><kbd>↵</kbd> abrir</span><span><kbd>↑</kbd><kbd>↓</kbd> navegar</span><span><kbd>Esc</kbd> cerrar</span></div>
+  </div>
+</div>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

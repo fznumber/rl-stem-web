@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>23 · Síntesis multi-LLM — RL_STEM++</title>
+<meta name="description" content="Matriz de ~50 pitches de 6 LLMs, clústeres de convergencia 5/6 y ranking de consenso: MCP-Bench/TEM-view, denoising FRC, tuning RL/BO, adquisición activa y unmixing UQ.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d9488'/%3E%3Ctext x='16' y='22' font-size='16' font-family='monospace' font-weight='bold' fill='white' text-anchor='middle'%3ER%2C%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css?v=1795545977">
+<script>(function(){try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+<script>window.__BASE__="../";</script>
+<header class="topbar">
+  <button class="icon-btn hamburger" id="hamburger" aria-label="Menú">☰</button>
+  <a class="brand" href="../index.html">
+    <span class="logo">R</span>
+    <span>RL_STEM<span style="color:var(--accent)">++</span> <span class="sub">· documentación</span></span>
+  </a>
+  <span class="spacer"></span>
+  <a class="icon-btn" href="../demo.html" title="Reproductor interactivo del episodio 15">🎬 <span class="label">Demo interactiva</span></a>
+  <a class="icon-btn" href="../temview/" title="TEM-view: microscopio electrónico interactivo (ES/EN)">🔬 <span class="label">Microscopio TEM</span></a>
+  <button class="icon-btn search-btn" id="search-button">
+    🔍 <span class="label">Buscar en la documentación</span> <kbd>Ctrl K</kbd>
+  </button>
+  <button class="icon-btn" id="theme-toggle" aria-label="Cambiar tema">🌙</button>
+</header>
+<div class="sidebar-backdrop"></div>
+<div class="layout">
+<nav class="sidebar">
+<div class="group">Portada</div>
+<a href="../docs/index.html"><span class="num">⌂</span><span>Índice</span></a>
+<div class="group">Curso</div>
+<a href="../docs/00-conceptos-microscopia.html"><span class="num">00</span><span>Conceptos de microscopía</span></a>
+<a href="../docs/10-glosario-acronimos.html"><span class="num">10</span><span>Glosario de acrónimos</span></a>
+<div class="group">Investigación</div>
+<a href="../docs/01-competicion.html"><span class="num">01</span><span>La competición</span></a>
+<a href="../docs/02-ganadores-2024-2025.html"><span class="num">02</span><span>Ganadores 2024-2025</span></a>
+<a href="../docs/03-analisis-proyectos.html"><span class="num">03</span><span>Análisis del podio 2025</span></a>
+<a href="../docs/04-patrones-y-estrategia.html"><span class="num">04</span><span>Patrones y estrategia</span></a>
+<a href="../docs/05-recursos-y-preparacion.html"><span class="num">05</span><span>Recursos y preparación</span></a>
+<a href="../docs/06-questions-slack.html"><span class="num">06</span><span>Cuestionario Slack</span></a>
+<a href="../docs/11-vanguardia-digital-twins-2026.html"><span class="num">11</span><span>Vanguardia 2026: digital twins</span></a>
+<a href="../docs/16-del-microscopio-al-modelo.html"><span class="num">16</span><span>Del microscopio al modelo</span></a>
+<a href="../docs/17-enlaces-de-interes.html"><span class="num">17</span><span>Enlaces de interés</span></a>
+<div class="group">RL_STEM++</div>
+<a href="../docs/07-auditoria-sindy-rl-stem.html"><span class="num">07</span><span>Auditoría SINDy a RL_STEM</span></a>
+<a href="../docs/08-fase3-agentes.html"><span class="num">08</span><span>Benchmark de agentes</span></a>
+<a href="../docs/09-plantilla-entrega.html"><span class="num">09</span><span>Plantilla de entrega</span></a>
+<a href="../docs/12-el-problema-exacto.html"><span class="num">12</span><span>El problema exacto</span></a>
+<a href="../docs/13-lecciones-diagnostico.html"><span class="num">13</span><span>Diagnóstico: techo y guardas</span></a>
+<a href="../docs/14-comparativa-solucion-vs-competencia.html"><span class="num">14</span><span>Nosotros vs. H-051</span></a>
+<a href="../docs/15-copiloto-conversacional.html"><span class="num">15</span><span>Copiloto conversacional</span></a>
+<div class="group">TEM-view</div>
+<a href="../docs/18-tem-view-proyecto.html"><span class="num">18</span><span>TEM-view: el microscopio interactivo</span></a>
+<a href="../docs/19-tem-view-python.html"><span class="num">19</span><span>TEM-view: Python por dentro</span></a>
+<a href="../docs/20-tem-view-realismo.html"><span class="num">20</span><span>TEM-view: ¿cuánta física hay?</span></a>
+<a href="../docs/21-tem-view-telemetria.html"><span class="num">21</span><span>TEM-view: telemetría anónima y dataset</span></a>
+<a href="../docs/22-reto-dosis-crio.html"><span class="num">22</span><span>Reto: dosis mínima, resolución máxima</span></a>
+<div class="group">Hackathon 3</div>
+<a href="../docs/26-reto-2.4-ingenieria-inversa-columna.html"><span class="num">26</span><span>Reto 2.4: ingeniería inversa</span></a>
+<a href="../docs/25-edmore-analisis-retos.html"><span class="num">25</span><span>EDMORE: la app oficial</span></a>
+<a href="../docs/24-retos-probables-sponsors.html"><span class="num">24</span><span>Retos probables por sponsor</span></a>
+<a href="../docs/23-sintesis-investigacion-llm.html" class="active"><span class="num">23</span><span>Síntesis multi-LLM</span></a>
+</nav>
+<div class="main"><article class="prose">
+<div class="doc-meta"><span class="badge teal">Hackathon 3</span><span>docs/23-sintesis-investigacion-llm.md</span><span>·</span><span>ML for Microscopy Hackathon 3</span></div>
+<h1 id="23-sintesis-comparada-de-la-investigacion-multi-llm-hackathon-3">23 · Síntesis comparada de la investigación multi-LLM (Hackathon 3)</h1>
+<blockquote>
+<p><strong>Fecha:</strong> 5 dic 2026 · <strong>Fuente:</strong> la misma consulta de investigación profunda enviada a 6 LLMs el 4 dic (<code>investigacion-llm/prompt</code>), respuestas consolidadas en <code>docs/investigacion-llm/</code>.
+<strong>Propósito:</strong> fusionar los ~50 pitches propuestos por 6 modelos en un <strong>ranking de consenso</strong> accionable antes del reveal de retos del 14 dic (Miro).
+<strong>Estado de evidencia:</strong> Gemini ✅ (204 KB) · ChatGPT ✅ (79 KB) · Kimi ✅ (artefacto limpio) · Qwen ✅ (23 KB) · Z.ai ✅ (resumen+matriz volcados al chat) · Claude ⚠️ parcial (secciones 0–C; volcado D–L en curso — actualizar al completar).</p>
+</blockquote>
+<hr />
+<h2 id="1-convergencia-inmediata-lo-que-los-6-modelos-ven-igual">1. Convergencia inmediata (lo que los 6 modelos ven igual)</h2>
+<p>Todos los informes, independientemente del modelo, coinciden en:</p>
+<ol>
+<li><strong>El pool de 2025 es el mejor predictor del de 2026</strong>: detección de defectos STEM, denoising/inpainting, corrección de aberraciones, EBSD autónoma, gemelos digitales SPM, ajuste de histéresis, alineación AFM–SEM, agentes de ronchigram, servidores MCP.</li>
+<li><strong>Escala del evento creciendo</strong>: 2024 ≈ 80 participantes/20 proyectos → 2025 ≈ 700 registrantes/250 activos/70+ proyectos/$25k en premios. La competencia real no es el reto: es el <em>shortlist</em> del jurado.</li>
+<li><strong>Criterios de jurado estables</strong>: dominio físico &gt; sofisticación ML ("a simpler solution with strong domain knowledge beats sophisticated ML with weak domain connection") + robustez + reproducibilidad. Todo open source, todo Colab/Kaggle free tier.</li>
+<li><strong>Ventaja estructural de TEM-view</strong>: es el gemelo digital <strong>oficialmente listado</strong> por el hackathon, con controles realistas + Python + MCP. Los 6 modelos recomiendan construir <em>sobre</em> él en vez de competir contra él.</li>
+<li><strong>Ganador 2025 ($7k)</strong>: gemelos digitales interpretables para corrección autónoma de aberraciones STEM (verificado por el agente Z.ai) — valida la línea automation.</li>
+</ol>
+<hr />
+<h2 id="2-matriz-de-los-10-pitches-por-llm">2. Matriz de los 10 pitches por LLM</h2>
+<p>Score normalizado a /10 cuando el modelo no lo daba así. Los títulos se resumen; el texto completo por modelo está en <code>investigacion-llm/</code>.</p>
+<h3 id="gemini-25-aistudio-matriz-20-con-matriz-de-alineacion-a-16-sponsors">Gemini 2.5 (aistudio) — matriz /20, con matriz de alineación a 16 sponsors</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Pitch (resumido)</th>
+<th>Área</th>
+<th>Score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>TEMBench + agente MCP con guardrails schema-bound sobre TEM-view</td>
+<td>Automation</td>
+<td>9.5</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Agente RL/active-inference para corrección de aberraciones y foco (domain randomization)</td>
+<td>Aut+Img</td>
+<td>9.25</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Extrapolación zero-dose y unmixing radiolysis-aware para EELS in-situ</td>
+<td>Spectro</td>
+<td>9.0</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Clasificador sim-to-real de defectos/átomos metadata-condicionado con UQ epistémica</td>
+<td>Imaging</td>
+<td>9.0</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Adquisición EDS/EELS esparsa guiada por GNN ("1% spectral mapping")</td>
+<td>Spec+Aut</td>
+<td>8.75</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Denoising auto-supervisado de vídeo in-situ (catalizadores, liquid-cell) aware de scan-noise</td>
+<td>Imaging</td>
+<td>8.5</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Tabular foundation models (estilo TabPFN) para unmixing EELS/Raman/XRD con poco N</td>
+<td>Spectro</td>
+<td>8.25</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Física diferenciable + prior neuronal para ptychography 4D-STEM e iCoM limitados por dosis</td>
+<td>Imaging</td>
+<td>8.0</td>
+</tr>
+<tr>
+<td>9</td>
+<td>BO humano-en-bucle Pareto-óptimo para seguridad de barrido AFM/PFM</td>
+<td>Imaging/SPM</td>
+<td>7.75</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Alineación contrastiva micrografía–metadata para flagging de anomalías/OOD</td>
+<td>Img+Cross</td>
+<td>7.5</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="chatgpt-matriz-10-pitches-mas-operativos-datasetmetodometrica-por-pitch">ChatGPT — matriz /10, pitches más "operativos" (dataset/método/métrica por pitch)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Pitch</th>
+<th>Área</th>
+<th>Score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Adquisición STEM autónoma aware de dosis (BO/active learning con utilidad U(x))</td>
+<td>Automation</td>
+<td>9.55</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Denoising STEM low-dose guiado por física</td>
+<td>Imaging</td>
+<td>9.40</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Intérprete EELS con cuantificación de incertidumbre</td>
+<td>Spectro</td>
+<td>9.20</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Microscopio auto-optimizante con Bayesian optimization</td>
+<td>Automation</td>
+<td>9.15</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Descubrimiento de defectos atómicos domain-robust</td>
+<td>Imaging</td>
+<td>9.10</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Reconstrucción 4D-STEM physics-constrained</td>
+<td>Imaging</td>
+<td>8.95</td>
+</tr>
+<tr>
+<td>7</td>
+<td>TEM-view como gemelo agéntico de microscopio</td>
+<td>Automation</td>
+<td>8.90</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Unmixing hiperespectral EDS/EELS con restricciones físicas</td>
+<td>Spectro</td>
+<td>8.85</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Alineación cross-modal AFM–SEM</td>
+<td>Imaging</td>
+<td>8.75</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Agente de procedencia y reproducibilidad de experimentos</td>
+<td>Cross</td>
+<td>8.65</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="kimi-informe-artefacto-matriz-20-5-por-eje-la-mas-verificada-contra-el-archivo-de-submissions-2025">Kimi (informe-artefacto) — matriz /20 (5 por eje), la más "verificada" contra el archivo de submissions 2025</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Pitch</th>
+<th>Área</th>
+<th>Score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Denoising STEM zero-shot aware de dosis con validación en tarea downstream</td>
+<td>Imaging</td>
+<td>10.0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Harness de benchmark para agentes LLM sobre TEM-view (tool-calling verificado + skill memory)</td>
+<td>Automation</td>
+<td>9.5</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Adquisición EBSD por active learning sobre gemelo digital (kikuchipy+EMsoft)</td>
+<td>Aut/Img</td>
+<td>9.5</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Segmentación SAM physics-constrained con auto-prompting</td>
+<td>Imaging</td>
+<td>9.0</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Unmixing EELS/EDS aware de incertidumbre (Poisson NMF + calibración)</td>
+<td>Spectro</td>
+<td>8.5</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Surrogate multislice para generación rápida de datos STEM sintéticos</td>
+<td>Img/Sim</td>
+<td>8.5</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Agente de auto-tuning de ronchigram/condensador con domain randomization</td>
+<td>Automation</td>
+<td>8.0</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Deconvolución auto-supervisada de punta SPM (blind PSF + physics loss)</td>
+<td>SPM</td>
+<td>8.5</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Mini foundation model espectral para phase ID (RRUFF Raman+XRD, tarea inversa)</td>
+<td>Spectro</td>
+<td>7.5</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Logger de procedencia para sesiones MCP (cuaderno de laboratorio consultable)</td>
+<td>Aut/Cross</td>
+<td>9.0</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="qwen-sin-scores-numericos-ranking-cualitativo-top-picks-explicitos">Qwen — sin scores numéricos, ranking cualitativo (top picks explícitos)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Pitch</th>
+<th>Área</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>MCP-Guardian</strong>: control seguro de microscopio por agente LLM (validación Pydantic de tool-calls) — 🥇 top pick</td>
+<td>Automation</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Twin-RL</strong>: tuning autónomo STEM con domain randomization — 🥈</td>
+<td>Automation</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Denoising zero-shot low-dose 4D-STEM</td>
+<td>Imaging</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Adapter de foundation model hiperespectral para EELS</td>
+<td>Spectro</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Tracker de defectos in-situ por active learning</td>
+<td>Automation</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Deconvolución ciega de punta AFM physics-informed</td>
+<td>SPM</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Surrogate ML multislice para scouting rápido de parámetros</td>
+<td>Sim</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Detector de defectos con incertidumbre cuantificada</td>
+<td>Imaging</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Cosechador automático de metadata (LLM + regex)</td>
+<td>Cross</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Alineación contrastiva cross-modal SPM-SEM</td>
+<td>Imaging</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="zai-glm-53-agent-matriz-jfcd-verificada-en-python-max-625-mix-4-3-3">Z.ai (GLM-5.3 agent) — matriz J×F×C×D verificada en Python (máx 625), mix 4-3-3</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Pitch</th>
+<th>Área</th>
+<th>Score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Denoising auto-supervisado STEM/SEM aware de dosis con evaluación anclada en FRC</td>
+<td>Imaging</td>
+<td>625</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Denoising EELS auto-supervisado con incertidumbre calibrada</td>
+<td>Spectro</td>
+<td>500</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>MCP-Bench</strong>: benchmark de agentes estandarizado sobre gemelos digitales (TEM-view + DTMicroscope)</td>
+<td>Automation</td>
+<td>400</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Ajuste physics-informed de curvas de histéresis PFM ferroeléctricas</td>
+<td>Spectro</td>
+<td>400</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Agente autónomo de corrección de aberraciones sobre TEM-view con domain randomization</td>
+<td>Imaging</td>
+<td>320</td>
+</tr>
+<tr>
+<td>6</td>
+<td>MicroSAM zero-shot → LoRA con auditoría de robustez cross-domain</td>
+<td>Imaging</td>
+<td>320</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Unmixing hiperespectral physics-informed STEM-EELS/EDS con UQ</td>
+<td>Spectro</td>
+<td>256</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Active learning bajo presupuesto de dosis</td>
+<td>Automation</td>
+<td>256</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Registro cross-modal AFM–SEM/STEM con incertidumbre calibrada</td>
+<td>Imaging</td>
+<td>192</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Surrogate neuronal para simulación multislice STEM</td>
+<td>Automation</td>
+<td>180</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="claude-parcial-secciones-0c-secciones-de-pitches-de-en-volcado">Claude — ⚠️ parcial (secciones 0–C; secciones de pitches D–E en volcado)</h3>
+<p>Sin pitches capturados aún. Su landscape (secciones 0–C) coincide con el consenso:TEM-view como ventaja, agentes+MCP como área caliente, denoising low-dose como reto probable. <strong>Actualizar esta fila al completar el volcado</strong> (nota en <code>investigacion-llm/claude.md</code>).</p>
+<hr />
+<h2 id="3-analisis-de-convergencia-6-clusteres-con-56-modelos">3. Análisis de convergencia: 6 clústeres con 5/6 modelos</h2>
+<p>Agrupando los ~50 pitches por tema, emergen <strong>6 familias que 5 de 6 modelos (los 5 con lista completa) proponen de forma independiente</strong>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Clúster</th>
+<th>Gemini</th>
+<th>ChatGPT</th>
+<th>Kimi</th>
+<th>Qwen</th>
+<th>Z.ai</th>
+<th>¿Quién lo pone #1–2?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A. Agente LLM+MCP con guardrails / benchmark sobre gemelos</strong></td>
+<td>1</td>
+<td>7</td>
+<td>2</td>
+<td>1</td>
+<td>3</td>
+<td>Gemini, Qwen, Kimi</td>
+</tr>
+<tr>
+<td><strong>B. Denoising low-dose auto-supervisado con validación física</strong></td>
+<td>6</td>
+<td>2</td>
+<td>1</td>
+<td>3</td>
+<td>1–2</td>
+<td>Kimi, Z.ai</td>
+</tr>
+<tr>
+<td><strong>C. Tuning autónomo (RL/BO): aberraciones, foco, ronchigram</strong></td>
+<td>2</td>
+<td>4</td>
+<td>7</td>
+<td>2</td>
+<td>5</td>
+<td>Gemini, Qwen</td>
+</tr>
+<tr>
+<td><strong>D. Adquisición activa bajo presupuesto de dosis/tiempo</strong></td>
+<td>5</td>
+<td>1</td>
+<td>3</td>
+<td>5</td>
+<td>8</td>
+<td>ChatGPT, Kimi (EBSD)</td>
+</tr>
+<tr>
+<td><strong>E. Unmixing espectral con incertidumbre calibrada</strong></td>
+<td>3+7</td>
+<td>3+8</td>
+<td>5</td>
+<td>4</td>
+<td>2+7</td>
+<td>— (siempre 2º–5º)</td>
+</tr>
+<tr>
+<td><strong>F. Segmentación/defectos sim-to-real con UQ (SAM incl.)</strong></td>
+<td>4</td>
+<td>5</td>
+<td>4</td>
+<td>8</td>
+<td>6</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>Clústeres menores (2–4 modelos, siempre fuera del top-3): <strong>G</strong> surrogate multislice (Kimi 6, Qwen 7, Z.ai 10) · <strong>H</strong> deconvolución de punta AFM/SPM (Kimi 8, Qwen 6) · <strong>I</strong> registro cross-modal AFM–SEM (Qwen 10, ChatGPT 9, Z.ai 9, Gemini 10) · <strong>J</strong> procedencia/metadata (Kimi 10, ChatGPT 10, Qwen 9) · <strong>K</strong> histéresis PFM (solo Z.ai, pero 4º) · <strong>L</strong> ptychography 4D-STEM (solo Gemini 8, ChatGPT 6) · <strong>M</strong> mini-FM espectral inverso (Kimi 9, Qwen 4).</p>
+<hr />
+<h2 id="4-ranking-de-consenso-nuestro-synthesis">4. Ranking de consenso (nuestro synthesis)</h2>
+<p>Sumando posición media y cuántos modelos lo proponen, el orden de consenso es:</p>
+<h3 id="1-mcp-bench-agente-guardrailed-sobre-tem-view-cluster-a-la-apuesta-automation">🥇 1. MCP-Bench + agente guardrailed sobre TEM-view (clúster A) — <em>la apuesta automation</em></h3>
+<ul>
+<li><strong>5/5 modelos</strong>; 3 lo ponen en top-2 (Gemini 1, Qwen 1, Kimi 2; Z.ai 3; ChatGPT 7).</li>
+<li>Núcleo común: esquema JSON de task-cards (navegar→enfocar→stigmar→adquirir→reportar), validación de tool-calls contra límites físicos, harness de evaluación con ≥50 inicializaciones aleatorias, baselines scripted/random/no-tool, métricas = success rate, validez de llamadas, violaciones de seguridad, consistencia inter-runs.</li>
+<li><strong>Por qué gana</strong>: el jury valora robustez+reproducibilidad; es exactamente medible; TEM-view es ventaja exclusiva; Z.ai lo confirma como <em>white space</em> ("no cross-twin agent benchmark"); alinea con Valency (MCP prize), Anthropic, Theia, NTT DATA.</li>
+<li><strong>Riesgo compartido</strong>: drift de APIs entre gemelos → capa adaptadora fina; y que otro equipo lo haga "solo demo" sin benchmark.</li>
+</ul>
+<h3 id="2-denoising-low-dose-auto-supervisado-con-validacion-fisica-downstream-cluster-b-la-apuesta-imaging">🥈 2. Denoising low-dose auto-supervisado con validación física downstream (clúster B) — <em>la apuesta imaging</em></h3>
+<ul>
+<li><strong>5/5 modelos</strong>; 2 lo ponen #1 (Kimi 20/20, Z.ai 625) + Z.ai además #2 en variante EELS.</li>
+<li>Núcleo común: Noise2*/N2V con loss Poisson-Gaussian, <strong>FRC (umbral 1/7-bit) como métrica física</strong>, detección de defectos a dosis igualada, ensemble disagreement como alarma de alucinación. Datasets: NIST SEM detection-limits, abTEM/TEM-view series de dosis, Annys 736k EELS (variante espectral).</li>
+<li><strong>Por qué</strong>: denoising es "el reto más probablemente recurrente" (Z.ai); la innovación consensuada no es el denoiser sino el <strong>protocolo de evaluación física</strong> — exactamente el tipo de "domain understanding" que premia el jurado.</li>
+<li><strong>Riesgo</strong>: es el reto más obvio → mayor competencia; diferenciarse por la métrica FRC + dose-budget story.</li>
+</ul>
+<h3 id="3-agente-autonomo-de-correccion-de-aberracionestuning-con-domain-randomization-cluster-c">🥉 3. Agente autónomo de corrección de aberraciones/tuning con domain randomization (clúster C)</h3>
+<ul>
+<li><strong>5/5 modelos</strong> (Gemini 2, Qwen 2, Z.ai 5, ChatGPT 4, Kimi 7).</li>
+<li>Núcleo común: PPO/BO sobre simulador wave-optics con aleatorización de aberraciones; recompensa física (coeficientes conocidos, no píxeles); envolvente de seguridad; transferencia a TEM-view.</li>
+<li><strong>Por qué</strong>: el ganador 2025 ($7k) fue exactamente este arquetipo → validado; pero <strong>es también su riesgo</strong>: el jurado 2026 ya lo vio ganar. Entrar solo si el ángulo es nuevo (interpretabilidad, safety envelope, transferencia a hardware).</li>
+</ul>
+<h3 id="4-adquisicion-activa-bajo-presupuesto-de-dosistiempo-cluster-d-top-pick-de-chatgpt">4. Adquisición activa bajo presupuesto de dosis/tiempo (clúster D) — <em>top pick de ChatGPT</em></h3>
+<ul>
+<li><strong>5/5 modelos</strong> (ChatGPT 1, Kimi 3-EBSD, Gemini 5-EELS/EDS, Qwen 5, Z.ai 8).</li>
+<li>Núcleo común: utilidad U(x) = ganancia de información esperada / (dosis + tiempo); GP-UCB/BAX/BO; comparación contra raster scan a precisión fija; variantes por señal (STEM, EBSD con kikuchipy, EDS/EELS con GNN).</li>
+<li><strong>Por qué</strong>: el coste físico (dosis, tiempo) es <em>el</em> pain point; cp. gpCAM 8.7.0 (Marcus Noack, LBNL) como tooling; sponsor-fit con Quantum Design, DENS, Gatan.</li>
+<li><strong>Riesgo</strong>: necesita simulador del balance dosis↔información → TEM-view sirve para STEM; para EBSD hay que montar kikuchipy+EMsoft (más trabajo en 3 días).</li>
+</ul>
+<h3 id="5-unmixing-espectral-con-incertidumbre-calibrada-cluster-e">5. Unmixing espectral con incertidumbre calibrada (clúster E)</h3>
+<ul>
+<li><strong>5/5 modelos</strong>, pero siempre en posiciones 2–8 (ninguno lo pone #1).</li>
+<li>Núcleo común: Poisson NMF / VCA con bootstrap o MC-dropout; <strong>curva de calibración</strong> (error predicho vs empírico, ECE); física: no-negatividad, formas de edge; datasets: HyperSpy demos, mezclas sintéticas con ground truth, Annys para EELS.</li>
+<li><strong>Por qué</strong>: la incertidumbre es "el gatekeeper de la espectroscopía autónoma" (Kimi); menos competencia que imaging; sponsor-fit DECTRIS, JEOL, Oxford Instruments.</li>
+<li><strong>Riesgo</strong>: jurado puede percibirlo como "NMF clásico + bootstrap" si no se ancla en un caso físico fuerte (radiolysis, fine structure).</li>
+</ul>
+<h3 id="6-mencion-segmentacion-samdefectos-sim-to-real-con-uq-cluster-f">6. (mención) Segmentación SAM/defectos sim-to-real con UQ (clúster F)</h3>
+<ul>
+<li>5/5 modelos en posiciones medias (4–8). MicroSAM/UniSTEM como base; auditoría cross-domain de Z.ai y priors cristalográficos de Kimi son los ángulos diferenciadores. Buen <em>plan B</em> si el reto de imaging cae en segmentación.</li>
+</ul>
+<hr />
+<h2 id="5-estrategia-recomendada-para-nuestro-equipo-tem-view-mcp-rl-dr-multislice">5. Estrategia recomendada para nuestro equipo (TEM-view + MCP + RL-DR + multislice)</h2>
+<ol>
+<li><strong>Carrera corta (día 15, tras el reveal de Miro)</strong>: mapear cada reto del board al clúster A–F. Z.ai ya dejó un "challenge→module decision map" en su tracker; replicarlo con los clústeres de este doc.</li>
+<li><strong>Si hay reto de automation/agentes</strong> → clúster A (MCP-Bench sobre TEM-view) o C (tuning autónomo): son los que más aprovechan nuestro activo y donde la barrera de entrada para otros es más alta (nadie más tiene un gemelo listado).</li>
+<li><strong>Si hay reto de imaging/denoising</strong> → clúster B con la métrica FRC + dosis igualada: es la diferenciación consensuada frente a los equipos que reportarán PSNR/SSIM a secas.</li>
+<li><strong>Si hay reto de spectroscopy</strong> → clúster E (unmixing con UQ calibrada) o la variante EELS del clúster B (Z.ai #2: Annys 736k + eelsdb.eu como transfer check).</li>
+<li><strong>Combinación de máxima ventaja comparativa</strong>: A+B (un mismo repo: benchmark de agentes cuyo <em>task suite</em> incluya tareas de adquisición bajo dosis evaluadas con FRC) — 4 modelos lo insinúan (Gemini 1+6, Kimi 2, Z.ai 3) pero ninguno lo fusionó explícitamente. El fusionarlos sería un pitch diferenciado: <em>"agent benchmark + physical-dose metrics"</em>.</li>
+<li><strong>Evitar</strong>: entrar de frente en corrección de aberraciones (arquetipo ya premiado en 2025) sin un ángulo nuevo verificable.</li>
+</ol>
+<hr />
+<h2 id="6-divergencias-entre-modelos-que-vigilar">6. Divergencias entre modelos (qué vigilar)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Diva</th>
+<th>Posición única</th>
+<th>Lectura</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ChatGPT</td>
+<td>Adquisición autónoma como #1 (9.55)</td>
+<td>Es el más "operativo"; su #1 exige simulador de utilidad — factible pero más scope en 3 días</td>
+</tr>
+<tr>
+<td>Kimi</td>
+<td>EBSD active learning #3 (único con EBSD)</td>
+<td>Depende de kikuchipy+EMsoft; mejor como variante si el reto lo pide</td>
+</tr>
+<tr>
+<td>Kimi</td>
+<td>Logger de procedencia #10 pero score 9.0</td>
+<td>"Trivial en Colab, multiplica la credibilidad de cualquier pitch automation" — candidato a <em>add-on</em> transversal</td>
+</tr>
+<tr>
+<td>Z.ai</td>
+<td>Histéresis PFM #4 (único)</td>
+<td>Sponsor-fit (Zurich Instruments, Park) pero comunidad pequeña en el evento</td>
+</tr>
+<tr>
+<td>Z.ai</td>
+<td>MicroSAM → LoRA con auditoría robustez #6</td>
+<td>Ángulo barato (free tier) para el reto de segmentación</td>
+</tr>
+<tr>
+<td>Qwen</td>
+<td>Foundation model adapter EELS #4</td>
+<td>Coincide con el white space de Z.ai ("no EELS FM") pero puede ser demasiado para 3 días</td>
+</tr>
+<tr>
+<td>Gemini</td>
+<td>Ptychography 4D-STEM differentiable #8</td>
+<td>El más ambicioso técnicamente; solo viable si el equipo tiene experiencia previa (la tenemos en multislice, no en ptychography)</td>
+</tr>
+<tr>
+<td>Gemini</td>
+<td>TabPFN para unmixing small-N #7</td>
+<td>Original y barato; lo vigilaríamos como bonus del clúster E</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="7-hallazgos-de-landscape-en-consenso-para-el-pitch-no-solo-para-elegir">7. Hallazgos de landscape en consenso (para el pitch, no solo para elegir)</h2>
+<ul>
+<li><strong>Tendencias 2024–2026</strong>: foundation models para microscopía (MicroSAM, UniSTEM), spectral FMs, denoising auto-supervisado Noise2*, SAM-based segmentation, physics-informed/simulation-based models, agentes MCP.</li>
+<li><strong>Tooling con versiones verificadas</strong> (Z.ai): HyperSpy 2.6.0 · eXSpy 0.4.0 · abTEM 1.0.12 · gpCAM 8.7.0 · MCP SDK 2.3.0. Kimi añade el stack: hyperspy, pyxem, kikuchipy, orix, abtem, atomai, micro-sam, csbdeep, scikit-image, fastmcp.</li>
+<li><strong>Datasets ancla</strong>: NIST SEM detection-limits, Annys 736k EELS (CC BY), RRUFF (⚠️ revisar redistribución), eelsdb.eu (⚠️ bloquea bots: descargar a mano), HyperSpy demos, colecciones Zenodo EELS, abTEM/TEM-view sintéticos.</li>
+<li><strong>White spaces verificados por Z.ai</strong>: sin EELS foundation model · sin multislice surrogate · sin cross-twin agent benchmark. Los tres coinciden con nuestros clústeres E/A/G.</li>
+<li><strong>Correcciones factuales (Z.ai)</strong>: attocube ≠ Quantum Design (es WITTENSTEIN; QD compró NanoScience de Oxford) · Ziatdinov → PNNL · gpCAM = Marcus Noack (LBNL) · Yu-Tsun Shao → USC · "EELSlab" no existe · Prismatic sin mantenimiento → usar abTEM.</li>
+<li><strong>Sponsor quick-picks (Kimi)</strong>: JEOL/DECTRIS/Gatan/ThermoFisher → denoising/EBSD/tuning · Park/Nanosurf/Asylum/Oxford/Zurich/Waviks → cuantificación AFM + benchmark agentes · NTT DATA/Anthropic/Theia → benchmark agentes + procedencia · Valency → benchmark + procedencia (MCP prize) · Quantum Design/DENS → framing dosis/in-situ · Covalent → validación metrology-grade.</li>
+</ul>
+<hr />
+<h2 id="8-checklist-derivada-pre-dec-14-consenso-de-los-6-modelos">8. Checklist derivada (pre-Dec-14) — consenso de los 6 modelos</h2>
+<ol>
+<li>Repo toolbox genérico MIT: entorno pinned (stack Kimi), métricas (PSNR/SSIM/FFT-ring/IoU-AP/ECE + utilidades de eje de dosis), plantilla de pitch (problema→física→método→resultado→repro).</li>
+<li>Endurecer TEM-view: suite de auto-test del servidor MCP, tools documentadas con JSON-schema, modo playback determinista para desarrollo offline de agentes, notebooks de ejemplo, video demo.</li>
+<li>Mock-microscope MCP server (misma superficie de tools que vendors) para independencia de instrumento.</li>
+<li>Scaffold de evaluación de agentes: runner agnóstico del LLM, logging de runs, k-repeticiones, API de validadores plugin.</li>
+<li>Cachear los 12 datasets ancla (incluye descargar a mano eelsdb.eu; verificar licencia RRUFF).</li>
+<li>Día 14: leer Miro → mapear reto→clúster A–F → elegir pitch → ejecutar el plan de 3 días con el día 3 reservado a evaluación+vídeo (no features).</li>
+</ol>
+<hr />
+<p><em>Fuentes completas por modelo en <code>investigacion-llm/</code> (README con índice y estado). Claude: actualizar clústeres si su sección de pitches (en volcado) añade algún pitch no cubierto.</em></p>
+<nav class="pager">
+<a href="../docs/17-enlaces-de-interes.html"><span class="dir">← Anterior</span><br><span class="ttl">Enlaces de interés</span></a>
+<a class="next" href="../docs/24-retos-probables-sponsors.html"><span class="dir">Siguiente →</span><br><span class="ttl">Retos probables por sponsor</span></a>
+</nav>
+</article>
+<aside class="toc"><div class="toc-title">En esta página</div>
+<a class="lvl2" href="#1-convergencia-inmediata-lo-que-los-6-modelos-ven-igual">1. Convergencia inmediata (lo que los 6 modelos ven igual)</a>
+<a class="lvl2" href="#2-matriz-de-los-10-pitches-por-llm">2. Matriz de los 10 pitches por LLM</a>
+<a class="lvl3" href="#gemini-25-aistudio-matriz-20-con-matriz-de-alineacion-a-16-sponsors">Gemini 2.5 (aistudio) — matriz /20, con matriz de alineación a 16 sponsors</a>
+<a class="lvl3" href="#chatgpt-matriz-10-pitches-mas-operativos-datasetmetodometrica-por-pitch">ChatGPT — matriz /10, pitches más "operativos" (dataset/método/métrica por pitch)</a>
+<a class="lvl3" href="#kimi-informe-artefacto-matriz-20-5-por-eje-la-mas-verificada-contra-el-archivo-de-submissions-2025">Kimi (informe-artefacto) — matriz /20 (5 por eje), la más "verificada" contra el archivo de submissions 2025</a>
+<a class="lvl3" href="#qwen-sin-scores-numericos-ranking-cualitativo-top-picks-explicitos">Qwen — sin scores numéricos, ranking cualitativo (top picks explícitos)</a>
+<a class="lvl3" href="#zai-glm-53-agent-matriz-jfcd-verificada-en-python-max-625-mix-4-3-3">Z.ai (GLM-5.3 agent) — matriz J×F×C×D verificada en Python (máx 625), mix 4-3-3</a>
+<a class="lvl3" href="#claude-parcial-secciones-0c-secciones-de-pitches-de-en-volcado">Claude — ⚠️ parcial (secciones 0–C; secciones de pitches D–E en volcado)</a>
+<a class="lvl2" href="#3-analisis-de-convergencia-6-clusteres-con-56-modelos">3. Análisis de convergencia: 6 clústeres con 5/6 modelos</a>
+<a class="lvl2" href="#4-ranking-de-consenso-nuestro-synthesis">4. Ranking de consenso (nuestro synthesis)</a>
+<a class="lvl3" href="#1-mcp-bench-agente-guardrailed-sobre-tem-view-cluster-a-la-apuesta-automation">🥇 1. MCP-Bench + agente guardrailed sobre TEM-view (clúster A) — la apuesta automation</a>
+<a class="lvl3" href="#2-denoising-low-dose-auto-supervisado-con-validacion-fisica-downstream-cluster-b-la-apuesta-imaging">🥈 2. Denoising low-dose auto-supervisado con validación física downstream (clúster B) — la apuesta imaging</a>
+<a class="lvl3" href="#3-agente-autonomo-de-correccion-de-aberracionestuning-con-domain-randomization-cluster-c">🥉 3. Agente autónomo de corrección de aberraciones/tuning con domain randomization (clúster C)</a>
+<a class="lvl3" href="#4-adquisicion-activa-bajo-presupuesto-de-dosistiempo-cluster-d-top-pick-de-chatgpt">4. Adquisición activa bajo presupuesto de dosis/tiempo (clúster D) — top pick de ChatGPT</a>
+<a class="lvl3" href="#5-unmixing-espectral-con-incertidumbre-calibrada-cluster-e">5. Unmixing espectral con incertidumbre calibrada (clúster E)</a>
+<a class="lvl3" href="#6-mencion-segmentacion-samdefectos-sim-to-real-con-uq-cluster-f">6. (mención) Segmentación SAM/defectos sim-to-real con UQ (clúster F)</a>
+<a class="lvl2" href="#5-estrategia-recomendada-para-nuestro-equipo-tem-view-mcp-rl-dr-multislice">5. Estrategia recomendada para nuestro equipo (TEM-view + MCP + RL-DR + multislice)</a>
+<a class="lvl2" href="#6-divergencias-entre-modelos-que-vigilar">6. Divergencias entre modelos (qué vigilar)</a>
+<a class="lvl2" href="#7-hallazgos-de-landscape-en-consenso-para-el-pitch-no-solo-para-elegir">7. Hallazgos de landscape en consenso (para el pitch, no solo para elegir)</a>
+<a class="lvl2" href="#8-checklist-derivada-pre-dec-14-consenso-de-los-6-modelos">8. Checklist derivada (pre-Dec-14) — consenso de los 6 modelos</a>
+</aside>
+</div></div>
+<div class="search-overlay" id="search-overlay">
+  <div class="search-panel">
+    <input id="search-input" type="search" placeholder="Buscar conceptos, resultados, comandos…" autocomplete="off">
+    <div class="search-results" id="search-results"></div>
+    <div class="search-hint"><span><kbd>↵</kbd> abrir</span><span><kbd>↑</kbd><kbd>↓</kbd> navegar</span><span><kbd>Esc</kbd> cerrar</span></div>
+  </div>
+</div>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>
