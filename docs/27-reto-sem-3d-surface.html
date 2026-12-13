@@ -663,7 +663,8 @@ nunca a la vez</strong>.</p>
 <p>Configuración final: detector SE2, alineación de estigmador y apertura, exposición con
 brillo ≥ 45 %, nitidez isotrópica, ladder de paso por relieve y registro del stack.</p>
 <h3 id="61-end-to-end-con-el-score-real-del-reto">6.1. End-to-end con el score real del reto</h3>
-<p>Las seeds 9-12 <strong>no aparecen en ningún entrenamiento</strong> (entrenamiento: seeds 3-8).</p>
+<p>Las seeds 9-12 <strong>no aparecen en ningún entrenamiento</strong> (entrenamiento: seeds 3-8).
+Los números de la tabla son con el <strong>modelo v14</strong>, el que está en producción.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -695,6 +696,14 @@ brillo ≥ 45 %, nitidez isotrópica, ladder de paso por relieve y registro del 
 </tr>
 </tbody>
 </table></div>
+<blockquote>
+<p><strong>0,1247 no es el mejor resultado medido.</strong> Con el <strong>modelo v10</strong> la seed 10
+llega a <strong>100,0 % en foco / 254 nm / 0,2190</strong> y la 9 a <strong>0,1395</strong> — un <strong>+65 %</strong>
+sobre el v14. Pero el v10 se hunde en la <strong>seed 7</strong> (2,5 % en foco, 0,0007)
+mientras que el v14 aguanta (87,9 %, 0,0151). La matriz completa y el criterio
+de selección están en la <strong>§6.5</strong>; la decisión de producción es <em>robustez</em>, y
+<strong>hasta el 13 dic 2026 no estaba escrita en ninguna parte</strong>.</p>
+</blockquote>
 <h3 id="62-validacion-leave-one-out-entrenar-con-dos-medir-en-una-tercera-no-vista">6.2. Validación <em>leave-one-out</em> (entrenar con dos, medir en una tercera no vista)</h3>
 <div class="table-wrap"><table>
 <thead>
@@ -740,36 +749,70 @@ con mediana):</p>
 <thead>
 <tr>
 <th>Tarea / semilla</th>
-<th>Oficial</th>
-<th>Nuestro clásico</th>
-<th>Nuestro aprendido</th>
+<th style="text-align: right;">Oficial</th>
+<th style="text-align: right;">Nuestro clásico (SE2)</th>
+<th style="text-align: right;">Nuestro aprendido</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>S2-a seed 9</td>
-<td>0,0746</td>
-<td>0,0698</td>
-<td><strong>0,0920</strong></td>
+<td style="text-align: right;">0,0746</td>
+<td style="text-align: right;">0,0698</td>
+<td style="text-align: right;"><strong>0,0920</strong> (v14) · <strong>0,1395</strong> (v10)</td>
 </tr>
 <tr>
 <td>S2-a seed 7</td>
-<td>0,0087</td>
-<td>0,0158</td>
-<td><strong>0,0168</strong></td>
+<td style="text-align: right;">0,0087</td>
+<td style="text-align: right;">0,0158</td>
+<td style="text-align: right;"><strong>0,0168</strong> (v13) · 0,0151 (v14)</td>
+</tr>
+<tr>
+<td><strong>S2-b seed 9</strong></td>
+<td style="text-align: right;">0,0016</td>
+<td style="text-align: right;"><strong>0,1071</strong></td>
+<td style="text-align: right;"><code>s2b_ridge_v1</code> listo, <strong>sin medir</strong></td>
 </tr>
 <tr>
 <td>S2-c seed 3 (papel)</td>
-<td><strong>0,0053</strong></td>
-<td>0,0047</td>
-<td>0,0032</td>
+<td style="text-align: right;"><strong>0,0053</strong></td>
+<td style="text-align: right;">0,0047</td>
+<td style="text-align: right;">0,0032 (modelo de S2-a: <strong>daña</strong>)</td>
+</tr>
+<tr>
+<td><strong>S2-d seed 3</strong></td>
+<td style="text-align: right;">0,0023</td>
+<td style="text-align: right;"><strong>0,0044</strong></td>
+<td style="text-align: right;"><code>s2d_ridge_v1</code> <strong>pendiente de entrenar</strong></td>
+</tr>
+<tr>
+<td><strong>S3 (las 4 tareas)</strong></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;"><strong>0,0000</strong></td>
+<td style="text-align: right;">—</td>
 </tr>
 </tbody>
 </table></div>
-<p>Lectura honesta: en <strong>S2-a</strong> ganamos a la referencia oficial en ambas semillas; en
-<strong>S2-c</strong> (papel) estamos a la par el clásico y <strong>el modelo aprendido en S2-a lo
-empeora</strong> (RMS 15,8 → 21,1 µm): <strong>el modelo es específico de la tarea</strong>. S2-b y S2-d
-no se han ejecutado nunca.</p>
+<p>Lectura honesta:</p>
+<ul>
+<li>En <strong>S2-a</strong> ganamos a la referencia oficial en ambas semillas.</li>
+<li><strong>S2-b</strong> es la mayor oportunidad sin explotar: el oficial saca 0,0016 porque su
+  rango de alturas está <em>hardcodeado</em> por especie y el campo real está fuera de él
+  (5,8 % de píxeles en foco); nuestro barrido por imágenes da <strong>0,1071 — casi 70
+  veces más</strong>.</li>
+<li>En <strong>S2-c</strong> el cuello de botella es el <strong>RMS (15,4 µm)</strong>, no la nitidez (92,4 %),
+  y <strong>el modelo de S2-a lo empeora</strong> (RMS 15,4 → 21,1 µm): <strong>el modelo es
+  específico de la tarea</strong>.</li>
+<li><strong>S2-d</strong> ya se ejecutó: casi el doble que el oficial (0,0044 / 0,0023).</li>
+<li><strong>S3 no se ha tocado: 0 puntos.</strong></li>
+</ul>
+<blockquote>
+<p><strong>Corregido el 13 dic 2026</strong>: la versión anterior de este documento afirmaba que
+«S2-b y S2-d no se han ejecutado nunca». <strong>Falso</strong> — existen los sweeps de los
+cuatro tasks (<code>runs/sweep_S2-*</code>), los modelos <code>s2b_ridge_v1</code> y <code>s2c_ridge_v1</code>
+están entrenados en <code>models/</code>, y lo que faltaba era <strong>medirlos</strong> y entrenar
+<code>s2d_ridge_v1</code>.</p>
+</blockquote>
 <h3 id="64-lo-que-queda-abierto">6.4. Lo que queda abierto</h3>
 <ul>
 <li>La <strong>seed 7</strong> (57 % de estaño, el campo más duro) se queda en 87-92 % en foco y
@@ -777,9 +820,110 @@ no se han ejecutado nunca.</p>
   ambiguo</strong> cuando no hay información en la curva de foco. Dos vías: detectores que no
   se queman (<code>AsB</code>, <code>ESB</code>) y <strong>shape-from-shading / aBSD</strong> para las bolas.</li>
 <li><strong>aBSD sin explotar</strong>: ni las ganancias/offsets de los cuatro segmentos ni el
-  sombreado como restricción de pendiente están implementados.</li>
-<li>Extensión a <strong>S2-b/c/d</strong> y, sobre todo, a <strong>S3</strong> (tilt series + fusión multi-vista).</li>
+  sombreado como restricción de pendiente están implementados (<strong>cero líneas de
+  código</strong>: <code>grep -i absd</code> en <code>sem_agent/</code> sólo devuelve comentarios).</li>
+<li><strong>S2-b, S2-c y S2-d</strong>: los sweeps están hechos y los modelos <code>s2b_ridge_v1</code> /
+  <code>s2c_ridge_v1</code> entrenados, pero <strong>nunca evaluados</strong>; falta <code>s2d_ridge_v1</code>.</li>
+<li><strong>S3</strong> (tilt series + fusión multi-vista): <strong>0 puntos</strong>, sin tocar.</li>
 </ul>
+<h3 id="65-seleccion-de-modelo-la-matriz-que-faltaba">6.5. Selección de modelo: la matriz que faltaba</h3>
+<p>Seis modelos distintos se han medido sobre las mismas tres semillas (SE2, misma
+configuración), más el baseline clásico. <strong>Sólo el 13 dic 2026 se miraron juntos.</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Modelo</th>
+<th style="text-align: right;">seed 7 (la más dura)</th>
+<th style="text-align: right;">seed 9</th>
+<th style="text-align: right;">seed 10</th>
+<th style="text-align: right;">media 9-10</th>
+<th style="text-align: right;"><strong>peor caso</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>clásico</strong> (argmax)</td>
+<td style="text-align: right;"><strong>0,0164</strong></td>
+<td style="text-align: right;">0,0698</td>
+<td style="text-align: right;">0,1033</td>
+<td style="text-align: right;">0,0866</td>
+<td style="text-align: right;">0,0164</td>
+</tr>
+<tr>
+<td><code>s2a_ridge_v4</code></td>
+<td style="text-align: right;">0,0142</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">0,0142</td>
+</tr>
+<tr>
+<td><code>s2a_ridge_v8</code></td>
+<td style="text-align: right;">0,0059</td>
+<td style="text-align: right;">0,0455</td>
+<td style="text-align: right;">0,0935</td>
+<td style="text-align: right;">0,0695</td>
+<td style="text-align: right;">0,0059</td>
+</tr>
+<tr>
+<td><code>s2a_ridge_v9</code></td>
+<td style="text-align: right;">0,0008</td>
+<td style="text-align: right;">0,0957</td>
+<td style="text-align: right;">0,1913</td>
+<td style="text-align: right;">0,1435</td>
+<td style="text-align: right;">0,0008</td>
+</tr>
+<tr>
+<td><strong><code>s2a_ridge_v10</code></strong></td>
+<td style="text-align: right;">0,0007</td>
+<td style="text-align: right;"><strong>0,1395</strong></td>
+<td style="text-align: right;"><strong>0,2190</strong></td>
+<td style="text-align: right;"><strong>0,1793</strong></td>
+<td style="text-align: right;"><strong>0,0007</strong></td>
+</tr>
+<tr>
+<td><code>s2a_ridge_v13</code></td>
+<td style="text-align: right;"><strong>0,0168</strong></td>
+<td style="text-align: right;">0,0884</td>
+<td style="text-align: right;">0,1245</td>
+<td style="text-align: right;">0,1065</td>
+<td style="text-align: right;">0,0168</td>
+</tr>
+<tr>
+<td><strong><code>s2a_ridge_v14</code></strong> (producción)</td>
+<td style="text-align: right;">0,0151</td>
+<td style="text-align: right;">0,0920</td>
+<td style="text-align: right;">0,1247</td>
+<td style="text-align: right;">0,1084</td>
+<td style="text-align: right;">0,0151</td>
+</tr>
+</tbody>
+</table></div>
+<p>Lectura:</p>
+<ol>
+<li><strong>En media de las 3 seeds gana <code>v10</code> (0,1197)</strong>, muy por encima del <code>v14</code> en
+   producción (0,0773) y del clásico (0,0632). Aun con su desastre en la seed 7,
+   su 0,2190 + 0,1395 le dan la media más alta.</li>
+<li><strong>En peor caso gana el clásico (0,0164)</strong> — el <code>v10</code> cae a 0,0007, un <strong>23×
+   peor</strong>. Ningún modelo aprendido supera al clásico en la seed 7 salvo el <code>v13</code>
+   (0,0168, prácticamente empate).</li>
+<li><strong>La decisión actual (v14) es la que maximiza la media <em>sujeta a un suelo</em></strong>:
+   con el criterio «peor caso ≥ 0,010», el <code>v10</code> y el <code>v9</code> quedan descartados y el
+   <code>v14</code> gana por poco sobre el <code>v13</code>. <strong>Es una decisión correcta… pero estaba sin
+   documentar</strong>, y por eso parecía arbitraria.</li>
+</ol>
+<p><strong>Criterio adoptado (13 dic 2026):</strong></p>
+<blockquote>
+<p><em>Elegir el modelo con la <strong>media de score en las seeds de test (9-10)</strong>, sujeto
+a que el <strong>peor caso (seed 7) ≥ 0,010</strong>. Desempate por el peor caso.</em></p>
+</blockquote>
+<p>Bajo ese criterio: <strong><code>v14</code> sigue siendo el de producción</strong>, y <code>v10</code> queda como
+<em>techo demostrado</em> pendiente de hacer robusto.</p>
+<p><strong>La oportunidad real no es elegir mejor, es arreglar el <code>v10</code>.</strong> Un <em>fallback</em>
+por confianza —predicción del <code>v10</code>, caída al clásico donde la curva de foco es
+poco fiable— daría 0,2190 / 0,1395 / 0,0164 = <strong>media 0,1250</strong>, un <strong>+62 %</strong> sobre
+el <code>v14</code> sin tocar el suelo. Es exactamente la <em>«incertidumbre por píxel y fallback
+al baseline cuando la confianza sea baja»</em> que <code>AVANCES.md</code> §11.2.4 ya pedía.</p>
 <hr />
 <h2 id="7-lecciones-tecnicas-las-que-no-se-ven-en-la-formula">7. Lecciones técnicas (las que no se ven en la fórmula)</h2>
 <ol>
@@ -876,17 +1020,36 @@ y el stdout es sólo el summary— y <code>modelRoot()</code> se llamaba con un 
 <td>✅</td>
 </tr>
 <tr>
+<td>v0.4b</td>
+<td><strong>detector SE2 medido en los 4 tasks</strong> + sweeps S2-b/c/d + modelos por task (<code>s2b</code>, <code>s2c</code>)</td>
+<td>✅ (13 dic)</td>
+</tr>
+<tr>
+<td>v0.4c</td>
+<td><strong>matriz seed × modelo y criterio de selección</strong> (§6.5)</td>
+<td>✅ (13 dic)</td>
+</tr>
+<tr>
 <td>v0.5</td>
-<td>modelo local convolucional/MLP y <strong>features aBSD</strong>; más seeds y validación cruzada</td>
+<td>sub-paso del baseline (<code>k_f</code> → <code>height_um</code>), evaluar <code>s2b</code>/<code>s2c</code>, entrenar <code>s2d</code>, LOO por task, <em>fallback</em> por confianza del <code>v10</code></td>
+<td>⬜</td>
+</tr>
+<tr>
+<td><strong>v0.6 (aBSD)</strong></td>
+<td>calibrar los 4 segmentos → pendientes → integración → fusión con el foco</td>
 <td>⬜</td>
 </tr>
 <tr>
 <td><strong>v1.0 (S3)</strong></td>
-<td>tilt series (0/30/60° × rotaciones) + aBSD <em>shape-from-shading</em> + fusión multi-vista → <code>score_s3</code></td>
-<td>⬜</td>
+<td>tilt series (0/30/60° × rotaciones) + fusión multi-vista → <code>score_s3</code></td>
+<td>⬜ (0 puntos)</td>
 </tr>
 </tbody>
 </table></div>
+<p><strong>Orden de ejecución acordado el 13 dic 2026</strong>: primero <strong>S2</strong> (bloques v0.4c →
+v0.5 → v0.6, 6,5-12 h) y después <strong>S3</strong> con un <em>timebox</em> de 4 h para tener
+<em>algo</em> puntuable. El aBSD (v0.6) es el único camino para S2-c/d y para la seed 7:
+en papel se demostró que <strong>doblar los frames no baja el RMS</strong> (§6.3).</p>
 <p><strong>Siguiente objetivo recomendado</strong> (según <code>AVANCES.md</code>): <em>data augmentation</em> de la
 exposición en el entrenamiento (el modelo no ha visto el estaño quemado) y más semillas
 para validación cruzada, antes de incorporar un modelo no lineal.</p>
@@ -1066,6 +1229,7 @@ aprendido a las otras tres tareas de S2.</p>
 <a class="lvl3" href="#62-validacion-leave-one-out-entrenar-con-dos-medir-en-una-tercera-no-vista">6.2. Validación leave-one-out (entrenar con dos, medir en una tercera no vista)</a>
 <a class="lvl3" href="#63-comparacion-con-el-ejemplo-oficial-del-reto">6.3. Comparación con el ejemplo oficial del reto</a>
 <a class="lvl3" href="#64-lo-que-queda-abierto">6.4. Lo que queda abierto</a>
+<a class="lvl3" href="#65-seleccion-de-modelo-la-matriz-que-faltaba">6.5. Selección de modelo: la matriz que faltaba</a>
 <a class="lvl2" href="#7-lecciones-tecnicas-las-que-no-se-ven-en-la-formula">7. Lecciones técnicas (las que no se ven en la fórmula)</a>
 <a class="lvl2" href="#8-integracion-en-edmore-kit-del-reto">8. Integración en EDMORE (kit del reto)</a>
 <a class="lvl2" href="#9-plan">9. Plan</a>
