@@ -59,6 +59,7 @@
 <a href="../docs/22-reto-dosis-crio.html"><span class="num">22</span><span>Reto: dosis mínima, resolución máxima</span></a>
 <div class="group">Hackathon 3</div>
 <a href="../docs/27-reto-sem-3d-surface.html"><span class="num">27</span><span>Reto: superficies 3-D en SEM</span></a>
+<a href="../docs/28-investigacion-reto-sem-3d.html"><span class="num">28</span><span>Investigación externa: 6 agentes evaluados</span></a>
 <a href="../docs/26-reto-2.4-ingenieria-inversa-columna.html"><span class="num">26</span><span>Reto 2.4: ingeniería inversa</span></a>
 <a href="../docs/25-edmore-analisis-retos.html"><span class="num">25</span><span>EDMORE: la app oficial</span></a>
 <a href="../docs/24-retos-probables-sponsors.html"><span class="num">24</span><span>Retos probables por sponsor</span></a>
@@ -179,6 +180,10 @@ Evento: 15–17 de diciembre de 2026 · Híbrido (Zoom + Slack + Miro)
 <td><a href="27-reto-sem-3d-surface.html">27-reto-sem-3d-surface.md</a></td>
 <td><strong>Reto <code>sem_3d_surface</code> descrito en detalle (13 dic)</strong>: S2 (imagen a foco total + mapa de alturas) y S3 (modelo 3-D desde tilt series) — las 8 tareas con DOF, relieve y resolución objetivo, <strong>scoring exacto</strong> (<code>score_s2</code>/<code>score_s3</code>), la API SmartSEM y el gemelo SEM, la verdad fuera del camino de inferencia, <strong>nuestro agente <code>agent_sem3d/</code></strong> con resultados medidos (0,092–0,125 vs 0,0746 del ejemplo oficial) y plan v0.5 → S3</td>
 </tr>
+<tr>
+<td><a href="28-investigacion-reto-sem-3d.html">28-investigacion-reto-sem-3d.md</a></td>
+<td><strong>Investigación externa auditada (13 dic)</strong>: mismo prompt de <em>deep research</em> a <strong>6 LLMs</strong> sobre <code>sem_3d_surface</code>, con los hilos capturados por CDP — <strong>15 citas verificadas</strong> contra arXiv/DOI/GitHub, <strong>2 atribuciones erróneas</strong> de Claude, venue errónea de ChatGPT, consenso (5/6 → aBSD sin explotar; 4/4 → NFH-SEM), <strong>descomposición del score que muestra que el RMS es el 90 % del juego</strong>, la hipótesis de cuantización del paso de stack, tabla priorizada de 9 propuestas, 3 fricciones que nadie vio y plan por fases A–G con criterios de éxito</td>
+</tr>
 </tbody>
 </table></div>
 <h2 id="repos-clonados-localmente">🗂️ Repos clonados localmente</h2>
@@ -244,6 +249,7 @@ Evento: 15–17 de diciembre de 2026 · Híbrido (Zoom + Slack + Miro)
 <li>[x] <strong>Análisis de EDMORE como base de retos</strong> (<code>docs/25</code>, 7 dic): inventario de la app oficial (gemelos TEM/SEM + MCP + AutoScript/SmartSEM + ground truth + reto 2.4 publicado) → cobertura 7 directos / 4 parciales / 2 no, señal de sus problemas abiertos y plan de preparación para migrar la práctica al entorno oficial</li>
 <li>[x] <strong>Reto 2.4 investigado a fondo</strong> (<code>docs/26</code>, 7 dic): especificación, física Glaser/emtwin, API y reglas, CRB de referencia por nivel, scoring y baseline, estrategia de experimentos + inferencia + UQ y plan de ejecución 8–17 dic; kit público Apache-2.0 verificado en local (quickstart y oráculo)</li>
 <li>[x] <strong>Reto <code>sem_3d_surface</code> descrito a fondo</strong> (<code>docs/27</code>, 13 dic): S2 (foco total + mapa de alturas) y S3 (modelo 3-D desde tilt series) — tareas, DOF vs relieve, scoring exacto, API SmartSEM/gemelo SEM, nuestro agente <code>agent_sem3d/</code> con números medidos frente al ejemplo oficial y el plan hasta S3</li>
+<li>[x] <strong>Investigación externa evaluada y auditada</strong> (<code>docs/28</code>, 13 dic): mismo prompt a 6 LLMs sobre el reto <code>sem_3d_surface</code>, hilos capturados por CDP desde Chrome → <strong>15 de ~50 citas verificadas</strong> (arXiv/DOI/GitHub), 2 atribuciones erróneas detectadas, consenso 5/6 en aBSD y 4/4 en NFH-SEM, y el hallazgo de que <strong>el RMS es el 90 % del score</strong> (520 nm vs escala 100 nm ≈ cuantización del paso de stack) → plan de fases A–G; <em>pendiente: fases A y B</em></li>
 </ul>
 <nav class="pager">
 <span></span>

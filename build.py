@@ -126,6 +126,9 @@ META = {
     "27-reto-sem-3d-surface": dict(num="27", title="Reto: superficies 3-D en SEM", group="hack3",
                       desc="Descripción detallada del reto sem_3d_surface (MLM3): S2 imagen a foco total + mapa de alturas y S3 modelo 3-D desde tilt series, su scoring, el gemelo SEM y nuestro agente con resultados medidos.",
                       badge=("Reto MLM3 · S2 + S3", "green")),
+    "28-investigacion-reto-sem-3d": dict(num="28", title="Investigación externa: 6 agentes evaluados", group="hack3",
+                      desc="Pedimos a 6 LLMs que investigaran cómo resolver el reto: 15 citas verificadas contra arXiv/DOI/GitHub, 2 atribuciones erróneas, el consenso sobre aBSD y NFH-SEM, y por qué el RMS es el 90 % del score.",
+                      badge=("Investigación · auditada", "amber")),
 }
 ORDER = ["README",
          "00-conceptos-microscopia",
@@ -144,7 +147,7 @@ ORDER = ["README",
          "17-enlaces-de-interes",
          "23-sintesis-investigacion-llm", "24-retos-probables-sponsors",
          "25-edmore-analisis-retos", "26-reto-2.4-ingenieria-inversa-columna",
-         "27-reto-sem-3d-surface"]
+         "27-reto-sem-3d-surface", "28-investigacion-reto-sem-3d"]
 
 GROUPS = [
     ("Portada", ["README"]),
@@ -164,6 +167,7 @@ GROUPS = [
                   "20-tem-view-realismo", "21-tem-view-telemetria",
                   "22-reto-dosis-crio"]),
     ("Hackathon 3", ["27-reto-sem-3d-surface",
+                     "28-investigacion-reto-sem-3d",
                      "26-reto-2.4-ingenieria-inversa-columna",
                      "25-edmore-analisis-retos",
                      "24-retos-probables-sponsors",

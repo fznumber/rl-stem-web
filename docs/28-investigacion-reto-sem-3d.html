@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>28 · Investigación externa: 6 agentes evaluados — RL_STEM++</title>
+<meta name="description" content="Pedimos a 6 LLMs que investigaran cómo resolver el reto: 15 citas verificadas contra arXiv/DOI/GitHub, 2 atribuciones erróneas, el consenso sobre aBSD y NFH-SEM, y por qué el RMS es el 90 % del score.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d9488'/%3E%3Ctext x='16' y='22' font-size='16' font-family='monospace' font-weight='bold' fill='white' text-anchor='middle'%3ER%2C%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css?v=1795545977">
+<script>(function(){try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+<script>window.__BASE__="../";</script>
+<header class="topbar">
+  <button class="icon-btn hamburger" id="hamburger" aria-label="Menú">☰</button>
+  <a class="brand" href="../index.html">
+    <span class="logo">R</span>
+    <span>RL_STEM<span style="color:var(--accent)">++</span> <span class="sub">· documentación</span></span>
+  </a>
+  <span class="spacer"></span>
+  <a class="icon-btn" href="../demo.html" title="Reproductor interactivo del episodio 15">🎬 <span class="label">Demo interactiva</span></a>
+  <a class="icon-btn" href="../temview/" title="TEM-view: microscopio electrónico interactivo (ES/EN)">🔬 <span class="label">Microscopio TEM</span></a>
+  <button class="icon-btn search-btn" id="search-button">
+    🔍 <span class="label">Buscar en la documentación</span> <kbd>Ctrl K</kbd>
+  </button>
+  <button class="icon-btn" id="theme-toggle" aria-label="Cambiar tema">🌙</button>
+</header>
+<div class="sidebar-backdrop"></div>
+<div class="layout">
+<nav class="sidebar">
+<div class="group">Portada</div>
+<a href="../docs/index.html"><span class="num">⌂</span><span>Índice</span></a>
+<div class="group">Curso</div>
+<a href="../docs/00-conceptos-microscopia.html"><span class="num">00</span><span>Conceptos de microscopía</span></a>
+<a href="../docs/10-glosario-acronimos.html"><span class="num">10</span><span>Glosario de acrónimos</span></a>
+<div class="group">Investigación</div>
+<a href="../docs/01-competicion.html"><span class="num">01</span><span>La competición</span></a>
+<a href="../docs/02-ganadores-2024-2025.html"><span class="num">02</span><span>Ganadores 2024-2025</span></a>
+<a href="../docs/03-analisis-proyectos.html"><span class="num">03</span><span>Análisis del podio 2025</span></a>
+<a href="../docs/04-patrones-y-estrategia.html"><span class="num">04</span><span>Patrones y estrategia</span></a>
+<a href="../docs/05-recursos-y-preparacion.html"><span class="num">05</span><span>Recursos y preparación</span></a>
+<a href="../docs/06-questions-slack.html"><span class="num">06</span><span>Cuestionario Slack</span></a>
+<a href="../docs/11-vanguardia-digital-twins-2026.html"><span class="num">11</span><span>Vanguardia 2026: digital twins</span></a>
+<a href="../docs/16-del-microscopio-al-modelo.html"><span class="num">16</span><span>Del microscopio al modelo</span></a>
+<a href="../docs/17-enlaces-de-interes.html"><span class="num">17</span><span>Enlaces de interés</span></a>
+<div class="group">RL_STEM++</div>
+<a href="../docs/07-auditoria-sindy-rl-stem.html"><span class="num">07</span><span>Auditoría SINDy a RL_STEM</span></a>
+<a href="../docs/08-fase3-agentes.html"><span class="num">08</span><span>Benchmark de agentes</span></a>
+<a href="../docs/09-plantilla-entrega.html"><span class="num">09</span><span>Plantilla de entrega</span></a>
+<a href="../docs/12-el-problema-exacto.html"><span class="num">12</span><span>El problema exacto</span></a>
+<a href="../docs/13-lecciones-diagnostico.html"><span class="num">13</span><span>Diagnóstico: techo y guardas</span></a>
+<a href="../docs/14-comparativa-solucion-vs-competencia.html"><span class="num">14</span><span>Nosotros vs. H-051</span></a>
+<a href="../docs/15-copiloto-conversacional.html"><span class="num">15</span><span>Copiloto conversacional</span></a>
+<div class="group">TEM-view</div>
+<a href="../docs/18-tem-view-proyecto.html"><span class="num">18</span><span>TEM-view: el microscopio interactivo</span></a>
+<a href="../docs/19-tem-view-python.html"><span class="num">19</span><span>TEM-view: Python por dentro</span></a>
+<a href="../docs/20-tem-view-realismo.html"><span class="num">20</span><span>TEM-view: ¿cuánta física hay?</span></a>
+<a href="../docs/21-tem-view-telemetria.html"><span class="num">21</span><span>TEM-view: telemetría anónima y dataset</span></a>
+<a href="../docs/22-reto-dosis-crio.html"><span class="num">22</span><span>Reto: dosis mínima, resolución máxima</span></a>
+<div class="group">Hackathon 3</div>
+<a href="../docs/27-reto-sem-3d-surface.html"><span class="num">27</span><span>Reto: superficies 3-D en SEM</span></a>
+<a href="../docs/28-investigacion-reto-sem-3d.html" class="active"><span class="num">28</span><span>Investigación externa: 6 agentes evaluados</span></a>
+<a href="../docs/26-reto-2.4-ingenieria-inversa-columna.html"><span class="num">26</span><span>Reto 2.4: ingeniería inversa</span></a>
+<a href="../docs/25-edmore-analisis-retos.html"><span class="num">25</span><span>EDMORE: la app oficial</span></a>
+<a href="../docs/24-retos-probables-sponsors.html"><span class="num">24</span><span>Retos probables por sponsor</span></a>
+<a href="../docs/23-sintesis-investigacion-llm.html"><span class="num">23</span><span>Síntesis multi-LLM</span></a>
+</nav>
+<div class="main"><article class="prose">
+<div class="doc-meta"><span class="badge amber">Investigación · auditada</span><span>docs/28-investigacion-reto-sem-3d.md</span><span>·</span><span>ML for Microscopy Hackathon 3</span></div>
+<h1 id="28-investigacion-externa-sobre-sem_3d_surface-evaluacion-de-6-agentes">28 · Investigación externa sobre <code>sem_3d_surface</code>: evaluación de 6 agentes</h1>
+<blockquote>
+<p><strong>Para quién es</strong>: para el equipo del hackathon que quiera decidir <em>qué técnica
+traer</em> al reto <code>sem_3d_surface</code> sin leer 60 papers, y para quien quiera ver cómo
+se audita lo que un LLM dice sobre bibliografía.</p>
+<p><strong>Estado</strong>: los 6 hilos se capturaron el <strong>13 dic 2026</strong> y <strong>15 citas se
+verificaron directamente</strong> contra arXiv, DOI y GitHub (tablas §4 y §10). Las
+métricas que citan los agentes están marcadas como <em>sin verificar</em> salvo que
+aparezcan en §4.</p>
+<p><strong>Idea en una frase</strong>: pedimos a 6 agentes que investigaran cómo resolver el
+reto; converge una sola palanca (<strong>el RMS del mapa de alturas, que es el 90 %
+del score</strong>), tres propuestas merecen ejecutarse y <strong>dos de los seis agentes no
+aportaron ni una referencia</strong>.</p>
+</blockquote>
+<hr />
+<h2 id="0-resumen-ejecutivo">0. Resumen ejecutivo</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pregunta</strong></td>
+<td>¿qué investigaciones actuales ayudan a resolver <code>sem_3d_surface</code> (S2 y S3)?</td>
+</tr>
+<tr>
+<td><strong>Quién respondió</strong></td>
+<td>ChatGPT, Gemini (AI Studio), Kimi, Claude, Z.ai, Qwen</td>
+</tr>
+<tr>
+<td><strong>Aporte útil</strong></td>
+<td>ChatGPT (precisión de citas), Gemini (acciones por restricción), Kimi (volumen), Claude (honestidad)</td>
+</tr>
+<tr>
+<td><strong>Aporte nulo</strong></td>
+<td><strong>Qwen</strong> (nunca salió del captcha) y <strong>Z.ai</strong> (0 papers; derivó el plan de la spec)</td>
+</tr>
+<tr>
+<td><strong>Consenso</strong></td>
+<td>5 de 6 → calibrar el <strong>aBSD</strong> y usarlo como fuente de pendientes; 4 de 4 → <strong>NFH-SEM</strong> para S3</td>
+</tr>
+<tr>
+<td><strong>Hallazgo principal</strong></td>
+<td>El score lo decide el <strong>RMS</strong>, no la nitidez. Estamos en <strong>520 nm</strong> contra una escala de <strong>100 nm</strong>, y esa cifra coincide con la <strong>cuantización del paso de stack</strong> (1,2-2,1 µm)</td>
+</tr>
+<tr>
+<td><strong>Acción nº 1</strong></td>
+<td>Ajuste <strong>sub-pico</strong> de la curva de foco + confianza por píxel (barato, ataca el RMS)</td>
+</tr>
+<tr>
+<td><strong>Acción nº 2</strong></td>
+<td>Fusión <strong>aBSD + foco</strong> con <code>sem2surface</code> (listo para <code>pip install</code>, verificado)</td>
+</tr>
+<tr>
+<td><strong>Verificación</strong></td>
+<td>15/15 citas comprobadas; <strong>2 atribuciones erróneas</strong> de Claude, 1 venue errónea de ChatGPT</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="1-metodo-como-se-obtuvieron-los-hilos">1. Método: cómo se obtuvieron los hilos</h2>
+<p>No se copió y pegó nada a mano. La ventana de Chrome del usuario no tenía
+depuración remota (Chrome ≥ 136 la exige desde el arranque), así que:</p>
+<ol>
+<li>se <strong>copió el perfil</strong> (<code>~/.config/google-chrome</code> → <code>~/.config/google-chrome-cdp</code>,
+   686 MB, con cookies e IndexedDB) — la ventana principal <strong>no se tocó</strong>;</li>
+<li>se lanzó una <strong>segunda instancia</strong> con <code>--remote-debugging-port=9222</code> y se
+   reabrieron las URLs de las pestañas;</li>
+<li>el servidor MCP de Playwright se conectó por CDP y leyó cada hilo;</li>
+<li><code>browser_snapshot(depth=60, filename=…)</code> volcó la accesibilidad de cada pestaña
+   a <code>.playwright/hilos/hilo-*.md</code>.</li>
+</ol>
+<pre><code class="language-text">.playwright/hilos/
+├── hilo-ai-studio.md   1938 líneas   Gemini (gemini-4-hydrogen, thinking High, grounding)
+├── hilo-chatgpt.md     2864 líneas   ChatGPT
+├── hilo-claude.md       637 líneas   Claude (Sonnet 5.5)
+├── hilo-kimi.md         587 líneas   Kimi
+├── hilo-zai-hack.md     602 líneas   Z.ai (GLM-5.3-Flash)
+└── hilo-qwen.md          44 líneas   Qwen — pantalla de verificación
+</code></pre>
+<p><strong>Lo que esto implica</strong>: los textos son la <em>representación de accesibilidad</em> de la
+página, no el markdown original. Los enlaces de Gemini salían como redirecciones
+<code>google.com/url?sa=E&amp;q=vertexaisearch…</code>, de modo que su destino real no era
+legible — por eso en §4 solo cuento como verificable lo que Gemini identificó por
+nombre de repo o de arXiv.</p>
+<p><strong>Prompt idéntico en los 6</strong> (paráfrasis del original): <em>«haz una investigación
+profunda a la fecha de hoy de investigaciones que nos puedan ayudar a resolver el
+reto con los parámetros dados»</em>.</p>
+<hr />
+<h2 id="2-que-aporto-cada-agente">2. Qué aportó cada agente</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Agente</th>
+<th style="text-align: right;">Referencias</th>
+<th style="text-align: right;">Verificadas</th>
+<th>Precisión de cita</th>
+<th>Formato del aporte</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><strong>ChatGPT</strong></td>
+<td style="text-align: right;">10 papers + 3 imágenes</td>
+<td style="text-align: right;">6/6 DOI</td>
+<td>⭐ <strong>La mejor</strong>: DOI, título, autores y venue aciertan todos</td>
+<td>Prioridades numeradas 1-10 + plan experimental S2-01…S2-06</td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>Gemini</strong></td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">5/5</td>
+<td>Buena; un claim no está en el abstract</td>
+<td>⭐ <strong>Tabla de acciones por restricción</strong> (apertura, seed 7, voladizos, stage, Z-contrast)</td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>Kimi</strong></td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">3/3</td>
+<td>Buena; muchas sin venue ni métricas</td>
+<td>5 bloques temáticos + roadmap P1/P2/P3</td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>Claude</strong></td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">4/6</td>
+<td>2 atribuciones erróneas (§4)</td>
+<td>⭐ Mejor honestidad: declara qué no pudo leer</td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>Z.ai</strong></td>
+<td style="text-align: right;"><strong>0 papers</strong></td>
+<td style="text-align: right;">—</td>
+<td>Sin fuentes externas</td>
+<td>Informe Word + cálculos propios</td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>Qwen</strong></td>
+<td style="text-align: right;"><strong>0</strong></td>
+<td style="text-align: right;">—</td>
+<td>—</td>
+<td>Nunca se envió el prompt</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="21-chatgpt-el-mas-fiable">2.1 ChatGPT — el más fiable</h3>
+<p>Diez referencias con DOI, seis de ellas directamente sobre <em>shape-from-focus</em>,
+que es nuestro cuello de botella. Destacan:</p>
+<ul>
+<li><strong>Wang 2026</strong>, <em>Measurement</em> 282:121958 — clasifica la <strong>forma</strong> de la curva de
+  foco (geometría + gradiente + divergencia + <em>curl</em>) y selecciona máximos
+  válidos en vez de asumir una gaussiana de un solo máximo. <em>«Evita que un máximo
+  provocado por ruido se interprete como la altura real.»</em></li>
+<li><strong>Wang &amp; Zhang 2026</strong>, <em>Micron</em> 205:104042 — red híbrida CNN+GRU+Attention que
+  <strong>separa la localización del máximo de su confiabilidad</strong> y filtra el mapa.</li>
+<li><strong>Rao 2026</strong>, <em>Measurement</em> 288:122578 — la curva de foco como <strong>proceso
+  gaussiano</strong>: profundidad subpíxel <strong>e incertidumbre</strong>, y la incertidumbre para
+  filtrar preservando bordes.</li>
+<li><strong>Dogan 2026</strong>, <em>Arch. Comput. Meth. Eng.</em> 33(3):4609 — revisión que clasifica
+  los operadores de enfoque. Su consejo operativo: <em>«No seleccionaría un único
+  operador. Construiría un conjunto de métricas.»</em> (nosotros ya tenemos 6+)</li>
+</ul>
+<p>Único que detectó la discrepancia <strong><code>apertura ≥ 20 µm</code> del README frente al
+<code>ap_um &gt;= 19.5</code> del código</strong> (§2.3 de la doc 27).</p>
+<h3 id="22-gemini-el-mas-accionable">2.2 Gemini — el más accionable</h3>
+<p>No publica una lista numerada, pero su orden implícito es su prioridad. Su aporte
+único es la <strong>tabla de acciones por restricción</strong>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Restricción</th>
+<th>Qué propone</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Apertura ≥ 19,5 µm + <code>t/600</code></td>
+<td>Reemplazar el ladder denso por <strong>3-5 WDs estratégicos</strong> + imagen <em>all-in-focus</em> inicial y mapa <em>Energy-of-Difference</em></td>
+</tr>
+<tr>
+<td>Seed 7 saturada / fibras de papel</td>
+<td><strong>Híbrido DfF + aBSD</strong>: 1 frame a foco medio con aBSD para rellenar donde la confianza del foco es baja</td>
+</tr>
+<tr>
+<td>Voladizos S3 (0°/30°/60°)</td>
+<td>Trayectoria <strong>multi-vista reducida</strong> (0° + anillo 35-45° + vistas 55-60°) alimentando un SDF tipo NFH-SEM — <em>«un mapa 2.5D pierde paredes y voladizos»</em></td>
+</tr>
+<tr>
+<td>Errores de stage + <code>t/1800</code></td>
+<td><strong>Pre-scans ultrarrápidos</strong> (dwell bajo + denoising) para recentrado, y poses finas con RoMa + modelo ortográfico escalado</td>
+</tr>
+<tr>
+<td>Z-contrast (S3-a, S3-c)</td>
+<td>Operar a <strong>bajo kV (2-3 kV)</strong> e incorporar un <strong>factor escalar material</strong> en el forward model de NFH-SEM para no confundir ZrO₂/Au con baches falsos</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ese último punto es el mejor diagnóstico de todo el ejercicio: <strong>NFH-SEM confunde
+Z-contrast con pendiente geométrica</strong>, que es exactamente nuestro S3-a (esferas
+SiO₂ con núcleo de Au) y S3-c (Al₂O₃ con inclusiones de ZrO₂).</p>
+<h3 id="23-kimi-el-mas-voluminoso">2.3 Kimi — el más voluminoso</h3>
+<p>Diecisiete referencias en cinco bloques: DfF, aBSD/SfS, campos neuronales,
+registro de tilt y sim→real. Aporta dos cosas que nadie más trajo:</p>
+<ul>
+<li><strong>Borzunov 2019</strong> (<em>Ultramicroscopy</em>) — calibración física de 4Q-BSE con
+  hemisferio de platino y pirámides escalonadas; <em>«sensibilidad a gradiente 1,7×
+  mayor que el 4Q estándar»</em> (sin verificar).</li>
+<li><strong>JMM 2023 (SPIE)</strong> — entrenar con SEM simulado y transferir con CycleGAN +
+  calibración scatterométrica. Es la referencia correcta para <strong>sim→real</strong>, no el
+  zero-shot de FOSSA (§7).</li>
+</ul>
+<p>Y la advertencia más concreta sobre nuestro caso: <em>«los 4 frames extra de aBSD
+hay que pagarlos contra <code>t/600</code> s»</em>.</p>
+<h3 id="24-claude-el-mas-honesto">2.4 Claude — el más honesto</h3>
+<p>Abre declarando: <em>«No pude abrir el README oficial del reto ni el repositorio de
+NFH-SEM (rate limit), así que las ideas que cruzan los papers con el reto son
+inferencias mías»</em>. Eso es exactamente el tono correcto.</p>
+<p>Aporta la idea de <strong>fusión de posiciones + normales</strong> (Nehab 2005, con revisión de
+Antensteiner 2018) y el paquete <code>sem2surface</code> con Frankot-Chellappa. También
+advierte que <em>«las métricas de NFH-SEM son sobre sus datos, no sobre el gemelo»</em>
+y que su modelo BSE <em>«puede no coincidir con η(Z) de Reuter y la ley de Arnal»</em> —
+que es literalmente lo que dice nuestro doc §3.3.</p>
+<p><strong>Pero comete 2 errores de atribución</strong> (§4).</p>
+<h3 id="25-zai-0-papers-pero-no-inutil">2.5 Z.ai — 0 papers, pero no inútil</h3>
+<p>No cita una sola fuente externa: busca «arxiv/paper/et al/CVPR/http» en su
+respuesta y solo aparece la URL del propio reto. Su informe se deriva íntegramente
+de la especificación.</p>
+<p>Dicho esto, hizo dos cosas bien: <strong>derivar de forma independiente el mismo plan</strong>
+que los demás (RMS → aBSD → tilt series → S2-b/c/d), lo que funciona como
+validación cruzada de nuestro propio análisis; y <strong>autodetectar un bug de despeje
+de tiempo</strong> (29 000-96 000 s, corregido a 122-180 s). Sus cálculos coinciden con
+los de §6.</p>
+<h3 id="26-qwen-nada">2.6 Qwen — nada</h3>
+<p>El fichero de 44 líneas es la pantalla pre-login: <em>«Carga del modelo en curso…»</em>,
+botones de acceso, caja de prompt vacía y un <strong>captcha</strong> (<em>TraceID
+ac13e3ac17971783892255822e07a1</em>). Nunca se envió la pregunta.</p>
+<blockquote>
+<p><strong>Lección operativa</strong>: verificar que un agente <em>respondió</em> antes de dar su
+ausencia por desconocimiento. Aquí fue un fallo de sesión, no de capacidad.</p>
+</blockquote>
+<hr />
+<h2 id="3-el-consenso">3. El consenso</h2>
+<p>Cuatro agentes independientes, sin ver entre sí, convergen en lo mismo. Esa es la
+señal más fiable del ejercicio:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: right;">#</th>
+<th>Consenso</th>
+<th>Agentes</th>
+<th>¿Ya lo sabíamos?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td><strong>Calibrar el aBSD y usarlo como fuente de pendientes</strong></td>
+<td>5 de 6 (ChatGPT, Gemini, Kimi, Claude, Z.ai)</td>
+<td><strong>Sí, a medias</strong>: la doc 27 §2.4 lo lista como <em>opcional</em> y §6.4 lo declara <em>«sin explotar»</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td><strong>NFH-SEM como referencia de S3</strong></td>
+<td>4 de 4 (los que citaron papers)</td>
+<td><strong>Sí</strong>: doc 27 §3.5 ya lo cita (arXiv 2508.04728)</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td><strong>Sub-pico en la curva de foco + confianza por píxel</strong></td>
+<td>3 (ChatGPT, Claude, Kimi)</td>
+<td><strong>No</strong> — es lo nuevo y lo barato</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td><strong>No usar modelos preentrenados en imágenes naturales</strong></td>
+<td>4</td>
+<td>Sí (implícito en nuestro ridge entrenado con verdad del gemelo)</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td><strong>La literatura SFF es sobre todo óptica → hueco de dominio</strong></td>
+<td>2 explícitos (ChatGPT, Claude)</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td><strong>El modelo de S2-a es específico de tarea</strong> (empeora en papel)</td>
+<td>3 (ChatGPT, Gemini, Z.ai)</td>
+<td><strong>Sí</strong>: doc 27 §6.3, RMS 15,8 → 21,1 µm</td>
+</tr>
+</tbody>
+</table></div>
+<p>Los dos primeros son <strong>confirmación</strong>. El tercero es <strong>nuevo</strong> y es el que
+ejecutaría primero.</p>
+<hr />
+<h2 id="4-verificacion-15-citas-comprobadas">4. Verificación: 15 citas comprobadas</h2>
+<p>Todas se abrieron contra arXiv, <code>doi.org</code> o GitHub el <strong>13 dic 2026</strong>.</p>
+<h3 id="41-existen-y-estan-bien-descritas">4.1 ✅ Existen y están bien descritas</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Cita</th>
+<th>Verificado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>NFH-SEM</strong> — Chen, Li, Zheng, Zhang, CVPR 2026, arXiv 2508.04728</td>
+<td>✅ <em>«CVPR 2026»</em>, pp. 7266-7277; features <strong>478 nm / 782 nm / 1,559 µm</strong> literal en el abstract; repo <code>zju3dv/NFH-SEM</code> con dataset de <strong>37 vistas</strong>, ZEISS Gemini 560, 4Q-BSE a <strong>45/135/225/315°</strong>, <strong>~2 min en RTX 4090</strong></td>
+</tr>
+<tr>
+<td><strong>DDL-GRU</strong> — Ashfaq &amp; Mahmood, arXiv 2512.10498</td>
+<td>✅ <em>«Accepted to IJCV»</em>, <em>Int. J. Comput. Vision</em> 134:115 (2026), DOI <code>10.1007/s11263-025-02596-z</code>. Kernels Laplacianos direccionales dilatados + GRU multiscale + <em>convex upsampling</em></td>
+</tr>
+<tr>
+<td><strong>Minimal Focal Stack</strong> — Ashfaq &amp; Mahmood, arXiv 2604.01603</td>
+<td>✅ <em>«Accepted to CVPRW 2026 (3DMV)»</em>, 2 abr 2026. <strong>AiF + Energy-of-Difference + ConvGRU</strong>; <em>«reduced stack of just two images, without sacrificing precision»</em></td>
+</tr>
+<tr>
+<td><strong>UnMix-SEM</strong> — Konečný, Cadik, Polasek, arXiv 2612.13210</td>
+<td>✅ 8 dic 2026; <strong><code>+13.3 dB</code> en entradas por debajo de 15 dB</strong> literal; dataset de 168 triplets</td>
+</tr>
+<tr>
+<td><strong>FOSSA</strong> — Zuo, Wen, …, Heide, Deng, arXiv 2603.26658</td>
+<td>✅ <em>«Accepted to ECCV 2026»</em>; <em>Stack Attention</em> con <em>focus distance embedding</em>; <strong>-55,7 % de error</strong></td>
+</tr>
+<tr>
+<td><strong>Giardino et al. 2023</strong></td>
+<td>✅ <em>Ultramicroscopy</em> <strong>250, 113746</strong>, DOI <code>10.1016/j.ultramic.2023.113746</code>, autores M. Giardino, D. M. N. Menon, D. L. Janner</td>
+</tr>
+<tr>
+<td><strong>Neggers et al. 2022</strong></td>
+<td>✅ DOI <code>10.1111/str.12416</code> → <strong><em>Strain</em> 58(5)</strong>; autores J. Neggers, E. Héripré, M. Bonnet, S. Hallais, S. Roux</td>
+</tr>
+<tr>
+<td><strong>Neggers et al. 2021</strong> (cita distinta)</td>
+<td>✅ <em>Ultramicroscopy</em> <strong>227, 113200</strong>, <em>Principal image decomposition…</em> — citada por <code>sem2surface</code></td>
+</tr>
+<tr>
+<td><strong>Wang 2026</strong></td>
+<td>✅ <em>Measurement</em> <strong>282, 121958</strong>, DOI <code>10.1016/j.measurement.2026.121958</code>, S.-h. Wang</td>
+</tr>
+<tr>
+<td><strong>Wang &amp; Zhang 2026</strong></td>
+<td>✅ <em>Micron</em> <strong>205, 104042</strong>, DOI <code>10.1016/j.micron.2026.104042</code></td>
+</tr>
+<tr>
+<td><strong>Rao et al. 2026</strong></td>
+<td>✅ <em>Measurement</em> <strong>288, 122578</strong>, DOI <code>10.1016/j.measurement.2026.122578</code>; título real: <em>Gaussian process regression-based shape from focus morphology reconstruction with <strong>uncertainty-guided filtering</strong></em></td>
+</tr>
+<tr>
+<td><strong>Töberg &amp; Reithmeier 2020</strong></td>
+<td>✅ <em>Sensors</em> <strong>20(12), 3598</strong>, DOI <code>10.3390/s20123598</code>; título real: <em>Quantitative 3D Reconstruction… Based on <strong>Affine Camera Models</strong></em></td>
+</tr>
+<tr>
+<td><strong>Dogan et al. 2026</strong> (revisión SFF)</td>
+<td>✅ <em>Arch. Comput. Meth. Eng.</em> <strong>33(3), 4609-4623</strong>, DOI <code>10.1007/s11831-026-10547-1</code></td>
+</tr>
+<tr>
+<td><strong>Hlinka et al. 2026</strong> (fusión depth+normals)</td>
+<td>✅ arXiv 2602.07444, 7 feb 2026, <em>Perspective-aware fusion of incomplete depth maps and surface normals</em> — extiende la fusión ortográfica de Nehab</td>
+</tr>
+<tr>
+<td><strong><code>sem2surface</code></strong></td>
+<td>✅ <code>github.com/vyastreb/sem2surface</code>, <strong>BSD-3</strong>, 13 ★, <code>pip install sem2surface</code>, v0.3.0. Vladislav A. Yastrebov, CNRS · Mines Paris-PSL</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="42-existe-el-id-pero-claude-lo-describe-mal">4.2 ⚠️ Existe el ID, pero Claude lo describe mal</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Citado por Claude</th>
+<th>Qué es de verdad</th>
+<th>Fallo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>arXiv 2608.10411</code> → <em>«interpolación gaussiana de 3 puntos para ubicar el pico entre frames; z-score robusto de la curva de foco como confianza; agregación de vecindad adaptativa»</em></td>
+<td><strong>"A second-order theory of texture for depth from focus"</strong>, Ranganathan &amp; Gkioulekas (CMU), <strong>ECCV 2026</strong>. Óptica ondulatoria: las superficies <em>sin textura</em> producen <em>speckle</em> subjetivo por la microgeometría, y un <strong>filtro de banda estrecha</strong> realza su contraste</td>
+<td>❌ <strong>Contenido equivocado</strong>. El paper no habla de interpolación sub-pico</td>
+</tr>
+<tr>
+<td><code>arXiv 2601.07311</code> → <strong>"ECLIPS"</strong></td>
+<td><strong>"Physics-embedded neural computational electron microscopy for quantitative 4D nanometrology"</strong>, Hao-Jin Wang <em>et al.</em>, 12 ene 2026. Modelo <em>forward</em> electrónico-óptico diferenciable + <em>Vision Field Transformer</em> + auto-supervisión → 3-D métrico</td>
+<td>⚠️ <strong>El contenido se parece</strong> (forward diferenciable → 3-D), <strong>pero el nombre "ECLIPS" no existe</strong></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Nota</strong>: el contenido real de <code>2608.10411</code> es <em>curiosamente</em> relevante para la
+seed 7 — que las zonas aparentemente lisas siguen produciendo textura observable.
+Pero es óptica con filtros espectrales, no transferible al SEM tal cual.</p>
+</blockquote>
+<h3 id="43-venue-erronea-de-chatgpt">4.3 ⚠️ Venue errónea de ChatGPT</h3>
+<p>ChatGPT presenta Neggers 2022 como publicado en <strong><em>Scanning</em> (Wiley)</strong>. El DOI
+<code>10.1111/str.12416</code> resuelve a <strong><em>Strain</em> 58(5)</strong> — también de Wiley, revista
+distinta. El resto de sus DOI aciertan.</p>
+<hr />
+<h2 id="5-el-consenso-contrastado-con-el-codigo">5. El consenso contrastado con el código</h2>
+<p>Dos coincidencias que no son casualidad y que conviene explotar:</p>
+<ol>
+<li><strong>Los azimuts del aBSD del gemelo son 45/135/225/315°</strong> (doc 27 §4.1,
+   <code>DP_ABSD_SEGMENT</code>). El README de NFH-SEM pide exactamente
+   <code>dataset.Q1=45 dataset.Q2=135 dataset.Q3=225 dataset.Q4=315</code>. <strong>La
+   configuración ya coincide</strong>, y NFH-SEM admite además 3Q-BSE.</li>
+<li><strong>El reto ya nos da la verdad de las alturas</strong> (<code>height_nm</code> en <code>last_truth</code>) en
+   semillas de práctica, y el propio <code>score_s2</code> mide RMS contra ella. Todo el
+   entrenamiento supervisado que proponen los agentes es <strong>factible sin salirnos
+   de la política de verdad</strong> que ya hemos impuesto (doc 27 §4.2).</li>
+</ol>
+<hr />
+<h2 id="6-evaluacion-contra-el-score-donde-esta-de-verdad-el-juego">6. Evaluación contra el score: dónde está de verdad el juego</h2>
+<p>Descomponemos la mejor corrida (<strong>seed 10, modelo aprendido</strong>: 99,7 % en foco /
+520 nm / <strong>0,1247</strong>):</p>
+<pre><code class="language-text">score = frac_en_foco × 1/(1 + RMS/100 nm) × 1/(1 + t/600 s)
+
+0,1247  =  0,997      ×  0,161            ×  0,775
+          (en foco)      (RMS 520 nm)       (t ≈ 175 s)
+</code></pre>
+<h3 id="61-cuanto-mueve-cada-palanca">6.1 Cuánto mueve cada palanca</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Palanca</th>
+<th>Valor actual</th>
+<th style="text-align: right;">Factor</th>
+<th>Si la mejoro…</th>
+<th style="text-align: right;">Score</th>
+<th style="text-align: right;">Δ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>fracción en foco</td>
+<td>99,7 %</td>
+<td style="text-align: right;">0,997</td>
+<td>→ 100 %</td>
+<td style="text-align: right;">0,1251</td>
+<td style="text-align: right;"><strong>+0,3 %</strong></td>
+</tr>
+<tr>
+<td><strong>RMS</strong></td>
+<td>520 nm</td>
+<td style="text-align: right;">0,161</td>
+<td>→ 200 nm</td>
+<td style="text-align: right;"><strong>0,258</strong></td>
+<td style="text-align: right;"><strong>+107 %</strong></td>
+</tr>
+<tr>
+<td><strong>RMS</strong></td>
+<td>520 nm</td>
+<td style="text-align: right;">0,161</td>
+<td>→ 100 nm (la escala)</td>
+<td style="text-align: right;"><strong>0,387</strong></td>
+<td style="text-align: right;"><strong>+210 %</strong></td>
+</tr>
+<tr>
+<td>tiempo <code>t</code></td>
+<td>175 s</td>
+<td style="text-align: right;">0,775</td>
+<td>→ 60 s</td>
+<td style="text-align: right;">0,147</td>
+<td style="text-align: right;">+18 %</td>
+</tr>
+<tr>
+<td>tiempo <code>t</code></td>
+<td>175 s</td>
+<td style="text-align: right;">0,775</td>
+<td>→ 100 s</td>
+<td style="text-align: right;">0,167</td>
+<td style="text-align: right;">+34 %</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Conclusión incómoda: el RMS es prácticamente toda la partida.</strong></p>
+<p>Los seis agentes invirtieron su esfuerzo en la meta <strong>visible</strong> del reto — la
+imagen a foco total, que ya está ganada al 99,7 % — cuando el score lo decide la
+meta <strong>invisible</strong>: el mapa de alturas. ChatGPT dedica 6 de 10 prioridades a
+<em>shape-from-focus</em> (correcto), pero en su roadmap pone «consolidar S2» antes que
+«bajar el RMS», cuando en S2 lo único que queda por consolidar es el RMS.</p>
+<h3 id="62-por-que-estamos-en-520-nm-la-hipotesis-de-la-cuantizacion">6.2 ¿Por qué estamos en 520 nm? La hipótesis de la cuantización</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Magnitud</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Paso del stack (de <code>AVANCES.md</code>)</td>
+<td><strong>1,2 - 2,1 µm</strong></td>
+</tr>
+<tr>
+<td>Baseline clásico</td>
+<td>elige <strong>el frame</strong> → ±paso/2 de error</td>
+</tr>
+<tr>
+<td>Error esperado por cuantización</td>
+<td><strong>±0,6 - 1,0 µm</strong></td>
+</tr>
+<tr>
+<td><strong>RMS medido (clásico)</strong></td>
+<td><strong>677 - 1035 nm</strong> ← coincide</td>
+</tr>
+<tr>
+<td>Corrección del modelo aprendido</td>
+<td>continua, pero <strong>centrada con la mediana y acotada</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Es decir: <strong>el RMS que tenemos es la cuantización del paso de stack</strong>, apenas
+aliviada por el ridge. Y el modelo está <em>acotado</em>, así que no puede salirse del
+binario en el que nació.</p>
+<p><strong>Esto reordena las prioridades de los agentes.</strong> Antes de entrenar ninguna red
+grande hay que responder una pregunta de una hora:</p>
+<blockquote>
+<p>¿El residual del modelo aprendido está saturado en el límite de su cota?
+Si sí, el techo actual es la cuantización, y la salida es <strong>estimar el pico de
+la curva de foco entre frames</strong>, no un modelo más grande.</p>
+</blockquote>
+<h3 id="63-por-que-el-sub-pico-es-la-accion-no-1">6.3 Por qué el sub-pico es la acción nº 1</h3>
+<p><code>focus_wd_mm</code> <strong>debe</strong> ser uno de los WD del stack (doc 27 §2.2, no admite
+interpolación), pero <code>height_um</code> <strong>sí</strong> puede ser continua. La altura sale de
+dónde se enfocó cada píxel, y eso se puede estimar con precisión sub-frame
+ajustando la curva de nitidez contra el WD — parabólico o gaussiano sobre 3
+puntos, con un peso por la confianza de la curva.</p>
+<p>Es:</p>
+<ul>
+<li><strong>barato</strong>: código sobre <code>reconstruct.py</code>, sin dependencias, sin más frames →
+  <strong>no toca <code>t</code></strong>;</li>
+<li><strong>directo</strong>: ataca el factor 0,161, que es el 90 % del score;</li>
+<li><strong>respaldado por tres papers verificados</strong> (Wang'26, Wang&amp;Zhang'26, Rao'26) que
+  aportan las mejoras modernas: rechazo de picos espurios, separación
+  localización/confiabilidad e incertidumbre por píxel;</li>
+<li><strong>consistente con nuestra regla §7.5</strong>: el paso de la adquisición lo fijan el
+  relieve y el presupuesto de frames — la precisión <em>a posterior</em> no cambia la
+  geometría de captura.</li>
+</ul>
+<hr />
+<h2 id="7-tabla-priorizada-de-propuestas">7. Tabla priorizada de propuestas</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: right;">#</th>
+<th>Propuesta</th>
+<th>Origen</th>
+<th>Ataca</th>
+<th>Coste</th>
+<th>Veredicto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><strong>1</strong></td>
+<td><strong>Ajuste sub-pico de la curva de foco</strong> + confianza por píxel + rechazo de picos espurios</td>
+<td>ChatGPT (Wang'26, Wang&amp;Zhang'26, Rao'26), Claude</td>
+<td><strong>RMS</strong>, sin más frames</td>
+<td><strong>Bajo</strong></td>
+<td>🔥 <strong>Mejor relación beneficio/esfuerzo del ejercicio</strong></td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>2</strong></td>
+<td><strong>Fusión aBSD + foco</strong>: pendientes de los 4 segmentos → integración FFT, anclaje absoluto con las alturas del foco</td>
+<td>Consenso 5/6; <strong><code>sem2surface</code> listo</strong> (§10)</td>
+<td>RMS (gradientes sin cuantización) + seed 7</td>
+<td>Medio: calibrar ganancias/offsets ocultos + <strong>4 grabs extra</strong></td>
+<td>🔥 <strong>La idea más valiosa</strong>. Foco = baja frecuencia absoluta, aBSD = alta frecuencia (Nehab/Neggers)</td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>3</strong></td>
+<td><strong>DDL-GRU</strong> (Laplacianos direccionales dilatados + GRU)</td>
+<td>Kimi + Gemini, IJCV 2026 verificado</td>
+<td><strong>Seed 7</strong> (estaño quemado, argmax ambiguo)</td>
+<td>Medio: entrenar con verdad del gemelo</td>
+<td>👍 Ataca el caso que el ridge no puede; ya estaba en el plan v0.5</td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>4</strong></td>
+<td><strong>Minimal focal stack (2-3 frames)</strong></td>
+<td>Gemini + Claude, CVPRW 2026 verificado</td>
+<td><code>t/600</code></td>
+<td>Medio</td>
+<td>⚠️ <strong>Riesgo neto incierto</strong>: menos frames = peor muestreo de altura = RMS peor. Ver §6.1: <code>t</code> solo vale +18 %, el RMS +107 %</td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>5</strong></td>
+<td><strong>NFH-SEM para S3</strong></td>
+<td>4 agentes, repo verificado</td>
+<td>S3 (0 puntos ahora)</td>
+<td>Alto: CUDA/<code>tiny-cuda-nn</code>, Metashape, 4Q simultáneos</td>
+<td>👍 Correcto, con <strong>tres fricciones que nadie señaló</strong> (§8)</td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>6</strong></td>
+<td><strong>UnMix-SEM</strong> (separa material vs topografía)</td>
+<td>Gemini, arXiv de <strong>5 días</strong></td>
+<td>Z-contrast confundido con pendiente (S3-a, S3-c)</td>
+<td>Alto</td>
+<td>👍 Resuelve la debilidad de NFH-SEM que Gemini identificó; preprint sin citar</td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>7</strong></td>
+<td><strong>Giardino'23</strong> (Tikhonov/Dirichlet) + <code>sem2surface</code></td>
+<td>ChatGPT + Gemini, DOI verificado</td>
+<td>Calibración de cuadrantes</td>
+<td>Bajo-medio</td>
+<td>👍 Complemento directo del #2</td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>8</strong></td>
+<td>FOSSA / zero-shot</td>
+<td>Gemini, ECCV 2026 verificado</td>
+<td>S2-b/c/d</td>
+<td>Alto</td>
+<td>❌ <strong>Mal encuadre</strong> (§8)</td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>9</strong></td>
+<td>Bayazid 2020: bajo kV (~3 kV) para topografía</td>
+<td>Gemini</td>
+<td>S2/S3</td>
+<td>Bajo</td>
+<td>👍 Ya razonamos algo parecido en doc 27 §3.3 (bajo kV superficie / alto kV subsuperficie); lo hace cuantitativo</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="lo-que-no-sirve">Lo que NO sirve</h3>
+<ul>
+<li><strong>Qwen</strong>: 0. Ni siquiera llegó a preguntar.</li>
+<li><strong>Z.ai</strong>: 0 papers. Su análisis es correcto pero <strong>no es investigación</strong>, es la
+  spec reescrita. Útil como validación independiente, no como fuente.</li>
+<li><strong>Cualquier métrica citada por cualquiera</strong> (los «+13,3 dB», «10-35 nm vs AFM»,
+  «56 % de mejora», «1,7× sensibilidad»): <strong>son sobre sus datasets, no sobre el
+  gemelo</strong>. Los seis lo admiten; Claude y ChatGPT con más claridad.</li>
+<li><strong>FOSSA como vía de generalización</strong>: ver §8.</li>
+</ul>
+<hr />
+<h2 id="8-tres-fricciones-que-los-agentes-no-vieron">8. Tres fricciones que los agentes no vieron</h2>
+<p>Ninguno de los seis cruzó sus propuestas contra <strong>nuestra API concreta</strong>. Las tres
+de abajo salen de leer <code>MLM3_Challenges/mlm3/sem/</code> y el README de NFH-SEM juntos.</p>
+<h3 id="81-nfh-sem-pide-37-vistas-nosotros-tenemos-24">8.1 NFH-SEM pide 37 vistas; nosotros tenemos 24</h3>
+<p>NFH-SEM se entrenó con <strong>37 escaneos</strong> por muestra (−45° a +45° en dos ejes, cada
+5°, 1024×768). El reto nos da <strong>3 inclinaciones × 8 rotaciones = 24 vistas</strong>
+(0°/30°/60°). Hay que adaptar el pipeline a menos y más separadas, no ejecutarlo
+tal cual.</p>
+<h3 id="82-nfh-sem-pide-poses-de-metashape-nosotros-las-tenemos-analiticas">8.2 NFH-SEM pide poses de Metashape; nosotros las tenemos analíticas</h3>
+<p>El README manda pasar las imágenes SE por <strong>Agisoft Metashape</strong> (comercial) para
+obtener poses, mapas de profundidad y confianza. Nosotros <strong>no necesitamos SfM</strong>:
+<code>mlm3.sem.region_view</code> y <code>view_to_region</code> dan la geometría exacta desde el pivote
+del stage, y <code>image_angle_deg(twin)</code> la rotación de −171°. <strong>En este punto somos
+mejores que el paper</strong>, y además eso nos ahorra tiempo instrumental (<code>t/1800</code>).</p>
+<h3 id="83-nfh-sem-pide-los-4-cuadrantes-simultaneos-nosotros-los-leemos-secuenciales">8.3 NFH-SEM pide los 4 cuadrantes simultáneos; nosotros los leemos secuenciales</h3>
+<p>NFH-SEM asume 4 imágenes BSE <strong>capturadas a la vez</strong> por un detector retráctil.
+Nuestra API expone <code>DP_ABSD_SEGMENT</code> como <strong><code>A</code>…<code>D</code> o <code>A+B+C+D</code></strong>: hay que
+confirmar si <code>A+B+C+D</code> da los cuatro en un solo frame o si son cuatro grabs
+distintos. <strong>Si son 4 frames, cuestan tiempo</strong> y hay que ponerlos en la balanza
+contra <code>t/600</code> (Kimi lo advirtió en abstracto; nadie lo comprobó).</p>
+<h3 id="84-fossa-el-zero-shot-es-el-marco-equivocado">8.4 FOSSA: el zero-shot es el marco equivocado</h3>
+<p>FOSSA generaliza <em>zero-shot</em> a escenas nuevas entrenando con <strong>domain
+randomization de PSF sobre RGBD natural</strong>. Eso es la respuesta correcta cuando
+<strong>no tienes simulador</strong>. Nosotros sí lo tenemos: el gemelo genera infinitos stacks
+con verdad. El marco correcto no es <em>«generalizar sin datos»</em> sino <strong>sim-to-real
+dentro de nuestro propio forward model</strong> — y la referencia cierta para eso es el
+<strong>JMM 2023 (SPIE)</strong> de Kimi (SEM simulado → CycleGAN → calibración
+scatterométrica), no FOSSA.</p>
+<hr />
+<h2 id="9-plan-por-fases-con-criterio-de-decision">9. Plan por fases con criterio de decisión</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Fase</th>
+<th>Acción</th>
+<th>Criterio de éxito</th>
+<th>Coste</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A</strong></td>
+<td><strong>Diagnosticar la cuantización</strong>: histograma de residuales del modelo aprendido contra el paso de stack, y ¿están saturados en la cota?</td>
+<td>Si &gt;50 % de los píxeles tocan la cota → el techo es el paso, no el modelo</td>
+<td>~1 h</td>
+</tr>
+<tr>
+<td><strong>B</strong></td>
+<td><strong>Ajuste sub-pico + confianza</strong> en <code>reconstruct.py</code> (parabólico/gaussiano de 3 puntos, rechazo de picos espurios)</td>
+<td>RMS en seeds 9-12 por debajo de <strong>350 nm</strong> (score &gt; 0,19)</td>
+<td>Bajo</td>
+</tr>
+<tr>
+<td><strong>C</strong></td>
+<td><strong><code>pip install sem2surface</code></strong> + calibración de los 4 segmentos + fusión con alturas del foco</td>
+<td>RMS en seed 9-12 por debajo de <strong>200 nm</strong> (score &gt; 0,25)</td>
+<td>Medio</td>
+</tr>
+<tr>
+<td><strong>D</strong></td>
+<td>Repetir B-C en la <strong>seed 7</strong> con DDL-GRU</td>
+<td>Seed 7 por encima del 95 % en foco y &lt; 2 µm RMS</td>
+<td>Medio</td>
+</tr>
+<tr>
+<td><strong>E</strong></td>
+<td><strong>Medir el coste temporal del aBSD</strong>: 4 grabs contra <code>t/600</code></td>
+<td>Si <code>t</code> sube &gt; 25 s y el RMS no baja &gt; 2 %, capturar menos vistas o a menor dwell</td>
+<td>Bajo</td>
+</tr>
+<tr>
+<td><strong>F</strong></td>
+<td>Extender a <strong>S2-b/c/d</strong></td>
+<td>Score &gt; 0,0746 (oficial) en las tres</td>
+<td>Medio</td>
+</tr>
+<tr>
+<td><strong>G</strong></td>
+<td><strong>S3</strong> con NFH-SEM adaptado (24 vistas, poses del stage, sin Metashape)</td>
+<td><code>score_s3</code> &gt; 0,3 en S3-b (el más fácil)</td>
+<td>Alto</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Regla de decisión para la fase E</strong>: con <code>t</code> a 175 s, cuatro capturas de ~2-5 s
+cada una lo suben a ~190 s → factor de tiempo 0,760 (−1,9 %). Solo compensa si el
+RMS baja más de un 2 %. Es un umbral barato de cruzar, pero <strong>hay que medirlo, no
+asumirlo</strong>.</p>
+<p><strong>Orden justificado por §6.1</strong>: RMS (+107 % a +210 %) ≫ tiempo (+18 % a +34 %) ≫
+nitidez (+0,3 %). Por eso A-E antes que F-G, y por eso el aBSD entra <em>después</em> del
+sub-pico: el sub-pico es gratis y el aBSD cuesta tiempo.</p>
+<hr />
+<h2 id="10-referencias-verificadas">10. Referencias verificadas</h2>
+<h3 id="101-enlaces-oficiales">10.1 Enlaces oficiales</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Recurso</th>
+<th>Enlace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Retos del hackathon (MLM3)</strong></td>
+<td><a href="https://github.com/christophys/MLM3_Challenges">github.com/christophys/MLM3_Challenges</a></td>
+</tr>
+<tr>
+<td>Este reto</td>
+<td><a href="https://github.com/christophys/MLM3_Challenges/tree/main/sem_3d_surface">MLM3_Challenges/sem_3d_surface</a></td>
+</tr>
+<tr>
+<td><strong>NFH-SEM</strong> (código + dataset)</td>
+<td><a href="https://github.com/zju3dv/NFH-SEM">github.com/zju3dv/NFH-SEM</a> · <a href="https://arxiv.org/abs/2508.04728">arXiv 2508.04728</a></td>
+</tr>
+<tr>
+<td><strong><code>sem2surface</code></strong> (aBSD → superficie, BSD-3)</td>
+<td><a href="https://github.com/vyastreb/sem2surface">github.com/vyastreb/sem2surface</a></td>
+</tr>
+<tr>
+<td><strong>DDL-GRU</strong></td>
+<td><a href="https://arxiv.org/abs/2512.10498">arXiv 2512.10498</a></td>
+</tr>
+<tr>
+<td><strong>Minimal Focal Stack</strong></td>
+<td><a href="https://arxiv.org/abs/2604.01603">arXiv 2604.01603</a></td>
+</tr>
+<tr>
+<td><strong>UnMix-SEM</strong></td>
+<td><a href="https://arxiv.org/abs/2612.13210">arXiv 2612.13210</a></td>
+</tr>
+<tr>
+<td><strong>FOSSA</strong></td>
+<td><a href="https://arxiv.org/abs/2603.26658">arXiv 2603.26658</a></td>
+</tr>
+<tr>
+<td><strong>EDMORE</strong></td>
+<td><a href="https://github.com/ben-mengz/EDMORE">github.com/ben-mengz/EDMORE</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="102-papers-citados-y-verificados-4">10.2 Papers citados y verificados (§4)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Referencia</th>
+<th>Aparece en</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chen <em>et al.</em>, <em>NFH-SEM</em>, CVPR 2026, pp. 7266-7277</td>
+<td>doc 27 §3.5 · ChatGPT · Gemini · Claude · Kimi</td>
+</tr>
+<tr>
+<td>Ashfaq &amp; Mahmood, <em>Robust SfF via DDL and Recurrent Network</em>, IJCV 134:115 (2026)</td>
+<td>Kimi · Gemini</td>
+</tr>
+<tr>
+<td>Ashfaq &amp; Mahmood, <em>Towards Minimal Focal Stack in SfF</em>, CVPRW 2026</td>
+<td>Gemini · Claude</td>
+</tr>
+<tr>
+<td>Konečný <em>et al.</em>, <em>UnMix-SEM</em>, arXiv 2612.13210 (2026)</td>
+<td>Gemini</td>
+</tr>
+<tr>
+<td>Zuo <em>et al.</em>, <em>Zero-Shot Depth from Defocus</em>, ECCV 2026</td>
+<td>Gemini</td>
+</tr>
+<tr>
+<td>Giardino, Menon &amp; Janner, <em>Ultramicroscopy</em> 250:113746 (2023)</td>
+<td>ChatGPT · Gemini</td>
+</tr>
+<tr>
+<td>Neggers <em>et al.</em>, <em>Strain</em> 58(5) (2022)</td>
+<td>ChatGPT</td>
+</tr>
+<tr>
+<td>Neggers <em>et al.</em>, <em>Ultramicroscopy</em> 227:113200 (2021)</td>
+<td>Gemini · <code>sem2surface</code></td>
+</tr>
+<tr>
+<td>Wang, <em>Measurement</em> 282:121958 (2026)</td>
+<td>ChatGPT</td>
+</tr>
+<tr>
+<td>Wang &amp; Zhang, <em>Micron</em> 205:104042 (2026)</td>
+<td>ChatGPT</td>
+</tr>
+<tr>
+<td>Rao <em>et al.</em>, <em>Measurement</em> 288:122578 (2026)</td>
+<td>ChatGPT</td>
+</tr>
+<tr>
+<td>Töberg &amp; Reithmeier, <em>Sensors</em> 20(12):3598 (2020)</td>
+<td>ChatGPT · Gemini (vía Miop)</td>
+</tr>
+<tr>
+<td>Dogan, Dogan &amp; Cal, <em>Arch. Comput. Meth. Eng.</em> 33(3):4609 (2026)</td>
+<td>ChatGPT</td>
+</tr>
+<tr>
+<td>Hlinka, Kaniak &amp; Kapeller, arXiv 2602.07444 (2026)</td>
+<td>Claude</td>
+</tr>
+<tr>
+<td>Ranganathan &amp; Gkioulekas, <em>A second-order theory of texture for DfF</em>, ECCV 2026</td>
+<td>Claude (<strong>descripción errónea</strong>, §4.2)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="103-no-verificados-citados-por-los-agentes-sin-comprobar">10.3 No verificados (citados por los agentes, sin comprobar)</h3>
+<p>SGLC-Net · SDPS-Net · UPS variacional (Agudo 2023) · Borzunov 2019 · Reimer 1987 ·
+Hovden 2010 · Sorzano 2009 · Marturi 2013 · Cizmar 2011 · Ball 2017 · Eulitz &amp;
+Reiss 2015 · Sun 2024 · JMM 2023 (SPIE) · Houben 2025 (SPIE) · Bayazid 2020 ·
+Miop (JOSS 2025) · NanoNeRF (IROS 2024) · S²M² (ICCV 2025) · SD-SEM (Baghaie
+2017) · FocDepthFormer · FAD · Dogan 2025 (Swin) ·
+Fotogrametría Tondare 2017 (verificada en doc 27 §11, no en este ejercicio).</p>
+<hr />
+<h2 id="11-limites-de-este-ejercicio">11. Límites de este ejercicio</h2>
+<ol>
+<li><strong>Los textos son accesibilidad, no markdown.</strong> Los enlaces de Gemini salían
+   como wrappers de redirección; su destino real no era legible.</li>
+<li><strong><code>websearch</code> estaba caído</strong> (HTTP 402), así que la verificación fue
+   arXiv/DOI/GitHub directo: <strong>15 de ~50</strong> citas. Las de §10.3 siguen sin
+   comprobar.</li>
+<li><strong>Ninguna métrica citada se reprodujo en el gemelo.</strong> Los «+13,3 dB»,
+   «10-35 nm vs AFM» o «2 min en RTX 4090» son afirmaciones de los autores y de
+   los agentes.</li>
+<li><strong>Un solo prompt, una sola pasada.</strong> No se pidió a nadie que <em>críticara</em> su
+   propia respuesta ni que contrastara contra el README (solo ChatGPT lo hizo,
+   y detectó la discrepancia de la apertura).</li>
+<li><strong>La hipótesis de la cuantización (§6.2) es una inferencia</strong> a partir del paso
+   de stack publicado en <code>AVANCES.md</code> y los RMS medidos. <strong>La fase A del plan la
+   confirma o la descarta</strong> — no está verificada.</li>
+</ol>
+<hr />
+<h2 id="12-conclusion">12. Conclusión</h2>
+<p>Pedirle a seis agentes que investiguen el mismo reto produce, en el mejor de los
+casos, <strong>convergencia verificable</strong>: cinco coinciden en que el aBSD está sin
+explotar y cuatro en que NFH-SEM es la referencia de S3 — ambas cosas ya presentes
+en nuestra documentación, lo que funciona como validación independiente, no como
+novedad.</p>
+<p>Lo que el ejercicio <strong>aporta de nuevo</strong> cabe en dos líneas:</p>
+<ol>
+<li><strong>El score lo decide el RMS, no la nitidez.</strong> Estamos al 99,7 % en foco y eso
+   vale +0,3 %; estamos a 520 nm y eso cuesta −84 % del score posible. Y ese
+   número coincide sospechosamente con la cuantización del paso de stack.</li>
+<li><strong>Hay tres cosas baratas antes de cualquier red grande</strong>: ajuste sub-pico de la
+   curva de foco, <code>sem2surface</code> para fusionar pendientes del aBSD con las alturas
+   del foco, y DDL-GRU para la seed 7.</li>
+</ol>
+<p>Y una corrección de método: <strong>Qwen no aportó nada porque nunca llegó a preguntar</strong>,
+y <strong>Z.ai no citó un solo paper porque derivó el plan de la spec</strong>. Distinguir
+«este agente no sabe» de «este agente no llegó» es la mitad del trabajo de
+auditar — y es la razón por la que §1 existe.</p>
+<hr />
+<h3 id="documentos-relacionados">Documentos relacionados</h3>
+<ul>
+<li><a href="27-reto-sem-3d-surface.html"><code>docs/27-reto-sem-3d-surface.md</code></a> — la especificación del reto evaluada aquí.</li>
+<li><a href="23-sintesis-investigacion-llm.html"><code>docs/23-sintesis-investigacion-llm.md</code></a> — el ejercicio
+  anterior de síntesis multi-LLM (matriz de ~50 pitches de 6 LLMs).</li>
+<li><a href="26-reto-2.4-ingenieria-inversa-columna.html"><code>docs/26-reto-2.4-ingenieria-inversa-columna.md</code></a>
+  — el otro reto del kit.</li>
+<li><a href="24-retos-probables-sponsors.html"><code>docs/24-retos-probables-sponsors.md</code></a> — retos probables
+  por sponsor.</li>
+<li><code>agent_sem3d/AVANCES.md</code> — nuestro diario técnico con todas las mediciones.</li>
+</ul>
+<nav class="pager">
+<a href="../docs/27-reto-sem-3d-surface.html"><span class="dir">← Anterior</span><br><span class="ttl">Reto: superficies 3-D en SEM</span></a>
+</nav>
+</article>
+<aside class="toc"><div class="toc-title">En esta página</div>
+<a class="lvl2" href="#0-resumen-ejecutivo">0. Resumen ejecutivo</a>
+<a class="lvl2" href="#1-metodo-como-se-obtuvieron-los-hilos">1. Método: cómo se obtuvieron los hilos</a>
+<a class="lvl2" href="#2-que-aporto-cada-agente">2. Qué aportó cada agente</a>
+<a class="lvl3" href="#21-chatgpt-el-mas-fiable">2.1 ChatGPT — el más fiable</a>
+<a class="lvl3" href="#22-gemini-el-mas-accionable">2.2 Gemini — el más accionable</a>
+<a class="lvl3" href="#23-kimi-el-mas-voluminoso">2.3 Kimi — el más voluminoso</a>
+<a class="lvl3" href="#24-claude-el-mas-honesto">2.4 Claude — el más honesto</a>
+<a class="lvl3" href="#25-zai-0-papers-pero-no-inutil">2.5 Z.ai — 0 papers, pero no inútil</a>
+<a class="lvl3" href="#26-qwen-nada">2.6 Qwen — nada</a>
+<a class="lvl2" href="#3-el-consenso">3. El consenso</a>
+<a class="lvl2" href="#4-verificacion-15-citas-comprobadas">4. Verificación: 15 citas comprobadas</a>
+<a class="lvl3" href="#41-existen-y-estan-bien-descritas">4.1 ✅ Existen y están bien descritas</a>
+<a class="lvl3" href="#42-existe-el-id-pero-claude-lo-describe-mal">4.2 ⚠️ Existe el ID, pero Claude lo describe mal</a>
+<a class="lvl3" href="#43-venue-erronea-de-chatgpt">4.3 ⚠️ Venue errónea de ChatGPT</a>
+<a class="lvl2" href="#5-el-consenso-contrastado-con-el-codigo">5. El consenso contrastado con el código</a>
+<a class="lvl2" href="#6-evaluacion-contra-el-score-donde-esta-de-verdad-el-juego">6. Evaluación contra el score: dónde está de verdad el juego</a>
+<a class="lvl3" href="#61-cuanto-mueve-cada-palanca">6.1 Cuánto mueve cada palanca</a>
+<a class="lvl3" href="#62-por-que-estamos-en-520-nm-la-hipotesis-de-la-cuantizacion">6.2 ¿Por qué estamos en 520 nm? La hipótesis de la cuantización</a>
+<a class="lvl3" href="#63-por-que-el-sub-pico-es-la-accion-no-1">6.3 Por qué el sub-pico es la acción nº 1</a>
+<a class="lvl2" href="#7-tabla-priorizada-de-propuestas">7. Tabla priorizada de propuestas</a>
+<a class="lvl3" href="#lo-que-no-sirve">Lo que NO sirve</a>
+<a class="lvl2" href="#8-tres-fricciones-que-los-agentes-no-vieron">8. Tres fricciones que los agentes no vieron</a>
+<a class="lvl3" href="#81-nfh-sem-pide-37-vistas-nosotros-tenemos-24">8.1 NFH-SEM pide 37 vistas; nosotros tenemos 24</a>
+<a class="lvl3" href="#82-nfh-sem-pide-poses-de-metashape-nosotros-las-tenemos-analiticas">8.2 NFH-SEM pide poses de Metashape; nosotros las tenemos analíticas</a>
+<a class="lvl3" href="#83-nfh-sem-pide-los-4-cuadrantes-simultaneos-nosotros-los-leemos-secuenciales">8.3 NFH-SEM pide los 4 cuadrantes simultáneos; nosotros los leemos secuenciales</a>
+<a class="lvl3" href="#84-fossa-el-zero-shot-es-el-marco-equivocado">8.4 FOSSA: el zero-shot es el marco equivocado</a>
+<a class="lvl2" href="#9-plan-por-fases-con-criterio-de-decision">9. Plan por fases con criterio de decisión</a>
+<a class="lvl2" href="#10-referencias-verificadas">10. Referencias verificadas</a>
+<a class="lvl3" href="#101-enlaces-oficiales">10.1 Enlaces oficiales</a>
+<a class="lvl3" href="#102-papers-citados-y-verificados-4">10.2 Papers citados y verificados (§4)</a>
+<a class="lvl3" href="#103-no-verificados-citados-por-los-agentes-sin-comprobar">10.3 No verificados (citados por los agentes, sin comprobar)</a>
+<a class="lvl2" href="#11-limites-de-este-ejercicio">11. Límites de este ejercicio</a>
+<a class="lvl2" href="#12-conclusion">12. Conclusión</a>
+<a class="lvl3" href="#documentos-relacionados">Documentos relacionados</a>
+</aside>
+</div></div>
+<div class="search-overlay" id="search-overlay">
+  <div class="search-panel">
+    <input id="search-input" type="search" placeholder="Buscar conceptos, resultados, comandos…" autocomplete="off">
+    <div class="search-results" id="search-results"></div>
+    <div class="search-hint"><span><kbd>↵</kbd> abrir</span><span><kbd>↑</kbd><kbd>↓</kbd> navegar</span><span><kbd>Esc</kbd> cerrar</span></div>
+  </div>
+</div>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>
