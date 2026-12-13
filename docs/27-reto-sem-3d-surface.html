@@ -125,6 +125,13 @@ score medido en el gemelo, y S3 está pendiente.</p>
 <hr />
 <h2 id="1-que-es-exactamente-el-reto">1. Qué es exactamente el reto</h2>
 <h3 id="11-el-repositorio">1.1. El repositorio</h3>
+<p><strong>Fuente:</strong> <a href="https://github.com/christophys/MLM3_Challenges">github.com/christophys/MLM3_Challenges</a>
+· licencia <strong>Apache-2.0</strong> · clonar con:</p>
+<pre><code class="language-sh">git clone https://github.com/christophys/MLM3_Challenges &amp;&amp; cd MLM3_Challenges
+git clone https://github.com/ben-mengz/EDMORE ../EDMORE   # gemelos (opción A)
+export EDMORE=$PWD/../EDMORE
+pip install -r requirements.txt
+</code></pre>
 <pre><code class="language-text">MLM3_Challenges/                  # Apache-2.0 · christophys/MLM3_Challenges
 ├── sem_3d_surface/               # ← este reto
 │   ├── README.md                 # especificación completa (S2 + S3)
@@ -137,10 +144,15 @@ score medido en el gemelo, y S3 está pendiente.</p>
 ├── mlm3/edmore.py                # localiza EDMORE y pone emtwin y twins en el path
 └── tools/                        # generadores de READMEs y notebooks
 </code></pre>
-<p>El reto se apoya en <strong>EDMORE</strong> (la app oficial del hackathon): su gemelo SEM
-(<code>vendor/sem-twin</code>) habla la <strong>ZEISS SmartSEM Remote API</strong> en el puerto 8300, y el
-propio reto trae un <em>harness</em> en proceso que responde <strong>las mismas llamadas</strong>. El
-mismo script corre en uno y en otro, y en el microscopio real.</p>
+<p>El reto se apoya en <strong><a href="https://github.com/ben-mengz/EDMORE">EDMORE</a></strong> (la app oficial
+del hackathon, Apache-2.0): su gemelo SEM (<code>vendor/sem-twin</code>) habla la <strong>ZEISS SmartSEM
+Remote API</strong> en el puerto 8300, y el propio reto trae un <em>harness</em> en proceso que responde
+<strong>las mismas llamadas</strong>. El mismo script corre en uno y en otro, y en el microscopio real.</p>
+<blockquote>
+<p>Los especímenes totalmente 3-D de <strong>S3</strong> vienen con
+<a href="https://github.com/ben-mengz/EDMORE/pull/8">EDMORE PR #8</a> (rama <code>sem-3d-specimens</code>)
+hasta que se fusionen; el resto del kit funciona con la rama principal (v0.4.1).</p>
+</blockquote>
 <h3 id="12-las-dos-opciones-de-ejecucion">1.2. Las dos opciones de ejecución</h3>
 <div class="table-wrap"><table>
 <thead>
@@ -906,6 +918,37 @@ $PY -m unittest discover -s tests -v        # 8 pruebas, en verde
 de práctica (<code>&lt; 1000</code>) y sólo para construir el dataset; la inferencia jamás la lee.</p>
 <hr />
 <h2 id="11-referencias-y-documentos-relacionados">11. Referencias y documentos relacionados</h2>
+<h3 id="enlaces-oficiales">Enlaces oficiales</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Recurso</th>
+<th>Enlace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Retos del hackathon (MLM3)</strong></td>
+<td><a href="https://github.com/christophys/MLM3_Challenges">github.com/christophys/MLM3_Challenges</a></td>
+</tr>
+<tr>
+<td>Este reto en concreto</td>
+<td><a href="https://github.com/christophys/MLM3_Challenges/tree/main/sem_3d_surface">MLM3_Challenges/sem_3d_surface</a></td>
+</tr>
+<tr>
+<td><strong>EDMORE</strong> (app oficial, gemelos TEM/SEM)</td>
+<td><a href="https://github.com/ben-mengz/EDMORE">github.com/ben-mengz/EDMORE</a></td>
+</tr>
+<tr>
+<td>PR de los especímenes 3-D de S3</td>
+<td><a href="https://github.com/ben-mengz/EDMORE/pull/8">ben-mengz/EDMORE#8</a></td>
+</tr>
+<tr>
+<td>Kit público del reto 2.4 (el otro reto)</td>
+<td><a href="26-reto-2.4-ingenieria-inversa-columna.html"><code>docs/26</code></a></td>
+</tr>
+</tbody>
+</table></div>
 <h3 id="archivos">Archivos</h3>
 <div class="table-wrap"><table>
 <thead>
@@ -1026,6 +1069,7 @@ aprendido a las otras tres tareas de S2.</p>
 <a class="lvl2" href="#9-plan">9. Plan</a>
 <a class="lvl2" href="#10-reproduccion">10. Reproducción</a>
 <a class="lvl2" href="#11-referencias-y-documentos-relacionados">11. Referencias y documentos relacionados</a>
+<a class="lvl3" href="#enlaces-oficiales">Enlaces oficiales</a>
 <a class="lvl3" href="#archivos">Archivos</a>
 <a class="lvl3" href="#documentos-relacionados">Documentos relacionados</a>
 <a class="lvl3" href="#literatura-citada-por-el-propio-reto">Literatura citada por el propio reto</a>
