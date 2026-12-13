@@ -58,6 +58,7 @@
 <a href="../docs/21-tem-view-telemetria.html"><span class="num">21</span><span>TEM-view: telemetría anónima y dataset</span></a>
 <a href="../docs/22-reto-dosis-crio.html"><span class="num">22</span><span>Reto: dosis mínima, resolución máxima</span></a>
 <div class="group">Hackathon 3</div>
+<a href="../docs/27-reto-sem-3d-surface.html"><span class="num">27</span><span>Reto: superficies 3-D en SEM</span></a>
 <a href="../docs/26-reto-2.4-ingenieria-inversa-columna.html"><span class="num">26</span><span>Reto 2.4: ingeniería inversa</span></a>
 <a href="../docs/25-edmore-analisis-retos.html"><span class="num">25</span><span>EDMORE: la app oficial</span></a>
 <a href="../docs/24-retos-probables-sponsors.html"><span class="num">24</span><span>Retos probables por sponsor</span></a>
@@ -174,6 +175,10 @@ Evento: 15–17 de diciembre de 2026 · Híbrido (Zoom + Slack + Miro)
 <td><a href="26-reto-2.4-ingenieria-inversa-columna.html">26-reto-2.4-ingenieria-inversa-columna.md</a></td>
 <td><strong>Reto 2.4 investigado a fondo (7 dic)</strong>: la columna TEM <em>as-built</em>, niveles L1–L3 (<strong>18/33/52 parámetros</strong>), física Glaser/emtwin, API y reglas, <strong>CRB de referencia</strong> (L1 18 <code>well</code>; L2 31+2; L3 37+10+5), scoring 0,6 accuracy + 0,4 interval score, baseline <strong>0,412</strong>, estrategia de experimentos/inferencia/UQ, plan 8–13 dic y relación con TEM-view y los docs 23–25</td>
 </tr>
+<tr>
+<td><a href="27-reto-sem-3d-surface.html">27-reto-sem-3d-surface.md</a></td>
+<td><strong>Reto <code>sem_3d_surface</code> descrito en detalle (13 dic)</strong>: S2 (imagen a foco total + mapa de alturas) y S3 (modelo 3-D desde tilt series) — las 8 tareas con DOF, relieve y resolución objetivo, <strong>scoring exacto</strong> (<code>score_s2</code>/<code>score_s3</code>), la API SmartSEM y el gemelo SEM, la verdad fuera del camino de inferencia, <strong>nuestro agente <code>agent_sem3d/</code></strong> con resultados medidos (0,092–0,125 vs 0,0746 del ejemplo oficial) y plan v0.5 → S3</td>
+</tr>
 </tbody>
 </table></div>
 <h2 id="repos-clonados-localmente">🗂️ Repos clonados localmente</h2>
@@ -238,6 +243,7 @@ Evento: 15–17 de diciembre de 2026 · Híbrido (Zoom + Slack + Miro)
 <li>[x] <strong>Deducción de retos probables por sponsor</strong> (<code>docs/24</code>, 5 dic): cruza las categorías de premio ya anunciadas (AFM/SPM, Cross-Correlative, Gin-Situ, Theia AI) con el pool 2025 y las matrices sponsor→reto de los LLMs → 12 retos probables rankeados + módulos pre-preparables por escenario para los días previos al 14 dic</li>
 <li>[x] <strong>Análisis de EDMORE como base de retos</strong> (<code>docs/25</code>, 7 dic): inventario de la app oficial (gemelos TEM/SEM + MCP + AutoScript/SmartSEM + ground truth + reto 2.4 publicado) → cobertura 7 directos / 4 parciales / 2 no, señal de sus problemas abiertos y plan de preparación para migrar la práctica al entorno oficial</li>
 <li>[x] <strong>Reto 2.4 investigado a fondo</strong> (<code>docs/26</code>, 7 dic): especificación, física Glaser/emtwin, API y reglas, CRB de referencia por nivel, scoring y baseline, estrategia de experimentos + inferencia + UQ y plan de ejecución 8–17 dic; kit público Apache-2.0 verificado en local (quickstart y oráculo)</li>
+<li>[x] <strong>Reto <code>sem_3d_surface</code> descrito a fondo</strong> (<code>docs/27</code>, 13 dic): S2 (foco total + mapa de alturas) y S3 (modelo 3-D desde tilt series) — tareas, DOF vs relieve, scoring exacto, API SmartSEM/gemelo SEM, nuestro agente <code>agent_sem3d/</code> con números medidos frente al ejemplo oficial y el plan hasta S3</li>
 </ul>
 <nav class="pager">
 <span></span>

@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>27 · Reto: superficies 3-D en SEM — RL_STEM++</title>
+<meta name="description" content="Descripción detallada del reto sem_3d_surface (MLM3): S2 imagen a foco total + mapa de alturas y S3 modelo 3-D desde tilt series, su scoring, el gemelo SEM y nuestro agente con resultados medidos.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d9488'/%3E%3Ctext x='16' y='22' font-size='16' font-family='monospace' font-weight='bold' fill='white' text-anchor='middle'%3ER%2C%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css?v=1795545977">
+<script>(function(){try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+<script>window.__BASE__="../";</script>
+<header class="topbar">
+  <button class="icon-btn hamburger" id="hamburger" aria-label="Menú">☰</button>
+  <a class="brand" href="../index.html">
+    <span class="logo">R</span>
+    <span>RL_STEM<span style="color:var(--accent)">++</span> <span class="sub">· documentación</span></span>
+  </a>
+  <span class="spacer"></span>
+  <a class="icon-btn" href="../demo.html" title="Reproductor interactivo del episodio 15">🎬 <span class="label">Demo interactiva</span></a>
+  <a class="icon-btn" href="../temview/" title="TEM-view: microscopio electrónico interactivo (ES/EN)">🔬 <span class="label">Microscopio TEM</span></a>
+  <button class="icon-btn search-btn" id="search-button">
+    🔍 <span class="label">Buscar en la documentación</span> <kbd>Ctrl K</kbd>
+  </button>
+  <button class="icon-btn" id="theme-toggle" aria-label="Cambiar tema">🌙</button>
+</header>
+<div class="sidebar-backdrop"></div>
+<div class="layout">
+<nav class="sidebar">
+<div class="group">Portada</div>
+<a href="../docs/index.html"><span class="num">⌂</span><span>Índice</span></a>
+<div class="group">Curso</div>
+<a href="../docs/00-conceptos-microscopia.html"><span class="num">00</span><span>Conceptos de microscopía</span></a>
+<a href="../docs/10-glosario-acronimos.html"><span class="num">10</span><span>Glosario de acrónimos</span></a>
+<div class="group">Investigación</div>
+<a href="../docs/01-competicion.html"><span class="num">01</span><span>La competición</span></a>
+<a href="../docs/02-ganadores-2024-2025.html"><span class="num">02</span><span>Ganadores 2024-2025</span></a>
+<a href="../docs/03-analisis-proyectos.html"><span class="num">03</span><span>Análisis del podio 2025</span></a>
+<a href="../docs/04-patrones-y-estrategia.html"><span class="num">04</span><span>Patrones y estrategia</span></a>
+<a href="../docs/05-recursos-y-preparacion.html"><span class="num">05</span><span>Recursos y preparación</span></a>
+<a href="../docs/06-questions-slack.html"><span class="num">06</span><span>Cuestionario Slack</span></a>
+<a href="../docs/11-vanguardia-digital-twins-2026.html"><span class="num">11</span><span>Vanguardia 2026: digital twins</span></a>
+<a href="../docs/16-del-microscopio-al-modelo.html"><span class="num">16</span><span>Del microscopio al modelo</span></a>
+<a href="../docs/17-enlaces-de-interes.html"><span class="num">17</span><span>Enlaces de interés</span></a>
+<div class="group">RL_STEM++</div>
+<a href="../docs/07-auditoria-sindy-rl-stem.html"><span class="num">07</span><span>Auditoría SINDy a RL_STEM</span></a>
+<a href="../docs/08-fase3-agentes.html"><span class="num">08</span><span>Benchmark de agentes</span></a>
+<a href="../docs/09-plantilla-entrega.html"><span class="num">09</span><span>Plantilla de entrega</span></a>
+<a href="../docs/12-el-problema-exacto.html"><span class="num">12</span><span>El problema exacto</span></a>
+<a href="../docs/13-lecciones-diagnostico.html"><span class="num">13</span><span>Diagnóstico: techo y guardas</span></a>
+<a href="../docs/14-comparativa-solucion-vs-competencia.html"><span class="num">14</span><span>Nosotros vs. H-051</span></a>
+<a href="../docs/15-copiloto-conversacional.html"><span class="num">15</span><span>Copiloto conversacional</span></a>
+<div class="group">TEM-view</div>
+<a href="../docs/18-tem-view-proyecto.html"><span class="num">18</span><span>TEM-view: el microscopio interactivo</span></a>
+<a href="../docs/19-tem-view-python.html"><span class="num">19</span><span>TEM-view: Python por dentro</span></a>
+<a href="../docs/20-tem-view-realismo.html"><span class="num">20</span><span>TEM-view: ¿cuánta física hay?</span></a>
+<a href="../docs/21-tem-view-telemetria.html"><span class="num">21</span><span>TEM-view: telemetría anónima y dataset</span></a>
+<a href="../docs/22-reto-dosis-crio.html"><span class="num">22</span><span>Reto: dosis mínima, resolución máxima</span></a>
+<div class="group">Hackathon 3</div>
+<a href="../docs/27-reto-sem-3d-surface.html" class="active"><span class="num">27</span><span>Reto: superficies 3-D en SEM</span></a>
+<a href="../docs/26-reto-2.4-ingenieria-inversa-columna.html"><span class="num">26</span><span>Reto 2.4: ingeniería inversa</span></a>
+<a href="../docs/25-edmore-analisis-retos.html"><span class="num">25</span><span>EDMORE: la app oficial</span></a>
+<a href="../docs/24-retos-probables-sponsors.html"><span class="num">24</span><span>Retos probables por sponsor</span></a>
+<a href="../docs/23-sintesis-investigacion-llm.html"><span class="num">23</span><span>Síntesis multi-LLM</span></a>
+</nav>
+<div class="main"><article class="prose">
+<div class="doc-meta"><span class="badge green">Reto MLM3 · S2 + S3</span><span>docs/27-reto-sem-3d-surface.md</span><span>·</span><span>ML for Microscopy Hackathon 3</span></div>
+<h1 id="27-reto-sem_3d_surface-superficies-3-d-en-sem-s2-y-s3">27 · Reto <code>sem_3d_surface</code>: superficies 3-D en SEM (S2 y S3)</h1>
+<blockquote>
+<p><strong>Para quién es</strong>: para el equipo del hackathon y para cualquier persona que quiera
+entender qué pide exactamente el reto <strong>sem_3d_surface</strong> de <code>MLM3_Challenges</code>, por qué
+es difícil, cómo se puntúa y qué tenemos ya construido en <code>agent_sem3d/</code>.</p>
+<p><strong>Estado</strong>: descripción del reto verificada contra el README del reto y el código de
+puntuación (<code>mlm3/sem/score.py</code>) el <strong>13 dic 2026</strong>; los resultados de nuestro agente
+son los medidos sobre el gemelo EDMORE y documentados en <code>agent_sem3d/AVANCES.md</code>.</p>
+<p><strong>Idea en una frase</strong>: la profundidad de campo del SEM es <strong>mucho menor que el
+relieve</strong> de la muestra, así que ninguna única imagen sale nítida; hay que apilar
+foco, decidir <strong>dónde</strong> se enfocó cada píxel y devolver esa altura — y en S3, dar el
+salto a un modelo 3-D completo con series de inclinación.</p>
+</blockquote>
+<hr />
+<h2 id="0-resumen-ejecutivo">0. Resumen ejecutivo</h2>
+<p><code>sem_3d_surface</code> es el reto de <strong>superficie 3-D</strong> del kit MLM3. Tiene dos apartados,
+acoplados entre sí:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Apartado</th>
+<th>Qué pide</th>
+<th>Entrega</th>
+<th>Score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>S2</strong></td>
+<td>Una imagen <strong>en foco en todas partes</strong>, a resolución completa (apertura ≥ 20 µm), de un campo 3-D</td>
+<td>imagen + WD de captura por píxel + <strong>mapa de alturas</strong> (µm)</td>
+<td><code>en foco × 1/(1+RMS/100 nm) × 1/(1+t/600 s)</code></td>
+</tr>
+<tr>
+<td><strong>S3</strong></td>
+<td>Un <strong>modelo 3-D</strong> (malla o nube de puntos, PLY/OBJ/STL en µm) de una región totalmente 3-D</td>
+<td><code>model.ply</code></td>
+<td><code>F × 1/(1+t/1800 s)</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>La dificultad no es de <em>machine learning</em> sino de <strong>instrumentación y óptica</strong>:</p>
+<ul>
+<li>en <strong>S2-a</strong> el campo tiene <strong>6-9 µm de relieve</strong> y la profundidad de campo con
+  apertura de 20 µm es de <strong>~4 µm</strong>: ningún frame cubre el campo. Hay que hacer un
+  <em>focus stack</em> y, para cada píxel, saber en qué frame se enfocó;</li>
+<li><strong>parar la apertura no es una salida</strong>: 15, 10 o 7 µm amplían la profundidad de
+  campo a costa de resolución, y el score es <strong>0</strong> si se termina con menos de 20 µm;</li>
+<li>el <strong>tiempo instrumental</strong> cuenta (<code>t</code>), así que un stack de 20 frames y una malla
+  grande se pagan;</li>
+<li>en <strong>S3</strong> una altura vista desde arriba no basta: no recupera los <strong>laterales</strong> ni
+  lo que hay <strong>debajo de los voladizos</strong> (esferas, cubos volteados, granos arrancados),
+  de ahí que se puntúe contra la verdad vista desde inclinaciones de 0, 30 y 60°.</li>
+</ul>
+<p>Nuestra posición: ya tenemos un <strong>agente operativo para S2-a</strong> (<code>agent_sem3d/</code>) con
+score medido en el gemelo, y S3 está pendiente.</p>
+<hr />
+<h2 id="1-que-es-exactamente-el-reto">1. Qué es exactamente el reto</h2>
+<h3 id="11-el-repositorio">1.1. El repositorio</h3>
+<pre><code class="language-text">MLM3_Challenges/                  # Apache-2.0 · christophys/MLM3_Challenges
+├── sem_3d_surface/               # ← este reto
+│   ├── README.md                 # especificación completa (S2 + S3)
+│   ├── example.ipynb             # notebook oficial de S2 (en foco + alturas)
+│   └── example_3d_model.ipynb    # notebook oficial de S3 (tilt series → malla)
+├── sem_resolution_dose/          # reto hermano: resolución vs. dosis (S1)
+├── titan_column_L1/L2/L3/        # columna TEM con geometría oculta
+├── tem_hrtem_surrogate/, tem_zone_axis/, gui_agent/, skill_factory/
+├── mlm3/sem/                     # harness GeminiSEM: api, score, specimen, ...
+├── mlm3/edmore.py                # localiza EDMORE y pone emtwin y twins en el path
+└── tools/                        # generadores de READMEs y notebooks
+</code></pre>
+<p>El reto se apoya en <strong>EDMORE</strong> (la app oficial del hackathon): su gemelo SEM
+(<code>vendor/sem-twin</code>) habla la <strong>ZEISS SmartSEM Remote API</strong> en el puerto 8300, y el
+propio reto trae un <em>harness</em> en proceso que responde <strong>las mismas llamadas</strong>. El
+mismo script corre en uno y en otro, y en el microscopio real.</p>
+<h3 id="12-las-dos-opciones-de-ejecucion">1.2. Las dos opciones de ejecución</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th><strong>Opción A</strong> (por defecto)</th>
+<th><strong>Opción B</strong> (respaldo)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qué es</td>
+<td>el gemelo SEM de EDMORE (<code>python -m sem_twin</code>), servidor en <code>:8300</code></td>
+<td>el <em>harness</em> del reto, en proceso, sin servidor</td>
+</tr>
+<tr>
+<td>Control</td>
+<td>SmartSEM Remote API (<code>CZ.EMApiCtrl.1</code>)</td>
+<td>las mismas llamadas SmartSEM + su propia API Python</td>
+</tr>
+<tr>
+<td>Enfoque por píxel</td>
+<td>Gaussiana, bins de WD</td>
+<td>sonda óptica de onda a cada desenfoque</td>
+</tr>
+<tr>
+<td>Velocidad</td>
+<td>0,1-10 s por frame</td>
+<td>1-30 s por frame (campos 3-D a 2048 px)</td>
+</tr>
+<tr>
+<td>Verdad oculta por seed</td>
+<td>desalineaciones, ganancias aBSD, semilla de muestra, error de stage, deriva</td>
+<td>offset de lectura, astigmatismo, deriva, ganancias aBSD</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code class="language-python">from mlm3.sem import open_session, grab, last_truth, set_kv, move_stage
+s = open_session(&quot;S2-a&quot;, seed=3)      # A si el gemelo corre; si no, cae a B
+twin = s.twin                         # el objeto SmartSEM: Get/Set/Execute/MoveStage/Grab
+img = grab(twin)                      # Grab a fichero y lectura (uint8)
+</code></pre>
+<h3 id="13-los-especimenes">1.3. Los especímenes</h3>
+<p>El portahuecos del gemelo lleva <strong>ocho tacos de 12,7 mm</strong> en dos filas (coordenadas
+de stage en mm):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>y = 65 mm</th>
+<th>x = 45: rejilla de calibración Si</th>
+<th>x = 65: bolas de estaño sobre carbono</th>
+<th>x = 85: nanopartículas de Au sobre carbono</th>
+<th>x = 105: papel de seda</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>y = 45 mm (totalmente 3-D)</strong></td>
+<td><strong>x = 45: esferas de SiO₂</strong> (algunas con núcleo de Au)</td>
+<td><strong>x = 65: cubos MgO / Cu₂O</strong></td>
+<td><strong>x = 85: fractura de Al₂O₃</strong></td>
+<td><strong>x = 105: partículas tipo polen</strong></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>S2</strong> trabaja sobre <code>tin_balls</code> (bolas de estaño, 7 nm – 8 µm) y <code>paper</code> (papel de
+  seda hecho a mano, ~60-70 µm de relieve).</li>
+<li><strong>S3</strong> trabaja sobre los cuatro especímenes de la fila inferior, que son <strong>sólidos
+  de verdad</strong>: el haz se lanza a través de la escena, así que en vista inclinada se
+  ven los laterales y se distingue qué se esconde detrás.</li>
+</ul>
+<p>Ambos llevan <strong>estructura fina en todas las escalas</strong> (estriaciones, residuos de
+sericina, granos, rugosidad hasta ~10 nm), que es lo que permite juzgar el enfoque
+sobre la propia superficie.</p>
+<hr />
+<h2 id="2-s2-imagen-a-foco-total-mapa-de-alturas">2. S2: imagen a foco total + mapa de alturas</h2>
+<h3 id="21-las-cuatro-tareas">2.1. Las cuatro tareas</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tarea</th>
+<th>Especímen</th>
+<th style="text-align: right;">Aumento</th>
+<th style="text-align: right;">Campo</th>
+<th style="text-align: right;">Píxel</th>
+<th style="text-align: right;">Resolución objetivo</th>
+<th style="text-align: right;">Prof. de campo (20/10/7 µm)</th>
+<th style="text-align: right;">Relieve del campo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>S2-a</strong></td>
+<td>bolas de estaño</td>
+<td style="text-align: right;">40 000×</td>
+<td style="text-align: right;">25 µm</td>
+<td style="text-align: right;">12,2 nm</td>
+<td style="text-align: right;"><strong>25 nm</strong></td>
+<td style="text-align: right;">4 / 8 / 12 µm</td>
+<td style="text-align: right;">6-9 µm</td>
+</tr>
+<tr>
+<td><strong>S2-b</strong></td>
+<td>bolas de estaño</td>
+<td style="text-align: right;">80 000×</td>
+<td style="text-align: right;">12,5 µm</td>
+<td style="text-align: right;">6,1 nm</td>
+<td style="text-align: right;"><strong>15 nm</strong></td>
+<td style="text-align: right;">2 / 4 / 6 µm</td>
+<td style="text-align: right;">2-7 µm</td>
+</tr>
+<tr>
+<td><strong>S2-c</strong></td>
+<td>papel de seda</td>
+<td style="text-align: right;">5 000×</td>
+<td style="text-align: right;">201 µm</td>
+<td style="text-align: right;">98 nm</td>
+<td style="text-align: right;"><strong>200 nm</strong></td>
+<td style="text-align: right;">33 / 65 / 93 µm</td>
+<td style="text-align: right;">~70 µm</td>
+</tr>
+<tr>
+<td><strong>S2-d</strong></td>
+<td>papel de seda</td>
+<td style="text-align: right;">20 000×</td>
+<td style="text-align: right;">50 µm</td>
+<td style="text-align: right;">24,5 nm</td>
+<td style="text-align: right;"><strong>50 nm</strong></td>
+<td style="text-align: right;">7 / 13 / 19 µm</td>
+<td style="text-align: right;">~60 µm</td>
+</tr>
+</tbody>
+</table></div>
+<p>Todas capturan a <strong>2048 × 1536</strong>. El notebook oficial calcula la profundidad de campo
+por bisección sobre ±1 mm de desenfoque.</p>
+<p>La lectura que importa: <strong>la profundidad de campo es más pequeña que la estructura</strong>.
+En S2-a, con apertura de 20 µm hay ~4 µm de profundidad de campo frente a 6-9 µm de
+relieve: <em>ningún frame está nítido en todas partes</em>. En S2-c el papel tiene ~70 µm de
+relieve contra 33 µm de profundidad de campo. Por eso el enfoque dinámico o el
+<em>focus stacking</em> son aquí un <strong>compromiso real frente al tiempo y la dosis</strong>, no un
+adorno.</p>
+<h3 id="22-que-se-entrega">2.2. Qué se entrega</h3>
+<blockquote>
+<p><strong>Deliverable:</strong> la imagen a foco total, el <strong>WD</strong> (tal como lo reporta SmartSEM)
+en el que se registró <strong>cada píxel</strong>, y un <strong>mapa de alturas</strong> (µm) del campo en la
+posición de stage que asigna la tarea.</p>
+</blockquote>
+<p>Tres piezas distintas, y el score las usa de forma distinta:</p>
+<ol>
+<li><code>focus_wd_mm</code> — el WD de captura de cada píxel. <strong>Siempre es uno de los WD del
+   stack</strong>: no se puede interpolar aquí.</li>
+<li><code>height_um</code> — la altura estimada de la superficie. <strong>Sí</strong> puede ser continua.</li>
+<li>la imagen <em>fused</em>, formada por los frames realmente elegidos.</li>
+</ol>
+<h3 id="23-como-se-puntua">2.3. Cómo se puntúa</h3>
+<pre><code class="language-python">score = frac_en_foco × 1/(1 + rms_nm/100) × 1/(1 + t/600 s)
+</code></pre>
+<ul>
+<li><strong>frac_en_foco</strong>: fracción de píxeles cuya <strong>sonda d50</strong> en su desenfoque (WD
+  reportado + offset oculto − superficie) queda <strong>≤ la resolución objetivo</strong>. Se
+  mide con <code>twin.TwinProbe</code>, el mismo modelo y el mismo criterio que el score.</li>
+<li><strong>rms_nm</strong>: error de altura RMS, <strong>después de quitar el offset global</strong> (un offset
+  absoluto no se puntúa). Umbral de la escala: <strong>100 nm</strong>.</li>
+<li><strong>t</strong>: tiempo instrumental desde <code>open_session</code> (enfoque, estigmación e imágenes de
+  prueba incluidos).</li>
+<li><strong>Compuerta de resolución</strong>: <code>apertura ≥ 19,5 µm</code>. Si la ejecución termina con
+  15, 10 o 7 µm, <strong>el score es 0</strong> — aunque la imagen quede nítida.</li>
+</ul>
+<h3 id="24-estrategias-que-el-propio-reto-sugiere">2.4. Estrategias que el propio reto sugiere</h3>
+<ul>
+<li><strong>Focus stacking</strong>: frames a varios WD; cada píxel se toma del frame donde es más
+  nítido, y <strong>ese WD le da su altura</strong>.</li>
+<li><strong>Enfoque dinámico por región.</strong></li>
+<li><strong>Detector aBSD (opcional)</strong>: los cuatro segmentos del detector anular de
+  retrodispersión ven la superficie desde cuatro direcciones, así que sus diferencias
+  dan las <strong>pendientes</strong> (<em>shape from shading</em>). Cada segmento tiene <strong>ganancia y
+  offset ocultos</strong>: hay que calibrarlos primero (sobre una región plana, o comparando
+  pares) y después combinar sombreado y enfoque.</li>
+</ul>
+<hr />
+<h2 id="3-s3-un-modelo-3-d-desde-series-de-inclinacion">3. S3: un modelo 3-D desde series de inclinación</h2>
+<h3 id="31-las-cuatro-tareas">3.1. Las cuatro tareas</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tarea</th>
+<th>Especímen</th>
+<th style="text-align: right;">Región de interés</th>
+<th style="text-align: right;">τ</th>
+<th>Qué es</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>S3-a</strong></td>
+<td><code>spheres</code></td>
+<td style="text-align: right;">2 µm</td>
+<td style="text-align: right;">15 nm</td>
+<td>esferas de SiO₂ de 120-300 nm en dominios hexagonales con vacancias, una segunda capa parcial en los huecos; el 15 % lleva núcleo de oro</td>
+</tr>
+<tr>
+<td><strong>S3-b</strong></td>
+<td><code>cubes</code></td>
+<td style="text-align: right;">25 µm</td>
+<td style="text-align: right;">150 nm</td>
+<td>cubos de MgO de 1-8 µm (lognormal), planos o volteados, apilados; 8 % Cu₂O</td>
+</tr>
+<tr>
+<td><strong>S3-c</strong></td>
+<td><code>fracture</code></td>
+<td style="text-align: right;">10 µm</td>
+<td style="text-align: right;">80 nm</td>
+<td>fractura de Al₂O₃ policristalino: granos de 1-4 µm, facetas intergranulares, granos arrancados, inclusiones de ZrO₂ enterradas</td>
+</tr>
+<tr>
+<td><strong>S3-d</strong></td>
+<td><code>pollen</code></td>
+<td style="text-align: right;">3 µm</td>
+<td style="text-align: right;">20 nm</td>
+<td>esferas de poliestireno de 0,5-0,9 µm cubiertas de ~50 nm de sílice y 4 nm de AuPd</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code class="language-python">s = open_session(&quot;S3-c&quot;, seed=3)   # el stage arranca en el centro de la ROI, a 0° de tilt
+s.roi_um                           # dónde está eso en el taco (µm desde el centro)
+s.goto_region(tilt_deg, rot_deg)   # vuelve a la región tras inclinar/rotar y re-enfoca
+</code></pre>
+<h3 id="32-la-geometria-de-la-escena">3.2. La geometría de la escena</h3>
+<p>El tilt (−4 … 70°) y la rotación pivotan sobre el <strong>centro de la superficie del
+taco</strong> (<code>s.pivot_mm()</code>). La región de interés está a 0,2-1 mm de ese pivote, así que
+<strong>se mueve lateralmente y cambia de WD</strong> al inclinar: hay que recentrar y re-enfocar
+después de cada movimiento. Un punto <code>(x, y)</code> desde el pivote a altura <code>z</code>, girado a
+<code>(u, v)</code>, se ve en el stage en <code>(x0 + u, y0 + v·cos T − z·sin T)</code> y sube
+<code>v·sin T + z·cos T</code> hacia el canon (<code>mlm3.sem.region_view</code>).</p>
+<p>La imagen está girada ~−171° respecto a los ejes del stage (<code>image_angle_deg(twin)</code>);
+<code>mlm3.sem.view_to_region</code> mapea píxeles con alturas conocidas al marco de la región.</p>
+<p><code>open_session(task, seed, stage_errors=True)</code> añade los errores de stage calibrados
+(del orden de decenas de µm en movimientos de 0,1-1 mm) y la deriva: entonces hay que
+<strong>recentrar cada vista por registro de imágenes</strong>.</p>
+<h3 id="33-contraste-y-alto-voltaje">3.3. Contraste y alto voltaje</h3>
+<p>Las imágenes salen de los mismos modelos de señal que el gemelo:</p>
+<ul>
+<li><strong>InLens (SE1)</strong>: ley de secante de la inclinación local, realce en bordes, rendimiento del material;</li>
+<li><strong>SE2 (Everhart-Thornley)</strong>: SE2 de electrones retrodispersados, sombreado hacia el detector;</li>
+<li><strong>aBSD</strong>: rendimiento de retrodispersión η(Z) (Reuter), ley de inclinación de Arnal <em>et al.</em>; cada segmento ve la superficie desde su azimut, con sombreado.</li>
+</ul>
+<p>La <strong>profundidad de información de los retrodispersados crece con el alto voltaje</strong>
+(0,15 × el rango de Kanaya-Okayama por capa): a 1 kV se ve la superficie y su
+recubrimiento; a 15-20 kV aparecen los núcleos de oro bajo la sílice y las inclusiones
+de ZrO₂ bajo la alúmina. A bajo kV, en cambio, la sonda es más grande. Ambas cosas
+se pueden usar: <strong>bajo kV para la superficie, alto kV para lo que hay debajo</strong>.</p>
+<h3 id="34-entrega-y-score">3.4. Entrega y score</h3>
+<p>Se entrega una <strong>malla o nube de puntos</strong> (PLY ASCII/binario, OBJ o STL, en µm),
+abrible en MeshLab, Blender, ParaView, el visor 3D de Windows o Preview de macOS.
+Coordenadas: x, y a lo largo de los ejes del stage a tilt y rotación cero, relativas
+al centro de la región; <strong>z hacia arriba</strong> desde la superficie del taco.</p>
+<pre><code class="language-python">score = F × 1/(1 + t/1800 s)     con F = 2PR/(P+R)
+</code></pre>
+<p>Primero se busca la <strong>mejor traslación</strong> (la posición absoluta no se puntúa), después:</p>
+<ul>
+<li><strong>P</strong> = fracción del modelo dentro de τ de la superficie verdadera;</li>
+<li><strong>R</strong> = fracción de la superficie verdadera dentro de τ del modelo;</li>
+<li>la verdad se muestrea <strong>como se ve desde tilt 0, 30 y 60° y ocho rotaciones</strong>.</li>
+</ul>
+<p><code>mlm3.sem.score.heightmap_mesh(height_um, pixel_um, "model.ply", angle_deg=...)</code>
+convierte un mapa de alturas en malla: sirve de baseline, pero <strong>una altura vista
+desde arriba solo alcanza parte del recall</strong>, porque se pierden los laterales y lo
+que está bajo los voladizos.</p>
+<h3 id="35-metodos-que-el-reto-senala-y-que-trasladan-al-instrumento-real">3.5. Métodos que el reto señala (y que trasladan al instrumento real)</h3>
+<ul>
+<li>parejas estereoscópicas y series de inclinación: fotogrametría estereoscópica
+  (Tondare <em>et al.</em> 2017), estereovisión multivista, <em>structure from motion</em>;</li>
+<li><em>shape from shading</em> con los cuatro segmentos del aBSD, con las ganancias
+  calibradas (p. ej. en superficies planas con tilt conocido);</li>
+<li>profundidad desde el enfoque (<strong>S2</strong>), que fija las alturas absolutas;</li>
+<li>reconstrucción aprendida con datos recogidos del propio gemelo (semillas y vistas
+  cualesquiera, con verdad); se han usado campos neuronales para SEM 3-D (NFH-SEM,
+  arXiv 2508.04728).</li>
+</ul>
+<hr />
+<h2 id="4-el-instrumento-una-sola-api-para-el-gemelo-el-harness-y-el-microscopio-real">4. El instrumento: una sola API para el gemelo, el harness y el microscopio real</h2>
+<h3 id="41-llamadas-smartsem-comunes">4.1. Llamadas SmartSEM comunes</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Qué</th>
+<th>Llamada (unidades SI, como SmartSEM)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>alto voltaje</td>
+<td><code>twin.Set("AP_MANUALKV", 15000.0)</code>, leer <code>AP_ACTUALKV</code>; <code>set_kv(twin, 15)</code> espera a que llegue</td>
+</tr>
+<tr>
+<td>apertura, corriente</td>
+<td><code>DP_APERTURE</code> (índice: 20, 7, 10, 15, 30, 60, 120 µm), <code>AP_IPROBE</code> (A), <code>DP_HIGH_CURRENT</code></td>
+</tr>
+<tr>
+<td><strong>control libre de lentes</strong></td>
+<td><code>AP_TWIN_CONDENSER</code>, leer <code>AP_TWIN_ALPHA</code>, <code>AP_TWIN_CS</code>, <code>AP_TWIN_CC</code>, <code>AP_TWIN_SOURCE_IMAGE</code></td>
+</tr>
+<tr>
+<td>enfoque, estigmación</td>
+<td><code>AP_WD</code> (m; <strong>no</strong> es exactamente donde se enfoca la sonda: el enfoque se saca de las imágenes), <code>AP_STIG_X</code>, <code>AP_STIG_Y</code> (%)</td>
+</tr>
+<tr>
+<td>barrido</td>
+<td><code>AP_MAG</code> (anchura de campo = 1003,4 mm / mag), <code>DP_IMAGE_STORE</code>, <code>twin.Execute("CMD_SCANRATE5")</code> (0-15), leer <code>AP_PIXEL_SIZE</code>, <code>AP_PIXEL_DWELL</code>, <code>AP_FRAME_TIME</code></td>
+</tr>
+<tr>
+<td>detector</td>
+<td><code>DP_DETECTOR_TYPE</code>: <code>InLens</code>, <code>SE2</code>, <code>aBSD</code>; <code>DP_ABSD_SEGMENT</code>: <code>A</code>…<code>D</code> o <code>A+B+C+D</code> (azimuts 45/135/225/315°, ganancias y offsets ocultos)</td>
+</tr>
+<tr>
+<td>stage</td>
+<td><code>twin.MoveStage(x, y, z, t, r, 0)</code> (m, deg), <code>GetStagePosition()</code>, <code>DP_STAGE_IS</code>; WD de la superficie del taco ≈ 47,32 mm − z</td>
+</tr>
+<tr>
+<td>imagen</td>
+<td><code>twin.Grab(0, 0, 1024, 768, 0, "file.tif")</code>, <code>CMD_FREEZE_ALL</code> / <code>CMD_UNFREEZE_ALL</code></td>
+</tr>
+<tr>
+<td><strong>sólo gemelo (práctica)</strong></td>
+<td><code>twin.TwinColumn({...})</code>, <code>twin.TwinProbe([defocus_m])</code>, <code>twin.TwinTruth()</code>, <code>last_truth(twin)</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>En el microscopio real ese objeto es
+<code>win32com.client.Dispatch("CZ.EMApiCtrl.1")</code>: <strong>el mismo código, sin cambios</strong>.</p>
+<h3 id="42-la-verdad-y-donde-no-debe-estar">4.2. La verdad, y dónde NO debe estar</h3>
+<p><code>last_truth(twin)</code> devuelve la verdad del último frame con mapas por píxel
+(<code>material</code>, <code>height_nm</code>, <code>wd_true_m</code>, electrones limpios, y en escenas 3-D
+<code>world_nm</code>, <code>normal</code>). Es la base de los <strong>datos de entrenamiento</strong> — y solo eso.</p>
+<blockquote>
+<p><strong>Regla que hemos impuesto en nuestro agente</strong>: la verdad está <strong>fuera del camino de
+inferencia</strong>. El planificador estima el relieve con un <strong>barrido de enfoque por
+imágenes</strong> (<code>sem_agent/probe.py</code>), no con <code>last_truth</code>; <code>Collector.grab(truth=False)</code>
+es el camino de inferencia y la verdad es un argumento explícito que sólo se pide al
+recolectar datasets. <code>tests/test_planner_truth_free.py</code> monta un gemelo <strong>falso que
+lanza excepción</strong> si alguien la pide durante la inferencia.</p>
+</blockquote>
+<p>Semillas <code>&lt; 1000</code> = práctica (la verdad es visible); las secretas las puntúan los
+organizadores.</p>
+<h3 id="43-el-modelo-de-columna">4.3. El modelo de columna</h3>
+<p>El objetivo formador de haz es el del propio gemelo: trazado de rayos emtwin del
+ZEISS GeminiSEM 500 (fuente Schottky, condensador, tira de aperturas, <em>beam booster</em>
+a +8 kV, objetivo Gemini). Para cada tensión, excitación de condensador, apertura y
+WD devuelve ángulo de convergencia, desmagnificación de la fuente y Cs/Cc de la sonda.
+Los valores están escalados a un GeminiSEM 500 físico (calibrado el 3 dic 2026):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Calibrado</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>semiangulo de convergencia, apertura 20 µm, 20 kV, WD 5 mm</td>
+<td>7,46 mrad</td>
+</tr>
+<tr>
+<td>mejor sonda a 15 kV</td>
+<td>0,57 nm (ficha de datos 1,1 nm a 1 kV)</td>
+</tr>
+<tr>
+<td>anchura de campo</td>
+<td>1003,4 mm / magnificación</td>
+</tr>
+<tr>
+<td>tiempo de píxel</td>
+<td>62 ns … 1,64 ms (tasas 0-15)</td>
+</tr>
+<tr>
+<td>electrones detectados por incidente</td>
+<td>InLens 0,00264 · SE2 0,0018 · aBSD 0,06</td>
+</tr>
+<tr>
+<td>WD contra <code>z</code> del stage</td>
+<td>dWD/dz = −1,099; WD 0 en z = 47,32 mm</td>
+</tr>
+<tr>
+<td>deriva</td>
+<td>8,2 nm/s^½ aleatoria, −0,19/−0,23 nm/s constante</td>
+</tr>
+</tbody>
+</table></div>
+<p>La sonda se forma con óptica de onda (apertura, desenfoque, Cs, astigmatismo de
+dos lóbulos) con la dispersión cromática y la imagen de fuente gaussiana. Cada píxel
+se convoluciona con el espécimen <strong>a su propio desenfoque</strong> (la superficie es 3-D) y
+se muestrea en el centro de píxel, con deriva y ruido de disparo.</p>
+<hr />
+<h2 id="5-lo-que-hemos-construido-agent_sem3d">5. Lo que hemos construido: <code>agent_sem3d/</code></h2>
+<h3 id="51-el-bucle">5.1. El bucle</h3>
+<pre><code class="language-text">planificar (Planner)  →  actuar en el gemelo (Collector: WD, apertura, kV, stage, grab)
+       ^                        |
+       |                        ▼
+puntuar + registrar  ←  reconstruir (Reconstructor: depth-from-focus → alturas → PLY)
+       |
+       +── dataset (frames + verdad por píxel)  ==&gt;  modelo ridge aprendido
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Módulo</th>
+<th>Rol</th>
+<th>Gancho agéntico</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sem_agent/collector.py</code></td>
+<td>explora y recolecta: stacks de foco, alineación, exposición, DOF con <code>TwinProbe</code></td>
+<td>el dataset (X=frames, y=truth) crece con cada seed</td>
+</tr>
+<tr>
+<td><code>sem_agent/dataset.py</code></td>
+<td>guarda una muestra reproducible (<code>stack.npz</code> + <code>truth.npz</code>)</td>
+<td>adquisición de etiquetas para entrenar</td>
+</tr>
+<tr>
+<td><code>sem_agent/reconstruct.py</code></td>
+<td>depth-from-focus clásico → alturas + malla PLY; registro del stack y nitidez isotrópica</td>
+<td>baseline comparable</td>
+</tr>
+<tr>
+<td><code>sem_agent/learned.py</code></td>
+<td>ridge multiescala sobre curvas de foco → WD continuo</td>
+<td>transferible entre seeds; usa la verdad <strong>sólo al entrenar</strong></td>
+</tr>
+<tr>
+<td><code>sem_agent/probe.py</code></td>
+<td>estima el relieve del campo <strong>con un barrido de enfoque por imágenes</strong> (sin verdad)</td>
+<td>el planificador no necesita la verdad</td>
+</tr>
+<tr>
+<td><code>sem_agent/agent.py</code></td>
+<td><code>Planner</code> (heurístico) + <code>run_cycle</code> completo con <code>score_s2</code></td>
+<td>los <code>LLM HOOK</code> marcan dónde decide el LLM</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="52-el-preambulo-de-instrumento-operacion-de-instrumento-no-de-verdad">5.2. El preámbulo de instrumento (operación de instrumento, no de verdad)</h3>
+<p>Antes de medir, cada ciclo hace tres cosas que resultaron decisivas:</p>
+<ol>
+<li><strong><code>setup_imaging(detector="SE2")</code></strong> — el InLens quema el estaño (señal demasiado
+   fuerte para el detector de 8 bits, y un píxel quemado <strong>no tiene curva de foco</strong>);
+   el SE2 da más sombreado, que es lo que hace visible <em>dónde</em> está el foco.</li>
+<li><strong><code>align_instrument()</code></strong> — anula el <strong>astigmatismo oculto</strong> y el <strong>descentrado de
+   apertura</strong> que sortea cada partida del gemelo (hasta ~5 µm de separación de focos
+   lineales y ±10 %). Usa el informe de columna (<code>TwinStatus()['optics']</code>) y los
+   actuadores <code>AP_STIG_X/Y</code> y <code>AP_APERTURE_ALIGN_X/Y</code>. Sin esto, la imagen <strong>se mueve
+   con el foco</strong> hasta 14 px entre los frames extremos del stack.</li>
+<li><strong><code>adjust_exposure()</code></strong> — baja el brillo hasta que la saturación sea marginal,
+   <strong>nunca por debajo de 45 %</strong> (más abajo se recorta el negro y el campo se vuelve
+   ruido). Bajar el <em>contraste</em> es un error: aplana la imagen y arruina la medida de
+   foco (medido: 91 % → 13 % de píxeles en foco).</li>
+</ol>
+<h3 id="53-el-ladder-de-wd-sin-verdad">5.3. El ladder de WD sin verdad</h3>
+<p>El barrido de <code>probe.py</code> tiene dos fases:</p>
+<ol>
+<li><strong>Localización</strong>: barrido grueso → el WD donde la imagen entera es más nítida
+   (autofocus clásico). El WD inicial puede estar a decenas de µm de la superficie.</li>
+<li><strong>Medición</strong>: barrido con paso fijo (un tercio del DOF) → WD focal por bloque de
+   píxeles. Si una región queda con el foco en el borde, su superficie está fuera: se
+   amplía ese lado y se repite.</li>
+</ol>
+<p>Política calibrada (semillas 3-7): percentiles 2/98 por bloque + 1,5 DOF de margen
+cubren del 98 % al 100 % de la superficie real.</p>
+<p>Y una corrección importante: <strong>el paso no depende del DOF</strong>. El DOF que reporta el
+gemelo cambia entre reinicios (el astigmatismo oculto se re-sortea: se han medido 6, 7,
+9 y 10 µm para la misma seed), así que si el paso dependiera de él <strong>la geometría de
+la adquisición cambiaría entre entrenamiento e inferencia</strong> y el modelo dejaría de
+aplicar. El paso lo fijan el relieve y el presupuesto de frames (con suelo <code>dof/10</code>).</p>
+<h3 id="54-el-baseline-clasico">5.4. El baseline clásico</h3>
+<p>Argmax de una métrica de nitidez <strong>isotrópica</strong> (mínimo de las cuatro energías
+direccionales) de radio 2 — el que usa el propio auto-foco del gemelo —, consenso por
+bloques, registro del stack (correlación de fase + desplazamiento sub-píxel) y
+conversión a malla PLY.</p>
+<h3 id="55-el-modelo-aprendido">5.5. El modelo aprendido</h3>
+<p>Seis+ tres métricas de foco multiescala → <strong>260 features por píxel</strong> (curvas
+remuestreadas a bins fijos, momentos, contexto espacial suavizado a 3/9/25/75 px y
+gradientes). Ridge (<code>alpha = 0.001</code>) sobre el <strong>residual en µm</strong> respecto del baseline,
+con el objetivo en el <strong>frame adquirido</strong> (no en la verdad continua) y la corrección
+<strong>centrada con la mediana</strong> y acotada. Se usa la verdad sólo para entrenar; en
+inferencia el modelo corre sobre la pila y los WD leídos.</p>
+<p>Tres correcciones que cambiaron los resultados (detalladas en <code>AVANCES.md</code> §22):</p>
+<ol>
+<li>el objetivo era la verdad continua y, al cuantizarla al frame, <strong>la fracción en
+   foco se desplomaba</strong> (91,6 % → 4,7 %) aunque el RMS pareciera bueno;</li>
+<li>el residual "en pasos del stack" no es transferible entre ejecuciones con pasos
+   distintos (1,2-2,1 µm) → <strong>en micrómetros absolutos</strong>;</li>
+<li>la métrica isotrópica de radio 1 era demasiado local: el estaño se iba al borde del
+   stack (59,5 % vs 86,4 % con radio 4).</li>
+</ol>
+<h3 id="56-memoria">5.6. Memoria</h3>
+<p><code>extract_features</code> calculaba las 260 features de <strong>todos</strong> los píxeles
+(3,1 M × 260 × 8 B = 6,5 GB por dataset) y el <code>gram</code> del ridge hacía otra copia: el
+entrenamiento mataba al sistema (y al gemelo). Ahora las features se calculan sólo
+para los píxeles muestreados, la acumulación va en float32 y la normalización se hace
+<em>in situ</em>: <strong>5,6 GB y 52 s</strong> con 3 datasets. Regla operativa: <strong>entrenar y puntuar
+nunca a la vez</strong>.</p>
+<hr />
+<h2 id="6-resultados-medidos-s2-a-gemelo-edmore">6. Resultados medidos (S2-a, gemelo EDMORE)</h2>
+<p>Configuración final: detector SE2, alineación de estigmador y apertura, exposición con
+brillo ≥ 45 %, nitidez isotrópica, ladder de paso por relieve y registro del stack.</p>
+<h3 id="61-end-to-end-con-el-score-real-del-reto">6.1. End-to-end con el score real del reto</h3>
+<p>Las seeds 9-12 <strong>no aparecen en ningún entrenamiento</strong> (entrenamiento: seeds 3-8).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Semilla</th>
+<th>Clásico (en foco / RMS / score)</th>
+<th>Aprendido (en foco / RMS / score)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>9</td>
+<td>99,6 % / 1035 nm / 0,0698</td>
+<td>99,5 % / <strong>732 nm</strong> / <strong>0,0920</strong></td>
+</tr>
+<tr>
+<td>10</td>
+<td>99,9 % / 677 nm / 0,1033</td>
+<td>99,7 % / <strong>520 nm</strong> / <strong>0,1247</strong></td>
+</tr>
+<tr>
+<td>11</td>
+<td>—</td>
+<td>99,7 % / <strong>583 nm</strong> / <strong>0,1213</strong></td>
+</tr>
+<tr>
+<td>12 (vía el plugin de EDMORE)</td>
+<td>—</td>
+<td>99,8 % / 539 nm / <strong>0,1202</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="62-validacion-leave-one-out-entrenar-con-dos-medir-en-una-tercera-no-vista">6.2. Validación <em>leave-one-out</em> (entrenar con dos, medir en una tercera no vista)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Validación</th>
+<th style="text-align: right;">RMS baseline → aprendido</th>
+<th style="text-align: right;">Mejora</th>
+<th style="text-align: right;">En foco</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>seed 5</td>
+<td style="text-align: right;">1114 → <strong>643 nm</strong></td>
+<td style="text-align: right;">42 %</td>
+<td style="text-align: right;">99,3 %</td>
+</tr>
+<tr>
+<td>seed 6</td>
+<td style="text-align: right;">1270 → <strong>605 nm</strong></td>
+<td style="text-align: right;">52 %</td>
+<td style="text-align: right;">99,3 %</td>
+</tr>
+<tr>
+<td>seed 7</td>
+<td style="text-align: right;">5318 → <strong>3741 nm</strong></td>
+<td style="text-align: right;">30 %</td>
+<td style="text-align: right;">81,2 %</td>
+</tr>
+<tr>
+<td>seed 8</td>
+<td style="text-align: right;">996 → <strong>798 nm</strong></td>
+<td style="text-align: right;">20 %</td>
+<td style="text-align: right;">99,2 %</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="63-comparacion-con-el-ejemplo-oficial-del-reto">6.3. Comparación con el ejemplo oficial del reto</h3>
+<p>Se ejecutó <strong>el ejemplo oficial tal cual</strong> (detector InLens, sin alinear, sin ajustar
+exposición, rango de alturas <em>hardcodeado</em> por especie, paso = DOF/2, argmax laplaciano
+con mediana):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tarea / semilla</th>
+<th>Oficial</th>
+<th>Nuestro clásico</th>
+<th>Nuestro aprendido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S2-a seed 9</td>
+<td>0,0746</td>
+<td>0,0698</td>
+<td><strong>0,0920</strong></td>
+</tr>
+<tr>
+<td>S2-a seed 7</td>
+<td>0,0087</td>
+<td>0,0158</td>
+<td><strong>0,0168</strong></td>
+</tr>
+<tr>
+<td>S2-c seed 3 (papel)</td>
+<td><strong>0,0053</strong></td>
+<td>0,0047</td>
+<td>0,0032</td>
+</tr>
+</tbody>
+</table></div>
+<p>Lectura honesta: en <strong>S2-a</strong> ganamos a la referencia oficial en ambas semillas; en
+<strong>S2-c</strong> (papel) estamos a la par el clásico y <strong>el modelo aprendido en S2-a lo
+empeora</strong> (RMS 15,8 → 21,1 µm): <strong>el modelo es específico de la tarea</strong>. S2-b y S2-d
+no se han ejecutado nunca.</p>
+<h3 id="64-lo-que-queda-abierto">6.4. Lo que queda abierto</h3>
+<ul>
+<li>La <strong>seed 7</strong> (57 % de estaño, el campo más duro) se queda en 87-92 % en foco y
+  3,7-4,4 µm de RMS: el argmax de nitidez del estaño quemado es <strong>intrínsecamente
+  ambiguo</strong> cuando no hay información en la curva de foco. Dos vías: detectores que no
+  se queman (<code>AsB</code>, <code>ESB</code>) y <strong>shape-from-shading / aBSD</strong> para las bolas.</li>
+<li><strong>aBSD sin explotar</strong>: ni las ganancias/offsets de los cuatro segmentos ni el
+  sombreado como restricción de pendiente están implementados.</li>
+<li>Extensión a <strong>S2-b/c/d</strong> y, sobre todo, a <strong>S3</strong> (tilt series + fusión multi-vista).</li>
+</ul>
+<hr />
+<h2 id="7-lecciones-tecnicas-las-que-no-se-ven-en-la-formula">7. Lecciones técnicas (las que no se ven en la fórmula)</h2>
+<ol>
+<li><strong>El auto-estigma del gemelo empeora el astigmatismo.</strong> Busca el máximo de su
+   propia medida de nitidez —que es <em>plana</em>— y en una sonda astigmática ese máximo
+   está en los <strong>focos lineales</strong>, no en el círculo de menor confusión. Medido:
+   3,96 → 4,35 µm. Por eso la anulación es directa, con <code>AP_STIG_X/Y</code>.</li>
+<li><strong><code>CMD_AUTO_STIG</code> es asíncrono</strong>: lanza un hilo y el <code>Execute</code> vuelve enseguida.
+   Sin esperar a <code>DP_AUTO_FN_STATUS</code>, parece que el comando no hace nada.</li>
+<li><strong>Bajar el brillo es correcto; bajar el contraste es un error.</strong> En el gemelo el
+   brillo es el <em>nivel</em> y el contraste la <em>ganancia</em>.</li>
+<li><strong>La nitidez plana miente con astigmatismo</strong>: el argmax por píxel quedaba
+   desplazado −4,05 µm de forma sistemática, y el score —que no perdona un offset
+   global— lo pagaba.</li>
+<li><strong>El DOF no puede entrar en la geometría de la adquisición</strong> (varía entre
+   reinicios): el paso debe salir del relieve y del presupuesto de frames.</li>
+<li><strong>La verdad no puede estar en el planificador</strong>: si lo está, el código no funciona
+   en un microscopio real, y el propio reto lo penaliza implícitamente.</li>
+</ol>
+<hr />
+<h2 id="8-integracion-en-edmore-kit-del-reto">8. Integración en EDMORE (kit del reto)</h2>
+<p>El agente dejó de ser un proyecto suelto y se integró en EDMORE como <strong>un kit por
+reto</strong>:</p>
+<pre><code class="language-text">EDMORE/challenges/sem_3d_surface/
+├── challenge.json          # id, tareas, política de verdad, rutas
+├── agent/sem_agent/        # el agente Python (editable en el sitio)
+├── agent/tests/            # pruebas unitarias (8, en verde)
+├── plugin/                 # plugin Cordis: herramienta, skill, panel, página
+├── skill/SKILL.md          # la skill del reto
+└── data/                   # runs, datasets, models (nunca en EDMORE_DATA_DIR)
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Pieza</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sem3d_run_cycle</code></td>
+<td>ejecuta el agente Python y devuelve JSON con frames, fracción en foco, RMS, score, tiempos y plan</td>
+</tr>
+<tr>
+<td>guard</td>
+<td><strong>prohíbe</strong> <code>mcp__sem_twin__ground_truth</code>, <code>new_misalignment</code> y <code>last_truth</code></td>
+</tr>
+<tr>
+<td>skill <code>sem3d-surface</code></td>
+<td>instrucciones del reto, cargadas desde <code>skill/SKILL.md</code></td>
+</tr>
+<tr>
+<td>panel / página</td>
+<td>última ejecución y comparativa reto ↔ semilla</td>
+</tr>
+</tbody>
+</table></div>
+<p>Decisiones de arquitectura: <strong>plugin Cordis, no MCP</strong> (sólo el plugin puede imponer
+política con <code>ctx.tools.guard</code>); el <strong>código Python vive fuera del plugin</strong> (<code>agent/</code>),
+para editar el algoritmo sin reinstalar; los <strong>datos viven en <code>challenges/&lt;reto&gt;/data/</code></strong>;
+y el plugin <strong>devuelve sólo números</strong>: ninguna imagen llega al modelo.</p>
+<p>Dos bugs encontrados al probar de extremo a extremo (la prueba de humo no ejecutaba el
+agente de verdad): el plugin hace <code>JSON.parse(stdout)</code> —ahora los logs van al <strong>stderr</strong>
+y el stdout es sólo el summary— y <code>modelRoot()</code> se llamaba con un solo argumento.</p>
+<hr />
+<h2 id="9-plan">9. Plan</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Fase</th>
+<th>Qué</th>
+<th>Hecho</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v0.1</td>
+<td>baseline clásico con score real sobre el gemelo</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>v0.2</td>
+<td>recolección multi-seed (<code>dataset.py</code>) → dataset frames → verdad</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>v0.3</td>
+<td>ridge multiescala, evalúa en seeds no vistas</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>v0.4</td>
+<td>alineación, exposición, nitidez isotrópica, ladder, registro, residual acotado</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>v0.5</td>
+<td>modelo local convolucional/MLP y <strong>features aBSD</strong>; más seeds y validación cruzada</td>
+<td>⬜</td>
+</tr>
+<tr>
+<td><strong>v1.0 (S3)</strong></td>
+<td>tilt series (0/30/60° × rotaciones) + aBSD <em>shape-from-shading</em> + fusión multi-vista → <code>score_s3</code></td>
+<td>⬜</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Siguiente objetivo recomendado</strong> (según <code>AVANCES.md</code>): <em>data augmentation</em> de la
+exposición en el entrenamiento (el modelo no ha visto el estaño quemado) y más semillas
+para validación cruzada, antes de incorporar un modelo no lineal.</p>
+<hr />
+<h2 id="10-reproduccion">10. Reproducción</h2>
+<pre><code class="language-sh"># 1) gemelo en marcha (una vez)
+cd ../EDMORE/vendor/sem-twin &amp;&amp; nohup ../../.venv-twins/bin/python -m sem_twin \
+  --no-browser --seed 3 &gt; /tmp/sem_twin.log 2&gt;&amp;1 &amp;
+
+# 2) recolectar datasets etiquetados (cada seed es una muestra nueva)
+cd ../agent_sem3d
+PY=../EDMORE/.venv-twins/bin/python
+$PY -m sem_agent.dataset --task S2-a --seed 3 --out runs/s2a_seed3
+
+# 3) entrenar el reconstructor aprendido
+$PY -m sem_agent.learned --train runs/s2a_seed3 runs/s2a_seed4 \
+    --validate runs/s2a_seed5 --out models/s2a_ridge_v2.npz
+
+# 4) ejecutar una seed no usada en entrenamiento
+$PY -m sem_agent.agent --task S2-a --seed 6 --out runs/s2a_seed6_learned \
+    --model models/s2a_ridge_v2.npz
+
+# pruebas
+$PY -m unittest discover -s tests -v        # 8 pruebas, en verde
+</code></pre>
+<p>Sin <code>--model</code>, <code>sem_agent.agent</code> ejecuta el baseline clásico. Cada corrida deja en
+<code>runs/&lt;tarea&gt;_seed&lt;n&gt;/</code>: <code>run.json</code> (métricas y score), <code>fused.png</code>, <code>height.png</code>,
+<code>stack.npz</code> y <code>heightmap.ply</code>.</p>
+<p><strong>Importante</strong>: el entrenamiento usa la verdad (<code>Session.last_truth</code>) sólo en semillas
+de práctica (<code>&lt; 1000</code>) y sólo para construir el dataset; la inferencia jamás la lee.</p>
+<hr />
+<h2 id="11-referencias-y-documentos-relacionados">11. Referencias y documentos relacionados</h2>
+<h3 id="archivos">Archivos</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Ruta</th>
+<th>Qué contiene</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MLM3_Challenges/sem_3d_surface/README.md</code></td>
+<td>especificación completa de S2 y S3</td>
+</tr>
+<tr>
+<td><code>MLM3_Challenges/sem_3d_surface/example.ipynb</code></td>
+<td>notebook oficial de S2 (DOF, focus stack, aBSD, datos de entrenamiento)</td>
+</tr>
+<tr>
+<td><code>MLM3_Challenges/sem_3d_surface/example_3d_model.ipynb</code></td>
+<td>notebook oficial de S3 (tilt series, sensibilidad a kV, shape-from-shading, PLY)</td>
+</tr>
+<tr>
+<td><code>MLM3_Challenges/mlm3/sem/score.py</code></td>
+<td>tareas y puntuación: <code>score_s1</code>, <code>score_s2</code>, <code>score_s3</code>, <code>heightmap_mesh</code></td>
+</tr>
+<tr>
+<td><code>MLM3_Challenges/mlm3/sem/api.py</code></td>
+<td><code>open_session</code>, <code>grab</code>, <code>last_truth</code>, <code>set_kv</code>, <code>move_stage</code>, <code>region_view</code>, <code>view_to_region</code></td>
+</tr>
+<tr>
+<td><code>MLM3_Challenges/mlm3/sem/{microscope,specimen,dataset,column}.py</code></td>
+<td>harness GeminiSEM: microscopio, especímenes, campos, columna</td>
+</tr>
+<tr>
+<td><code>agent_sem3d/sem_agent/</code></td>
+<td>nuestro agente (collector, dataset, reconstruct, learned, probe, agent)</td>
+</tr>
+<tr>
+<td><code>agent_sem3d/AVANCES.md</code></td>
+<td>diario técnico completo (26 secciones) con todas las mediciones</td>
+</tr>
+<tr>
+<td><code>agent_sem3d/runs/</code></td>
+<td>corridas con <code>run.json</code>, imágenes, <code>stack.npz</code> y <code>heightmap.ply</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="documentos-relacionados">Documentos relacionados</h3>
+<ul>
+<li><code>docs/25-edmore-analisis-retos.md</code> — EDMORE como app oficial y cobertura de retos.</li>
+<li><code>docs/26-reto-2.4-ingenieria-inversa-columna.md</code> — el otro reto investigado a fondo.</li>
+<li><code>docs/24-retos-probables-sponsors.md</code> — retos probables por sponsor.</li>
+<li><code>docs/00-conceptos-microscopia.md</code> — SEM, aberraciones, profundidad de campo.</li>
+<li><code>docs/10-glosario-acronimos.md</code> — acrónimos (DOF, SE1/SE2, aBSD, RMS, PLY…).</li>
+</ul>
+<h3 id="literatura-citada-por-el-propio-reto">Literatura citada por el propio reto</h3>
+<ul>
+<li>H. Seiler, <em>J. Appl. Phys.</em> 54, R1 (1983) — emisión de electrones secundarios, ley de secante.</li>
+<li>L. Reimer, <em>Image Formation in Low-Voltage Scanning Electron Microscopy</em> (1993).</li>
+<li>F. Arnal <em>et al.</em>, <em>C. R. Acad. Sci. Paris</em> 268, 1526 (1969) — coeficiente de retrodispersión vs. inclinación.</li>
+<li>K. Kanaya y S. Okayama, <em>J. Phys. D</em> 5, 43 (1972) — alcance del electrón.</li>
+<li>L. Reimer, R. Böngeler, V. Desai, <em>Scanning Microsc.</em> 1, 963 (1987); J. Paluszyński y W. Słówko, <em>Vacuum</em> 78, 533 (2005) — <em>shape from shading</em> con varios detectores.</li>
+<li>V. N. Tondare, J. S. Villarrubia, A. E. Vladár, <em>Microsc. Microanal.</em> 23, 967 (2017) — estereofotogrametría 3-D en SEM.</li>
+<li>NFH-SEM, arXiv 2508.04728 — campos neuronales para SEM 3-D.</li>
+</ul>
+<hr />
+<h2 id="12-conclusion">12. Conclusión</h2>
+<p><code>sem_3d_surface</code> es el reto del kit que <strong>más se parece a un problema de instrumento
+real</strong>: no se gana con un modelo más grande, sino con (1) entender que la profundidad
+de campo es un recurso escaso y medible, (2) alinear y exponer el instrumento antes de
+medir, (3) separar con rigor <strong>qué información se usa para decidir</strong> de la que sólo
+sirve para entrenar, y (4) pagar el tiempo instrumental con la menor cantidad de frames
+posible.</p>
+<p>En S2-a ya lo hemos demostrado con el score oficial del reto: <strong>0,092-0,125</strong> frente a
+<strong>0,0746</strong> del ejemplo oficial, con la verdad fuera del camino de inferencia. Lo que
+separa el siguiente salto no es más potencia de cómputo: es <strong>S3</strong> —series de
+inclinación, fusión multi-vista y el aBSD como fuente de pendientes—, y extender lo
+aprendido a las otras tres tareas de S2.</p>
+<nav class="pager">
+<a href="../docs/26-reto-2.4-ingenieria-inversa-columna.html"><span class="dir">← Anterior</span><br><span class="ttl">Reto 2.4: ingeniería inversa</span></a>
+</nav>
+</article>
+<aside class="toc"><div class="toc-title">En esta página</div>
+<a class="lvl2" href="#0-resumen-ejecutivo">0. Resumen ejecutivo</a>
+<a class="lvl2" href="#1-que-es-exactamente-el-reto">1. Qué es exactamente el reto</a>
+<a class="lvl3" href="#11-el-repositorio">1.1. El repositorio</a>
+<a class="lvl3" href="#12-las-dos-opciones-de-ejecucion">1.2. Las dos opciones de ejecución</a>
+<a class="lvl3" href="#13-los-especimenes">1.3. Los especímenes</a>
+<a class="lvl2" href="#2-s2-imagen-a-foco-total-mapa-de-alturas">2. S2: imagen a foco total + mapa de alturas</a>
+<a class="lvl3" href="#21-las-cuatro-tareas">2.1. Las cuatro tareas</a>
+<a class="lvl3" href="#22-que-se-entrega">2.2. Qué se entrega</a>
+<a class="lvl3" href="#23-como-se-puntua">2.3. Cómo se puntúa</a>
+<a class="lvl3" href="#24-estrategias-que-el-propio-reto-sugiere">2.4. Estrategias que el propio reto sugiere</a>
+<a class="lvl2" href="#3-s3-un-modelo-3-d-desde-series-de-inclinacion">3. S3: un modelo 3-D desde series de inclinación</a>
+<a class="lvl3" href="#31-las-cuatro-tareas">3.1. Las cuatro tareas</a>
+<a class="lvl3" href="#32-la-geometria-de-la-escena">3.2. La geometría de la escena</a>
+<a class="lvl3" href="#33-contraste-y-alto-voltaje">3.3. Contraste y alto voltaje</a>
+<a class="lvl3" href="#34-entrega-y-score">3.4. Entrega y score</a>
+<a class="lvl3" href="#35-metodos-que-el-reto-senala-y-que-trasladan-al-instrumento-real">3.5. Métodos que el reto señala (y que trasladan al instrumento real)</a>
+<a class="lvl2" href="#4-el-instrumento-una-sola-api-para-el-gemelo-el-harness-y-el-microscopio-real">4. El instrumento: una sola API para el gemelo, el harness y el microscopio real</a>
+<a class="lvl3" href="#41-llamadas-smartsem-comunes">4.1. Llamadas SmartSEM comunes</a>
+<a class="lvl3" href="#42-la-verdad-y-donde-no-debe-estar">4.2. La verdad, y dónde NO debe estar</a>
+<a class="lvl3" href="#43-el-modelo-de-columna">4.3. El modelo de columna</a>
+<a class="lvl2" href="#5-lo-que-hemos-construido-agent_sem3d">5. Lo que hemos construido: agent_sem3d/</a>
+<a class="lvl3" href="#51-el-bucle">5.1. El bucle</a>
+<a class="lvl3" href="#52-el-preambulo-de-instrumento-operacion-de-instrumento-no-de-verdad">5.2. El preámbulo de instrumento (operación de instrumento, no de verdad)</a>
+<a class="lvl3" href="#53-el-ladder-de-wd-sin-verdad">5.3. El ladder de WD sin verdad</a>
+<a class="lvl3" href="#54-el-baseline-clasico">5.4. El baseline clásico</a>
+<a class="lvl3" href="#55-el-modelo-aprendido">5.5. El modelo aprendido</a>
+<a class="lvl3" href="#56-memoria">5.6. Memoria</a>
+<a class="lvl2" href="#6-resultados-medidos-s2-a-gemelo-edmore">6. Resultados medidos (S2-a, gemelo EDMORE)</a>
+<a class="lvl3" href="#61-end-to-end-con-el-score-real-del-reto">6.1. End-to-end con el score real del reto</a>
+<a class="lvl3" href="#62-validacion-leave-one-out-entrenar-con-dos-medir-en-una-tercera-no-vista">6.2. Validación leave-one-out (entrenar con dos, medir en una tercera no vista)</a>
+<a class="lvl3" href="#63-comparacion-con-el-ejemplo-oficial-del-reto">6.3. Comparación con el ejemplo oficial del reto</a>
+<a class="lvl3" href="#64-lo-que-queda-abierto">6.4. Lo que queda abierto</a>
+<a class="lvl2" href="#7-lecciones-tecnicas-las-que-no-se-ven-en-la-formula">7. Lecciones técnicas (las que no se ven en la fórmula)</a>
+<a class="lvl2" href="#8-integracion-en-edmore-kit-del-reto">8. Integración en EDMORE (kit del reto)</a>
+<a class="lvl2" href="#9-plan">9. Plan</a>
+<a class="lvl2" href="#10-reproduccion">10. Reproducción</a>
+<a class="lvl2" href="#11-referencias-y-documentos-relacionados">11. Referencias y documentos relacionados</a>
+<a class="lvl3" href="#archivos">Archivos</a>
+<a class="lvl3" href="#documentos-relacionados">Documentos relacionados</a>
+<a class="lvl3" href="#literatura-citada-por-el-propio-reto">Literatura citada por el propio reto</a>
+<a class="lvl2" href="#12-conclusion">12. Conclusión</a>
+</aside>
+</div></div>
+<div class="search-overlay" id="search-overlay">
+  <div class="search-panel">
+    <input id="search-input" type="search" placeholder="Buscar conceptos, resultados, comandos…" autocomplete="off">
+    <div class="search-results" id="search-results"></div>
+    <div class="search-hint"><span><kbd>↵</kbd> abrir</span><span><kbd>↑</kbd><kbd>↓</kbd> navegar</span><span><kbd>Esc</kbd> cerrar</span></div>
+  </div>
+</div>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

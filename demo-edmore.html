@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo · EDMORE · reto 2.4 · column-reverse-engineering</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d9488'/%3E%3Ctext x='16' y='22' font-size='16' font-family='monospace' font-weight='bold' fill='white' text-anchor='middle'%3EE%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#0b0f14;--panel:#11161d;--panel2:#161b22;--grid:#21262d;
+    --fg:#c9d1d9;--dim:#8b949e;--accent:#0d9488;--vlm:#4dd0e1;
+    --good:#3fb950;--warn:#d29922;--bad:#f85149;
+    --mono:'SF Mono',ui-monospace,'Cascadia Code','Fira Code',monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+  .tb{display:flex;align-items:center;gap:12px;padding:10px 18px;background:var(--panel);border-bottom:1px solid var(--grid);flex-wrap:wrap}
+  .tb h1{font-size:1.05rem;font-weight:700}
+  .tb h1 span{color:var(--vlm)}
+  .tb .sub{color:var(--dim);font-size:.82rem}
+  .tb .spacer{flex:1}
+  .tb a{color:var(--vlm);text-decoration:none;font-size:.85rem;padding:4px 8px;border:1px solid var(--grid);border-radius:6px}
+  .tb a:hover{background:var(--panel2)}
+  .badge{font-size:.7rem;padding:2px 10px;border-radius:999px;background:rgba(13,148,136,.18);color:var(--accent);font-weight:700;letter-spacing:.05em}
+  .wrap{max-width:1280px;margin:0 auto;padding:18px 14px 60px}
+  .panel{background:var(--panel);border:1px solid var(--grid);border-radius:10px;padding:14px;margin-bottom:16px}
+  .panel h2{font-size:.92rem;color:var(--dim);font-weight:600;letter-spacing:.03em;margin-bottom:10px;text-transform:uppercase}
+  .panel h2::before{content:"▸ ";color:var(--vlm)}
+  .imgs{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+  .imgs figure{flex:1;min-width:220px;max-width:340px;text-align:center}
+  .imgs img{width:100%;border-radius:8px;border:1px solid var(--grid);background:#000}
+  .imgs figcaption{font-size:.78rem;color:var(--dim);margin-top:6px;line-height:1.4}
+  .imgs .tag{display:inline-block;font-size:.68rem;padding:1px 8px;border-radius:999px;margin-top:4px}
+  .tag.real{background:rgba(77,208,225,.15);color:var(--vlm)}
+  .tag.nominal{background:rgba(210,153,34,.15);color:var(--warn)}
+  .tag.ajustado{background:rgba(63,185,80,.15);color:var(--good)}
+  .score{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin:8px 0}
+  .score .num{font-size:2.6rem;font-weight:800;color:var(--accent);font-family:var(--mono)}
+  .score .lbl{font-size:.82rem;color:var(--dim);max-width:340px;line-height:1.5}
+  .score .bar{flex:1;min-width:180px;height:14px;background:var(--panel2);border-radius:999px;overflow:hidden;border:1px solid var(--grid)}
+  .score .fill{height:100%;background:linear-gradient(90deg,var(--warn),var(--accent));border-radius:999px}
+  table{border-collapse:collapse;width:100%;font-size:.82rem;margin-top:8px}
+  th,td{border:1px solid var(--grid);padding:5px 9px;text-align:left;white-space:nowrap}
+  th{background:var(--panel2);color:var(--dim);font-weight:600;font-size:.75rem;position:sticky;top:0}
+  td.num{font-family:var(--mono);text-align:right}
+  td.el{color:var(--vlm);font-size:.78rem}
+  td.acc{font-family:var(--mono);font-weight:700;text-align:center}
+  .acc.hi{color:var(--good)}.acc.mid{color:var(--warn)}.acc.lo{color:var(--bad)}
+  .verdict{font-size:.68rem;padding:1px 7px;border-radius:999px;font-weight:700}
+  .verdict.well{background:rgba(63,185,80,.15);color:var(--good)}
+  .verdict.coarse{background:rgba(210,153,34,.15);color:var(--warn)}
+  .verdict.not{background:rgba(248,81,73,.15);color:var(--bad)}
+  .scroll{max-height:420px;overflow-y:auto;border:1px solid var(--grid);border-radius:8px}
+  .steps{counter-reset:st;list-style:none;margin:10px 0}
+  .steps li{counter-increment:st;position:relative;padding:10px 0 10px 40px;border-bottom:1px dashed var(--grid);font-size:.88rem;line-height:1.55}
+  .steps li::before{content:counter(st);position:absolute;left:0;top:10px;width:24px;height:24px;border-radius:50%;background:rgba(77,208,225,.15);color:var(--vlm);font-size:.8rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .steps li b{color:var(--fg)}
+  .steps li code{background:var(--panel2);padding:1px 5px;border-radius:4px;font-size:.78rem;color:#ffd479;font-family:var(--mono)}
+  .note{font-size:.84rem;color:var(--dim);border-left:2px solid var(--vlm);padding-left:12px;margin:12px 0;line-height:1.6}
+  .foot{color:var(--dim);font-size:.8rem;text-align:center;margin-top:24px;padding-top:14px;border-top:1px solid var(--grid);line-height:1.6}
+  .foot code{background:var(--panel2);padding:1px 5px;border-radius:4px;font-size:.75rem;color:#ffd479;font-family:var(--mono)}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+  .chip{font-size:.72rem;padding:3px 10px;border-radius:999px;background:var(--panel2);border:1px solid var(--grid);color:var(--dim)}
+  .chip b{color:var(--fg)}
+  .hidden{display:none}
+  .filter{display:flex;gap:10px;margin-bottom:8px;flex-wrap:wrap;font-size:.8rem;align-items:center}
+  .filter label{color:var(--dim)}
+  .filter select{background:var(--panel2);color:var(--fg);border:1px solid var(--grid);border-radius:5px;padding:3px 8px;font-size:.8rem}
+  .filter button{background:var(--panel2);color:var(--fg);border:1px solid var(--grid);border-radius:5px;padding:3px 10px;font-size:.8rem;cursor:pointer}
+  .filter button:hover{border-color:var(--vlm);color:var(--vlm)}
+</style>
+</head>
+<body>
+
+<header class="tb">
+  <h1>🔬 EDMORE · <span>reto 2.4 · ingeniería inversa de la columna</span></h1>
+  <span class="sub">L1 · seed 3 (práctica) · datos reales del oracle</span>
+  <span class="spacer"></span>
+  <a href="index.html">← documentación</a>
+  <span class="badge">DEMO</span>
+</header>
+
+<div class="wrap">
+
+<!-- ===================== IMÁGENES ===================== -->
+<section class="panel">
+  <h2>1. Lo que ve la cámara: oracle real vs mi modelo</h2>
+  <p style="font-size:.85rem;color:var(--dim);margin-bottom:12px">
+    Tres imágenes de la cámara BM-Ceta (recorte 240×240 px). <b>A)</b> la imagen que devuelve la columna oculta (seed 3 de práctica). <b>B)</b> mi modelo con el plano público nominal — la "suposición inicial", claramente errónea. <b>C)</b> mi modelo con los 18 parámetros estimados. El reto es hacer que C se parezca a A.
+  </p>
+  <div class="imgs" id="imagenes"></div>
+</section>
+
+<!-- ===================== SCORE ===================== -->
+<section class="panel">
+  <h2>2. Puntuación oficial del reto</h2>
+  <div class="score">
+    <div class="num" id="score">0.329</div>
+    <div class="lbl">
+      <b>Score total</b> = 0.6 × accuracy + 0.4 × interval (Gneiting & Raftery).<br>
+      El plano nominal puntúa ~0.2. El score máximo es 1.0.
+    </div>
+    <div class="bar"><div class="fill" id="scoreBar" style="width:32.9%"></div></div>
+  </div>
+  <div class="chips" id="chips"></div>
+</section>
+
+<!-- ===================== TABLA ===================== -->
+<section class="panel">
+  <h2>3. Los 18 parámetros ocultos: verdad vs mi estimación</h2>
+  <p style="font-size:.85rem;color:var(--dim);margin-bottom:8px">
+    Cada fila es un parámetro de la columna "as-built". <b>Verdad</b> = valor real oculto (visible porque es seed de práctica). <b>Estimado</b> = lo que mi solución predijo, con su incertidumbre ±1σ. <b>Error σ</b> = error en unidades de mi propia incertidumbre (ideal: |error σ| &lt; 2). <b>Accuracy</b> = 1 − |error| / prior σ (0 = fallo total, 1 = perfecto). <b>Veredicto</b> = qué tan identificable es según mi análisis.
+  </p>
+  <div class="filter">
+    <label>Filtrar: <select id="filtroAcc">
+      <option value="all">todos</option>
+      <option value="good">solo buenos (acc ≥ 0.5)</option>
+      <option value="bad">solo malos (acc = 0)</option>
+    </select></label>
+    <label>Ordenar: <select id="orden">
+      <option value="elemento">por elemento</option>
+      <option value="acc_desc">accuracy (mayor primero)</option>
+      <option value="acc_asc">accuracy (menor primero)</option>
+      <option value="err_asc">|error σ| (menor primero)</option>
+    </select></label>
+    <button id="btnRevelar">ocultar/mostrar verdad</button>
+  </div>
+  <div class="scroll">
+    <table id="tabla">
+      <thead><tr>
+        <th>elemento</th><th>parámetro</th><th class="num">verdad</th><th class="num">estimado</th><th class="num">±σ</th><th class="num">error σ</th><th>accuracy</th><th>veredicto</th>
+      </tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ===================== PASOS ===================== -->
+<section class="panel">
+  <h2>4. Anatomía de la solución: el ciclo completo</h2>
+  <p style="font-size:.85rem;color:var(--dim);margin-bottom:10px">
+    Esto no es física de electrones: es un patrón de software que ya conoces — <b>modelo directo + optimización inversa</b>. El oracle oculto es una caja negra que produce imágenes; mi modelo es una función con 18 parámetros libres; el reto es ajustarlos hasta que las imágenes coincidan.
+  </p>
+  <ol class="steps">
+    <li><b>Diseño de experimentos</b> — elegir qué comandos probar (nominal + cada lente ±3%/±10% + cada deflector en ±x,±y). Con 9 configuraciones el problema es sub-determinado; con 25, los 18 parámetros son identificables. <code>modelo.diseno()</code></li>
+    <li><b>Comprar imágenes al oracle</b> — cada adquisición cuesta presupuesto y ~1 s. Se cachean en <code>datos/L1_seed3.npz</code> para no volver a comprar. <code>comprar_completo.py</code></li>
+    <li><b>Medir observables</b> — de cada imagen (real o sintética) extraer 11 números: centroide del haz, radio, vectores recíprocos de la retícula (=magnificación/rotación), amplitudes FFT (=desenfoque), dosis, corriente. La MISMA función se aplica a imágenes reales y a imágenes del modelo. <code>medir.medir()</code></li>
+    <li><b>Ajuste Gauss-Newton con prior</b> — minimizar ||W·(y_real − y_modelo(θ))||² + ||(θ − nominal)/σ_prior||². El jacobiano se calcula por diferencias centrales (36 evaluaciones del modelo). La prior son las tolerancias de fabricación del reto. <code>ajustar.py</code></li>
+    <li><b>Incertidumbre</b> — C = (JᵀJ + P⁻¹)⁻¹. Los parámetros con σ_est / σ_prior &lt; 0.1 son "well", &lt; 0.5 "coarse", si no "not identifiable". Esto va en la entrega como <code>identifiability</code>.</li>
+    <li><b>Entrega y score</b> — JSON con <code>estimates</code>, <code>identifiability</code>, <code>acquisitions</code>. El score oficial se calcula con <code>tem_twin3.column_oracle.score</code> contra la verdad del seed de práctica. <code>score.py</code></li>
+  </ol>
+  <div class="note">
+    <b>Para un desarrollador:</b> el oracle oculto es tu sistema legacy en producción; el plano público es la documentación desactualizada; las imágenes son los logs; y tu trabajo es reconstruir los parámetros reales del sistema a partir de lo que observas, sin poder abrirlo.
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<div class="foot">
+  Demo del reto 2.4 (L1, seed 3) · EDMORE / Microscopy Hackathon 3 ·<br>
+  Código en <code>EDMORE-run/solucion/</code> · datos reales del oracle en <code>http://127.0.0.1:8790</code> ·
+  score oficial <b>0.329</b> (nominal ~0.2) · regenerar: <code>python demo_reto.py</code> + <code>python generar_demo_html.py</code>
+</div>
+
+</div>
+
+<script src="assets/edmore/datos.js"></script>
+<script>
+let DATA=null, revealTruth=true;
+const $=id=>document.getElementById(id);
+
+async function boot(){
+  // datos.js define window.EDMORE_DATOS (funciona con file:// sin CORS)
+  DATA = window.EDMORE_DATOS || null;
+  if(!DATA){
+    const r = await fetch('assets/edmore/datos.json');
+    DATA = await r.json();
+  }
+  renderImagenes();
+  renderScore();
+  renderTabla();
+  renderChips();
+}
+function renderImagenes(){
+  const figs=[
+    {key:'real',cap:'ORACLE real — la columna oculta (seed 3)',tag:'real',txt:'la realidad'},
+    {key:'nominal',cap:'Modelo + plano público nominal — suposición inicial',tag:'nominal',txt:'está mal'},
+    {key:'ajustado',cap:'Modelo ajustado — 18 parámetros estimados',tag:'ajustado',txt:'nuestra predicción'},
+  ];
+  $('imagenes').innerHTML=figs.map(f=>`
+    <figure>
+      <img src="data:image/png;base64,${DATA.imagenes[f.key]}" alt="${f.key}">
+      <figcaption>${f.cap}<br><span class="tag ${f.tag}">${f.txt}</span></figcaption>
+    </figure>`).join('');
+}
+function renderScore(){
+  $('score').textContent=DATA.score.toFixed(3);
+  $('scoreBar').style.width=(DATA.score*100).toFixed(1)+'%';
+}
+function renderChips(){
+  $('chips').innerHTML=[
+    `<span class="chip"><b>${DATA.n_parametros}</b> parámetros ocultos</span>`,
+    `<span class="chip"><b>${DATA.n_buenos}</b> bien estimados (|err σ| ≤ 1)</span>`,
+    `<span class="chip" style="color:var(--bad)"><b>${DATA.n_malos}</b> fallidos (acc = 0)</span>`,
+    `<span class="chip"><b>${DATA.adquisiciones}</b> adquisiciones gastadas</span>`,
+  ].join('');
+}
+function accClass(a){return a>=0.5?'hi':a>0?'mid':'lo'}
+function renderTabla(){
+  let filas=DATA.parametros.slice();
+  const f=$('filtroAcc').value, o=$('orden').value;
+  if(f==='good')filas=filas.filter(r=>r.accuracy>=0.5);
+  if(f==='bad')filas=filas.filter(r=>r.accuracy===0);
+  if(o==='acc_desc')filas.sort((a,b)=>b.accuracy-a.accuracy);
+  if(o==='acc_asc')filas.sort((a,b)=>a.accuracy-b.accuracy);
+  if(o==='err_asc')filas.sort((a,b)=>Math.abs(a.error_sigma)-Math.abs(b.error_sigma));
+  if(o==='elemento')filas.sort((a,b)=>a.elemento.localeCompare(b.elemento)||a.param.localeCompare(b.param));
+  $('tbody').innerHTML=filas.map(r=>`
+    <tr>
+      <td class="el">${r.elemento}</td>
+      <td>${r.param}</td>
+      <td class="num">${revealTruth?r.verdad.toFixed(4):'••••'}</td>
+      <td class="num">${r.estimado.toFixed(4)}</td>
+      <td class="num">${r.sigma.toFixed(4)}</td>
+      <td class="num" style="color:${Math.abs(r.error_sigma)<=1?'var(--good)':Math.abs(r.error_sigma)<=2?'var(--warn)':'var(--bad)'}">${r.error_sigma>=0?'+':''}${r.error_sigma.toFixed(2)}</td>
+      <td class="acc ${accClass(r.accuracy)}">${r.accuracy.toFixed(3)}</td>
+      <td><span class="verdict ${r.verdicto}">${r.verdicto}</span></td>
+    </tr>`).join('');
+}
+$('filtroAcc').onchange=renderTabla;
+$('orden').onchange=renderTabla;
+$('btnRevelar').onclick=()=>{revealTruth=!revealTruth;renderTabla()};
+boot().catch(e=>{document.body.innerHTML='<p style="color:red;padding:40px">Error cargando datos.json: '+e+'</p>'});
+</script>
+</body>
+</html>

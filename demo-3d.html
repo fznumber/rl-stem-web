@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo 3D · EDMORE · reto 2.4 · la columna que se reconstruye</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d9488'/%3E%3Ctext x='16' y='22' font-size='16' font-family='monospace' font-weight='bold' fill='white' text-anchor='middle'%3E3D%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#0b0f14;--panel:#11161d;--panel2:#161b22;--grid:#21262d;
+    --fg:#c9d1d9;--dim:#8b949e;--vlm:#4dd0e1;--accent:#0d9488;
+    --good:#3fb950;--warn:#d29922;--bad:#f85149;--truth:#f85149;
+    --mono:'SF Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;overflow:hidden}
+  body{background:var(--bg);color:var(--fg);font:14px/1.5 system-ui,sans-serif}
+  #app{position:fixed;inset:0}
+  #app canvas{display:block}
+  header{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;gap:12px;align-items:baseline;
+    padding:10px 16px;background:linear-gradient(var(--panel),transparent 160%);flex-wrap:wrap;pointer-events:none}
+  header h1{font-size:1rem}header h1 span{color:var(--vlm)}
+  header .sub{color:var(--dim);font-size:.8rem}
+  header .sp{flex:1}
+  header a{color:var(--vlm);text-decoration:none;font-size:.8rem;pointer-events:auto;
+    border:1px solid var(--grid);border-radius:6px;padding:3px 8px}
+  /* narración */
+  #narr{position:fixed;left:16px;bottom:86px;z-index:10;max-width:470px;background:rgba(17,22,29,.93);
+    border:1px solid var(--grid);border-left:3px solid var(--vlm);border-radius:10px;padding:12px 14px}
+  #narr .step{font-size:.68rem;color:var(--vlm);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+  #narr h2{font-size:1.02rem;margin:2px 0 6px}
+  #narr p{font-size:.84rem;color:#c9d6e8;line-height:1.55}
+  #narr p b{color:#fff}
+  #narr .tag{display:inline-block;font-size:.66rem;padding:1px 8px;border-radius:999px;
+    background:rgba(77,208,225,.14);color:var(--vlm);margin:6px 6px 0 0}
+  /* panel de parámetros */
+  #params{position:fixed;right:16px;top:52px;bottom:86px;width:330px;z-index:10;overflow-y:auto;
+    background:rgba(17,22,29,.93);border:1px solid var(--grid);border-radius:10px;padding:10px 12px}
+  #params h3{font-size:.72rem;color:var(--dim);text-transform:uppercase;margin:6px 0 2px}
+  .prow{margin:7px 0}
+  .prow .lbl{display:flex;justify-content:space-between;font-size:.68rem;font-family:var(--mono);color:var(--dim)}
+  .prow .lbl .nm{color:var(--vlm)}
+  .prow .lbl .vv{color:var(--fg)}
+  .track{position:relative;height:12px;background:var(--panel2);border:1px solid var(--grid);border-radius:6px;margin-top:2px}
+  .track .mid{position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--dim);opacity:.5}
+  .track .fit{position:absolute;top:1px;bottom:1px;width:4px;background:var(--vlm);border-radius:2px;
+    transition:left .12s linear;transform:translateX(-2px)}
+  .track .errbar{position:absolute;top:3px;bottom:3px;background:rgba(77,208,225,.25);border-radius:2px;
+    transition:left .12s linear,width .12s linear}
+  .track .truth{position:absolute;top:0;bottom:0;width:2px;background:var(--truth);opacity:0;
+    transition:left .3s}
+  .verdict{position:absolute;right:4px;top:-1px;font-size:.56rem;padding:0 5px;border-radius:999px;font-weight:700}
+  .verdict.well{background:rgba(63,185,80,.2);color:var(--good)}
+  .verdict.coarse{background:rgba(210,153,34,.2);color:var(--warn)}
+  .verdict.not{background:rgba(248,81,73,.2);color:var(--bad)}
+  /* controles */
+  #ctl{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:10;display:flex;gap:8px;
+    align-items:center;background:rgba(17,22,29,.95);border:1px solid var(--grid);border-radius:12px;padding:8px 12px}
+  #ctl button{background:var(--panel2);color:var(--fg);border:1px solid var(--grid);border-radius:8px;
+    padding:6px 12px;font-size:.85rem;cursor:pointer}
+  #ctl button:hover{border-color:var(--vlm)}
+  #ctl button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+  #ctl .st{font-family:var(--mono);font-size:.78rem;color:var(--dim);min-width:150px;text-align:center}
+  #score{position:fixed;right:16px;bottom:16px;z-index:10;background:rgba(17,22,29,.95);border:1px solid var(--grid);
+    border-radius:12px;padding:10px 16px;text-align:center;opacity:0;transition:opacity .6s}
+  #score .n{font-size:2.2rem;font-weight:800;color:var(--accent);font-family:var(--mono)}
+  #score .l{font-size:.68rem;color:var(--dim)}
+  #score .chip{font-size:.62rem;color:var(--dim);display:block;margin-top:2px}
+  .errbox{margin:20vh auto;max-width:560px;background:var(--panel);border:1px solid var(--bad);
+    border-radius:10px;padding:20px;font-size:.9rem}
+</style>
+<script type="importmap">
+{ "imports": {
+    "three": "./assets/edmore/three/three.module.js",
+    "three/addons/controls/OrbitControls.js": "./assets/edmore/three/OrbitControls.js"
+} }
+</script>
+<script src="assets/edmore/datos.js"></script>
+<script>
+window.onerror = function(msg, src, line, col){
+  var d = document.getElementById('errOverlay') || (function(){
+    var x = document.createElement('div'); x.id='errOverlay';
+    x.style.cssText = 'position:fixed;left:16px;top:52px;z-index:99;max-width:460px;background:rgba(248,81,73,.12);border:1px solid #f85149;border-radius:8px;padding:10px 12px;font:12px monospace;color:#ffb3ae;white-space:pre-wrap';
+    document.body.appendChild(x); return x;
+  })();
+  d.textContent += '⚠ ' + msg + '\n   @ ' + (src||'').split('/').pop() + ':' + line + '\n';
+};
+</script>
+</head>
+<body>
+<div id="app"></div>
+
+<header>
+  <h1>🔬 Demo 3D · <span>reto 2.4 · la columna que se reconstruye</span></h1>
+  <span class="sub">gemelo espejo · Gauss-Newton · datos reales seed 3 · arrastra para girar · rueda para zoom</span>
+  <span class="sp"></span>
+  <a href="demo-edmore.html">versión 2D</a>
+  <a href="#" id="btnTruthTop" style="pointer-events:auto">👁 revelar verdad</a>
+</header>
+
+<div id="narr">
+  <div class="step" id="nStep">PASO 0/6</div>
+  <h2 id="nTitle"></h2>
+  <p id="nText"></p>
+  <div id="nTags"></div>
+</div>
+
+<div id="params">
+  <h3>Los 18 parámetros ocultos</h3>
+  <div id="pRows"></div>
+  <div style="font-size:.64rem;color:var(--dim);margin-top:8px">
+    ◄ barra: desviación del plano nominal (±2.5σ de fabricación) ·
+    <span style="color:var(--vlm)">▮ estimación</span> ·
+    <span style="color:var(--truth)">│ verdad (revelar)</span> ·
+    banda = ±1σ estimado
+  </div>
+</div>
+
+<div id="score"><div class="n" id="scoreN">0.000</div><div class="l">score oficial del reto</div>
+  <span class="chip" id="scoreChips"></span></div>
+
+<div id="ctl">
+  <button id="bStart" title="al principio">⏮</button>
+  <button id="bPrev" title="paso anterior (←)">◀</button>
+  <button id="bPlay" class="primary" title="play/pausa (espacio)">▶ Reproducir</button>
+  <button id="bNext" title="paso siguiente (→)">▶|</button>
+  <button id="bEnd" title="al final">⏭</button>
+  <span class="st" id="ctlSt"></span>
+</div>
+
+<script type="module">
+/* ============================ DATOS REALES (seed 3, L1) ============================ */
+const NOM = {
+  c1_lens:{z:537.8,hw:8.0}, c2_lens:{z:634.5,hw:8.0}, c3_lens:{z:734.9,hw:8.0},
+  mini_condenser:{z:870.9,hw:2.5}, objective_lens:{z:900.0,hw:2.0},
+  diffraction_lens:{z:1061.3,hw:5.0}, intermediate_lens:{z:1154.2,hw:5.0},
+  projector_lens_1:{z:1200.0,hw:5.0}, projector_lens_2:{z:1277.3,hw:5.0},
+  gun_deflector:{z:337.7}, beam_deflector_upper:{z:814.8},
+  beam_deflector_lower:{z:842.3}, image_deflector_upper:{z:950.4},
+  image_deflector_lower:{z:993.3}
+};
+const HIDDEN_LENSES = ["diffraction_lens","intermediate_lens","projector_lens_1","projector_lens_2"];
+const HIDDEN_DEFLS  = ["image_deflector_upper","image_deflector_lower"];
+const TRUTH = {
+  diffraction_lens:{z_mm:1062.012,half_width_mm:4.5428,gain:0.99974},
+  intermediate_lens:{z_mm:1157.394,half_width_mm:5.18246,gain:1.07515},
+  projector_lens_1:{z_mm:1200.505,half_width_mm:4.97419,gain:0.97458},
+  projector_lens_2:{z_mm:1276.762,half_width_mm:4.29597,gain:0.90192},
+  image_deflector_upper:{z_mm:955.386,gain_mT_per_unit:0.10771,rotation_deg:-5.3537},
+  image_deflector_lower:{z_mm:992.461,gain_mT_per_unit:0.11219,rotation_deg:6.18104}
+};
+const FIT = {
+  diffraction_lens:{z_mm:[1055.082,1.4690],half_width_mm:[4.97248,0.02739],gain:[0.96175,0.01176]},
+  intermediate_lens:{z_mm:[1157.810,0.40148],half_width_mm:[5.14945,0.13825],gain:[1.10186,0.01325]},
+  projector_lens_1:{z_mm:[1193.551,0.93156],half_width_mm:[4.89696,0.10133],gain:[1.02578,0.00552]},
+  projector_lens_2:{z_mm:[1283.546,0.92799],half_width_mm:[4.67884,0.06581],gain:[0.91071,0.01514]},
+  image_deflector_upper:{z_mm:[954.106,1.69167],gain_mT_per_unit:[-0.02789,0.00333],rotation_deg:[19.0711,1.03350]},
+  image_deflector_lower:{z_mm:[1007.666,1.78087],gain_mT_per_unit:[-0.04602,0.00500],rotation_deg:[8.89041,1.00945]}
+};
+const VERDICT = {
+  "diffraction_lens.z_mm":"not","diffraction_lens.half_width_mm":"well","diffraction_lens.gain":"coarse",
+  "intermediate_lens.z_mm":"coarse","intermediate_lens.half_width_mm":"coarse","intermediate_lens.gain":"coarse",
+  "projector_lens_1.z_mm":"coarse","projector_lens_1.half_width_mm":"coarse","projector_lens_1.gain":"coarse",
+  "projector_lens_2.z_mm":"coarse","projector_lens_2.half_width_mm":"well","projector_lens_2.gain":"coarse",
+  "image_deflector_upper.z_mm":"not","image_deflector_upper.gain_mT_per_unit":"coarse","image_deflector_upper.rotation_deg":"coarse",
+  "image_deflector_lower.z_mm":"not","image_deflector_lower.gain_mT_per_unit":"coarse","image_deflector_lower.rotation_deg":"coarse"
+};
+const ACC = {"intermediate_lens.half_width_mm":0.956,"projector_lens_1.half_width_mm":0.897,
+  "projector_lens_2.gain":0.824,"intermediate_lens.z_mm":0.792,"projector_lens_2.half_width_mm":0.490,
+  "image_deflector_lower.rotation_deg":0.458,"intermediate_lens.gain":0.466,"diffraction_lens.half_width_mm":0.427,
+  "image_deflector_upper.z_mm":0.360,"diffraction_lens.gain":0.240};
+const SCORE = 0.329;
+const PRIOR = k => k==="z_mm"?2 : k==="half_width_mm"?0.75 : k==="gain"?0.05 :
+                    k==="gain_mT_per_unit"?0.01 : 5;
+
+/* ============================ ESCENA THREE.JS ============================ */
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const app = document.getElementById('app');
+const renderer = new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setSize(innerWidth, innerHeight);
+app.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0b0f14);
+scene.fog = new THREE.Fog(0x0b0f14, 22, 46);
+
+const camera = new THREE.PerspectiveCamera(42, innerWidth/innerHeight, .1, 100);
+camera.position.set(9.5, 1.2, 11);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 1.2, 0);
+controls.enableDamping = true; controls.dampingFactor = .06;
+
+scene.add(new THREE.AmbientLight(0x8899aa, .55));
+const lTop = new THREE.PointLight(0xffe0b3, 60, 40); lTop.position.set(3,12,4); scene.add(lTop);
+const lBot = new THREE.PointLight(0x9ad8ff, 40, 40); lBot.position.set(-4,-8,3); scene.add(lBot);
+
+/* eje: z_mm -> escena (cañón arriba) */
+const Z0=250, Z1=1450, S=0.0115;
+const yOf = z => (Z1 - z)*S - 6.6;               // ~ -6.6 … +6.6
+const yBeamTop = yOf(400), yCam = yOf(1420);
+
+/* suelo + rejilla */
+const grid = new THREE.GridHelper(30, 30, 0x21262d, 0x161b22);
+grid.position.y = yOf(Z1)+0.4; scene.add(grid);
+
+/* tubo de la columna */
+const tube = new THREE.Mesh(
+  new THREE.CylinderGeometry(1.15, 1.15, (Z1-Z0)*S, 48, 1, true),
+  new THREE.MeshPhysicalMaterial({color:0x1a2230, transparent:true, opacity:.16,
+    roughness:.15, metalness:.1, side:THREE.DoubleSide}));
+tube.position.y = (yOf(Z0)+yOf(Z1))/2; scene.add(tube);
+
+/* fuente de electrones */
+const gun = new THREE.Mesh(new THREE.ConeGeometry(.45,.8,24),
+  new THREE.MeshStandardMaterial({color:0xffd479, emissive:0xffb347, emissiveIntensity:.7}));
+gun.position.y = yOf(300); scene.add(gun);
+
+/* cámara (detector) */
+const camMat = new THREE.MeshStandardMaterial({color:0x2ea043, emissive:0x123b1e, emissiveIntensity:.6});
+const camBox = new THREE.Mesh(new THREE.BoxGeometry(2.2,.28,2.2), camMat);
+camBox.position.y = yCam; scene.add(camBox);
+const camLight = new THREE.PointLight(0x7dffb0, 0, 10); camLight.position.set(0, yCam+1.2, 0); scene.add(camLight);
+
+/* ---------- lentes (dos conos enfrentados) ---------- */
+const lensGhosts=[], lensMeshes={};
+function makeLens(name, nom){
+  const g = new THREE.Group(); g.position.y = yOf(nom.z);
+  const mat = new THREE.MeshStandardMaterial({color:0x1f6feb, emissive:0x1f6feb,
+    emissiveIntensity:.45, roughness:.35, metalness:.2, transparent:true, opacity:.96});
+  const geo = new THREE.ConeGeometry(.62,.5,28);
+  const c1 = new THREE.Mesh(geo, mat); c1.rotation.x = Math.PI;         // apunta abajo
+  const c2 = new THREE.Mesh(geo, mat);
+  c1.position.y = -.42; c2.position.y = .42;
+  g.add(c1,c2); scene.add(g);
+  lensMeshes[name] = {group:g, mat, cones:[c1,c2], hw0:nom.hw};
+  // fantasma en la posición nominal (blanco tenue)
+  const ghost = new THREE.Mesh(geo.clone(),
+    new THREE.MeshBasicMaterial({color:0xffffff, wireframe:true, transparent:true, opacity:0}));
+  const gg = new THREE.Group(); gg.position.y = yOf(nom.z);
+  const g1=new THREE.Mesh(ghost.geometry, ghost.material); g1.rotation.x=Math.PI; g1.position.y=-.42;
+  const g2=new THREE.Mesh(ghost.geometry, ghost.material); g2.position.y=.42;
+  gg.add(g1,g2); scene.add(gg); lensGhosts.push(gg);
+}
+/* ---------- deflectores (par de cajas) ---------- */
+const deflMeshes={}, deflGhosts=[];
+function makeDeflector(name, nom){
+  const g = new THREE.Group(); g.position.y = yOf(nom.z);
+  const mat = new THREE.MeshStandardMaterial({color:0xa371f7, emissive:0xa371f7,
+    emissiveIntensity:.4, roughness:.4, metalness:.2, transparent:true, opacity:.96});
+  const geo = new THREE.BoxGeometry(.22,.3,.5);
+  const b1 = new THREE.Mesh(geo, mat); b1.position.x = -.72;
+  const b2 = new THREE.Mesh(geo, mat); b2.position.x =  .72;
+  g.add(b1,b2); scene.add(g);
+  deflMeshes[name] = {group:g, mat, boxes:[b1,b2]};
+  const gm = new THREE.MeshBasicMaterial({color:0xffffff, wireframe:true, transparent:true, opacity:0});
+  const gg = new THREE.Group(); gg.position.y = yOf(nom.z);
+  const gb1=new THREE.Mesh(geo, gm); gb1.position.x=-.72;
+  const gb2=new THREE.Mesh(geo, gm); gb2.position.x=.72;
+  gg.add(gb1,gb2); scene.add(gg); deflGhosts.push(gg);
+}
+for(const [n,v] of Object.entries(NOM)) v.hw!==undefined ? makeLens(n,v) : makeDeflector(n,v);
+
+/* muestra (retícula) */
+const spec = new THREE.Mesh(new THREE.CylinderGeometry(.55,.55,.06,36),
+  new THREE.MeshStandardMaterial({color:0xd4af37, emissive:0x6b5510, emissiveIntensity:.5, metalness:.8, roughness:.3}));
+spec.position.y = yOf(900); scene.add(spec);
+
+/* etiquetas (sprites de canvas) */
+function makeLabel(txt, color="#8b949e"){
+  const cv = document.createElement('canvas'); cv.width=256; cv.height=64;
+  const cx = cv.getContext('2d'); cx.font='600 26px system-ui'; cx.fillStyle=color;
+  cx.textAlign='center'; cx.fillText(txt, 128, 40);
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace;
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({map:t, transparent:true, opacity:.85, depthTest:false}));
+  sp.scale.set(2.6,.65,1); return sp;
+}
+for(const [n,v] of Object.entries(NOM)){
+  const sp = makeLabel(n.replace(/_/g," ").replace(" lens","").replace(" deflector"," ⌃"));
+  sp.position.set(2.6, yOf(v.z), 0); scene.add(sp);
+}
+
+/* ---------- haz de electrones ---------- */
+const N=500, pos=new Float32Array(N*3), seed=[];
+for(let i=0;i<N;i++) seed.push({y:Math.random(), r:.28*Math.sqrt(Math.random()), a:Math.random()*6.283, sp:.6+Math.random()*.9});
+const pGeo = new THREE.BufferGeometry();
+pGeo.setAttribute('position', new THREE.BufferAttribute(pos,3));
+const beam = new THREE.Points(pGeo, new THREE.PointsMaterial({color:0xffd479, size:.045, transparent:true, opacity:.9}));
+scene.add(beam);
+let beamKick = {x:0, y:0, decay:0};
+function updateBeam(dt){
+  for(let i=0;i<N;i++){
+    const s=seed[i]; s.y -= s.sp*dt*.6; if(s.y<0) s.y+=1;
+    const yScene = yBeamTop - s.y*(yBeamTop-yCam);
+    const widen = 1 + .8*Math.max(0,(yScene-yOf(950))/10);   // se abre bajo la muestra
+    pos[i*3]   = Math.cos(s.a)*s.r*widen + beamKick.x*Math.sin(s.y*20)*Math.exp(-s.y*4);
+    pos[i*3+1] = yScene;
+    pos[i*3+2] = Math.sin(s.a)*s.r*widen + beamKick.y*Math.sin(s.y*20)*Math.exp(-s.y*4);
+  }
+  beamKick.x*=Math.exp(-dt*2.2); beamKick.y*=Math.exp(-dt*2.2);
+  pGeo.attributes.position.needsUpdate = true;
+}
+
+/* miniaturas de imágenes reales (paso 3) */
+let IMG_REAL=null;
+try{ IMG_REAL = window.EDMORE_DATOS?.imagenes?.real; }catch(e){}
+const thumbs=[];
+function spawnThumb(i){
+  const tex = IMG_REAL ? new THREE.TextureLoader().load(IMG_REAL) : null;
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(1.5,1.5),
+    new THREE.MeshBasicMaterial({map:tex, transparent:true, opacity:0, side:THREE.DoubleSide}));
+  m.position.set(-3.2-i*.4, yCam+1.6+i*.9, .4-i*.3);
+  m.userData.v = 0; scene.add(m); thumbs.push(m);
+}
+
+/* plano del sensor (paso 4) */
+const sensorPlane = new THREE.Mesh(new THREE.PlaneGeometry(2.6,2.6),
+  new THREE.MeshBasicMaterial({map:null, transparent:true, opacity:0, side:THREE.DoubleSide}));
+sensorPlane.position.set(3.4, yCam+2.2, .6); scene.add(sensorPlane);
+
+/* marcadores de verdad (rojos) */
+const truthMarks=[];
+function showTruthMarks(){
+  if(truthMarks.length) return;
+  for(const [n,p] of Object.entries(TRUTH)){
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(.75,.03,10,40),
+      new THREE.MeshBasicMaterial({color:0xf85149}));
+    ring.rotation.x = Math.PI/2; ring.position.y = yOf(p.z_mm);
+    scene.add(ring); truthMarks.push(ring);
+  }
+}
+function hideTruthMarks(){ truthMarks.forEach(m=>scene.remove(m)); truthMarks.length=0; }
+
+/* ============================ ESTADO θ y APLICACIÓN ============================ */
+function thetaNominal(){
+  const t={};
+  for(const n of HIDDEN_LENSES){ t[n+".z_mm"]=NOM[n].z; t[n+".half_width_mm"]=NOM[n].hw; t[n+".gain"]=1; }
+  for(const n of HIDDEN_DEFLS){ t[n+".z_mm"]=NOM[n].z; t[n+".gain_mT_per_unit"]=.1; t[n+".rotation_deg"]=0; }
+  return t;
+}
+function thetaOf(table){ // table: {elem:{key:[val,sigma] o valor}}
+  const t={};
+  for(const [e,ps] of Object.entries(table))
+    for(const [k,v] of Object.entries(ps)) t[e+"."+k] = Array.isArray(v)?v[0]:v;
+  return t;
+}
+const TH_NOM = thetaNominal();
+const TH_FIT = thetaOf(FIT), TH_TRUTH = thetaOf(TRUTH);
+const SIG = {};                                     // sigma estimado por parámetro
+for(const [e,ps] of Object.entries(FIT))
+  for(const [k,v] of Object.entries(ps)) SIG[e+"."+k] = Array.isArray(v)?v[1]:0;
+
+function applyTheta(th, morphT=1){
+  for(const n of HIDDEN_LENSES){
+    const L = lensMeshes[n];
+    L.group.position.y = yOf(th[n+".z_mm"]);
+    const hw = th[n+".half_width_mm"], gain = th[n+".gain"];
+    L.cones.forEach(c=>{ c.scale.y = hw/L.hw0; });
+    L.mat.emissiveIntensity = .3 + .5*gain;
+  }
+  for(const n of HIDDEN_DEFLS){
+    const D = deflMeshes[n];
+    D.group.position.y = yOf(th[n+".z_mm"]);
+    D.boxes.forEach(b=>{ b.scale.x = Math.max(.2, th[n+".gain_mT_per_unit"]/.1); });
+    D.group.rotation.y = THREE.MathUtils.degToRad(th[n+".rotation_deg"]) ;
+  }
+  // barras HTML
+  for(const key of Object.keys(TH_NOM)){
+    const el = document.querySelector(`[data-key="${key}"] .fit`);
+    if(!el) continue;
+    const nom0 = TH_NOM[key], pr = PRIOR(key.split(".").pop());
+    const frac = Math.max(-1, Math.min(1, (th[key]-nom0)/(2.5*pr)));
+    el.style.left = (50 + frac*48) + "%";
+  }
+}
+applyTheta(TH_NOM);
+
+/* ============================ PANEL DE PARÁMETROS ============================ */
+(function buildParams(){
+  const wrap = document.getElementById('pRows');
+  const order = [...HIDDEN_LENSES, ...HIDDEN_DEFLS];
+  let lastEl = null;
+  for(const key of Object.keys(TH_NOM)){
+    const [el,k] = key.split(".");
+    if(el!==lastEl){ const h=document.createElement('h3'); h.textContent=el.replace(/_/g," "); wrap.appendChild(h); lastEl=el; }
+    const nom0=TH_NOM[key], pr=PRIOR(k), fit=TH_FIT[key], sg=SIG[key]??0, acc=ACC[key];
+    const verd=VERDICT[key];
+    const row=document.createElement('div'); row.className='prow'; row.dataset.key=key;
+    const fracFit = Math.max(-1,Math.min(1,( (fit?fit[0]:nom0) -nom0)/(2.5*pr)));
+    const leftFit = 50 + fracFit*48;
+    const errW = Math.min(48, (sg/pr)/2.5*48);
+    const fracTr = Math.max(-1,Math.min(1,(TH_TRUTH[key]-nom0)/(2.5*pr)));
+    const leftTr = 50 + fracTr*48;
+    row.innerHTML = `
+      <div class="lbl"><span class="nm">${k}</span>
+        <span class="vv">${(fit??nom0).toFixed(3)} ±${sg.toFixed(3)}${acc!==undefined?` · acc ${acc.toFixed(2)}`:""}</span></div>
+      <div class="track"><div class="mid"></div>
+        <div class="errbar" style="left:calc(${leftFit}% - ${errW/2}%); width:${errW}%"></div>
+        <div class="fit" style="left:${leftFit}%"></div>
+        <div class="truth" style="left:${leftTr}%"></div>
+        ${verd?`<span class="verdict ${verd}">${verd}</span>`:""}
+      </div>`;
+    wrap.appendChild(row);
+  }
+})();
+
+/* ============================ PASOS ============================ */
+const easeIO = t => t<.5 ? 2*t*t : 1-Math.pow(-2*t+2,2)/2;
+const steps = [
+{ title:"La columna y el haz", dur:7,
+  text:()=>"Una columna TEM Titan 300: 9 lentes (azul), 5 deflectores (violeta), la retícula de calibración (dorado) y la cámara (verde). El haz de electrones baja de continuo. <b>18 parámetros de la parte baja están ocultos</b>: posiciones, anchuras y ganancias de 4 lentes de proyección y 2 deflectores de imagen.",
+  tags:["reto 2.4 · L1","seed 3 de práctica"],
+  enter(){ applyTheta(TH_NOM); hideTruthMarks(); } },
+{ title:"El plano público: lo único que sabemos", dur:7,
+  text:()=>"El <b>plano nominal</b> aparece como mallas blancas fantasma: posiciones y anchuras 'de diseño'. La realidad as-built difiere ±2 mm en posición, ±15 % en anchura, ±5 % en ganancia — y no se puede abrir la columna. Solo queda <b>observar la cámara</b>.",
+  tags:["titan_3217_tem.yaml","NeXus público"],
+  enter(){ setGhosts(.5); applyTheta(TH_NOM); hideTruthMarks(); } },
+{ title:"Diseño de experimentos", dur:8,
+  text:()=>"Elegimos qué comandos excitar y en qué orden: <b>nominal + cada lente oculta ±3 % y ±10 % + cada deflector en ±x, ±y, solos y con sus lentes vecinas</b>. Cada elemento oculto destella cuando le toca. El análisis de Fisher del kit dice, antes de gastar una foto, qué parámetros ese diseño puede separar.",
+  tags:["9–87 configuraciones","Cramér-Rao"],
+  enter(){ setGhosts(.5); applyTheta(TH_NOM); this.t0=performance.now(); },
+  tick(t){ // destellos secuenciales de los elementos ocultos
+    const els=[...HIDDEN_LENSES.map(n=>lensMeshes[n]), ...HIDDEN_DEFLS.map(n=>deflMeshes[n])];
+    const idx = Math.floor(t*els.length*1.4)%els.length;
+    els.forEach((e,i)=>{ e.mat.emissiveIntensity = i===idx? 2.2 : .45; });
+    if(idx%3===0){ beamKick.x=(Math.random()-.5)*.5; beamKick.y=(Math.random()-.5)*.5; }
+  },
+  exit(){ [...HIDDEN_LENSES.map(n=>lensMeshes[n]),...HIDDEN_DEFLS.map(n=>deflMeshes[n])].forEach(e=>e.mat.emissiveIntensity=.45); } },
+{ title:"Comprar imágenes al oracle", dur:8,
+  text:()=>"Cada configuración se envía por HTTP al oracle oculto y se adquiere una imagen de cámara (~1 s). <b>Cada adquisición cuesta presupuesto</b> (~3000 por nivel), así que se cachean y se reutilizan. En toda la sesión usamos <b>201 de ~3000</b>.",
+  tags:["HTTP :8790","caché datos/L1_seed3.npz","201 adquisiciones"],
+  enter(){ this.n=0; camLight.intensity=0; spawnThumb(0); spawnThumb(1); spawnThumb(2); },
+  tick(t,dt){
+    camLight.intensity = 30*Math.max(0,Math.sin(t*Math.PI*6));
+    thumbs.forEach((m,i)=>{ m.userData.v=Math.min(1, m.userData.v+dt*.8);
+      m.material.opacity=m.userData.v; m.position.x += dt*.25; });
+  },
+  exit(){ camLight.intensity=0; } },
+{ title:"El sensor: 11 números por imagen", dur:8,
+  text:()=>`De cada imagen se extraen <b>11 observables</b>: centroide del haz, radio del disco, los dos <b>vectores recíprocos de la retícula</b> (→ magnificación y rotación), las <b>amplitudes FFT</b> (→ desenfoque), dosis y corriente. Truco clave: un <b>pasa-altos</b> quita el pedestal del disco para que la retícula domine el FFT. <b>El mismo código mide imágenes reales y sintéticas</b>.`,
+  tags:["medir.py","FFT+cuñas","mismo sensor para todo"],
+  enter(){
+    if(IMG_REAL){ const t=new THREE.TextureLoader().load(IMG_REAL, ()=>{}); sensorPlane.material.map=t; }
+    sensorPlane.material.opacity=0;
+  },
+  tick(t,dt){ sensorPlane.material.opacity=Math.min(.95, t*2); sensorPlane.rotation.y=Math.sin(t*1.2)*.15; },
+  exit(){ } },
+{ title:"Gauss-Newton: el gemelo se ajusta", dur:9,
+  text:()=>`Ahora la animación central: nuestro gemelo parte del plano y <b>morfear hacia los 18 parámetros estimados</b> (panel derecho). Cada iteración: evaluar el gemelo (renders gratis), residuos contra las imágenes reales, <b>jacobiano por diferencias finitas</b> (36 evaluaciones) y un paso de mínimos cuadrados con prior. El primer paso movió los parámetros <b>14.6σ de fabricación</b>.`,
+  tags:["inferencia MAP","paso 14.6σ","prior = tolerancias de fábrica"],
+  enter(){ setGhosts(.5); this.th0=TH_NOM; },
+  tick(t){ const e=easeIO(Math.min(1,t)); const th={};
+    for(const k of Object.keys(TH_NOM)) th[k]=TH_NOM[k]+(TH_FIT[k]-TH_NOM[k])*e;
+    applyTheta(th, e);
+    // pulso del haz al "converger"
+    beamKick.x=Math.sin(t*30)*.12*(1-t);
+  } },
+{ title:"Verdad, incertidumbre y score", dur:10,
+  text:()=>`<b>Revelamos la verdad</b> (anillos rojos y marcas │ rojas en el panel): lo estimado coincide donde el diseño lo permitía y falla donde no. La covarianza posterior da las bandas ±1σ y los veredictos (well/coarse/not). Con el diseño rápido, <b>4 parámetros salen bien y 7 no identificables</b>; con el diseño Fisher completo, los 18 son recuperables.`,
+  tags:["C = (JᵀW²J + P⁻¹)⁻¹","score 0.329 · nominal ≈ 0.2","→ diseño completo"],
+  enter(){ showTruthMarks();
+    document.querySelectorAll('.track .truth').forEach(m=>m.style.opacity=1);
+    const sc=document.getElementById('score'); sc.style.opacity=1;
+    const t0=performance.now(); this._sc=t0; },
+  tick(t){ const v=Math.min(SCORE, easeIO(Math.min(1,t))*SCORE);
+    document.getElementById('scoreN').textContent=v.toFixed(3); },
+  exit(){} },
+];
+function setGhosts(op){ lensGhosts.forEach(g=>g.children.forEach(m=>m.material.opacity=op));
+                        deflGhosts.forEach(g=>g.children.forEach(m=>m.material.opacity=op)); }
+
+/* ============================ REPRODUCTOR ============================ */
+let cur=0, playing=false, tIn=0, last=0;
+const el=id=>document.getElementById(id);
+function show(i){
+  cur=Math.max(0,Math.min(steps.length-1,i)); tIn=0;
+  const s=steps[cur];
+  el('nStep').textContent=`PASO ${cur}/${steps.length-1}`;
+  el('nTitle').textContent=s.title;
+  el('nText').innerHTML=s.text();
+  el('nTags').innerHTML=(s.tags||[]).map(t=>`<span class="tag">${t}</span>`).join("");
+  el('ctlSt').textContent=`paso ${cur+1} de ${steps.length}`;
+  s.enter&&s.enter();
+}
+function advance(dt){
+  const s=steps[cur]; tIn+=dt;
+  const u=Math.min(1,tIn/s.dur);
+  s.tick&&s.tick(u,dt);
+  if(playing&&u>=1){ cur<steps.length-1? show(cur+1) : (playing=false, el('bPlay').textContent="▶ Reproducir"); }
+}
+el('bPlay').onclick=()=>{ playing=!playing; el('bPlay').textContent=playing?"⏸ Pausa":"▶ Reproducir";
+  if(playing&&tIn>=steps[cur].dur) show(Math.min(cur+1,steps.length-1)); };
+el('bNext').onclick=()=>{ playing=false; el('bPlay').textContent="▶ Reproducir"; show(Math.min(cur+1,steps.length-1)); };
+el('bPrev').onclick=()=>{ playing=false; el('bPlay').textContent="▶ Reproducir"; show(Math.max(cur-1,0)); };
+el('bStart').onclick=()=>{ playing=false; show(0); };
+el('bEnd').onclick=()=>{ playing=false; show(steps.length-1); steps[steps.length-1].tick&&steps[steps.length-1].tick(1,0); };
+addEventListener('keydown',e=>{
+  if(e.code==='Space'){e.preventDefault();el('bPlay').click()}
+  if(e.code==='ArrowRight')el('bNext').click();
+  if(e.code==='ArrowLeft')el('bPrev').click();
+});
+let reveal=false;
+document.getElementById('btnTruthTop').onclick=e=>{e.preventDefault();
+  reveal=!reveal; reveal?showTruthMarks():hideTruthMarks();
+  document.querySelectorAll('.track .truth').forEach(m=>m.style.opacity=reveal?1:0);};
+
+/* ============================ BUCLE ============================ */
+addEventListener('resize',()=>{ camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth,innerHeight); });
+show(0);
+let lastT=performance.now();
+(function loop(now){
+  requestAnimationFrame(loop);
+  const dt=Math.min(.05,(now-lastT)/1000); lastT=now;
+  advance(dt); updateBeam(dt);
+  controls.update();
+  renderer.render(scene,camera);
+})(performance.now());
+</script>
+</body>
+</html>
