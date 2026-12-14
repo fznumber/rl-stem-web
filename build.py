@@ -124,10 +124,10 @@ META = {
                       desc="Análisis profundo del reto público: columna TEM as-built, 18/33/52 parámetros, CRB, scoring 0,6/0,4, intervalo honesto y plan de solución.",
                       badge=("Reto público", "amber")),
     "27-reto-sem-3d-surface": dict(num="27", title="Reto: superficies 3-D en SEM", group="hack3",
-                      desc="Descripción detallada del reto sem_3d_surface (MLM3): S2 imagen a foco total + mapa de alturas y S3 modelo 3-D desde tilt series, su scoring, el gemelo SEM y nuestro agente con resultados medidos.",
+                      desc="Descripción detallada del reto sem_3d_surface (MLM3): S2 imagen a foco total + mapa de alturas y S3 modelo 3-D desde tilt series, su scoring, el gemelo SEM y nuestro agente con resultados medidos (0,108-0,151 en S2-a, 0,304 en S2-b) y la matriz de modelos con criterio de selección.",
                       badge=("Reto MLM3 · S2 + S3", "green")),
     "28-investigacion-reto-sem-3d": dict(num="28", title="Investigación externa: 6 agentes evaluados", group="hack3",
-                      desc="Pedimos a 6 LLMs que investigaran cómo resolver el reto: 15 citas verificadas contra arXiv/DOI/GitHub, 2 atribuciones erróneas, el consenso sobre aBSD y NFH-SEM, y por qué el RMS es el 90 % del score.",
+                      desc="Pedimos a 6 LLMs que investigaran cómo resolver el reto: 15 citas verificadas contra arXiv/DOI/GitHub, 2 atribuciones erróneas, el consenso sobre aBSD y NFH-SEM, por qué el RMS es el 90 % del score y qué pasó al ejecutar el plan por fases.",
                       badge=("Investigación · auditada", "amber")),
 }
 ORDER = ["README",

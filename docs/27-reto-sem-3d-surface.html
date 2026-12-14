@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>27 · Reto: superficies 3-D en SEM — RL_STEM++</title>
-<meta name="description" content="Descripción detallada del reto sem_3d_surface (MLM3): S2 imagen a foco total + mapa de alturas y S3 modelo 3-D desde tilt series, su scoring, el gemelo SEM y nuestro agente con resultados medidos.">
+<meta name="description" content="Descripción detallada del reto sem_3d_surface (MLM3): S2 imagen a foco total + mapa de alturas y S3 modelo 3-D desde tilt series, su scoring, el gemelo SEM y nuestro agente con resultados medidos (0,108-0,151 en S2-a, 0,304 en S2-b) y la matriz de modelos con criterio de selección.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d9488'/%3E%3Ctext x='16' y='22' font-size='16' font-family='monospace' font-weight='bold' fill='white' text-anchor='middle'%3ER%2C%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/style.css?v=1795545977">
 <script>(function(){try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
@@ -74,7 +74,11 @@ entender qué pide exactamente el reto <strong>sem_3d_surface</strong> de <code>
 es difícil, cómo se puntúa y qué tenemos ya construido en <code>agent_sem3d/</code>.</p>
 <p><strong>Estado</strong>: descripción del reto verificada contra el README del reto y el código de
 puntuación (<code>mlm3/sem/score.py</code>) el <strong>13 dic 2026</strong>; los resultados de nuestro agente
-son los medidos sobre el gemelo EDMORE y documentados en <code>agent_sem3d/AVANCES.md</code>.</p>
+son los medidos sobre el gemelo EDMORE y documentados en <code>agent_sem3d/AVANCES.md</code>
+(§1-30). <strong>Actualizado el 13 dic por la tarde</strong> tras ejecutar los bloques 0, 1 y 2
+del plan: la producción de S2-a pasa a <strong>0,1082 / 0,1507 / 0,1400</strong> (seeds 9-11) y
+la de S2-b a <strong>0,1365 / 0,2071 / 0,3040</strong>, con el kit verificado dentro de EDMORE.
+<strong>S3 sigue en 0 puntos</strong> y S2-c/S2-d en 0,004-0,005.</p>
 <p><strong>Idea en una frase</strong>: la profundidad de campo del SEM es <strong>mucho menor que el
 relieve</strong> de la muestra, así que ninguna única imagen sale nítida; hay que apilar
 foco, decidir <strong>dónde</strong> se enfocó cada píxel y devolver esa altura — y en S3, dar el
@@ -121,8 +125,60 @@ acoplados entre sí:</p>
   lo que hay <strong>debajo de los voladizos</strong> (esferas, cubos volteados, granos arrancados),
   de ahí que se puntúe contra la verdad vista desde inclinaciones de 0, 30 y 60°.</li>
 </ul>
-<p>Nuestra posición: ya tenemos un <strong>agente operativo para S2-a</strong> (<code>agent_sem3d/</code>) con
-score medido en el gemelo, y S3 está pendiente.</p>
+<p>Nuestra posición: ya tenemos un <strong>agente operativo y verificado para S2</strong> — con
+score medido en el gemelo para las cuatro tareas y para tres seeds por task—, y
+<strong>S3 está pendiente</strong>. El estado actual, medido el 13 dic 2026:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th style="text-align: right;">Semilla 9</th>
+<th style="text-align: right;">Semilla 10</th>
+<th style="text-align: right;">Semilla 11</th>
+<th style="text-align: right;">Semilla 7 (la más dura)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>S2-a</strong> (estaño)</td>
+<td style="text-align: right;"><strong>0,1082</strong></td>
+<td style="text-align: right;"><strong>0,1507</strong></td>
+<td style="text-align: right;"><strong>0,1400</strong></td>
+<td style="text-align: right;">0,0166</td>
+</tr>
+<tr>
+<td><strong>S2-b</strong> (estaño)</td>
+<td style="text-align: right;"><strong>0,1365</strong></td>
+<td style="text-align: right;"><strong>0,2071</strong></td>
+<td style="text-align: right;"><strong>0,3040</strong></td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td><strong>S2-c</strong> (papel)</td>
+<td style="text-align: right;">0,0049</td>
+<td style="text-align: right;">0,0039</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td><strong>S2-d</strong> (papel)</td>
+<td style="text-align: right;">0,0044</td>
+<td style="text-align: right;">0,0025</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td><strong>S3</strong></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>(El ejemplo oficial saca 0,0746 en S2-a seed 9, 0,0016 en S2-b seed 9 y 0,0053 /
+0,0023 en S2-c/d seed 3.) El detalle de cómo se llega a estos números está en §6 y
+en <code>agent_sem3d/AVANCES.md</code> §28-30.</p>
 <hr />
 <h2 id="1-que-es-exactamente-el-reto">1. Qué es exactamente el reto</h2>
 <h3 id="11-el-repositorio">1.1. El repositorio</h3>
@@ -578,12 +634,12 @@ puntuar + registrar  ←  reconstruir (Reconstructor: depth-from-focus → altur
 </tr>
 <tr>
 <td><code>sem_agent/reconstruct.py</code></td>
-<td>depth-from-focus clásico → alturas + malla PLY; registro del stack y nitidez isotrópica</td>
+<td>depth-from-focus clásico → alturas <strong>sub-paso</strong> + malla PLY; registro del stack y nitidez isotrópica</td>
 <td>baseline comparable</td>
 </tr>
 <tr>
 <td><code>sem_agent/learned.py</code></td>
-<td>ridge multiescala sobre curvas de foco → WD continuo</td>
+<td>ridge multiescala sobre curvas de foco → WD continuo; <strong>mezcla con el clásico</strong> (<code>model_weight</code>)</td>
 <td>transferible entre seeds; usa la verdad <strong>sólo al entrenar</strong></td>
 </tr>
 <tr>
@@ -595,6 +651,11 @@ puntuar + registrar  ←  reconstruir (Reconstructor: depth-from-focus → altur
 <td><code>sem_agent/agent.py</code></td>
 <td><code>Planner</code> (heurístico) + <code>run_cycle</code> completo con <code>score_s2</code></td>
 <td>los <code>LLM HOOK</code> marcan dónde decide el LLM</td>
+</tr>
+<tr>
+<td><code>sem_agent/eval_stack.py</code></td>
+<td><strong>re-puntúa una corrida ya grabada</strong> sin volver a adquirir (carga <code>stack.npz</code>, un grab y la verdad)</td>
+<td>comparar reconstructores sobre <em>el mismo stack</em> en segundos; <strong>lee la verdad, no participa en la inferencia</strong></td>
 </tr>
 </tbody>
 </table></div>
@@ -635,6 +696,13 @@ aplicar. El paso lo fijan el relieve y el presupuesto de frames (con suelo <code
 direccionales) de radio 2 — el que usa el propio auto-foco del gemelo —, consenso por
 bloques, registro del stack (correlación de fase + desplazamiento sub-píxel) y
 conversión a malla PLY.</p>
+<p><strong>La altura se entrega con el índice de foco fraccionario</strong> (13 dic 2026). El argmax
+entero se refina con el vértice de la parábola por los tres frames vecinos
+(<code>focus_index_map</code>), y de ahí sale la altura <strong>continua</strong>: <code>height_um</code> ya no está
+cuantizado al paso del stack (~1,04 µm en S2-a), mientras que <code>focus_wd_mm</code> —el WD
+del frame que contiene el píxel de la imagen entregada— <strong>sigue cuantizado</strong>, que es
+lo que exige el contrato del score (§2.2). Sólo este cambio vale <strong>+25 %</strong> de score
+en la seed 9 y <strong>+37 %</strong> en la 10.</p>
 <h3 id="55-el-modelo-aprendido">5.5. El modelo aprendido</h3>
 <p>Seis+ tres métricas de foco multiescala → <strong>260 features por píxel</strong> (curvas
 remuestreadas a bins fijos, momentos, contexto espacial suavizado a 3/9/25/75 px y
@@ -651,7 +719,63 @@ inferencia el modelo corre sobre la pila y los WD leídos.</p>
 <li>la métrica isotrópica de radio 1 era demasiado local: el estaño se iba al borde del
    stack (59,5 % vs 86,4 % con radio 4).</li>
 </ol>
-<h3 id="56-memoria">5.6. Memoria</h3>
+<p>El modelo <strong>no sustituye al clásico</strong>: lo corrige. Su residual learned es suavizado y
+sesgado, y encima tiene un tope (<code>max_residual_um = 10</code>) para que una seed fuera de
+entrenamiento no lo lleve a la ruina (medido: el estaño quemado de la seed 7
+movía el campo de 9,9 → 66 µm de RMS sin tope).</p>
+<h3 id="56-la-mezcla-clasico-modelo-lo-que-sustituyo-a-la-produccion">5.6. La mezcla clásico + modelo (lo que sustituyó a la producción)</h3>
+<p>El hallazgo del 13 dic 2026: <strong>los dos estimadores fallan de forma complementaria</strong>.
+El modelo corrige al clásico con un residual suavizado; el clásico con sub-paso
+aporta el detalle fino que el modelo no vio. Al promediar sus alturas, el error
+aleatorio de uno se cancela con el del otro.</p>
+<ul>
+<li>Se implementa como <code>RidgeDepthModel.model_weight</code> (1 = sólo modelo, 0 = sólo
+  clásico, 0,5 = media), <strong>persistido dentro del <code>.npz</code></strong>: los modelos antiguos no
+  tienen la clave y cargan 1,0, así que conservan su comportamiento exacto.</li>
+<li>La mezcla se calcula <strong>dentro de <code>reconstruct</code></strong>, sobre la pila ya registrada (la
+  misma que usa el modelo), y el frame que se entrega (<code>focus_wd_mm</code> e imagen
+  fusionada) se elige a partir del WD <strong>mezclado</strong>, para que la imagen y el WD
+  entregado sigan siendo coherentes.</li>
+<li><code>--model-weight</code> en el CLI permite cambiarlo sin reentrenar, y
+  <code>python -m sem_agent.learned --patch-model &lt;npz&gt; --model-weight 0.5</code> reconfigura
+  un modelo existente.</li>
+</ul>
+<p>Medido sobre <strong>el mismo stack</strong> (offline, <code>AVANCES.md</code> §29), con <code>v15</code>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th style="text-align: right;">seed 7</th>
+<th style="text-align: right;">seed 9</th>
+<th style="text-align: right;">seed 10</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>clásico (sub-paso)</td>
+<td style="text-align: right;">0,0158</td>
+<td style="text-align: right;">0,0796</td>
+<td style="text-align: right;">0,1357</td>
+</tr>
+<tr>
+<td>modelo puro</td>
+<td style="text-align: right;">0,0149</td>
+<td style="text-align: right;">0,0913</td>
+<td style="text-align: right;">0,1249</td>
+</tr>
+<tr>
+<td><strong>media (w=0,5)</strong></td>
+<td style="text-align: right;"><strong>0,0165</strong></td>
+<td style="text-align: right;"><strong>0,0976</strong></td>
+<td style="text-align: right;"><strong>0,1540</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>La media gana en <strong>las tres</strong> semillas, también en la más difícil, donde el modelo
+solo empeoraba al clásico. Se probaron además reglas de confianza (prominencia del
+pico, desacuerdo entre ambos): <strong>no superan a la media simple</strong> y dependen de un
+umbral elegido sobre las seeds de test, así que no se adoptaron.</p>
+<h3 id="57-memoria">5.7. Memoria</h3>
 <p><code>extract_features</code> calculaba las 260 features de <strong>todos</strong> los píxeles
 (3,1 M × 260 × 8 B = 6,5 GB por dataset) y el <code>gram</code> del ridge hacía otra copia: el
 entrenamiento mataba al sistema (y al gemelo). Ahora las features se calculan sólo
@@ -1035,6 +1159,26 @@ cifras están en <code>AVANCES.md</code> §29.</p>
    reinicios): el paso debe salir del relieve y del presupuesto de frames.</li>
 <li><strong>La verdad no puede estar en el planificador</strong>: si lo está, el código no funciona
    en un microscopio real, y el propio reto lo penaliza implícitamente.</li>
+<li><strong>Una comparación sin el detector anotado no vale nada</strong> (13 dic). <code>run_cycle</code>
+   pasaba <code>detector=None</code> a <code>setup_imaging</code>, que sólo hace <code>Set</code> si recibe un valor:
+   <strong>sin <code>--detector</code> el gemelo se quedaba en InLens</strong>. Las corridas de S2-a sí se
+   habían hecho con SE2, así que la primera medición de S2-b con modelo (0,0281) era
+   <strong>incomparable</strong> con su clásico (0,1071, SE2): parecía que el modelo destrozaba el
+   task y en realidad era otro detector. El default del CLI es ahora SE2 y <code>run.json</code>
+   guarda siempre el detector usado.</li>
+<li><strong>Un <code>.npz</code> cuyo formato de features cambia es un resultado perdido</strong> (13 dic). El
+   <code>s2a_ridge_v10.npz</code> —el del 0,2190— tiene <code>feature_version='ridge-focus-v3-isotropic'</code>
+   y el código actual espera <code>ridge-focus-v4-frame-residual</code>: <strong>el loader lo
+   rechaza</strong> y el techo histórico deja de ser reproducible. Por eso la versión va
+   dentro del modelo y el loader <strong>falla en voz alta</strong> en vez de adivinar.</li>
+<li><strong>Dos estimadores que fallan distinto se deben promediar</strong> (13 dic). El modelo y
+   el clásico hacen errores de signo distinto; la media de sus alturas gana en las
+   tres semillas, también en la más difícil. Es la palanca más barata que quedaba:
+   no cuesta frames, no cuesta tiempo y no necesita verdad.</li>
+<li><strong>La altura no es lo mismo que el WD-focus.</strong> El contrato del score pide que
+    <code>focus_wd_mm</code> sea el WD de un frame real (la imagen entregada sale de ahí), pero
+    <code>height_um</code> es una <em>estimación</em> y puede (y debe) ser continua. Confundir las dos
+    cosas cuesta un 25-37 % de score.</li>
 </ol>
 <hr />
 <h2 id="8-integracion-en-edmore-kit-del-reto">8. Integración en EDMORE (kit del reto)</h2>
@@ -1081,6 +1225,47 @@ y el plugin <strong>devuelve sólo números</strong>: ninguna imagen llega al mo
 <p>Dos bugs encontrados al probar de extremo a extremo (la prueba de humo no ejecutaba el
 agente de verdad): el plugin hace <code>JSON.parse(stdout)</code> —ahora los logs van al <strong>stderr</strong>
 y el stdout es sólo el summary— y <code>modelRoot()</code> se llamaba con un solo argumento.</p>
+<p><strong>Modelos por task (13 dic 2026).</strong> <code>challenge.json</code> lleva <code>modelsByTask</code> y el plugin
+lo resuelve:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Modelo</th>
+<th style="text-align: right;">Peso de mezcla</th>
+<th>Por qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S2-a</td>
+<td><code>models/s2a_ridge_v15.npz</code></td>
+<td style="text-align: right;">0,5</td>
+<td>la mezcla con el clásico gana en las tres semillas</td>
+</tr>
+<tr>
+<td>S2-b</td>
+<td><code>models/s2b_ridge_v1.npz</code></td>
+<td style="text-align: right;">1,0</td>
+<td>el modelo solo ya domina al clásico (RMS 266 vs 347 nm)</td>
+</tr>
+<tr>
+<td>S2-c</td>
+<td>—</td>
+<td style="text-align: right;">—</td>
+<td>el modelo <strong>empeora</strong> el score (0,0029 vs 0,0049): argmax clásico sub-paso</td>
+</tr>
+<tr>
+<td>S2-d</td>
+<td>—</td>
+<td style="text-align: right;">—</td>
+<td>ídem (0,0028 vs 0,0044)</td>
+</tr>
+</tbody>
+</table></div>
+<p>El <strong>kit desplegado</strong> se verificó end-to-end después del cambio (copia de <code>agent/</code> +
+<code>data/models/</code> de EDMORE): S2-a seed 11 → <strong>0,1400</strong> y S2-b seed 11 → <strong>0,3040</strong>
+(100 % en foco, 154 nm de RMS), el mejor score medido del reto.</p>
 <hr />
 <h2 id="9-plan">9. Plan</h2>
 <div class="table-wrap"><table>
@@ -1149,11 +1334,13 @@ v0.5 → v0.6, 6,5-12 h) y después <strong>S3</strong> con un <em>timebox</em> 
 <em>algo</em> puntuable. El aBSD (v0.6) es el único camino para S2-c/d y para la seed 7:
 en papel se demostró que <strong>doblar los frames no baja el RMS</strong> (§6.3).</p>
 <p><strong>Estado tras v0.5b (13 dic por la tarde):</strong> la producción de S2-a es <em>clásico con
-altura sub-paso + modelo <code>v15</code> al 50 %</em>, con <strong>0,1082 / 0,1507</strong> en las seeds 9 y 10
-(un <strong>+21 %</strong> sobre el 0,1247 que se publicaba) y <strong>0,0166</strong> en la seed 7. En S2-b,
-el modelo <code>s2b_ridge_v1</code> da <strong>0,1365 / 0,2071</strong> (allí el modelo domina al clásico y
-mezclarse no mejora). En S2-c y S2-d el modelo empeora y se queda el clásico
-(<strong>0,0049 / 0,0044</strong>).</p>
+altura sub-paso + modelo <code>v15</code> al 50 %</em>, con <strong>0,1082 / 0,1507 / 0,1400</strong> en las
+seeds 9, 10 y 11 (un <strong>+21 %</strong> sobre el 0,1247 que se publicaba) y <strong>0,0166</strong> en la
+seed 7. En S2-b, el modelo <code>s2b_ridge_v1</code> da <strong>0,1365 / 0,2071 / 0,3040</strong> (allí el
+modelo domina al clásico y mezclarse no mejora). En S2-c y S2-d el modelo empeora y
+se queda el clásico (<strong>0,0049 / 0,0044</strong>). Los tres últimos números se midieron con
+el <strong>kit desplegado</strong> en EDMORE (<code>challenges/sem_3d_surface/agent/</code> + <code>data/models/</code>),
+que es lo que ejecuta el plugin.</p>
 <p><strong>Siguiente objetivo recomendado</strong>: el <strong>bloque 2 (aBSD)</strong> para S2-c/d y la seed 7
 —empezando por la <strong>calibración</strong> (orientación de los segmentos y ganancias), que es
 lo que falta y no por la integración—, y en paralelo <strong>S3</strong> con el <em>timebox</em> de 4 h.
@@ -1168,24 +1355,37 @@ cd ../EDMORE/vendor/sem-twin &amp;&amp; nohup ../../.venv-twins/bin/python -m se
 # 2) recolectar datasets etiquetados (cada seed es una muestra nueva)
 cd ../agent_sem3d
 PY=../EDMORE/.venv-twins/bin/python
+export PYTHONPATH=../MLM3_Challenges
 $PY -m sem_agent.dataset --task S2-a --seed 3 --out runs/s2a_seed3
 
-# 3) entrenar el reconstructor aprendido
-$PY -m sem_agent.learned --train runs/s2a_seed3 runs/s2a_seed4 \
-    --validate runs/s2a_seed5 --out models/s2a_ridge_v2.npz
+# 3) entrenar el reconstructor aprendido (la verdad sólo se usa aquí)
+$PY -m sem_agent.learned --train runs/v11_seed3 runs/v11_seed4 runs/v11_seed5 \
+    runs/v11_seed6 runs/v11_seed7 runs/v11_seed8 --out models/s2a_ridge_v15.npz \
+    --subpixel                      # base clásica a sub-paso + objetivo continuo
+
+# 3b) reconfigurar un modelo sin reentrenar (mezcla clásico+modelo)
+$PY -m sem_agent.learned --patch-model models/s2a_ridge_v15.npz --model-weight 0.5
 
 # 4) ejecutar una seed no usada en entrenamiento
-$PY -m sem_agent.agent --task S2-a --seed 6 --out runs/s2a_seed6_learned \
-    --model models/s2a_ridge_v2.npz
+$PY -m sem_agent.agent --task S2-a --seed 9 --out runs/v21_seed9_s2a_v15_blend \
+    --model models/s2a_ridge_v15.npz          # el peso 0,5 va dentro del .npz
+$PY -m sem_agent.agent --task S2-a --seed 9 --out runs/x --model models/... \
+    --model-weight 0.75                       # o se fuerza por CLI
+
+# 5) re-puntuar una corrida ya grabada, sin adquirir nada (evaluación: lee la verdad)
+$PY -m sem_agent.eval_stack --run runs/v21_seed9_s2a_v15_blend --task S2-a --seed 9
 
 # pruebas
 $PY -m unittest discover -s tests -v        # 8 pruebas, en verde
 </code></pre>
-<p>Sin <code>--model</code>, <code>sem_agent.agent</code> ejecuta el baseline clásico. Cada corrida deja en
-<code>runs/&lt;tarea&gt;_seed&lt;n&gt;/</code>: <code>run.json</code> (métricas y score), <code>fused.png</code>, <code>height.png</code>,
-<code>stack.npz</code> y <code>heightmap.ply</code>.</p>
+<p>Sin <code>--model</code>, <code>sem_agent.agent</code> ejecuta el baseline clásico (con altura sub-paso).
+El detector por defecto es <strong>SE2</strong> (<code>--detector</code> lo cambia). Cada corrida deja en
+<code>runs/&lt;tarea&gt;_seed&lt;n&gt;/</code>: <code>run.json</code> (métricas, score y <strong>detector usado</strong>),
+<code>fused.png</code>, <code>height.png</code>, <code>stack.npz</code> y <code>heightmap.ply</code>.</p>
 <p><strong>Importante</strong>: el entrenamiento usa la verdad (<code>Session.last_truth</code>) sólo en semillas
-de práctica (<code>&lt; 1000</code>) y sólo para construir el dataset; la inferencia jamás la lee.</p>
+de práctica (<code>&lt; 1000</code>) y sólo para construir el dataset; la inferencia jamás la lee.
+Lo mismo vale para <code>eval_stack.py</code>, que es una <strong>herramienta de evaluación</strong> (compara
+reconstructores sobre el mismo stack), no parte del agente.</p>
 <hr />
 <h2 id="11-referencias-y-documentos-relacionados">11. Referencias y documentos relacionados</h2>
 <h3 id="enlaces-oficiales">Enlaces oficiales</h3>
@@ -1254,15 +1454,23 @@ de práctica (<code>&lt; 1000</code>) y sólo para construir el dataset; la infe
 </tr>
 <tr>
 <td><code>agent_sem3d/sem_agent/</code></td>
-<td>nuestro agente (collector, dataset, reconstruct, learned, probe, agent)</td>
+<td>nuestro agente (collector, dataset, reconstruct, learned, probe, agent, eval_stack)</td>
 </tr>
 <tr>
 <td><code>agent_sem3d/AVANCES.md</code></td>
-<td>diario técnico completo (26 secciones) con todas las mediciones</td>
+<td>diario técnico completo (30 secciones) con todas las mediciones</td>
 </tr>
 <tr>
 <td><code>agent_sem3d/runs/</code></td>
 <td>corridas con <code>run.json</code>, imágenes, <code>stack.npz</code> y <code>heightmap.ply</code></td>
+</tr>
+<tr>
+<td><code>agent_sem3d/models/</code></td>
+<td>modelos ridge por task (<code>s2a_ridge_v15</code>, <code>s2b_ridge_v1</code>…), cada uno con su peso de mezcla</td>
+</tr>
+<tr>
+<td><code>EDMORE/challenges/sem_3d_surface/</code></td>
+<td>kit del reto: <code>challenge.json</code>, agente, plugin, skill y datos</td>
 </tr>
 </tbody>
 </table></div>
@@ -1292,11 +1500,12 @@ de campo es un recurso escaso y medible, (2) alinear y exponer el instrumento an
 medir, (3) separar con rigor <strong>qué información se usa para decidir</strong> de la que sólo
 sirve para entrenar, y (4) pagar el tiempo instrumental con la menor cantidad de frames
 posible.</p>
-<p>En S2-a ya lo hemos demostrado con el score oficial del reto: <strong>0,092-0,125</strong> frente a
-<strong>0,0746</strong> del ejemplo oficial, con la verdad fuera del camino de inferencia. Lo que
+<p>En S2-a ya lo hemos demostrado con el score oficial del reto: <strong>0,108-0,151</strong> frente a
+<strong>0,0746</strong> del ejemplo oficial (seeds 9 y 10; 0,140 en la 11), y en S2-b
+<strong>0,137-0,304</strong> frente a 0,0016, con la verdad fuera del camino de inferencia. Lo que
 separa el siguiente salto no es más potencia de cómputo: es <strong>S3</strong> —series de
-inclinación, fusión multi-vista y el aBSD como fuente de pendientes—, y extender lo
-aprendido a las otras tres tareas de S2.</p>
+inclinación, fusión multi-vista y el aBSD como fuente de pendientes—, y <strong>desbloquear
+S2-c/S2-d</strong>, donde el focus stack se atasca en el multi-pico del papel (0,004-0,005).</p>
 <nav class="pager">
 <a href="../docs/26-reto-2.4-ingenieria-inversa-columna.html"><span class="dir">← Anterior</span><br><span class="ttl">Reto 2.4: ingeniería inversa</span></a>
 <a class="next" href="../docs/28-investigacion-reto-sem-3d.html"><span class="dir">Siguiente →</span><br><span class="ttl">Investigación externa: 6 agentes evaluados</span></a>
@@ -1329,7 +1538,8 @@ aprendido a las otras tres tareas de S2.</p>
 <a class="lvl3" href="#53-el-ladder-de-wd-sin-verdad">5.3. El ladder de WD sin verdad</a>
 <a class="lvl3" href="#54-el-baseline-clasico">5.4. El baseline clásico</a>
 <a class="lvl3" href="#55-el-modelo-aprendido">5.5. El modelo aprendido</a>
-<a class="lvl3" href="#56-memoria">5.6. Memoria</a>
+<a class="lvl3" href="#56-la-mezcla-clasico-modelo-lo-que-sustituyo-a-la-produccion">5.6. La mezcla clásico + modelo (lo que sustituyó a la producción)</a>
+<a class="lvl3" href="#57-memoria">5.7. Memoria</a>
 <a class="lvl2" href="#6-resultados-medidos-s2-a-gemelo-edmore">6. Resultados medidos (S2-a, gemelo EDMORE)</a>
 <a class="lvl3" href="#61-end-to-end-con-el-score-real-del-reto">6.1. End-to-end con el score real del reto</a>
 <a class="lvl3" href="#62-validacion-leave-one-out-entrenar-con-dos-medir-en-una-tercera-no-vista">6.2. Validación leave-one-out (entrenar con dos, medir en una tercera no vista)</a>

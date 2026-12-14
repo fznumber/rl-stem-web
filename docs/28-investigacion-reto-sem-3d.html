@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>28 · Investigación externa: 6 agentes evaluados — RL_STEM++</title>
-<meta name="description" content="Pedimos a 6 LLMs que investigaran cómo resolver el reto: 15 citas verificadas contra arXiv/DOI/GitHub, 2 atribuciones erróneas, el consenso sobre aBSD y NFH-SEM, y por qué el RMS es el 90 % del score.">
+<meta name="description" content="Pedimos a 6 LLMs que investigaran cómo resolver el reto: 15 citas verificadas contra arXiv/DOI/GitHub, 2 atribuciones erróneas, el consenso sobre aBSD y NFH-SEM, por qué el RMS es el 90 % del score y qué pasó al ejecutar el plan por fases.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d9488'/%3E%3Ctext x='16' y='22' font-size='16' font-family='monospace' font-weight='bold' fill='white' text-anchor='middle'%3ER%2C%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/style.css?v=1795545977">
 <script>(function(){try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
@@ -75,7 +75,8 @@ se audita lo que un LLM dice sobre bibliografía.</p>
 <p><strong>Estado</strong>: los 6 hilos se capturaron el <strong>13 dic 2026</strong> y <strong>15 citas se
 verificaron directamente</strong> contra arXiv, DOI y GitHub (tablas §4 y §10). Las
 métricas que citan los agentes están marcadas como <em>sin verificar</em> salvo que
-aparezcan en §4.</p>
+aparezcan en §4. <strong>El plan de fases de §9 se ejecutó ese mismo día</strong> (epílogo en
+§12): la fase B dio +25-37 % de score y las fases A, C y E quedaron medidas.</p>
 <p><strong>Idea en una frase</strong>: pedimos a 6 agentes que investigaran cómo resolver el
 reto; converge una sola palanca (<strong>el RMS del mapa de alturas, que es el 90 %
 del score</strong>), tres propuestas merecen ejecutarse y <strong>dos de los seis agentes no
@@ -113,19 +114,23 @@ aportaron ni una referencia</strong>.</p>
 </tr>
 <tr>
 <td><strong>Hallazgo principal</strong></td>
-<td>El score lo decide el <strong>RMS</strong>, no la nitidez. Estamos en <strong>520 nm</strong> contra una escala de <strong>100 nm</strong>, y esa cifra coincide con la <strong>cuantización del paso de stack</strong> (1,2-2,1 µm)</td>
+<td>El score lo decide el <strong>RMS</strong>, no la nitidez. Entonces estábamos en <strong>520 nm</strong> contra una escala de <strong>100 nm</strong>, y esa cifra coincidía con la <strong>cuantización del paso de stack</strong> (1,2-2,1 µm) — hipótesis que <strong>al ejecutarla se partió en dos</strong>: era cierta para el baseline (la altura se redondeaba) y falsa para el modelo</td>
 </tr>
 <tr>
 <td><strong>Acción nº 1</strong></td>
-<td>Ajuste <strong>sub-pico</strong> de la curva de foco + confianza por píxel (barato, ataca el RMS)</td>
+<td>Ajuste <strong>sub-pico</strong> de la curva de foco + confianza por píxel (barato, ataca el RMS) → <strong>hecho: +25 % (s9) y +37 % (s10)</strong></td>
 </tr>
 <tr>
 <td><strong>Acción nº 2</strong></td>
-<td>Fusión <strong>aBSD + foco</strong> con <code>sem2surface</code> (listo para <code>pip install</code>, verificado)</td>
+<td>Fusión <strong>aBSD + foco</strong> con <code>sem2surface</code> (listo para <code>pip install</code>, verificado) → <strong>medida, bloqueada en la calibración</strong> (4 grabs, señal real, azimut desplazada ~90°)</td>
 </tr>
 <tr>
 <td><strong>Verificación</strong></td>
 <td>15/15 citas comprobadas; <strong>2 atribuciones erróneas</strong> de Claude, 1 venue errónea de ChatGPT</td>
+</tr>
+<tr>
+<td><strong>Resultado tras ejecutar</strong></td>
+<td>S2-a <strong>0,1082 / 0,1507 / 0,1400</strong> (seeds 9-11) y S2-b <strong>0,1365 / 0,2071 / 0,3040</strong>; S2-c/S2-d siguen en 0,004-0,005 y <strong>S3 en 0 puntos</strong></td>
 </tr>
 </tbody>
 </table></div>
@@ -760,6 +765,33 @@ sub-paso, y <strong>+19 %</strong> más con la mezcla.</p>
   gemelo</strong>. Los seis lo admiten; Claude y ChatGPT con más claridad.</li>
 <li><strong>FOSSA como vía de generalización</strong>: ver §8.</li>
 </ul>
+<h3 id="estado-de-las-tres-primeras-propuestas-tras-ejecutarlas-13-dic-2026">Estado de las tres primeras propuestas tras ejecutarlas (13 dic 2026)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: right;">#</th>
+<th>Propuesta</th>
+<th>Resultado medido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><strong>1</strong></td>
+<td><strong>Ajuste sub-pico</strong></td>
+<td>✅ <strong>la que más rindió</strong>: la altura continua dio +25 % (s9) y +37 % (s10) de score; el «rechazo de picos espurios» y la «confianza por píxel» <strong>no fueron necesarios</strong>: la mezcla con el modelo hizo ese papel mejor y sin umbrales</td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>2</strong></td>
+<td><strong>Fusión aBSD + foco</strong></td>
+<td>🔶 <strong>medida, no integrada</strong>: el detector existe, los 4 segmentos son 4 grabs y hay señal de pendiente (|r| ≈ 0,2), pero con la azimut desplazada ~90° y con ganancias ocultas: <strong>falta calibrar</strong>, que es justo lo que la propuesta daba por hecho</td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>3</strong></td>
+<td><strong>DDL-GRU</strong></td>
+<td>❌ sin abordar (es lo que tocaría la seed 7)</td>
+</tr>
+</tbody>
+</table></div>
 <hr />
 <h2 id="8-tres-fricciones-que-los-agentes-no-vieron">8. Tres fricciones que los agentes no vieron</h2>
 <p>Ninguno de los seis cruzó sus propuestas contra <strong>nuestra API concreta</strong>. Las tres
@@ -781,6 +813,18 @@ Nuestra API expone <code>DP_ABSD_SEGMENT</code> como <strong><code>A</code>…<c
 confirmar si <code>A+B+C+D</code> da los cuatro en un solo frame o si son cuatro grabs
 distintos. <strong>Si son 4 frames, cuestan tiempo</strong> y hay que ponerlos en la balanza
 contra <code>t/600</code> (Kimi lo advirtió en abstracto; nadie lo comprobó).</p>
+<blockquote>
+<p><strong>Comprobado el 13 dic 2026: son cuatro grabs.</strong> <code>DP_ABSD_SEGMENT</code> devuelve <em>una</em>
+imagen por combinación; para tener A, B, C y D hay que cambiar el segmento y
+capturar cuatro veces. El detector <code>aBSD</code> además <strong>existe y funciona</strong> en los
+specimens de S2 (aunque no está en la lista de detectores de la documentación).
+Y aparece una fricción más que nadie vio: <strong>el diferencial de segmentos no
+responde en la azimut que se supone</strong> —el par (A−C) correlaciona con la pendiente
+real (|r| ≈ 0,2) en torno a <strong>120-150°</strong>, no a 45°, y (B−D) en torno a 30-60°—
+porque la imagen está rotada y/o espejada respecto del escenario. Antes de
+integrar hay que <strong>calibrar orientación y ganancias</strong>, no integrar a ciegas.
+Detalle en <code>AVANCES.md</code> §30.</p>
+</blockquote>
 <h3 id="84-fossa-el-zero-shot-es-el-marco-equivocado">8.4 FOSSA: el zero-shot es el marco equivocado</h3>
 <p>FOSSA generaliza <em>zero-shot</em> a escenas nuevas entrenando con <strong>domain
 randomization de PSF sobre RGBD natural</strong>. Eso es la respuesta correcta cuando
@@ -798,6 +842,7 @@ scatterométrica), no FOSSA.</p>
 <th>Acción</th>
 <th>Criterio de éxito</th>
 <th>Coste</th>
+<th><strong>Estado (13 dic 2026)</strong></th>
 </tr>
 </thead>
 <tbody>
@@ -806,42 +851,49 @@ scatterométrica), no FOSSA.</p>
 <td><strong>Diagnosticar la cuantización</strong>: histograma de residuales del modelo aprendido contra el paso de stack, y ¿están saturados en la cota?</td>
 <td>Si &gt;50 % de los píxeles tocan la cota → el techo es el paso, no el modelo</td>
 <td>~1 h</td>
+<td>✅ <strong>hecho</strong>: la cuantización era real <strong>en el baseline</strong> (la altura se redondeaba al paso) y <strong>refutada para el modelo</strong> (su salida es continua y su RMS queda por debajo del medio paso)</td>
 </tr>
 <tr>
 <td><strong>B</strong></td>
 <td><strong>Ajuste sub-pico + confianza</strong> en <code>reconstruct.py</code> (parabólico/gaussiano de 3 puntos, rechazo de picos espurios)</td>
 <td>RMS en seeds 9-12 por debajo de <strong>350 nm</strong> (score &gt; 0,19)</td>
 <td>Bajo</td>
+<td>⚠️ <strong>hecho y con más efecto del previsto</strong>: la altura pasó a continua → RMS 1031→804 nm (s9) y 677→469 nm (s10), score +25 % y +37 %. Con la mezcla (§6.3) se llega a <strong>409-601 nm</strong>: el objetivo de 350 nm <strong>no</strong> se cumple, pero el score real es <strong>0,1082 / 0,1507 / 0,1400</strong></td>
 </tr>
 <tr>
 <td><strong>C</strong></td>
 <td><strong><code>pip install sem2surface</code></strong> + calibración de los 4 segmentos + fusión con alturas del foco</td>
 <td>RMS en seed 9-12 por debajo de <strong>200 nm</strong> (score &gt; 0,25)</td>
 <td>Medio</td>
+<td>🔶 <strong>medido, bloqueado en la calibración</strong>: el detector <code>aBSD</code> existe y funciona, los 4 segmentos son <strong>4 grabs</strong> y el diferencial <strong>sí</strong> sigue a la pendiente real (|r| ≈ 0,2) pero con la <strong>azimut desplazada ~90°</strong>; faltan orientación, ganancias e integración</td>
 </tr>
 <tr>
 <td><strong>D</strong></td>
 <td>Repetir B-C en la <strong>seed 7</strong> con DDL-GRU</td>
 <td>Seed 7 por encima del 95 % en foco y &lt; 2 µm RMS</td>
 <td>Medio</td>
+<td>❌ <strong>no</strong>: la seed 7 sigue en 88-92 % en foco y ~3,9 µm de RMS. Es el caso que <strong>más necesita</strong> el aBSD</td>
 </tr>
 <tr>
 <td><strong>E</strong></td>
 <td><strong>Medir el coste temporal del aBSD</strong>: 4 grabs contra <code>t/600</code></td>
 <td>Si <code>t</code> sube &gt; 25 s y el RMS no baja &gt; 2 %, capturar menos vistas o a menor dwell</td>
 <td>Bajo</td>
+<td>⚠️ <strong>hecho</strong>: 4 grabs ≈ <strong>+40-60 s</strong>; el umbral se cumple (el tiempo sube y el RMS todavía no baja), así que <strong>el aBSD, tal como está, no se justifica</strong></td>
 </tr>
 <tr>
 <td><strong>F</strong></td>
 <td>Extender a <strong>S2-b/c/d</strong></td>
 <td>Score &gt; 0,0746 (oficial) en las tres</td>
 <td>Medio</td>
+<td>⚠️ <strong>a medias</strong>: <strong>S2-b</strong> se pasa de largo (0,1365 / 0,2071 / <strong>0,3040</strong> frente al 0,0016 oficial), pero <strong>S2-c (0,0049) y S2-d (0,0044)</strong> siguen muy por debajo: el multi-pico del papel no lo arregla el focus stack</td>
 </tr>
 <tr>
 <td><strong>G</strong></td>
 <td><strong>S3</strong> con NFH-SEM adaptado (24 vistas, poses del stage, sin Metashape)</td>
 <td><code>score_s3</code> &gt; 0,3 en S3-b (el más fácil)</td>
 <td>Alto</td>
+<td>❌ <strong>sin empezar</strong>: S3 sigue en <strong>0 puntos</strong></td>
 </tr>
 </tbody>
 </table></div>
@@ -852,6 +904,14 @@ asumirlo</strong>.</p>
 <p><strong>Orden justificado por §6.1</strong>: RMS (+107 % a +210 %) ≫ tiempo (+18 % a +34 %) ≫
 nitidez (+0,3 %). Por eso A-E antes que F-G, y por eso el aBSD entra <em>después</em> del
 sub-pico: el sub-pico es gratis y el aBSD cuesta tiempo.</p>
+<blockquote>
+<p><strong>Veredicto de la ejecución (13 dic 2026):</strong> el plan era correcto en su orden. La
+fase B era la buena, y resultó que <strong>el aBSD no era el siguiente paso</strong>: antes
+que él había dos cambios gratis —<strong>altura continua</strong> y <strong>mezcla con el modelo</strong>—
+que dieron +21 % de score sin gastar un solo frame. El aBSD queda como fase C
+bloqueada en la <strong>calibración</strong> (orientación y ganancias), no en la integración:
+y el S3 (fase G) sigue entero, que es donde queda el valor grande (0 puntos).</p>
+</blockquote>
 <hr />
 <h2 id="10-referencias-verificadas">10. Referencias verificadas</h2>
 <h3 id="101-enlaces-oficiales">10.1 Enlaces oficiales</h3>
@@ -993,9 +1053,11 @@ Fotogrametría Tondare 2017 (verificada en doc 27 §11, no en este ejercicio).</
 <li><strong>Un solo prompt, una sola pasada.</strong> No se pidió a nadie que <em>críticara</em> su
    propia respuesta ni que contrastara contra el README (solo ChatGPT lo hizo,
    y detectó la discrepancia de la apertura).</li>
-<li><strong>La hipótesis de la cuantización (§6.2) es una inferencia</strong> a partir del paso
+<li><strong>La hipótesis de la cuantización (§6.2) era una inferencia</strong> a partir del paso
    de stack publicado en <code>AVANCES.md</code> y los RMS medidos. <strong>La fase A del plan la
-   confirma o la descarta</strong> — no está verificada.</li>
+   confirma a medias</strong>: era cierta <strong>para el baseline</strong> (la altura se redondeaba al
+   paso) y <strong>falsa para el modelo</strong> (su salida es continua) y para S2-c (el barrido de
+   frames la desmonta). Está resuelta en §6.2 y en <code>AVANCES.md</code> §28.</li>
 </ol>
 <hr />
 <h2 id="12-conclusion">12. Conclusión</h2>
@@ -1017,6 +1079,20 @@ novedad.</p>
 y <strong>Z.ai no citó un solo paper porque derivó el plan de la spec</strong>. Distinguir
 «este agente no sabe» de «este agente no llegó» es la mitad del trabajo de
 auditar — y es la razón por la que §1 existe.</p>
+<h3 id="epilogo-que-paso-cuando-se-ejecuto-el-plan-13-dic-2026">Epílogo: qué pasó cuando se ejecutó el plan (13 dic 2026)</h3>
+<p>La primera de las tres cosas baratas resultó ser <strong>la buena</strong>: la altura continua
+(sub-paso) subió el score un <strong>+25 %</strong> en la seed 9 y un <strong>+37 %</strong> en la 10, y al
+añadir la <strong>mezcla con el modelo aprendido</strong> (una idea que <strong>no estaba en el plan</strong>:
+los dos estimadores fallan de forma complementaria) se llegó a <strong>0,1082 / 0,1507 /
+0,1400</strong> en S2-a y <strong>0,3040</strong> en S2-b. La fase C (aBSD) se paró en la calibración:
+el detector existe y la señal de pendiente es real, pero la azimut de los segmentos
+no es la que se suponía. Y la fase G (<strong>S3</strong>, 0 puntos) sigue entera: es donde
+queda el valor grande.</p>
+<p>La lección del ejercicio, vista desde el lado de la ejecución: <strong>un plan de fases
+ordenado por beneficio/esfuerzo acierta el orden, pero no acierta el contenido</strong> —
+la palanca más rentable (la mezcla con el modelo) no figuraba en ninguna de las
+nueve propuestas, y la que figuraba primera (sub-pico) resultó ser la condición de
+posibilidad de las otras dos.</p>
 <hr />
 <h3 id="documentos-relacionados">Documentos relacionados</h3>
 <ul>
@@ -1055,6 +1131,7 @@ auditar — y es la razón por la que §1 existe.</p>
 <a class="lvl3" href="#63-el-sub-pico-hecho">6.3 El sub-pico: hecho</a>
 <a class="lvl2" href="#7-tabla-priorizada-de-propuestas">7. Tabla priorizada de propuestas</a>
 <a class="lvl3" href="#lo-que-no-sirve">Lo que NO sirve</a>
+<a class="lvl3" href="#estado-de-las-tres-primeras-propuestas-tras-ejecutarlas-13-dic-2026">Estado de las tres primeras propuestas tras ejecutarlas (13 dic 2026)</a>
 <a class="lvl2" href="#8-tres-fricciones-que-los-agentes-no-vieron">8. Tres fricciones que los agentes no vieron</a>
 <a class="lvl3" href="#81-nfh-sem-pide-37-vistas-nosotros-tenemos-24">8.1 NFH-SEM pide 37 vistas; nosotros tenemos 24</a>
 <a class="lvl3" href="#82-nfh-sem-pide-poses-de-metashape-nosotros-las-tenemos-analiticas">8.2 NFH-SEM pide poses de Metashape; nosotros las tenemos analíticas</a>
@@ -1067,6 +1144,7 @@ auditar — y es la razón por la que §1 existe.</p>
 <a class="lvl3" href="#103-no-verificados-citados-por-los-agentes-sin-comprobar">10.3 No verificados (citados por los agentes, sin comprobar)</a>
 <a class="lvl2" href="#11-limites-de-este-ejercicio">11. Límites de este ejercicio</a>
 <a class="lvl2" href="#12-conclusion">12. Conclusión</a>
+<a class="lvl3" href="#epilogo-que-paso-cuando-se-ejecuto-el-plan-13-dic-2026">Epílogo: qué pasó cuando se ejecutó el plan (13 dic 2026)</a>
 <a class="lvl3" href="#documentos-relacionados">Documentos relacionados</a>
 </aside>
 </div></div>
