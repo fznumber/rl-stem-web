@@ -859,14 +859,14 @@ scatterométrica), no FOSSA.</p>
 <td><strong>Ajuste sub-pico + confianza</strong> en <code>reconstruct.py</code> (parabólico/gaussiano de 3 puntos, rechazo de picos espurios)</td>
 <td>RMS en seeds 9-12 por debajo de <strong>350 nm</strong> (score &gt; 0,19)</td>
 <td>Bajo</td>
-<td>⚠️ <strong>hecho y con más efecto del previsto</strong>: la altura pasó a continua → RMS 1031→804 nm (s9) y 677→469 nm (s10), score +25 % y +37 %. Con la mezcla (§6.3) se llega a <strong>409-601 nm</strong>: el objetivo de 350 nm <strong>no</strong> se cumple, pero el score real es <strong>0,1082 / 0,1507 / 0,1400</strong></td>
+<td>⚠️ <strong>hecho y con más efecto del previsto</strong>: la altura pasó a continua → RMS 1031→804 nm (s9) y 677→469 nm (s10), score +25 % y +37 %. Y el 14 dic se añadió el ajuste <strong>log-gaussiano</strong> (la nitidez es gaussiana: su <em>log</em> es una parábola), que Bajó el RMS otro <strong>−28 %</strong>. Con la mezcla con el modelo, la media de S2-a (seeds 9-12) pasó de 0,1251 a <strong>0,1739</strong></td>
 </tr>
 <tr>
 <td><strong>C</strong></td>
 <td><strong><code>pip install sem2surface</code></strong> + calibración de los 4 segmentos + fusión con alturas del foco</td>
 <td>RMS en seed 9-12 por debajo de <strong>200 nm</strong> (score &gt; 0,25)</td>
 <td>Medio</td>
-<td>🔶 <strong>medido, bloqueado en la calibración</strong>: el detector <code>aBSD</code> existe y funciona, los 4 segmentos son <strong>4 grabs</strong> y el diferencial <strong>sí</strong> sigue a la pendiente real (|r| ≈ 0,2) pero con la <strong>azimut desplazada ~90°</strong>; faltan orientación, ganancias e integración</td>
+<td>🔶 <strong>medido, bloqueado en la calibración</strong>: el detector <code>aBSD</code> existe y funciona, los 4 segmentos son <strong>4 grabs</strong> y el diferencial <strong>sí</strong> sigue a la pendiente real (|r| ≈ 0,2) pero con la <strong>azimut desplazada ~90°</strong>; la escala de la pendiente se puede calibrar <strong>sin verdad</strong> contra el focus stack, pero con esa señal no mejora la reconstrucción</td>
 </tr>
 <tr>
 <td><strong>D</strong></td>
@@ -887,14 +887,14 @@ scatterométrica), no FOSSA.</p>
 <td>Extender a <strong>S2-b/c/d</strong></td>
 <td>Score &gt; 0,0746 (oficial) en las tres</td>
 <td>Medio</td>
-<td>⚠️ <strong>a medias</strong>: <strong>S2-b</strong> se pasa de largo (0,1365 / 0,2071 / <strong>0,3040</strong> frente al 0,0016 oficial), pero <strong>S2-c (0,0049) y S2-d (0,0044)</strong> siguen muy por debajo: el multi-pico del papel no lo arregla el focus stack</td>
+<td>⚠️ <strong>a medias</strong>: <strong>S2-b</strong> se pasa de largo (0,1367 / 0,2026 / 0,2967 / <strong>0,3565</strong> frente al 0,0016 oficial), pero <strong>S2-c (0,0050) y S2-d (0,0040)</strong> siguen muy por debajo: el multi-pico del papel no lo arregla el focus stack</td>
 </tr>
 <tr>
 <td><strong>G</strong></td>
 <td><strong>S3</strong> con NFH-SEM adaptado (24 vistas, poses del stage, sin Metashape)</td>
 <td><code>score_s3</code> &gt; 0,3 en S3-b (el más fácil)</td>
 <td>Alto</td>
-<td>❌ <strong>sin empezar</strong>: S3 sigue en <strong>0 puntos</strong></td>
+<td>🔶 <strong>arrancado</strong>: el techo está <strong>medido</strong> (0,86-0,93 con 4 vistas y la verdad) y el módulo (<code>sem_agent/s3.py</code>) ya captura, fusiona y puntúa; nuestra implementación llega a <strong>0,075-0,158 con una vista</strong> y <strong>empeora al fusionar</strong>: la altura del focus stack tiene ~1 µm de error (DOF) y al mapear una vista inclinada se vuelve error lateral. Falta el <strong>registro multi-vista</strong> (ICP con rotación)</td>
 </tr>
 </tbody>
 </table></div>
@@ -906,12 +906,19 @@ asumirlo</strong>.</p>
 nitidez (+0,3 %). Por eso A-E antes que F-G, y por eso el aBSD entra <em>después</em> del
 sub-pico: el sub-pico es gratis y el aBSD cuesta tiempo.</p>
 <blockquote>
-<p><strong>Veredicto de la ejecución (13 dic 2026):</strong> el plan era correcto en su orden. La
+<p><strong>Veredicto de la ejecución (13-14 dic 2026):</strong> el plan era correcto en su orden. La
 fase B era la buena, y resultó que <strong>el aBSD no era el siguiente paso</strong>: antes
 que él había dos cambios gratis —<strong>altura continua</strong> y <strong>mezcla con el modelo</strong>—
 que dieron +21 % de score sin gastar un solo frame. El aBSD queda como fase C
 bloqueada en la <strong>calibración</strong> (orientación y ganancias), no en la integración:
 y el S3 (fase G) sigue entero, que es donde queda el valor grande (0 puntos).</p>
+<p><strong>Actualización del 14 dic</strong>: los dos cambios "gratis" fueron el
+<strong>ajuste log-gaussiano</strong> del sub-frame (otra idea que no estaba en el plan) y los
+<strong>frames adaptativos al relieve estimado</strong> (que sí estaba, como idea del factor
+tiempo). Con ellos, la media de S2-a (seeds 9-12) pasó de 0,1251 a <strong>0,1739
+(+39 %)</strong> y S2-b llegó a <strong>0,3565</strong>. La fase G se arrancó: el techo de S3 está
+medido (0,86-0,93) y el módulo funciona, pero la fusión multi-vista todavía no
+supera a una sola vista.</p>
 </blockquote>
 <hr />
 <h2 id="10-referencias-verificadas">10. Referencias verificadas</h2>

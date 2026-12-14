@@ -174,10 +174,18 @@ y <strong>S3 está arrancado pero no resuelto</strong>. El estado actual, medido
 </tr>
 <tr>
 <td><strong>S3</strong></td>
-<td style="text-align: right;">0,03-0,08</td>
+<td style="text-align: right;">0,076</td>
+<td style="text-align: right;">0,117</td>
+<td style="text-align: right;">0,158</td>
+<td style="text-align: right;">0,071</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>(S3 con 4 vistas fusionadas)</td>
+<td style="text-align: right;">0,060</td>
+<td style="text-align: right;">0,084</td>
+<td style="text-align: right;">0,040</td>
+<td style="text-align: right;">0,027</td>
 <td style="text-align: right;">0</td>
 </tr>
 </tbody>
@@ -1034,7 +1042,13 @@ cuatro tasks (<code>runs/sweep_S2-*</code>), los tres modelos por task están en
   <strong>calibrar orientación y ganancia antes de integrar</strong>.</li>
 <li><strong>S2-c y S2-d</strong> quedan en 0,004-0,005: el RMS (12-18 µm) es el problema y es
   estructural (multi-pico del papel). Ni más frames ni más margen lo arreglan.</li>
-<li><strong>S3</strong> (tilt series + fusión multi-vista): <strong>0 puntos</strong>, sin tocar.</li>
+<li><strong>S3 (tilt series + fusión multi-vista)</strong>: arrancado el 14 dic (<code>sem_agent/s3.py</code>).
+  Los <strong>techos</strong> están medidos y son altos: <strong>0,86-0,93</strong> con 4 vistas y la verdad.
+  Nuestra implementación llega a <strong>0,076 / 0,117 / 0,158 / 0,071</strong> con <strong>una</strong> vista
+  (S3-a/b/c/d) y <strong>empeora al fusionar</strong> (0,060 / 0,084 / 0,040 / 0,027): la altura
+  del focus stack tiene ~1 µm de error (limitado por el DOF) y al mapear una vista
+  inclinada ese error se convierte en un error lateral. Falta el <strong>registro
+  multi-vista</strong> (ICP con rotación) y una altura más precisa. Detalle en <code>AVANCES.md</code> §33.</li>
 </ul>
 <h3 id="65-seleccion-de-modelo-la-matriz-que-faltaba">6.5. Selección de modelo: la matriz que faltaba</h3>
 <p>Modelos medidos sobre las mismas tres semillas (SE2, misma configuración). <strong>Sólo el
@@ -1401,7 +1415,8 @@ S2-a es <em>clásico con altura sub-paso y ajuste log-gauss + modelo <code>v15</
 al 50 % da <strong>0,1367 / 0,2026 / 0,2967 / 0,3565</strong> (seeds 9-12). En S2-c y S2-d el
 modelo empeora y se queda el clásico (<strong>0,0050 / 0,0040</strong>). Los números de las seeds
 11 y 12 se midieron con el <strong>kit desplegado</strong> en EDMORE
-(<code>challenges/sem_3d_surface/agent/</code> + <code>data/models/</code>), que es lo que ejecuta el plugin.</p>
+(<code>challenges/sem_3d_surface/agent/</code> + <code>data/models/</code>), que es lo que ejecuta el plugin:
+la verificación final del 14 dio <strong>0,1204</strong> (S2-a seed 9) y <strong>0,1389</strong> (S2-b seed 9).</p>
 <p><strong>Lo que cambió el 14 dic</strong> (todo en <code>AVANCES.md</code> §31-32):</p>
 <ol>
 <li><strong>Ajuste log-gaussiano</strong> del sub-frame (la nitidez es gaussiana: su <em>log</em> es una
