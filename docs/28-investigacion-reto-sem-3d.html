@@ -484,12 +484,12 @@ distinta. El resto de sus DOI aciertan.</p>
 </ol>
 <hr />
 <h2 id="6-evaluacion-contra-el-score-donde-esta-de-verdad-el-juego">6. Evaluación contra el score: dónde está de verdad el juego</h2>
-<p>Descomponemos la corrida en producción (<strong>seed 10, modelo <code>v14</code></strong>: 99,7 % en foco
-/ 520 nm / <strong>0,1247</strong>):</p>
+<p>Descomponemos la corrida en producción (<strong>seed 10, mezcla clásico+modelo</strong>: 99,9 % en
+foco / 409 nm / <strong>0,1507</strong>):</p>
 <pre><code class="language-text">score = frac_en_foco × 1/(1 + RMS/100 nm) × 1/(1 + t/600 s)
 
-0,1247  =  0,997      ×  0,161            ×  0,775
-          (en foco)      (RMS 520 nm)       (t ≈ 173 s)
+0,1507  =  0,999      ×  0,196            ×  0,767
+          (en foco)      (RMS 409 nm)       (t ≈ 182 s)
 </code></pre>
 <h3 id="61-cuanto-mueve-cada-palanca">6.1 Cuánto mueve cada palanca</h3>
 <div class="table-wrap"><table>
@@ -506,59 +506,61 @@ distinta. El resto de sus DOI aciertan.</p>
 <tbody>
 <tr>
 <td>fracción en foco</td>
-<td>99,7 %</td>
-<td style="text-align: right;">0,997</td>
+<td>99,9 %</td>
+<td style="text-align: right;">0,999</td>
 <td>→ 100 %</td>
-<td style="text-align: right;">0,1251</td>
-<td style="text-align: right;"><strong>+0,3 %</strong></td>
+<td style="text-align: right;">0,1508</td>
+<td style="text-align: right;"><strong>+0,1 %</strong></td>
 </tr>
 <tr>
 <td><strong>RMS</strong></td>
-<td>520 nm</td>
-<td style="text-align: right;">0,161</td>
+<td>409 nm</td>
+<td style="text-align: right;">0,196</td>
 <td>→ 200 nm</td>
-<td style="text-align: right;"><strong>0,258</strong></td>
-<td style="text-align: right;"><strong>+107 %</strong></td>
+<td style="text-align: right;"><strong>0,264</strong></td>
+<td style="text-align: right;"><strong>+75 %</strong></td>
 </tr>
 <tr>
 <td><strong>RMS</strong></td>
-<td>520 nm</td>
-<td style="text-align: right;">0,161</td>
+<td>409 nm</td>
+<td style="text-align: right;">0,196</td>
 <td>→ 100 nm (la escala)</td>
-<td style="text-align: right;"><strong>0,387</strong></td>
-<td style="text-align: right;"><strong>+210 %</strong></td>
+<td style="text-align: right;"><strong>0,412</strong></td>
+<td style="text-align: right;"><strong>+173 %</strong></td>
 </tr>
 <tr>
 <td>tiempo <code>t</code></td>
-<td>173 s</td>
-<td style="text-align: right;">0,775</td>
+<td>182 s</td>
+<td style="text-align: right;">0,767</td>
 <td>→ 60 s</td>
-<td style="text-align: right;">0,148</td>
-<td style="text-align: right;">+19 %</td>
+<td style="text-align: right;">0,175</td>
+<td style="text-align: right;">+16 %</td>
 </tr>
 <tr>
 <td>tiempo <code>t</code></td>
-<td>173 s</td>
-<td style="text-align: right;">0,775</td>
+<td>182 s</td>
+<td style="text-align: right;">0,767</td>
 <td>→ 100 s</td>
-<td style="text-align: right;">0,168</td>
-<td style="text-align: right;">+35 %</td>
+<td style="text-align: right;">0,199</td>
+<td style="text-align: right;">+32 %</td>
 </tr>
 </tbody>
 </table></div>
 <p><strong>Conclusión: el RMS es prácticamente toda la partida.</strong></p>
 <p>Los seis agentes invirtieron su esfuerzo en la meta <strong>visible</strong> del reto — la
-imagen a foco total, que ya está ganada al 99,7 % — cuando el score lo decide la
+imagen a foco total, que ya está ganada al 99,9 % — cuando el score lo decide la
 meta <strong>invisible</strong>: el mapa de alturas. ChatGPT dedica 6 de 10 prioridades a
 <em>shape-from-focus</em> (correcto), pero en su roadmap pone «consolidar S2» antes que
 «bajar el RMS», cuando en S2 lo único que queda por consolidar es el RMS.</p>
 <blockquote>
 <p><strong>Actualización del 13 dic 2026 (hallazgo local, no de los agentes).</strong> El 0,1247
-<strong>no es el mejor resultado medido</strong>: con el modelo <code>v10</code>, la misma seed 10 llega
-a <strong>100,0 % en foco / 254 nm / 0,2190</strong> — factor de RMS 0,283 en vez de 0,161.
-El techo demostrado es <strong>0,2190</strong>, un <strong>+76 %</strong> sobre lo que aquí se publicaba.
-Está detallado en el doc 27 §6.5, junto con el <strong>criterio de selección de
-modelo que faltaba</strong> (media de las seeds de test, con suelo en el peor caso).</p>
+que se publicaba <strong>no era el mejor resultado medido</strong>, y hoy la producción es otra:
+la <strong>mezcla</strong> del clásico con altura sub-paso y el modelo aprendido llega a
+<strong>0,1082 / 0,1507</strong> en las seeds 9 y 10 (99,9 % en foco, 409 nm de RMS), un <strong>+21 %</strong>
+sobre lo publicado. Existía además un techo histórico de <strong>0,2190</strong> (modelo <code>v10</code>,
+254 nm), pero su formato de features ya no lo carga el código actual: es un
+resultado <em>perdido</em>, no una meta alcanzable. Todo el detalle está en el doc 27
+§6.5 y en <code>AVANCES.md</code> §29.</p>
 </blockquote>
 <h3 id="62-por-que-estamos-en-520-nm-la-hipotesis-de-la-cuantizacion">6.2 ¿Por qué estamos en 520 nm? La hipótesis de la cuantización</h3>
 <div class="table-wrap"><table>
@@ -595,12 +597,14 @@ modelo que faltaba</strong> (media de las seeds de test, con suelo en el peor ca
 apenas aliviada por el ridge. Y el modelo está <em>acotado</em>, así que no puede
 salirse del binario en el que nació.</p>
 <blockquote>
-<p><strong>Matiz importante (13 dic 2026): la hipótesis vale para el baseline, no para
-el modelo, y en papel está refutada.</strong></p>
+<p><strong>Matiz importante (13 dic 2026): la hipótesis vale para el baseline antiguo, no
+para el modelo, y en papel está refutada.</strong></p>
 <ol>
 <li><strong>No se aplica al modelo.</strong> <code>RidgeModel.reconstruct</code> predice
-   <code>predicted_wd_m</code> <strong>continuo</strong> (<code>learned.py:294/302</code>); el RMS del <code>v10</code> en la
-   seed 10 es <strong>254 nm</strong>, la <em>mitad</em> del paso/2 que predice la hipótesis.</li>
+   <code>predicted_wd_m</code> <strong>continuo</strong> (<code>learned.py</code>): el RMS del modelo puro en la seed 10
+   es <strong>520 nm</strong>, y con la mezcla con el clásico baja a <strong>409 nm</strong> — por debajo del
+   medio paso del stack, que es lo que predice la hipótesis (1,04 µm/2 ≈ 520 nm).
+   Si el error fuera la cuantización, no podría estar por debajo del medio paso.</li>
 <li><strong>El sweep de frames lo desmonta.</strong> En <code>runs/sweep_S2-c_s3_f40</code> se dobló el
    número de frames: el paso bajó de <strong>8,66 → 4,15 µm</strong> (−52 %) y el RMS
    <em>subió</em> de <strong>15 417 → 15 596 nm</strong>. Si fuera cuantización, el RMS tendría que
@@ -608,22 +612,27 @@ el modelo, y en papel está refutada.</strong></p>
 <li><strong>El problema real en S2-c/d es de multi-pico</strong>, no de paso: las fibras
    cruzadas hacen que la curva de nitidez tenga varios máximos y el argmax
    salte entre ellos. Por eso allí el RMS es de <strong>12-15 µm</strong> (órdenes de
-   magnitud por encima del paso) mientras que en S2-a estamos en 0,5 µm.</li>
+   magnitud por encima del paso) mientras que en S2-a estamos en 0,4 µm.</li>
 </ol>
-<p>Lo que sí sigue siendo cierto: <strong>el redondeo de <code>k_f</code> a entero</strong> en
-<code>reconstruct.py:180-184</code> cuantiza <code>height_um</code> al paso (~1,04 µm en S2-a), y
-eso <strong>sí</strong> se puede arreglar en una línea. Pero ya está implementado el ajuste
-parabólico de <code>k_f</code> (<code>focus_index_map</code>, <code>reconstruct.py:159-168</code>), así que el
-sub-paso está <em>medio</em> hecho: falta dejar de redondear la altura.</p>
+<p>Lo que sí era cierto era el <strong>redondeo de <code>k_f</code> a entero</strong> en
+<code>reconstruct.py</code>: cuantizaba <code>height_um</code> al paso (~1,04 µm en S2-a). <strong>Ya está
+arreglado</strong> (13 dic): la altura sale del índice fraccionario y el score de S2-a
+subió un <strong>+25 %</strong> (seed 9) y <strong>+37 %</strong> (seed 10) sólo con ese cambio. El ajuste
+parabólico de <code>k_f</code> ya estaba implementado (<code>focus_index_map</code>): faltaba dejar de
+redondear la altura.</p>
 </blockquote>
 <p><strong>Esto reordena las prioridades de los agentes.</strong> Antes de entrenar ninguna red
-grande hay que responder una pregunta de una hora:</p>
+grande había que responder una pregunta de una hora:</p>
 <blockquote>
 <p>¿El residual del modelo aprendido está saturado en el límite de su cota?
 Si sí, el techo actual es la cuantización, y la salida es <strong>estimar el pico de
 la curva de foco entre frames</strong>, no un modelo más grande.</p>
 </blockquote>
-<h3 id="63-por-que-el-sub-pico-sigue-siendo-una-accion-de-primer-nivel">6.3 Por qué el sub-pico sigue siendo una acción de primer nivel</h3>
+<p><strong>Respuesta (13 dic 2026): sí, y el sub-paso era la salida.</strong> El RMS bajó de
+677 → 469 nm (seed 10) sólo con dejar de redondear la altura, y el score con la
+mezcla clásico+modelo llegó a <strong>409 nm / 0,1507</strong>. El aBSD (shape-from-shading) sigue
+siendo la vía para S2-c/d, donde el problema no es de cuantización sino de multi-pico.</p>
+<h3 id="63-el-sub-pico-hecho">6.3 El sub-pico: hecho</h3>
 <p><code>focus_wd_mm</code> <strong>debe</strong> ser uno de los WD del stack (doc 27 §2.2, no admite
 interpolación), pero <code>height_um</code> <strong>sí</strong> puede ser continua. La altura sale de
 dónde se enfocó cada píxel, y eso se puede estimar con precisión sub-frame
@@ -632,17 +641,20 @@ puntos, con un peso por la confianza de la curva.</p>
 <p><strong>Estado (13 dic 2026):</strong></p>
 <ul>
 <li>✅ el ajuste parabólico de <code>k_f</code> ya está en <code>focus_index_map</code>
-  (<code>reconstruct.py:159-168</code>);</li>
-<li>❌ <code>focus_stack_height</code> <strong>redondea</strong> el índice a entero
-  (<code>reconstruct.py:180-184</code>), así que <code>height_um</code> sigue cuantizado al paso.</li>
+  (<code>reconstruct.py</code>);</li>
+<li>✅ <code>focus_stack_height</code> <strong>ya no redondea</strong> el índice: la altura sale de
+  <code>focus_wd_from_index(k_f, …)</code> (continua) y sólo el WD-focus entregado sigue
+  cuantizado al frame real, que es lo que exige el contrato del score;</li>
+<li>✅ la <strong>mezcla</strong> con el modelo aprendido (peso 0,5) —
+  <code>RidgeDepthModel.model_weight</code> — es la configuración de producción.</li>
 </ul>
-<p>Arreglar eso es el <strong>bloque 1</strong> del plan (doc 27 §9, v0.5): una línea más el
-criterio de modelo, y es la palanca más barata sobre el factor 0,161.</p>
-<p>Es:</p>
+<p>Medido (S2-a): <strong>+25 %</strong> de score en la seed 9 y <strong>+37 %</strong> en la 10 sólo con el
+sub-paso, y <strong>+19 %</strong> más con la mezcla.</p>
+<p>Por qué era la palanca más barata:</p>
 <ul>
 <li><strong>barato</strong>: código sobre <code>reconstruct.py</code>, sin dependencias, sin más frames →
   <strong>no toca <code>t</code></strong>;</li>
-<li><strong>directo</strong>: ataca el factor 0,161, que es el 90 % del score;</li>
+<li><strong>directo</strong>: ataca el factor de RMS, que es el 90 % del score;</li>
 <li><strong>respaldado por tres papers verificados</strong> (Wang'26, Wang&amp;Zhang'26, Rao'26) que
   aportan las mejoras modernas: rechazo de picos espurios, separación
   localización/confiabilidad e incertidumbre por píxel;</li>
@@ -1040,7 +1052,7 @@ auditar — y es la razón por la que §1 existe.</p>
 <a class="lvl2" href="#6-evaluacion-contra-el-score-donde-esta-de-verdad-el-juego">6. Evaluación contra el score: dónde está de verdad el juego</a>
 <a class="lvl3" href="#61-cuanto-mueve-cada-palanca">6.1 Cuánto mueve cada palanca</a>
 <a class="lvl3" href="#62-por-que-estamos-en-520-nm-la-hipotesis-de-la-cuantizacion">6.2 ¿Por qué estamos en 520 nm? La hipótesis de la cuantización</a>
-<a class="lvl3" href="#63-por-que-el-sub-pico-sigue-siendo-una-accion-de-primer-nivel">6.3 Por qué el sub-pico sigue siendo una acción de primer nivel</a>
+<a class="lvl3" href="#63-el-sub-pico-hecho">6.3 El sub-pico: hecho</a>
 <a class="lvl2" href="#7-tabla-priorizada-de-propuestas">7. Tabla priorizada de propuestas</a>
 <a class="lvl3" href="#lo-que-no-sirve">Lo que NO sirve</a>
 <a class="lvl2" href="#8-tres-fricciones-que-los-agentes-no-vieron">8. Tres fricciones que los agentes no vieron</a>
