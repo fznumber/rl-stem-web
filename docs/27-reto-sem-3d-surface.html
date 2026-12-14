@@ -694,18 +694,18 @@ altura redondeada (lo que se publicaba antes), el clásico con la altura <strong
 <td><strong>0,1507</strong> (409 nm)</td>
 </tr>
 <tr>
+<td>11</td>
+<td>—</td>
+<td>—</td>
+<td>0,1213 (583 nm)</td>
+<td><strong>0,1400</strong> (448 nm)</td>
+</tr>
+<tr>
 <td>7 <em>(la más dura)</em></td>
 <td>0,0158 (4354 nm)</td>
 <td>0,0166 (4295 nm)</td>
 <td>0,0151 (4363 nm)</td>
 <td>0,0166 (3950 nm)</td>
-</tr>
-<tr>
-<td>11</td>
-<td>—</td>
-<td>—</td>
-<td>0,1213 (583 nm)</td>
-<td>—</td>
 </tr>
 <tr>
 <td>12 (vía el plugin de EDMORE)</td>
@@ -718,7 +718,9 @@ altura redondeada (lo que se publicaba antes), el clásico con la altura <strong
 </table></div>
 <blockquote>
 <p><strong>El mejor resultado medido hoy es 0,1507</strong> (seed 10, 99,9 % en foco, 409 nm de
-RMS), un <strong>+21 %</strong> sobre el 0,1247 que se publicaba hasta ayer.</p>
+RMS), un <strong>+21 %</strong> sobre el 0,1247 que se publicaba hasta ayer. En <strong>S2-b</strong> el
+mejor es <strong>0,3040</strong> (seed 11, 100 % en foco, 154 nm de RMS), medido con el kit
+desplegado en EDMORE.</p>
 <p><strong>Atención al histórico:</strong> con el modelo <code>v10</code> se midió <strong>0,2190</strong> en la seed 10
 (254 nm), pero ese <code>.npz</code> tiene <code>feature_version='ridge-focus-v3-isotropic'</code> y el
 código actual espera <code>ridge-focus-v4-frame-residual</code>: <strong>el loader lo rechaza</strong>.
@@ -805,6 +807,12 @@ con mediana):</p>
 <td style="text-align: right;">—</td>
 <td style="text-align: right;">0,1693</td>
 <td style="text-align: right;"><strong>0,2071</strong> (modelo puro)</td>
+</tr>
+<tr>
+<td><strong>S2-b seed 11</strong></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;"><strong>0,3040</strong> (modelo puro, kit desplegado)</td>
 </tr>
 <tr>
 <td>S2-c seed 9 (papel)</td>
