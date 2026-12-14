@@ -880,11 +880,14 @@ cuatro tasks (<code>runs/sweep_S2-*</code>), los tres modelos por task están en
   se queman (<code>AsB</code>, <code>ESB</code>) y <strong>shape-from-shading / aBSD</strong> para las bolas.</li>
 <li><strong>aBSD sin explotar</strong>: ni las ganancias/offsets de los cuatro segmentos ni el
   sombreado como restricción de pendiente están implementados (<strong>cero líneas de
-  código</strong>: <code>grep -i absd</code> en <code>sem_agent/</code> sólo devuelve comentarios). Leyendo el
-  gemelo: <code>DP_ABSD_SEGMENT</code> acepta <code>A</code>, <code>B</code>, <code>C</code>, <code>D</code> o <code>A+B+C+D</code>, y <strong>cada combinación
-  es una imagen</strong>: para tener los cuatro segmentos hay que hacer <strong>cuatro grabs</strong>, no
-  uno. Las ganancias y offsets ocultos (<code>bsd_gain</code>, <code>bsd_offset</code>) sólo se leen por la
-  verdad —prohibido en inferencia—, así que hay que calibrarlos con el suelo plano.</li>
+  código</strong>: <code>grep -i absd</code> en <code>sem_agent/</code> sólo devuelve comentarios). <strong>Medido el
+  13 dic</strong> (<code>AVANCES.md</code> §30): el detector <code>aBSD</code> <strong>existe y funciona</strong> en los
+  specimens de S2; los cuatro segmentos son <strong>cuatro grabs</strong> (<code>DP_ABSD_SEGMENT</code> acepta
+  <code>A</code>/<code>B</code>/<code>C</code>/<code>D</code>/<code>A+B+C+D</code> y cada combinación es <em>una</em> imagen); el diferencial
+  <strong>sí sigue a la pendiente real</strong> (|r| ≈ 0,2, con el máximo a ~120-150° para
+  <code>A−C</code> y ~30-60° para <code>B−D</code>, <strong>no</strong> a los 45°/135° que se suponían), pero la
+  señal es débil y las ganancias/offsets por segmento están ocultos: hay que
+  <strong>calibrar orientación y ganancia antes de integrar</strong>.</li>
 <li><strong>S2-c y S2-d</strong> quedan en 0,004-0,005: el RMS (12-18 µm) es el problema y es
   estructural (multi-pico del papel). Ni más frames ni más margen lo arreglan.</li>
 <li><strong>S3</strong> (tilt series + fusión multi-vista): <strong>0 puntos</strong>, sin tocar.</li>
@@ -1143,10 +1146,11 @@ altura sub-paso + modelo <code>v15</code> al 50 %</em>, con <strong>0,1082 / 0,1
 el modelo <code>s2b_ridge_v1</code> da <strong>0,1365 / 0,2071</strong> (allí el modelo domina al clásico y
 mezclarse no mejora). En S2-c y S2-d el modelo empeora y se queda el clásico
 (<strong>0,0049 / 0,0044</strong>).</p>
-<p><strong>Siguiente objetivo recomendado</strong>: el <strong>bloque 2 (aBSD)</strong> para S2-c/d y la seed 7,
-y en paralelo <strong>S3</strong> con el <em>timebox</em> de 4 h. Antes de incorporar un modelo no lineal:
-<em>data augmentation</em> de la exposición (el modelo no ha visto el estaño quemado) y más
-semillas para validación cruzada.</p>
+<p><strong>Siguiente objetivo recomendado</strong>: el <strong>bloque 2 (aBSD)</strong> para S2-c/d y la seed 7
+—empezando por la <strong>calibración</strong> (orientación de los segmentos y ganancias), que es
+lo que falta y no por la integración—, y en paralelo <strong>S3</strong> con el <em>timebox</em> de 4 h.
+Antes de incorporar un modelo no lineal: <em>data augmentation</em> de la exposición (el
+modelo no ha visto el estaño quemado) y más semillas para validación cruzada.</p>
 <hr />
 <h2 id="10-reproduccion">10. Reproducción</h2>
 <pre><code class="language-sh"># 1) gemelo en marcha (una vez)
