@@ -489,12 +489,12 @@ distinta. El resto de sus DOI aciertan.</p>
 </ol>
 <hr />
 <h2 id="6-evaluacion-contra-el-score-donde-esta-de-verdad-el-juego">6. Evaluación contra el score: dónde está de verdad el juego</h2>
-<p>Descomponemos la corrida en producción (<strong>seed 10, mezcla clásico+modelo</strong>: 99,9 % en
-foco / 409 nm / <strong>0,1507</strong>):</p>
+<p>Descomponemos la corrida en producción (<strong>seed 11, mezcla clásico+modelo</strong>: 100 % en
+foco / 298 nm / <strong>0,1988</strong>):</p>
 <pre><code class="language-text">score = frac_en_foco × 1/(1 + RMS/100 nm) × 1/(1 + t/600 s)
 
-0,1507  =  0,999      ×  0,196            ×  0,767
-          (en foco)      (RMS 409 nm)       (t ≈ 182 s)
+0,1988  =  1,000      ×  0,251            ×  0,791
+          (en foco)      (RMS 298 nm)       (t ≈ 158 s)
 </code></pre>
 <h3 id="61-cuanto-mueve-cada-palanca">6.1 Cuánto mueve cada palanca</h3>
 <div class="table-wrap"><table>
@@ -511,43 +511,43 @@ foco / 409 nm / <strong>0,1507</strong>):</p>
 <tbody>
 <tr>
 <td>fracción en foco</td>
-<td>99,9 %</td>
-<td style="text-align: right;">0,999</td>
-<td>→ 100 %</td>
-<td style="text-align: right;">0,1508</td>
-<td style="text-align: right;"><strong>+0,1 %</strong></td>
+<td>100 %</td>
+<td style="text-align: right;">1,000</td>
+<td>—</td>
+<td style="text-align: right;">0,1988</td>
+<td style="text-align: right;">—</td>
 </tr>
 <tr>
 <td><strong>RMS</strong></td>
-<td>409 nm</td>
-<td style="text-align: right;">0,196</td>
+<td>298 nm</td>
+<td style="text-align: right;">0,251</td>
 <td>→ 200 nm</td>
-<td style="text-align: right;"><strong>0,264</strong></td>
-<td style="text-align: right;"><strong>+75 %</strong></td>
+<td style="text-align: right;"><strong>0,246</strong></td>
+<td style="text-align: right;"><strong>+24 %</strong></td>
 </tr>
 <tr>
 <td><strong>RMS</strong></td>
-<td>409 nm</td>
-<td style="text-align: right;">0,196</td>
+<td>298 nm</td>
+<td style="text-align: right;">0,251</td>
 <td>→ 100 nm (la escala)</td>
-<td style="text-align: right;"><strong>0,412</strong></td>
-<td style="text-align: right;"><strong>+173 %</strong></td>
+<td style="text-align: right;"><strong>0,399</strong></td>
+<td style="text-align: right;"><strong>+101 %</strong></td>
 </tr>
 <tr>
 <td>tiempo <code>t</code></td>
-<td>182 s</td>
-<td style="text-align: right;">0,767</td>
+<td>158 s</td>
+<td style="text-align: right;">0,791</td>
 <td>→ 60 s</td>
-<td style="text-align: right;">0,175</td>
+<td style="text-align: right;">0,230</td>
 <td style="text-align: right;">+16 %</td>
 </tr>
 <tr>
 <td>tiempo <code>t</code></td>
-<td>182 s</td>
-<td style="text-align: right;">0,767</td>
+<td>158 s</td>
+<td style="text-align: right;">0,791</td>
 <td>→ 100 s</td>
-<td style="text-align: right;">0,199</td>
-<td style="text-align: right;">+32 %</td>
+<td style="text-align: right;">0,260</td>
+<td style="text-align: right;">+31 %</td>
 </tr>
 </tbody>
 </table></div>
@@ -558,14 +558,15 @@ meta <strong>invisible</strong>: el mapa de alturas. ChatGPT dedica 6 de 10 prio
 <em>shape-from-focus</em> (correcto), pero en su roadmap pone «consolidar S2» antes que
 «bajar el RMS», cuando en S2 lo único que queda por consolidar es el RMS.</p>
 <blockquote>
-<p><strong>Actualización del 13 dic 2026 (hallazgo local, no de los agentes).</strong> El 0,1247
+<p><strong>Actualización del 14 dic 2026 (hallazgo local, no de los agentes).</strong> El 0,1247
 que se publicaba <strong>no era el mejor resultado medido</strong>, y hoy la producción es otra:
-la <strong>mezcla</strong> del clásico con altura sub-paso y el modelo aprendido llega a
-<strong>0,1082 / 0,1507</strong> en las seeds 9 y 10 (99,9 % en foco, 409 nm de RMS), un <strong>+21 %</strong>
-sobre lo publicado. Existía además un techo histórico de <strong>0,2190</strong> (modelo <code>v10</code>,
-254 nm), pero su formato de features ya no lo carga el código actual: es un
-resultado <em>perdido</em>, no una meta alcanzable. Todo el detalle está en el doc 27
-§6.5 y en <code>AVANCES.md</code> §29.</p>
+la <strong>mezcla</strong> del clásico con altura continua (ajuste log-gaussiano) y el modelo
+aprendido llega a <strong>0,1196 / 0,1800 / 0,1988 / 0,1971</strong> en las seeds 9-12 de S2-a
+(100 % en foco, 298 nm de RMS) y a <strong>0,3565</strong> en la seed 12 de S2-b: la media de
+S2-a pasó de 0,1251 a <strong>0,1739 (+39 %)</strong>. Existía además un techo histórico de
+<strong>0,2190</strong> (modelo <code>v10</code>), pero su formato de features ya no lo carga el código
+actual: es un resultado <em>perdido</em>, no una meta alcanzable. Todo el detalle está en
+el doc 27 §6.5 y en <code>AVANCES.md</code> §28-32.</p>
 </blockquote>
 <h3 id="62-por-que-estamos-en-520-nm-la-hipotesis-de-la-cuantizacion">6.2 ¿Por qué estamos en 520 nm? La hipótesis de la cuantización</h3>
 <div class="table-wrap"><table>

@@ -126,8 +126,8 @@ acoplados entre sí:</p>
   de ahí que se puntúe contra la verdad vista desde inclinaciones de 0, 30 y 60°.</li>
 </ul>
 <p>Nuestra posición: ya tenemos un <strong>agente operativo y verificado para S2</strong> — con
-score medido en el gemelo para las cuatro tareas y para tres seeds por task—, y
-<strong>S3 está pendiente</strong>. El estado actual, medido el 13 dic 2026:</p>
+score medido en el gemelo para las cuatro tareas y para tres o cuatro seeds por task—,
+y <strong>S3 está arrancado pero no resuelto</strong>. El estado actual, medido el 14 dic 2026:</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -135,40 +135,46 @@ score medido en el gemelo para las cuatro tareas y para tres seeds por task—, 
 <th style="text-align: right;">Semilla 9</th>
 <th style="text-align: right;">Semilla 10</th>
 <th style="text-align: right;">Semilla 11</th>
+<th style="text-align: right;">Semilla 12</th>
 <th style="text-align: right;">Semilla 7 (la más dura)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong>S2-a</strong> (estaño)</td>
-<td style="text-align: right;"><strong>0,1082</strong></td>
-<td style="text-align: right;"><strong>0,1507</strong></td>
-<td style="text-align: right;"><strong>0,1400</strong></td>
-<td style="text-align: right;">0,0166</td>
+<td style="text-align: right;"><strong>0,1196</strong></td>
+<td style="text-align: right;"><strong>0,1800</strong></td>
+<td style="text-align: right;"><strong>0,1988</strong></td>
+<td style="text-align: right;"><strong>0,1971</strong></td>
+<td style="text-align: right;">0,0160</td>
 </tr>
 <tr>
 <td><strong>S2-b</strong> (estaño)</td>
-<td style="text-align: right;"><strong>0,1365</strong></td>
-<td style="text-align: right;"><strong>0,2071</strong></td>
-<td style="text-align: right;"><strong>0,3040</strong></td>
+<td style="text-align: right;"><strong>0,1367</strong></td>
+<td style="text-align: right;"><strong>0,2026</strong></td>
+<td style="text-align: right;"><strong>0,2967</strong></td>
+<td style="text-align: right;"><strong>0,3565</strong></td>
 <td style="text-align: right;">—</td>
 </tr>
 <tr>
 <td><strong>S2-c</strong> (papel)</td>
-<td style="text-align: right;">0,0049</td>
+<td style="text-align: right;">0,0050</td>
 <td style="text-align: right;">0,0039</td>
+<td style="text-align: right;">—</td>
 <td style="text-align: right;">—</td>
 <td style="text-align: right;">—</td>
 </tr>
 <tr>
 <td><strong>S2-d</strong> (papel)</td>
-<td style="text-align: right;">0,0044</td>
+<td style="text-align: right;">0,0040</td>
 <td style="text-align: right;">0,0025</td>
+<td style="text-align: right;">—</td>
 <td style="text-align: right;">—</td>
 <td style="text-align: right;">—</td>
 </tr>
 <tr>
 <td><strong>S3</strong></td>
+<td style="text-align: right;">0,03-0,08</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
@@ -178,7 +184,7 @@ score medido en el gemelo para las cuatro tareas y para tres seeds por task—, 
 </table></div>
 <p>(El ejemplo oficial saca 0,0746 en S2-a seed 9, 0,0016 en S2-b seed 9 y 0,0053 /
 0,0023 en S2-c/d seed 3.) El detalle de cómo se llega a estos números está en §6 y
-en <code>agent_sem3d/AVANCES.md</code> §28-30.</p>
+en <code>agent_sem3d/AVANCES.md</code> §28-32.</p>
 <hr />
 <h2 id="1-que-es-exactamente-el-reto">1. Qué es exactamente el reto</h2>
 <h3 id="11-el-repositorio">1.1. El repositorio</h3>
@@ -790,8 +796,9 @@ brillo ≥ 45 %, nitidez isotrópica, ladder de paso por relieve y registro del 
 <p>Las seeds 9-12 <strong>no aparecen en ningún entrenamiento</strong> (entrenamiento: seeds 3-8).
 Las tres columnas son configuraciones <strong>vivas</strong> del mismo agente: el clásico con la
 altura redondeada (lo que se publicaba antes), el clásico con la altura <strong>sub-paso</strong>
-(índice de foco fraccionario) y la <strong>mezcla</strong> del clásico con el modelo aprendido
-(peso 0,5), que es la de producción desde el 13 dic 2026.</p>
+(refinada con un ajuste <strong>log-gaussiano</strong>: la nitidez es gaussiana, así que su <em>log</em>
+es una parábola) y la <strong>mezcla</strong> del clásico con el modelo aprendido (peso 0,5), que es
+la de producción desde el 14 dic 2026.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -808,43 +815,42 @@ altura redondeada (lo que se publicaba antes), el clásico con la altura <strong
 <td>0,0698 (1035 nm)</td>
 <td>0,0876 (804 nm)</td>
 <td>0,0920 (732 nm)</td>
-<td><strong>0,1082</strong> (601 nm)</td>
+<td><strong>0,1196</strong> (563 nm)</td>
 </tr>
 <tr>
 <td>10</td>
 <td>0,1033 (677 nm)</td>
 <td>0,1410 (469 nm)</td>
 <td>0,1247 (520 nm)</td>
-<td><strong>0,1507</strong> (409 nm)</td>
+<td><strong>0,1800</strong> (341 nm)</td>
 </tr>
 <tr>
 <td>11</td>
 <td>—</td>
 <td>—</td>
 <td>0,1213 (583 nm)</td>
-<td><strong>0,1400</strong> (448 nm)</td>
+<td><strong>0,1988</strong> (298 nm)</td>
+</tr>
+<tr>
+<td>12</td>
+<td>—</td>
+<td>—</td>
+<td>0,1202 (539 nm)</td>
+<td><strong>0,1971</strong> (297 nm)</td>
 </tr>
 <tr>
 <td>7 <em>(la más dura)</em></td>
 <td>0,0158 (4354 nm)</td>
 <td>0,0166 (4295 nm)</td>
 <td>0,0151 (4363 nm)</td>
-<td>0,0166 (3950 nm)</td>
-</tr>
-<tr>
-<td>12 (vía el plugin de EDMORE)</td>
-<td>—</td>
-<td>—</td>
-<td>0,1202 (539 nm)</td>
-<td>—</td>
+<td>0,0160 (4068 nm)</td>
 </tr>
 </tbody>
 </table></div>
 <blockquote>
-<p><strong>El mejor resultado medido hoy es 0,1507</strong> (seed 10, 99,9 % en foco, 409 nm de
-RMS), un <strong>+21 %</strong> sobre el 0,1247 que se publicaba hasta ayer. En <strong>S2-b</strong> el
-mejor es <strong>0,3040</strong> (seed 11, 100 % en foco, 154 nm de RMS), medido con el kit
-desplegado en EDMORE.</p>
+<p><strong>Media de S2-a en las cuatro seeds de test (9-12): 0,1251 → 0,1739 (+39 %).</strong></p>
+<p><strong>El mejor resultado medido hoy es 0,3565</strong> (S2-b, seed 12: 100 % en foco, 118 nm
+de RMS). En <strong>S2-a</strong> el mejor es <strong>0,1988</strong> (seed 11).</p>
 <p><strong>Atención al histórico:</strong> con el modelo <code>v10</code> se midió <strong>0,2190</strong> en la seed 10
 (254 nm), pero ese <code>.npz</code> tiene <code>feature_version='ridge-focus-v3-isotropic'</code> y el
 código actual espera <code>ridge-focus-v4-frame-residual</code>: <strong>el loader lo rechaza</strong>.
@@ -906,61 +912,67 @@ con mediana):</p>
 <td>S2-a seed 9</td>
 <td style="text-align: right;">0,0746</td>
 <td style="text-align: right;">0,0876</td>
-<td style="text-align: right;"><strong>0,1082</strong> (mezcla)</td>
+<td style="text-align: right;"><strong>0,1196</strong> (mezcla)</td>
 </tr>
 <tr>
 <td>S2-a seed 10</td>
 <td style="text-align: right;">—</td>
 <td style="text-align: right;">0,1410</td>
-<td style="text-align: right;"><strong>0,1507</strong> (mezcla)</td>
+<td style="text-align: right;"><strong>0,1800</strong> (mezcla)</td>
+</tr>
+<tr>
+<td>S2-a seed 11</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;"><strong>0,1988</strong> (mezcla)</td>
+</tr>
+<tr>
+<td>S2-a seed 12</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;"><strong>0,1971</strong> (mezcla)</td>
 </tr>
 <tr>
 <td>S2-a seed 7</td>
 <td style="text-align: right;">0,0087</td>
 <td style="text-align: right;">0,0166</td>
-<td style="text-align: right;"><strong>0,0166</strong> (mezcla)</td>
+<td style="text-align: right;"><strong>0,0160</strong> (mezcla)</td>
 </tr>
 <tr>
 <td><strong>S2-b seed 9</strong></td>
 <td style="text-align: right;">0,0016</td>
 <td style="text-align: right;">0,1126</td>
-<td style="text-align: right;"><strong>0,1365</strong> (modelo puro)</td>
+<td style="text-align: right;"><strong>0,1367</strong> (mezcla)</td>
 </tr>
 <tr>
 <td><strong>S2-b seed 10</strong></td>
 <td style="text-align: right;">—</td>
 <td style="text-align: right;">0,1693</td>
-<td style="text-align: right;"><strong>0,2071</strong> (modelo puro)</td>
+<td style="text-align: right;"><strong>0,2026</strong> (mezcla)</td>
 </tr>
 <tr>
 <td><strong>S2-b seed 11</strong></td>
 <td style="text-align: right;">—</td>
 <td style="text-align: right;">—</td>
-<td style="text-align: right;"><strong>0,3040</strong> (modelo puro, kit desplegado)</td>
+<td style="text-align: right;"><strong>0,2967</strong> (mezcla)</td>
+</tr>
+<tr>
+<td><strong>S2-b seed 12</strong></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;"><strong>0,3565</strong> (mezcla)</td>
 </tr>
 <tr>
 <td>S2-c seed 9 (papel)</td>
 <td style="text-align: right;">—</td>
-<td style="text-align: right;"><strong>0,0049</strong></td>
-<td style="text-align: right;">0,0029 (el modelo <strong>daña</strong>)</td>
-</tr>
-<tr>
-<td>S2-c seed 10 (papel)</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;"><strong>0,0039</strong></td>
-<td style="text-align: right;">0,0026 (el modelo <strong>daña</strong>)</td>
+<td style="text-align: right;"><strong>0,0050</strong></td>
+<td style="text-align: right;">(sin modelo: <strong>empeora</strong>)</td>
 </tr>
 <tr>
 <td>S2-d seed 9 (papel)</td>
 <td style="text-align: right;">—</td>
-<td style="text-align: right;"><strong>0,0044</strong></td>
-<td style="text-align: right;">0,0028 (el modelo <strong>daña</strong>)</td>
-</tr>
-<tr>
-<td>S2-d seed 10 (papel)</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;"><strong>0,0025</strong></td>
-<td style="text-align: right;">0,0019 (el modelo <strong>daña</strong>)</td>
+<td style="text-align: right;"><strong>0,0040</strong></td>
+<td style="text-align: right;">(sin modelo: <strong>empeora</strong>)</td>
 </tr>
 <tr>
 <td>S2-c seed 3 (papel)</td>
@@ -1096,6 +1108,14 @@ cuatro tasks (<code>runs/sweep_S2-*</code>), los tres modelos por task están en
 <td style="text-align: right;">0,0148</td>
 </tr>
 <tr>
+<td><code>s2a_ridge_v16</code> <em>(base log-gauss)</em></td>
+<td style="text-align: right;">0,0161</td>
+<td style="text-align: right;">0,1126</td>
+<td style="text-align: right;">0,1678</td>
+<td style="text-align: right;">0,1402</td>
+<td style="text-align: right;">0,0161</td>
+</tr>
+<tr>
 <td>clásico (altura redondeada)</td>
 <td style="text-align: right;">0,0164</td>
 <td style="text-align: right;">0,0699</td>
@@ -1141,6 +1161,14 @@ aleatorio de uno se cancela con el del otro. Se probaron también reglas de
 confianza (prominencia del pico, desacuerdo entre ambos): <strong>no superan a la media
 simple</strong> y dependen de un umbral elegido sobre las seeds de test. Los detalles y las
 cifras están en <code>AVANCES.md</code> §29.</p>
+<p><strong>Y el 14 dic, dos cosas más cambiaron la tabla</strong> (AVANCES §31):</p>
+<ul>
+<li>el <strong>ajuste log-gaussiano</strong> (afinar el sub-frame en el log de la nitidez, que es
+  gaussiana) sube el clásico un 15-26 %;</li>
+<li><strong>reentrenar el modelo sobre la base log-gauss (<code>v16</code>) empeora</strong> las tres semillas:
+  el modelo ya no tiene que aprender a corregir una cuantización que no está, y el
+  objetivo continuo le añade ruido → <strong>se queda <code>v15</code></strong>.</li>
+</ul>
 <hr />
 <h2 id="7-lecciones-tecnicas-las-que-no-se-ven-en-la-formula">7. Lecciones técnicas (las que no se ven en la fórmula)</h2>
 <ol>
@@ -1179,6 +1207,24 @@ cifras están en <code>AVANCES.md</code> §29.</p>
     <code>focus_wd_mm</code> sea el WD de un frame real (la imagen entregada sale de ahí), pero
     <code>height_um</code> es una <em>estimación</em> y puede (y debe) ser continua. Confundir las dos
     cosas cuesta un 25-37 % de score.</li>
+<li><strong>Si la nitidez es gaussiana, su <em>log</em> es una parábola</strong> (14 dic). Ajustar el
+    sub-frame en el log, con cinco puntos y ponderados por la propia nitidez, da el
+    centro del pico con más precisión que la parábola de tres puntos sobre la curva
+    cruda: <strong>−28 % de RMS</strong> y +15-26 % de score. Es vectorizable (un sistema 3×3 por
+    píxel) y no cuesta tiempo de cómputo.</li>
+<li><strong>El score paga el tiempo instrumental, y el número de frames es la palanca.</strong>
+    12-16 frames dan +8-10 % frente a 20 en los campos de relieve normal... pero en
+    un campo de relieve grande, hacer menos frames deja parte de la superficie sin
+    cubrir y el score se hunde. El número de frames se decide <strong>con el relieve
+    estimado desde las imágenes</strong>, no con un número fijo.</li>
+<li><strong>Un estimator que infraestima el relieve hunde el ladder entero</strong> (14 dic). La
+    semilla 7 bajaba a 0,007 porque el probe medía 13 µm de relieve donde había 29:
+    el ladder no cubría el campo y la fracción en foco caía al 67 %. Arreglarlo (percentiles
+    1/99, rango inicial de 2 DOF) devolvió la seed 7 a 0,016.</li>
+<li><strong>Un modelo reentrenado sobre una base mejor puede ser peor</strong> (14 dic). <code>v16</code>
+    (base log-gauss) pierde contra <code>v15</code> en las tres semillas: el modelo ya no tiene
+    que aprender a corregir una cuantización que no está, y el objetivo continuo le
+    añade ruido.</li>
 </ol>
 <hr />
 <h2 id="8-integracion-en-edmore-kit-del-reto">8. Integración en EDMORE (kit del reto)</h2>
@@ -1318,14 +1364,29 @@ lo resuelve:</p>
 <td>✅ (13 dic)</td>
 </tr>
 <tr>
+<td>v0.5c</td>
+<td><strong>ajuste log-gaussiano</strong> del sub-frame (la nitidez es gaussiana: su log es una parábola)</td>
+<td>✅ (14 dic)</td>
+</tr>
+<tr>
+<td>v0.5d</td>
+<td><strong>frames adaptativos</strong> al relieve estimado (12/16/20) + <strong>probe arreglado</strong> (percentiles 1/99, rango 2 DOF)</td>
+<td>✅ (14 dic)</td>
+</tr>
+<tr>
+<td>v0.5e</td>
+<td><strong>S3</strong>: módulo <code>sem_agent/s3.py</code> (focus stack por vista + fusión multi-vista), techo medido por task</td>
+<td>🔶 parcial (14 dic)</td>
+</tr>
+<tr>
 <td><strong>v0.6 (aBSD)</strong></td>
 <td>calibrar los 4 segmentos → pendientes → integración → fusión con el foco</td>
-<td>⬜</td>
+<td>🔶 medido, bloqueado en la calibración</td>
 </tr>
 <tr>
 <td><strong>v1.0 (S3)</strong></td>
 <td>tilt series (0/30/60° × rotaciones) + fusión multi-vista → <code>score_s3</code></td>
-<td>⬜ (0 puntos)</td>
+<td>🔶 arrancado (14 dic)</td>
 </tr>
 </tbody>
 </table></div>
@@ -1333,14 +1394,23 @@ lo resuelve:</p>
 v0.5 → v0.6, 6,5-12 h) y después <strong>S3</strong> con un <em>timebox</em> de 4 h para tener
 <em>algo</em> puntuable. El aBSD (v0.6) es el único camino para S2-c/d y para la seed 7:
 en papel se demostró que <strong>doblar los frames no baja el RMS</strong> (§6.3).</p>
-<p><strong>Estado tras v0.5b (13 dic por la tarde):</strong> la producción de S2-a es <em>clásico con
-altura sub-paso + modelo <code>v15</code> al 50 %</em>, con <strong>0,1082 / 0,1507 / 0,1400</strong> en las
-seeds 9, 10 y 11 (un <strong>+21 %</strong> sobre el 0,1247 que se publicaba) y <strong>0,0166</strong> en la
-seed 7. En S2-b, el modelo <code>s2b_ridge_v1</code> da <strong>0,1365 / 0,2071 / 0,3040</strong> (allí el
-modelo domina al clásico y mezclarse no mejora). En S2-c y S2-d el modelo empeora y
-se queda el clásico (<strong>0,0049 / 0,0044</strong>). Los tres últimos números se midieron con
-el <strong>kit desplegado</strong> en EDMORE (<code>challenges/sem_3d_surface/agent/</code> + <code>data/models/</code>),
-que es lo que ejecuta el plugin.</p>
+<p><strong>Estado tras v0.5b (13 dic por la tarde) y el bloque 4 (14 dic):</strong> la producción de
+S2-a es <em>clásico con altura sub-paso y ajuste log-gauss + modelo <code>v15</code> al 50 %, con
+16 frames si el relieve es normal y 20 si es grande</em>, con <strong>0,1196 / 0,1800 / 0,1988 /
+0,1971</strong> en las seeds 9-12 y <strong>0,0160</strong> en la seed 7. En S2-b, el modelo <code>s2b_ridge_v1</code>
+al 50 % da <strong>0,1367 / 0,2026 / 0,2967 / 0,3565</strong> (seeds 9-12). En S2-c y S2-d el
+modelo empeora y se queda el clásico (<strong>0,0050 / 0,0040</strong>). Los números de las seeds
+11 y 12 se midieron con el <strong>kit desplegado</strong> en EDMORE
+(<code>challenges/sem_3d_surface/agent/</code> + <code>data/models/</code>), que es lo que ejecuta el plugin.</p>
+<p><strong>Lo que cambió el 14 dic</strong> (todo en <code>AVANCES.md</code> §31-32):</p>
+<ol>
+<li><strong>Ajuste log-gaussiano</strong> del sub-frame (la nitidez es gaussiana: su <em>log</em> es una
+   parábola): +15-26 % en el clásico.</li>
+<li><strong>El número de frames se decide con el relieve estimado desde las imágenes</strong>
+   (12 / 16 / 20): el score paga el tiempo instrumental.</li>
+<li><strong>El probe arreglado</strong> (percentiles 1/99 y rango inicial de 2 DOF): rescata la
+   seed 7, que se hundía a 0,007 porque el relieve se infraestimaba un 25 %.</li>
+</ol>
 <p><strong>Siguiente objetivo recomendado</strong>: el <strong>bloque 2 (aBSD)</strong> para S2-c/d y la seed 7
 —empezando por la <strong>calibración</strong> (orientación de los segmentos y ganancias), que es
 lo que falta y no por la integración—, y en paralelo <strong>S3</strong> con el <em>timebox</em> de 4 h.
