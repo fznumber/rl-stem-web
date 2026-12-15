@@ -1,0 +1,35 @@
+1
+00:00:00,000 --> 00:00:14,874
+Atomic-resolution images tell us where projected atomic columns are. But when we denoise an image, we may shift a peak, merge two columns, suppress a weak one, or create one the raw data do not support. Can we trust the result?
+
+2
+00:00:14,874 --> 00:00:25,932
+Our system runs the same local-max detector before and after enhancement, matches every pair one-to-one, and exposes four outcomes: stable, moved, gained, or lost.
+
+3
+00:00:25,932 --> 00:00:37,470
+Detector parameters are selected only on synthetic validation scenes. All noise variants stay together. Experimental references are never used for tuning or inference.
+
+4
+00:00:37,470 --> 00:00:49,992
+Each column gets a geometric reliability signal from prominence and raw-enhanced agreement. Enhancement-only detections receive low reliability. These are review flags, not probabilities.
+
+5
+00:00:49,992 --> 00:01:11,010
+On four thousand eight hundred forty-eight synthetic test images, the proposed method reaches F1 point nine seven four two, versus point nine five five eight for Gaussian. Matched position error falls from point four six one to point four zero one pixels. At half coverage, only point zero one two four percent of accepted images fail.
+
+6
+00:01:11,010 --> 00:01:19,476
+On ten experimental images, the method also transfers: F1 point nine five two one, better than both starter baselines.
+
+7
+00:01:19,476 --> 00:01:30,558
+This extreme-noise scene has F1 point one eight eight seven. The image is correctly ranked as high risk. But a missing column is still not proof that an atom is absent.
+
+8
+00:01:30,558 --> 00:01:43,872
+On experimental data, seven hundred twenty-five detections are stable, fourteen move by more than one pixel, none are gained, and twenty-six raw maxima are lost. The disagreement is visible instead of hidden.
+
+9
+00:01:43,872 --> 00:01:50,994
+Everything is reproducible, open, and honest about what the data do not prove. Tilcayos.
