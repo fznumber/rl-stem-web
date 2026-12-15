@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>26 · Reto 2.4: ingeniería inversa — RL_STEM++</title>
-<meta name="description" content="Análisis profundo del reto público: columna TEM as-built, 18/33/52 parámetros, CRB, scoring 0,6/0,4, intervalo honesto y plan de solución.">
+<meta name="description" content="Reto oficial (MLM3_Challenges): columna TEM as-built, 18/33/52 parámetros, CRB, scoring 0,6/0,4 y estado medido de nuestra solución: score 0,569 con mediana de miembros, corrección del sobre-disparo y auditoría de cumplimiento.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d9488'/%3E%3Ctext x='16' y='22' font-size='16' font-family='monospace' font-weight='bold' fill='white' text-anchor='middle'%3ER%2C%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/style.css?v=1795545977">
 <script>(function(){try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
@@ -70,7 +70,7 @@
 <a href="../docs/23-sintesis-investigacion-llm.html"><span class="num">23</span><span>Síntesis multi-LLM</span></a>
 </nav>
 <div class="main"><article class="prose">
-<div class="doc-meta"><span class="badge amber">Reto público</span><span>docs/26-reto-2.4-ingenieria-inversa-columna.md</span><span>·</span><span>ML for Microscopy Hackathon 3</span></div>
+<div class="doc-meta"><span class="badge green">Reto oficial · estado medido</span><span>docs/26-reto-2.4-ingenieria-inversa-columna.md</span><span>·</span><span>ML for Microscopy Hackathon 3</span></div>
 <h1 id="26-reto-24-ingenieria-inversa-de-la-columna-tem">26 · Reto 2.4: ingeniería inversa de la columna TEM</h1>
 <blockquote>
 <p><strong>Para quién es</strong>: para el equipo del hackathon y para cualquier persona que quiera
@@ -371,7 +371,7 @@ objetos de emtwin para sacar la verdad.</p>
 <tr>
 <td><strong>R1 — Presupuesto</strong></td>
 <td>«Planned budget for the final runs: 3000 acquisitions per seed.»</td>
-<td>Our pipeline usa <strong>37</strong> adquisiciones: el desempate favorece menos, y el límite es holgado</td>
+<td>Nuestro pipeline usa <strong>37</strong> adquisiciones: el desempate favorece menos, y el límite es holgado</td>
 </tr>
 <tr>
 <td><strong>R2 — Superficie pública</strong></td>
@@ -1409,7 +1409,7 @@ score 0.569  (accuracy 0.530, interval 0.628)
 residual ponderada del ajuste:</p>
 <pre><code>coste = 0.5 · Σ ( (simulado − medido) / σ )²
 </code></pre>
-<p>Se“为什么” natural para seleccionar un candidato. Pero <strong>no sirve</strong>:</p>
+<p>Es la razón natural para seleccionar un candidato. Pero <strong>no sirve</strong>:</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -2437,9 +2437,9 @@ que solo ajustan.</p>
 es lo que de verdad define la estrategia:</p>
 <ol>
 <li><strong>La métrica intermedia puede no correlacionar con la métrica final.</strong> Durante
-   casi todo el trabajo搜寻 un «mejor候选» por coste directo; era un callejón
-   sin salida. El cambio de marco —de <em>seleccionar</em> a <em>combinar</em>— fue el que dio
-   el salto de 0,33 a 0,53.</li>
+   casi todo el trabajo estuvimos buscando un «mejor candidato» por coste directo;
+   era un callejón sin salida. El cambio de marco —de <em>seleccionar</em> a <em>combinar</em>— fue
+   el que dio el salto de 0,33 a 0,53.</li>
 <li><strong>Un estimador puede tener el mejor coste y la peor exactitud.</strong> Medir el
    sobre-disparo (RMS de la desviación frente al RMS del prior: 1,67 frente a
    0,95) convirtió un fallo invisible en una corrección de una línea de código.</li>
