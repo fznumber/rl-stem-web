@@ -58,6 +58,7 @@
 <a href="../docs/21-tem-view-telemetria.html"><span class="num">21</span><span>TEM-view: telemetría anónima y dataset</span></a>
 <a href="../docs/22-reto-dosis-crio.html"><span class="num">22</span><span>Reto: dosis mínima, resolución máxima</span></a>
 <div class="group">Hackathon 3</div>
+<a href="../docs/32-reto-1-18-atomos-confiables.html"><span class="num">32</span><span>Reto 1.18: confiar en los átomos</span></a>
 <a href="../docs/31-estado-solucion-sem-3d-surface.html"><span class="num">31</span><span>Estado actual de la solución SEM 3-D</span></a>
 <a href="../docs/27-reto-sem-3d-surface.html"><span class="num">27</span><span>Reto: superficies 3-D en SEM</span></a>
 <a href="../docs/28-investigacion-reto-sem-3d.html"><span class="num">28</span><span>Investigación externa: 6 agentes evaluados</span></a>
@@ -72,13 +73,19 @@
 <div class="doc-meta"><span class="badge red">Entrega</span><span>docs/09-plantilla-entrega.md</span><span>·</span><span>ML for Microscopy Hackathon 3</span></div>
 <h1 id="plantilla-de-entrega-video-2-min-doc-2-paginas-github">Plantilla de entrega — video 2 min + doc 2 páginas + GitHub</h1>
 <blockquote>
+<p><strong>Nota de estado (15 dic 2026):</strong> esta plantilla se diseñó inicialmente para
+RL_STEM++. Tras elegir el reto 1.18, la entrega vigente usa el storyboard y el
+documento específicos de ese reto: <code>docs/32-reto-1-18-atomos-confiables.md</code>,
+<code>michack3-trustworthy-atoms/docs/team-video-storyboard.md</code> y
+<code>michack3-trustworthy-atoms/docs/team-submission.md</code>. Las secciones A–C se
+conservan como referencia histórica; el cierre real está en «D».</p>
 <p>Formato confirmado por la edición 2025: <strong>video ~2 min + documento de 2 páginas +
 link de GitHub</strong>, límite 11:59 PM EST del día 3 (17 dic 2026).
 Rúbrica oculta con 3 ejes declarados: <strong>domain understanding · physical
 significance · solution robustness</strong> (NO premia calidad de código ni novedad de ML).</p>
 </blockquote>
 <hr />
-<h2 id="a-storyboard-del-video-200-min">A. Storyboard del video (2:00 min)</h2>
+<h2 id="a-storyboard-historico-rl_stem-200-min">A. Storyboard histórico RL_STEM++ (2:00 min)</h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -138,7 +145,7 @@ setpts=PTS/2.8</code>. Regeneración y QC: <code>docs/13</code> §7.</p>
 <code>web/demo.html</code> — el mismo episodio navegable paso a paso en el navegador
 (play/pausa, scrub, saltos a eventos, <code>#t=60&amp;play</code>). <code>docs/13</code> §7.</p>
 </blockquote>
-<h2 id="b-estructura-del-doc-de-2-paginas">B. Estructura del doc de 2 páginas</h2>
+<h2 id="b-estructura-historica-del-doc-de-2-paginas">B. Estructura histórica del doc de 2 páginas</h2>
 <p><strong>Página 1 — Problema y significado físico</strong>
 1. <strong>Contexto (½ pág)</strong>: corrector de aberraciones STEM, 7 coeficientes, acoplamientos
    (tabla USER_GAMMA real), por qué un toque mueve otros pernos (física del rónchigram).
@@ -175,7 +182,7 @@ setpts=PTS/2.8</code>. Regeneración y QC: <code>docs/13</code> §7.</p>
 </tr>
 </tbody>
 </table></div>
-<h2 id="c-checklist-previo-al-17-dic">C. Checklist previo al 17 dic</h2>
+<h2 id="c-checklist-historico-previo-al-17-dic">C. Checklist histórico previo al 17 dic</h2>
 <ul>
 <li>[ ] Elegir reto del pool (se publica 14 dic) — tema propio descartado: los organizadores prefieren trabajar sobre los problemas propuestos (11 nov 2026)</li>
 <li>[ ] Enviar <code>docs/06-questions-slack.md</code> al canal (EN) — <strong>usuario</strong></li>
@@ -189,15 +196,86 @@ setpts=PTS/2.8</code>. Regeneración y QC: <code>docs/13</code> §7.</p>
 <li>[x] Repo final: README raíz + <strong>LICENSE (MIT)</strong> + <strong>requirements.txt</strong> (raíz → incluye <code>beat_rl_stem/</code>; <code>ffmpeg</code>/<code>Ollama</code> documentados como deps de sistema) — verificado: <code>pip check</code> limpio, 14/14 pins coinciden con el venv</li>
 <li>[ ] Subir a GitHub, verificar que clona limpio en una máquina nueva</li>
 </ul>
+<h2 id="d-cierre-de-la-entrega-vigente-reto-118-se-puede-confiar-en-los-atomos">D. Cierre de la entrega vigente — reto 1.18 «¿Se puede confiar en los átomos?»</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Elemento obligatorio</th>
+<th>Estado</th>
+<th>Artefacto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Método y protocolo congelados</td>
+<td>[x]</td>
+<td><code>michack3-trustworthy-atoms/docs/team-method.md</code></td>
+</tr>
+<tr>
+<td>Predicciones experimentales y métricas full-coverage</td>
+<td>[x]</td>
+<td><code>michack3-trustworthy-atoms/submissions/reto-1-18/experimental/</code> y <code>synthetic-test/</code></td>
+</tr>
+<tr>
+<td>Figura original/enhanced/referencia/cambios/fiabilidad</td>
+<td>[x]</td>
+<td><code>michack3-trustworthy-atoms/submissions/reto-1-18/experimental/trustworthy.png</code></td>
+</tr>
+<tr>
+<td>Discusión de al menos un fallo</td>
+<td>[x]</td>
+<td><code>docs/32-reto-1-18-atomos-confiables.md</code> § «Fallo discutido»</td>
+</tr>
+<tr>
+<td>Documento científico de 2 páginas</td>
+<td>[x]</td>
+<td><code>michack3-trustworthy-atoms/submissions/reto-1-18/document/tiksi-reto-1-18.pdf</code></td>
+</tr>
+<tr>
+<td>Vídeo de ~2 min</td>
+<td>[x]</td>
+<td><code>michack3-trustworthy-atoms/submissions/reto-1-18/video/tiksi-reto-1-18.mp4</code> (110,8 s)</td>
+</tr>
+<tr>
+<td>Subtítulos y guion</td>
+<td>[x]</td>
+<td><code>michack3-trustworthy-atoms/submissions/reto-1-18/video/</code></td>
+</tr>
+<tr>
+<td>README, licencias, atribución y entorno</td>
+<td>[x]</td>
+<td><code>michack3-trustworthy-atoms/submissions/reto-1-18/README.md</code>, <code>michack3-trustworthy-atoms/THIRD_PARTY_NOTICES.md</code>, <code>environment.txt</code></td>
+</tr>
+<tr>
+<td>Manifiesto de integridad</td>
+<td>[x]</td>
+<td><code>michack3-trustworthy-atoms/submissions/reto-1-18/MANIFEST.sha256</code></td>
+</tr>
+<tr>
+<td>Commit del reto</td>
+<td>[x]</td>
+<td><code>295dc62</code> en <code>feature/trustworthy-atoms</code></td>
+</tr>
+<tr>
+<td>Push y enlace público de GitHub</td>
+<td>[x]</td>
+<td><a href="https://github.com/fznumber/michack3-trustworthy-atoms/tree/feature/trustworthy-atoms">https://github.com/fznumber/michack3-trustworthy-atoms/tree/feature/trustworthy-atoms</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>La interpretación, las cifras y los artefactos de esta entrega deben leerse
+siempre desde los CSV/JSON congelados; el PDF, el vídeo y el README son vistas
+consecuentes de esos mismos resultados.</p>
 <nav class="pager">
 <a href="../docs/08-fase3-agentes.html"><span class="dir">← Anterior</span><br><span class="ttl">Benchmark de agentes</span></a>
 <a class="next" href="../docs/12-el-problema-exacto.html"><span class="dir">Siguiente →</span><br><span class="ttl">El problema exacto</span></a>
 </nav>
 </article>
 <aside class="toc"><div class="toc-title">En esta página</div>
-<a class="lvl2" href="#a-storyboard-del-video-200-min">A. Storyboard del video (2:00 min)</a>
-<a class="lvl2" href="#b-estructura-del-doc-de-2-paginas">B. Estructura del doc de 2 páginas</a>
-<a class="lvl2" href="#c-checklist-previo-al-17-dic">C. Checklist previo al 17 dic</a>
+<a class="lvl2" href="#a-storyboard-historico-rl_stem-200-min">A. Storyboard histórico RL_STEM++ (2:00 min)</a>
+<a class="lvl2" href="#b-estructura-historica-del-doc-de-2-paginas">B. Estructura histórica del doc de 2 páginas</a>
+<a class="lvl2" href="#c-checklist-historico-previo-al-17-dic">C. Checklist histórico previo al 17 dic</a>
+<a class="lvl2" href="#d-cierre-de-la-entrega-vigente-reto-118-se-puede-confiar-en-los-atomos">D. Cierre de la entrega vigente — reto 1.18 «¿Se puede confiar en los átomos?»</a>
 </aside>
 </div></div>
 <div class="search-overlay" id="search-overlay">

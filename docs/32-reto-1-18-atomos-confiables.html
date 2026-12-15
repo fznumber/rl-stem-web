@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>32 · Reto 1.18: confiar en los átomos — RL_STEM++</title>
+<meta name="description" content="Reto principal elegido: auditoría raw/enhanced de columnas atómicas, ranking de fallo aprendido en validación sintética, resultados completos y límites de la transferencia experimental.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d9488'/%3E%3Ctext x='16' y='22' font-size='16' font-family='monospace' font-weight='bold' fill='white' text-anchor='middle'%3ER%2C%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css?v=1795545977">
+<script>(function(){try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+<script>window.__BASE__="../";</script>
+<header class="topbar">
+  <button class="icon-btn hamburger" id="hamburger" aria-label="Menú">☰</button>
+  <a class="brand" href="../index.html">
+    <span class="logo">R</span>
+    <span>RL_STEM<span style="color:var(--accent)">++</span> <span class="sub">· documentación</span></span>
+  </a>
+  <span class="spacer"></span>
+  <a class="icon-btn" href="../demo.html" title="Reproductor interactivo del episodio 15">🎬 <span class="label">Demo interactiva</span></a>
+  <a class="icon-btn" href="../temview/" title="TEM-view: microscopio electrónico interactivo (ES/EN)">🔬 <span class="label">Microscopio TEM</span></a>
+  <button class="icon-btn search-btn" id="search-button">
+    🔍 <span class="label">Buscar en la documentación</span> <kbd>Ctrl K</kbd>
+  </button>
+  <button class="icon-btn" id="theme-toggle" aria-label="Cambiar tema">🌙</button>
+</header>
+<div class="sidebar-backdrop"></div>
+<div class="layout">
+<nav class="sidebar">
+<div class="group">Portada</div>
+<a href="../docs/index.html"><span class="num">⌂</span><span>Índice</span></a>
+<div class="group">Curso</div>
+<a href="../docs/00-conceptos-microscopia.html"><span class="num">00</span><span>Conceptos de microscopía</span></a>
+<a href="../docs/10-glosario-acronimos.html"><span class="num">10</span><span>Glosario de acrónimos</span></a>
+<div class="group">Investigación</div>
+<a href="../docs/01-competicion.html"><span class="num">01</span><span>La competición</span></a>
+<a href="../docs/02-ganadores-2024-2025.html"><span class="num">02</span><span>Ganadores 2024-2025</span></a>
+<a href="../docs/03-analisis-proyectos.html"><span class="num">03</span><span>Análisis del podio 2025</span></a>
+<a href="../docs/04-patrones-y-estrategia.html"><span class="num">04</span><span>Patrones y estrategia</span></a>
+<a href="../docs/05-recursos-y-preparacion.html"><span class="num">05</span><span>Recursos y preparación</span></a>
+<a href="../docs/06-questions-slack.html"><span class="num">06</span><span>Cuestionario Slack</span></a>
+<a href="../docs/11-vanguardia-digital-twins-2026.html"><span class="num">11</span><span>Vanguardia 2026: digital twins</span></a>
+<a href="../docs/16-del-microscopio-al-modelo.html"><span class="num">16</span><span>Del microscopio al modelo</span></a>
+<a href="../docs/17-enlaces-de-interes.html"><span class="num">17</span><span>Enlaces de interés</span></a>
+<div class="group">RL_STEM++</div>
+<a href="../docs/07-auditoria-sindy-rl-stem.html"><span class="num">07</span><span>Auditoría SINDy a RL_STEM</span></a>
+<a href="../docs/08-fase3-agentes.html"><span class="num">08</span><span>Benchmark de agentes</span></a>
+<a href="../docs/09-plantilla-entrega.html"><span class="num">09</span><span>Plantilla de entrega</span></a>
+<a href="../docs/12-el-problema-exacto.html"><span class="num">12</span><span>El problema exacto</span></a>
+<a href="../docs/13-lecciones-diagnostico.html"><span class="num">13</span><span>Diagnóstico: techo y guardas</span></a>
+<a href="../docs/14-comparativa-solucion-vs-competencia.html"><span class="num">14</span><span>Nosotros vs. H-051</span></a>
+<a href="../docs/15-copiloto-conversacional.html"><span class="num">15</span><span>Copiloto conversacional</span></a>
+<div class="group">TEM-view</div>
+<a href="../docs/18-tem-view-proyecto.html"><span class="num">18</span><span>TEM-view: el microscopio interactivo</span></a>
+<a href="../docs/19-tem-view-python.html"><span class="num">19</span><span>TEM-view: Python por dentro</span></a>
+<a href="../docs/20-tem-view-realismo.html"><span class="num">20</span><span>TEM-view: ¿cuánta física hay?</span></a>
+<a href="../docs/21-tem-view-telemetria.html"><span class="num">21</span><span>TEM-view: telemetría anónima y dataset</span></a>
+<a href="../docs/22-reto-dosis-crio.html"><span class="num">22</span><span>Reto: dosis mínima, resolución máxima</span></a>
+<div class="group">Hackathon 3</div>
+<a href="../docs/32-reto-1-18-atomos-confiables.html" class="active"><span class="num">32</span><span>Reto 1.18: confiar en los átomos</span></a>
+<a href="../docs/31-estado-solucion-sem-3d-surface.html"><span class="num">31</span><span>Estado actual de la solución SEM 3-D</span></a>
+<a href="../docs/27-reto-sem-3d-surface.html"><span class="num">27</span><span>Reto: superficies 3-D en SEM</span></a>
+<a href="../docs/28-investigacion-reto-sem-3d.html"><span class="num">28</span><span>Investigación externa: 6 agentes evaluados</span></a>
+<a href="../docs/29-analisis-factibilidad-retos-oficiales-2026.html"><span class="num">29</span><span>Inventario y factibilidad de los 62 retos</span></a>
+<a href="../docs/30-auditoria-reto-3-8-sem-3d-surface.html"><span class="num">30</span><span>Auditoría: compatibilidad con el reto 3.8</span></a>
+<a href="../docs/26-reto-2.4-ingenieria-inversa-columna.html"><span class="num">26</span><span>Reto 2.4: ingeniería inversa</span></a>
+<a href="../docs/25-edmore-analisis-retos.html"><span class="num">25</span><span>EDMORE: la app oficial</span></a>
+<a href="../docs/24-retos-probables-sponsors.html"><span class="num">24</span><span>Retos probables por sponsor</span></a>
+<a href="../docs/23-sintesis-investigacion-llm.html"><span class="num">23</span><span>Síntesis multi-LLM</span></a>
+</nav>
+<div class="main"><article class="prose">
+<div class="doc-meta"><span class="badge green">Reto principal · 1.18</span><span>docs/32-reto-1-18-atomos-confiables.md</span><span>·</span><span>ML for Microscopy Hackathon 3</span></div>
+<h1 id="32-reto-118-elegido-se-puede-confiar-en-los-atomos">32 · Reto 1.18 elegido: «¿Se puede confiar en los átomos?»</h1>
+<blockquote>
+<p><strong>Decisión del equipo (15 dic 2026):</strong> el reto principal es <strong>1.18</strong>, implementado en <code>michack3-trustworthy-atoms/</code>.<br />
+<strong>Pregunta científica:</strong> ¿el suavizado mejora la posición y detección de columnas atómicas, o crea/borra mediciones? ¿podemos identificar las mediciones poco fiables?</p>
+</blockquote>
+<h2 id="por-que-este-reto">Por qué este reto</h2>
+<p>El starter oficial proporciona detector, scorer, datos públicos y un baseline reproducible. Es atacable en el plazo del hackathon y encaja con nuestra experiencia en UQ, evaluación honesta y diagnóstico de fallos. La hipótesis de trabajo es:</p>
+<blockquote>
+<p>una imagen más nítida no implica una medición más fiable; la concordancia entre la vista original y la mejorada es evidencia adicional que puede usarse para ordenar y revisar imágenes.</p>
+</blockquote>
+<p>No reutilizamos el resultado 95 % de RL_STEM++: pertenece a otro problema y no es transferible.</p>
+<h2 id="metodo-implementado">Método implementado</h2>
+<p>La rama <code>feature/trustworthy-atoms</code> del repo del reto añade:</p>
+<ol>
+<li><strong>Comparación controlada</strong> del mismo detector antes/después de Gaussian.</li>
+<li><strong>Detector mejorado congelado</strong> (<code>sigma=1.5</code>, distancia mínima 3 px, umbral 0.15), seleccionado sólo con validación sintética.</li>
+<li><strong>Auditoría de cambios</strong> por columna: <code>stable</code>, <code>moved</code>, <code>gained</code>, <code>lost</code>.</li>
+<li><strong>Fiabilidad espacial</strong>: prominencia local combinada con concordancia raw/enhanced; las detecciones enhancement-only reciben baja fiabilidad.</li>
+<li><strong>Ranking de riesgo por imagen</strong>: regresión logística de 25 features image-only, ajustada sólo con los 96 escenarios de validación (1152 variantes), con CV agrupada por escena.</li>
+<li><strong>Salidas reproducibles</strong>: CSV standalone de coordenadas compatible con scorer (<code>predictions_enhanced.csv</code>), CSV multi-método y de cambios, métricas full-coverage, curvas de cobertura, figura con overlays y regiones señaladas.</li>
+</ol>
+<p>El runtime es CPU-only y no usa coordenadas de referencia en inferencia. El modelo JSON está incluido; <code>scikit-learn</code> sólo hace falta para volver a ajustarlo.</p>
+<h2 id="resultados-finales">Resultados finales</h2>
+<h3 id="test-sintetico-completo-404-escenas-4848-variantes">Test sintético completo (404 escenas, 4848 variantes)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Método</th>
+<th style="text-align: right;">F1</th>
+<th style="text-align: right;">Error medio emparejado (px)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Raw starter</td>
+<td style="text-align: right;">0.8288</td>
+<td style="text-align: right;">0.7384</td>
+</tr>
+<tr>
+<td>Gaussian starter</td>
+<td style="text-align: right;">0.9558</td>
+<td style="text-align: right;">0.4609</td>
+</tr>
+<tr>
+<td><strong>Propuesto</strong></td>
+<td style="text-align: right;"><strong>0.9742</strong></td>
+<td style="text-align: right;"><strong>0.4013</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="transferencia-experimental-10-imagenes">Transferencia experimental (10 imágenes)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Método</th>
+<th style="text-align: right;">F1</th>
+<th style="text-align: right;">Error medio emparejado (px)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Raw starter</td>
+<td style="text-align: right;">0.9436</td>
+<td style="text-align: right;">0.4103</td>
+</tr>
+<tr>
+<td>Gaussian starter</td>
+<td style="text-align: right;">0.9274</td>
+<td style="text-align: right;">0.2609</td>
+</tr>
+<tr>
+<td><strong>Propuesto</strong></td>
+<td style="text-align: right;"><strong>0.9521</strong></td>
+<td style="text-align: right;"><strong>0.2581</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>En experimental, el método propuesto detecta 35 columnas más que Gaussian starter, con sólo 2 detecciones extra y menor error emparejado. La auditoría encuentra <strong>725 estables, 14 movidas, 0 ganadas y 26 perdidas</strong> (un máximo raw perdido no demuestra que falte un átomo).</p>
+<h3 id="fiabilidad-selectiva-test-sintetico">Fiabilidad selectiva (test sintético)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Cobertura</th>
+<th style="text-align: right;">Tasa de fallo del propuesto</th>
+<th style="text-align: right;">Reliable yield</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">25 %</td>
+<td style="text-align: right;">0.165 %</td>
+<td style="text-align: right;">24.959 %</td>
+</tr>
+<tr>
+<td style="text-align: right;">50 %</td>
+<td style="text-align: right;">0.124 %</td>
+<td style="text-align: right;">49.938 %</td>
+</tr>
+<tr>
+<td style="text-align: right;">75 %</td>
+<td style="text-align: right;">0.220 %</td>
+<td style="text-align: right;">74.835 %</td>
+</tr>
+<tr>
+<td style="text-align: right;">100 %</td>
+<td style="text-align: right;">1.300 %</td>
+<td style="text-align: right;">98.700 %</td>
+</tr>
+</tbody>
+</table></div>
+<p>El baseline Gaussian falla en 6.848 % de las imágenes aceptadas al 25 % de cobertura. El modelo aprendido coloca los peores fallos sintéticos al final del ranking. En experimental todos los casos pasan F1 ≥ 0.8 y las confianzas quedan casi saturadas: por eso la calibración sintética→real queda explícitamente <strong>no demostrada</strong>.</p>
+<p><img alt="F1 full-coverage, tasa de fallo selectiva y error de localización en el test sintético" src="assets/reto-1-18/synthetic-results.png" /></p>
+<h2 id="fallo-discutido">Fallo discutido</h2>
+<p><img alt="Auditoría del peor fallo sintético: original, mejorada, cambios por columna y mapa de fiabilidad" src="assets/reto-1-18/synthetic-worst-failure.png" /></p>
+<p>El peor caso por F1, <code>particlelocseg-ladder-00203-noise-11</code>, obtiene F1 0.1887 y confianza 0.00631: el detector lo coloca correctamente entre los casos de mayor riesgo. <code>particlelocseg-ladder-00325-noise-10</code> es casi igual de malo (F1 0.1892) y recibe confianza 0.0000078. Sin embargo, <code>particlelocseg-ladder-00010-noise-11</code> conserva F1 0.505 con confianza 0.142; no todos los fallos son separables.</p>
+<p>En la imagen experimental peor (<code>00007</code>, F1 0.9067), el problema es precision 0.8395 con recall 0.9855. Es decir, casi no se pierde ninguna referencia, pero se proponen máximos extra. Como las anotaciones experimentales son aproximadas, un overlay es indispensable para decidir si son ruido, estructura real no anotada o un artefacto de referencia.</p>
+<p><img alt="Auditoría raw/enhanced en una imagen experimental" src="assets/reto-1-18/experimental-audit.png" /></p>
+<h2 id="limites-que-debemos-decir">Límites que debemos decir</h2>
+<ul>
+<li>Las escenas sintéticas son redes Gaussianas procedurales, no simulaciones multislice/dosis.</li>
+<li>Un pico es una columna proyectada, no necesariamente un único átomo.</li>
+<li>Una detección ausente no demuestra una vacancia.</li>
+<li>Los errores en píxeles de datasets con escalas/calibraciones diferentes no son una resolución física común.</li>
+<li>Diez imágenes reales no demuestran robustez universal.</li>
+<li>La confianza se ajusta con etiquetas F1 de validación sintética, no con una probabilidad física de que un átomo exista.</li>
+</ul>
+<h2 id="reproduccion">Reproducción</h2>
+<pre><code class="language-bash">cd michack3-trustworthy-atoms
+python -m pip install -e '.[confidence]'
+python -m atoms_challenge.cli download --kind ladder --allow-large
+python -m atoms_challenge.cli prepare --kind ladder --allow-large \
+  --source data/raw/simulated_SSIM_test_set.pkl \
+  --out data/prepared/ladder-all
+python -m atoms_challenge.cli trustworthy \
+  --data data/prepared/ladder-all --split test \
+  --out outputs/trustworthy-ladder-all-test
+python -m atoms_challenge.cli trustworthy \
+  --data data/prepared/experimental --split test \
+  --out outputs/trustworthy-experimental
+</code></pre>
+<p>Documentación técnica completa:</p>
+<ul>
+<li><code>michack3-trustworthy-atoms/docs/team-method.md</code> — protocolo congelado.</li>
+<li><code>michack3-trustworthy-atoms/docs/team-results.md</code> — resultados e interpretación científica.</li>
+</ul>
+<h2 id="entrega-cerrada">Entrega cerrada</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Artefacto</th>
+<th>Ruta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Paquete completo</td>
+<td><code>michack3-trustworthy-atoms/submissions/reto-1-18/</code></td>
+</tr>
+<tr>
+<td>Predicciones experimentales</td>
+<td><code>submissions/reto-1-18/experimental/predictions.csv</code></td>
+</tr>
+<tr>
+<td>Documento científico de 2 páginas</td>
+<td><a href="assets/reto-1-18/tiksi-reto-1-18.pdf">PDF A4</a> · <code>submissions/reto-1-18/document/tiksi-reto-1-18.pdf</code></td>
+</tr>
+<tr>
+<td>Vídeo final de 110,8 s</td>
+<td><a href="assets/reto-1-18/tiksi-reto-1-18.mp4">MP4 1080p</a> · <code>submissions/reto-1-18/video/tiksi-reto-1-18.mp4</code></td>
+</tr>
+<tr>
+<td>Subtítulos SRT</td>
+<td><a href="assets/reto-1-18/tiksi-reto-1-18.srt">SRT</a> · <code>submissions/reto-1-18/video/tiksi-reto-1-18.srt</code></td>
+</tr>
+<tr>
+<td>Storyboard y guion</td>
+<td><code>docs/team-video-storyboard.md</code> y <code>submissions/reto-1-18/video/voiceover.txt</code></td>
+</tr>
+<tr>
+<td>Manifiesto SHA-256</td>
+<td><code>submissions/reto-1-18/MANIFEST.sha256</code></td>
+</tr>
+<tr>
+<td>Rama pública de GitHub</td>
+<td><a href="https://github.com/fznumber/michack3-trustworthy-atoms/tree/feature/trustworthy-atoms"><code>fznumber/michack3-trustworthy-atoms</code></a> · commit <code>295dc62</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>El documento tiene exactamente dos páginas A4 y el vídeo tiene voz en inglés,
+subtítulos y cifras tomadas de los artefactos congelados. Los nombres, licencias
+y citas están documentados en <code>THIRD_PARTY_NOTICES.md</code> y en el README del
+paquete. La verificación local del paquete se hace con:</p>
+<pre><code class="language-bash">cd michack3-trustworthy-atoms/submissions/reto-1-18
+sha256sum -c MANIFEST.sha256
+</code></pre>
+<nav class="pager">
+<a href="../docs/31-estado-solucion-sem-3d-surface.html"><span class="dir">← Anterior</span><br><span class="ttl">Estado actual de la solución SEM 3-D</span></a>
+</nav>
+</article>
+<aside class="toc"><div class="toc-title">En esta página</div>
+<a class="lvl2" href="#por-que-este-reto">Por qué este reto</a>
+<a class="lvl2" href="#metodo-implementado">Método implementado</a>
+<a class="lvl2" href="#resultados-finales">Resultados finales</a>
+<a class="lvl3" href="#test-sintetico-completo-404-escenas-4848-variantes">Test sintético completo (404 escenas, 4848 variantes)</a>
+<a class="lvl3" href="#transferencia-experimental-10-imagenes">Transferencia experimental (10 imágenes)</a>
+<a class="lvl3" href="#fiabilidad-selectiva-test-sintetico">Fiabilidad selectiva (test sintético)</a>
+<a class="lvl2" href="#fallo-discutido">Fallo discutido</a>
+<a class="lvl2" href="#limites-que-debemos-decir">Límites que debemos decir</a>
+<a class="lvl2" href="#reproduccion">Reproducción</a>
+<a class="lvl2" href="#entrega-cerrada">Entrega cerrada</a>
+</aside>
+</div></div>
+<div class="search-overlay" id="search-overlay">
+  <div class="search-panel">
+    <input id="search-input" type="search" placeholder="Buscar conceptos, resultados, comandos…" autocomplete="off">
+    <div class="search-results" id="search-results"></div>
+    <div class="search-hint"><span><kbd>↵</kbd> abrir</span><span><kbd>↑</kbd><kbd>↓</kbd> navegar</span><span><kbd>Esc</kbd> cerrar</span></div>
+  </div>
+</div>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

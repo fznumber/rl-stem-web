@@ -1,7 +1,7 @@
 # web/ — sitio estático de la documentación
 
 Página web **HTML/CSS/JS a medida** (sin frameworks, sin dependencias de ejecución)
-que presenta los documentos `docs/00..31` y su índice con:
+que presenta los documentos `docs/00..32` y su índice con:
 
 - portada con métricas clave del benchmark y tarjetas de cada documento
 - menú lateral agrupado + índice de anclas por página (scrollspy)

@@ -138,6 +138,9 @@ META = {
     "31-estado-solucion-sem-3d-surface": dict(num="31", title="Estado actual de la solución SEM 3-D", group="hack3",
                       desc="Informe para la reunión del equipo: scores de producción por tarea, semáforo de madurez, bloqueos de cumplimiento y reproducibilidad, plan recomendado y guion de cinco minutos.",
                       badge=("Estado · reunión de equipo", "green")),
+    "32-reto-1-18-atomos-confiables": dict(num="32", title="Reto 1.18: confiar en los átomos", group="hack3",
+                      desc="Reto principal elegido: auditoría raw/enhanced de columnas atómicas, ranking de fallo aprendido en validación sintética, resultados completos y límites de la transferencia experimental.",
+                      badge=("Reto principal · 1.18", "green")),
 }
 ORDER = ["README",
          "00-conceptos-microscopia",
@@ -159,7 +162,8 @@ ORDER = ["README",
          "27-reto-sem-3d-surface", "28-investigacion-reto-sem-3d",
          "29-analisis-factibilidad-retos-oficiales-2026",
          "30-auditoria-reto-3-8-sem-3d-surface",
-         "31-estado-solucion-sem-3d-surface"]
+         "31-estado-solucion-sem-3d-surface",
+         "32-reto-1-18-atomos-confiables"]
 
 GROUPS = [
     ("Portada", ["README"]),
@@ -178,7 +182,8 @@ GROUPS = [
     ("TEM-view", ["18-tem-view-proyecto", "19-tem-view-python",
                   "20-tem-view-realismo", "21-tem-view-telemetria",
                   "22-reto-dosis-crio"]),
-    ("Hackathon 3", ["31-estado-solucion-sem-3d-surface",
+    ("Hackathon 3", ["32-reto-1-18-atomos-confiables",
+                     "31-estado-solucion-sem-3d-surface",
                      "27-reto-sem-3d-surface",
                      "28-investigacion-reto-sem-3d",
                      "29-analisis-factibilidad-retos-oficiales-2026",
