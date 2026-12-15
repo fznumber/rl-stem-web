@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>31 · Estado actual de la solución SEM 3-D — RL_STEM++</title>
+<meta name="description" content="Informe para la reunión del equipo: scores de producción por tarea, semáforo de madurez, bloqueos de cumplimiento y reproducibilidad, plan recomendado y guion de cinco minutos.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d9488'/%3E%3Ctext x='16' y='22' font-size='16' font-family='monospace' font-weight='bold' fill='white' text-anchor='middle'%3ER%2C%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css?v=1795545977">
+<script>(function(){try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+<script>window.__BASE__="../";</script>
+<header class="topbar">
+  <button class="icon-btn hamburger" id="hamburger" aria-label="Menú">☰</button>
+  <a class="brand" href="../index.html">
+    <span class="logo">R</span>
+    <span>RL_STEM<span style="color:var(--accent)">++</span> <span class="sub">· documentación</span></span>
+  </a>
+  <span class="spacer"></span>
+  <a class="icon-btn" href="../demo.html" title="Reproductor interactivo del episodio 15">🎬 <span class="label">Demo interactiva</span></a>
+  <a class="icon-btn" href="../temview/" title="TEM-view: microscopio electrónico interactivo (ES/EN)">🔬 <span class="label">Microscopio TEM</span></a>
+  <button class="icon-btn search-btn" id="search-button">
+    🔍 <span class="label">Buscar en la documentación</span> <kbd>Ctrl K</kbd>
+  </button>
+  <button class="icon-btn" id="theme-toggle" aria-label="Cambiar tema">🌙</button>
+</header>
+<div class="sidebar-backdrop"></div>
+<div class="layout">
+<nav class="sidebar">
+<div class="group">Portada</div>
+<a href="../docs/index.html"><span class="num">⌂</span><span>Índice</span></a>
+<div class="group">Curso</div>
+<a href="../docs/00-conceptos-microscopia.html"><span class="num">00</span><span>Conceptos de microscopía</span></a>
+<a href="../docs/10-glosario-acronimos.html"><span class="num">10</span><span>Glosario de acrónimos</span></a>
+<div class="group">Investigación</div>
+<a href="../docs/01-competicion.html"><span class="num">01</span><span>La competición</span></a>
+<a href="../docs/02-ganadores-2024-2025.html"><span class="num">02</span><span>Ganadores 2024-2025</span></a>
+<a href="../docs/03-analisis-proyectos.html"><span class="num">03</span><span>Análisis del podio 2025</span></a>
+<a href="../docs/04-patrones-y-estrategia.html"><span class="num">04</span><span>Patrones y estrategia</span></a>
+<a href="../docs/05-recursos-y-preparacion.html"><span class="num">05</span><span>Recursos y preparación</span></a>
+<a href="../docs/06-questions-slack.html"><span class="num">06</span><span>Cuestionario Slack</span></a>
+<a href="../docs/11-vanguardia-digital-twins-2026.html"><span class="num">11</span><span>Vanguardia 2026: digital twins</span></a>
+<a href="../docs/16-del-microscopio-al-modelo.html"><span class="num">16</span><span>Del microscopio al modelo</span></a>
+<a href="../docs/17-enlaces-de-interes.html"><span class="num">17</span><span>Enlaces de interés</span></a>
+<div class="group">RL_STEM++</div>
+<a href="../docs/07-auditoria-sindy-rl-stem.html"><span class="num">07</span><span>Auditoría SINDy a RL_STEM</span></a>
+<a href="../docs/08-fase3-agentes.html"><span class="num">08</span><span>Benchmark de agentes</span></a>
+<a href="../docs/09-plantilla-entrega.html"><span class="num">09</span><span>Plantilla de entrega</span></a>
+<a href="../docs/12-el-problema-exacto.html"><span class="num">12</span><span>El problema exacto</span></a>
+<a href="../docs/13-lecciones-diagnostico.html"><span class="num">13</span><span>Diagnóstico: techo y guardas</span></a>
+<a href="../docs/14-comparativa-solucion-vs-competencia.html"><span class="num">14</span><span>Nosotros vs. H-051</span></a>
+<a href="../docs/15-copiloto-conversacional.html"><span class="num">15</span><span>Copiloto conversacional</span></a>
+<div class="group">TEM-view</div>
+<a href="../docs/18-tem-view-proyecto.html"><span class="num">18</span><span>TEM-view: el microscopio interactivo</span></a>
+<a href="../docs/19-tem-view-python.html"><span class="num">19</span><span>TEM-view: Python por dentro</span></a>
+<a href="../docs/20-tem-view-realismo.html"><span class="num">20</span><span>TEM-view: ¿cuánta física hay?</span></a>
+<a href="../docs/21-tem-view-telemetria.html"><span class="num">21</span><span>TEM-view: telemetría anónima y dataset</span></a>
+<a href="../docs/22-reto-dosis-crio.html"><span class="num">22</span><span>Reto: dosis mínima, resolución máxima</span></a>
+<div class="group">Hackathon 3</div>
+<a href="../docs/31-estado-solucion-sem-3d-surface.html" class="active"><span class="num">31</span><span>Estado actual de la solución SEM 3-D</span></a>
+<a href="../docs/27-reto-sem-3d-surface.html"><span class="num">27</span><span>Reto: superficies 3-D en SEM</span></a>
+<a href="../docs/28-investigacion-reto-sem-3d.html"><span class="num">28</span><span>Investigación externa: 6 agentes evaluados</span></a>
+<a href="../docs/29-analisis-factibilidad-retos-oficiales-2026.html"><span class="num">29</span><span>Inventario y factibilidad de los 62 retos</span></a>
+<a href="../docs/30-auditoria-reto-3-8-sem-3d-surface.html"><span class="num">30</span><span>Auditoría: compatibilidad con el reto 3.8</span></a>
+<a href="../docs/26-reto-2.4-ingenieria-inversa-columna.html"><span class="num">26</span><span>Reto 2.4: ingeniería inversa</span></a>
+<a href="../docs/25-edmore-analisis-retos.html"><span class="num">25</span><span>EDMORE: la app oficial</span></a>
+<a href="../docs/24-retos-probables-sponsors.html"><span class="num">24</span><span>Retos probables por sponsor</span></a>
+<a href="../docs/23-sintesis-investigacion-llm.html"><span class="num">23</span><span>Síntesis multi-LLM</span></a>
+</nav>
+<div class="main"><article class="prose">
+<div class="doc-meta"><span class="badge green">Estado · reunión de equipo</span><span>docs/31-estado-solucion-sem-3d-surface.md</span><span>·</span><span>ML for Microscopy Hackathon 3</span></div>
+<h1 id="31-estado-actual-de-la-solucion-al-reto-sem_3d_surface-323">31 · Estado actual de la solución al reto <code>sem_3d_surface</code> (3.23)</h1>
+<blockquote>
+<p><strong>Informe para la reunión del equipo · 16 de diciembre de 2026</strong>
+<em>Preparado y verificado el 15 de diciembre de 2026.</em>
+<strong>Alcance:</strong> qué está construido, qué está medido, qué bloquea una entrega y qué
+decisión conviene tomar mañana.
+<strong>Regla de lectura:</strong> todos los scores son del <strong>gemelo EDMORE</strong>, salvo que se indique
+otra cosa; no son resultados de leaderboard ni de un microscopio real.</p>
+</blockquote>
+<h2 id="0-resumen-para-cinco-minutos">0. Resumen para cinco minutos</h2>
+<p>La solución está en un estado desigual:</p>
+<ul>
+<li><strong>S2-a y S2-b funcionan de extremo a extremo</strong> y superan al notebook oficial en
+  las seeds comparadas. Son la parte defendible del trabajo.</li>
+<li><strong>S2-c y S2-d funcionan, pero resuelven mal</strong>: el papel tiene varias superficies
+  superpuestas por píxel y el máximo de nitidez no sabe cuál elegir.</li>
+<li><strong>S3 tiene todo el pipeline</strong> —adquisición por tilt, focus stack, aBSD, fusión,
+  PLY y scorer—, pero la fusión multi-vista todavía empeora el resultado.</li>
+<li><strong>El bloqueo más serio no es el algoritmo</strong>: el camino de producción usa
+  <code>TwinStatus</code>, <code>TwinProbe</code> y <code>TwinColumn</code>, que son APIs privilegiadas/de práctica
+  del gemelo. No demuestra una solución image-only transferible a un GeminiSEM real.</li>
+<li><strong>No existe todavía un repositorio propio ni una entrega reproducible</strong>: el kit
+  dentro de EDMORE está sin versionar y la última ejecución guardada por el plugin
+  corresponde a una configuración antigua.</li>
+</ul>
+<blockquote>
+<p><strong>Mensaje recomendado para el equipo:</strong> tenemos una base de S2 técnica y medida,
+pero aún no una entrega cerrada. Antes de añadir más modelos, debemos cerrar
+cumplimiento, reproducibilidad y una única configuración de referencia.</p>
+</blockquote>
+<hr />
+<h2 id="1-que-pide-el-reto">1. Qué pide el reto</h2>
+<p><code>sem_3d_surface</code> tiene dos bloques:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bloque</th>
+<th>Entrega</th>
+<th>Métrica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>S2</strong></td>
+<td>imagen a foco total a 2048 × 1536, WD de captura por píxel y mapa de alturas</td>
+<td><code>foco × 1/(1+RMS/100 nm) × 1/(1+t/600 s)</code></td>
+</tr>
+<tr>
+<td><strong>S3</strong></td>
+<td>malla o nube de puntos 3-D (PLY/OBJ/STL, µm) desde vistas inclinadas</td>
+<td><code>F-score × 1/(1+t/1800 s)</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>La dificultad común es que la profundidad de campo es menor que el relieve. En S2
+hay que decidir <strong>en qué frame se enfocó cada píxel</strong>; en S3 además hay que recuperar
+laterales y superficies ocultas, que un mapa de alturas desde arriba no puede ver.</p>
+<p>El detalle de la especificación y del scoring está en
+<a href="27-reto-sem-3d-surface.html">27 · Reto <code>sem_3d_surface</code></a>.</p>
+<hr />
+<h2 id="2-semaforo-de-estado">2. Semáforo de estado</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Área</th>
+<th>Estado</th>
+<th>Evidencia</th>
+<th>Lectura</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pipeline S2</td>
+<td>🟢 funcional</td>
+<td>ciclos completos, scorer oficial, PLY y mapas de alturas</td>
+<td>listo para demostrar</td>
+</tr>
+<tr>
+<td>S2-a</td>
+<td>🟢 funcional / 🟡 score</td>
+<td>0,1196–0,1988 en seeds 9–12</td>
+<td>supera al oficial; queda margen por RMS</td>
+</tr>
+<tr>
+<td>S2-b</td>
+<td>🟢 funcional</td>
+<td>0,1367–0,3565 en seeds 9–12</td>
+<td>mejor bloque medido</td>
+</tr>
+<tr>
+<td>S2-c/d</td>
+<td>🔴 débil</td>
+<td>~0,0040–0,0050</td>
+<td>problema estructural del multi-pico</td>
+</tr>
+<tr>
+<td>S3 adquisición + score</td>
+<td>🟡 completo</td>
+<td>focus stack por vista, aBSD, PLY, <code>score_s3</code></td>
+<td>pipeline real, no baseline vacío</td>
+</tr>
+<tr>
+<td>S3 fusión multi-vista</td>
+<td>🔴 no resuelta</td>
+<td>empeora de 0,071–0,158 a 0,027–0,084</td>
+<td>falta registro y altura precisa</td>
+</tr>
+<tr>
+<td>Cumplimiento image-only</td>
+<td>🔴 abierto</td>
+<td>usa <code>TwinStatus</code>, <code>TwinProbe</code>, <code>TwinColumn</code></td>
+<td>no transferible a instrumento real</td>
+</tr>
+<tr>
+<td>Reproducibilidad</td>
+<td>🔴 abierta</td>
+<td>sin repo propio; kit EDMORE sin trackear</td>
+<td>no hay entrega consolidada</td>
+</tr>
+<tr>
+<td>Transferencia a GEM real</td>
+<td>⚪ no probada</td>
+<td>sólo gemelo EDMORE</td>
+<td>pendiente</td>
+</tr>
+<tr>
+<td>Competitividad</td>
+<td>⚪ desconocida</td>
+<td>no hay leaderboard ni score de seeds secretas</td>
+<td>no prometer posición</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="3-resultados-medidos-de-produccion">3. Resultados medidos de producción</h2>
+<h3 id="31-s2-foco-total-mapa-de-alturas">3.1 S2: foco total + mapa de alturas</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tarea</th>
+<th style="text-align: right;">Seed 9</th>
+<th style="text-align: right;">Seed 10</th>
+<th style="text-align: right;">Seed 11</th>
+<th style="text-align: right;">Seed 12</th>
+<th style="text-align: right;">Media 9–12</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>S2-a</strong> (estaño, 25 µm)</td>
+<td style="text-align: right;"><strong>0,1196</strong></td>
+<td style="text-align: right;"><strong>0,1800</strong></td>
+<td style="text-align: right;"><strong>0,1988</strong></td>
+<td style="text-align: right;"><strong>0,1971</strong></td>
+<td style="text-align: right;"><strong>0,1739</strong></td>
+<td>mejor que el oficial 0,0746 en seed 9</td>
+</tr>
+<tr>
+<td><strong>S2-b</strong> (estaño, 12,5 µm)</td>
+<td style="text-align: right;"><strong>0,1367</strong></td>
+<td style="text-align: right;"><strong>0,2026</strong></td>
+<td style="text-align: right;"><strong>0,2967</strong></td>
+<td style="text-align: right;"><strong>0,3565</strong></td>
+<td style="text-align: right;"><strong>0,2481</strong></td>
+<td>oficial 0,0016 en seed 9</td>
+</tr>
+<tr>
+<td><strong>S2-c</strong> (papel)</td>
+<td style="text-align: right;">0,0050</td>
+<td style="text-align: right;">0,0039¹</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td>sin modelo aprendido</td>
+</tr>
+<tr>
+<td><strong>S2-d</strong> (papel)</td>
+<td style="text-align: right;">0,0040</td>
+<td style="text-align: right;">0,0025¹</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td>sin modelo aprendido</td>
+</tr>
+</tbody>
+</table></div>
+<p>¹ La seed 10 de papel pertenece al sweep previo; no forma parte de la tabla de
+producción de cuatro seeds.</p>
+<p>Ejemplos de artefactos:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Corrida</th>
+<th style="text-align: right;">Score</th>
+<th style="text-align: right;">En foco</th>
+<th style="text-align: right;">RMS</th>
+<th style="text-align: right;">Frames</th>
+<th>Reconstructor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>prod_S2-a_s11</code></td>
+<td style="text-align: right;">0,1988</td>
+<td style="text-align: right;">99,978 %</td>
+<td style="text-align: right;">298 nm</td>
+<td style="text-align: right;">16</td>
+<td>clásico + ridge v15 (50 %)</td>
+</tr>
+<tr>
+<td><code>prod_S2-a_s12</code></td>
+<td style="text-align: right;">0,1971</td>
+<td style="text-align: right;">99,918 %</td>
+<td style="text-align: right;">297 nm</td>
+<td style="text-align: right;">16</td>
+<td>clásico + ridge v15 (50 %)</td>
+</tr>
+<tr>
+<td><code>prod_S2-b_s11</code></td>
+<td style="text-align: right;">0,2967</td>
+<td style="text-align: right;">99,988 %</td>
+<td style="text-align: right;">167 nm</td>
+<td style="text-align: right;">16</td>
+<td>ridge S2-b + clásico</td>
+</tr>
+<tr>
+<td><code>prod_S2-b_s12</code></td>
+<td style="text-align: right;"><strong>0,3565</strong></td>
+<td style="text-align: right;">100,000 %</td>
+<td style="text-align: right;"><strong>118 nm</strong></td>
+<td style="text-align: right;">16</td>
+<td>ridge S2-b + clásico</td>
+</tr>
+<tr>
+<td><code>prod_S2-c_s9</code></td>
+<td style="text-align: right;">0,0050</td>
+<td style="text-align: right;">91,08 %</td>
+<td style="text-align: right;">14,38 µm</td>
+<td style="text-align: right;">20</td>
+<td>clásico</td>
+</tr>
+<tr>
+<td><code>prod_S2-d_s9</code></td>
+<td style="text-align: right;">0,0040</td>
+<td style="text-align: right;">74,14 %</td>
+<td style="text-align: right;">14,45 µm</td>
+<td style="text-align: right;">20</td>
+<td>clásico</td>
+</tr>
+</tbody>
+</table></div>
+<p>La comparación con el ejemplo oficial es útil, pero no debe presentarse como
+leaderboard: el ejemplo usa otra configuración de detector, no alinea el
+instrumento y usa un rango de alturas hardcodeado por especie.</p>
+<p><img alt="S2: notebook oficial frente a la producción del agente en la seed 9" src="assets/sem3d/s2_scores.png" /></p>
+<p><em>Comparación en la misma seed 9. No es un leaderboard: detector, alineación y
+adquisición difieren entre el notebook y nuestra configuración.</em></p>
+<h3 id="32-por-que-s2-ab-ya-no-es-solo-un-baseline">3.2 Por qué S2-a/b ya no es sólo un baseline</h3>
+<p>Las tres palancas que cambiaron la producción son baratas y medibles:</p>
+<ol>
+<li><strong>Altura continua:</strong> el WD-focus sigue siendo el de un frame real, pero la altura
+   se interpola. Ganó +25 %/+37 % en S2-a seeds 9/10.</li>
+<li><strong>Ajuste log-gaussiano:</strong> la nitidez de una PSF gaussiana es gaussiana; su log
+   es una parábola. Ajustar cinco puntos en el log reduce el RMS offline medio
+   un 28 %.</li>
+<li><strong>Frames adaptativos + mezcla con el modelo:</strong> 12/16/20 frames según el
+   relieve estimado y media 50/50 entre la estimación clásica y la aprendida.</li>
+</ol>
+<p>El error restante está dominado por el <strong>RMS</strong>, no por la nitidez. En la mejor
+corrida S2-a:</p>
+<pre><code class="language-text">0,1988 ≈ 1,000 (foco) × 0,251 (RMS 298 nm) × 0,791 (tiempo ≈ 158 s)
+</code></pre>
+<p>Bajar de 298 a 200 nm vale aproximadamente <strong>+24 %</strong> de score; llegar a 100 nm
+lo duplicaría. Por eso no tiene sentido añadir una red grande antes de atacar el
+error de altura.</p>
+<h3 id="33-s3-verticalmente-completo-algoritmicamente-bloqueado">3.3 S3: verticalmente completo, algorítmicamente bloqueado</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tarea</th>
+<th style="text-align: right;">1 vista</th>
+<th style="text-align: right;">4 vistas, focus</th>
+<th style="text-align: right;">4 vistas + sombreado¹</th>
+<th style="text-align: right;">Techo con verdad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S3-a</td>
+<td style="text-align: right;">0,076</td>
+<td style="text-align: right;">0,060</td>
+<td style="text-align: right;">0,055</td>
+<td style="text-align: right;"><strong>0,917</strong></td>
+</tr>
+<tr>
+<td>S3-b</td>
+<td style="text-align: right;">0,117</td>
+<td style="text-align: right;">0,084</td>
+<td style="text-align: right;">0,075</td>
+<td style="text-align: right;"><strong>0,862</strong></td>
+</tr>
+<tr>
+<td>S3-c</td>
+<td style="text-align: right;">0,158</td>
+<td style="text-align: right;">0,040</td>
+<td style="text-align: right;">0,041</td>
+<td style="text-align: right;"><strong>0,918</strong></td>
+</tr>
+<tr>
+<td>S3-d</td>
+<td style="text-align: right;">0,071</td>
+<td style="text-align: right;">0,027</td>
+<td style="text-align: right;">0,035</td>
+<td style="text-align: right;"><strong>0,930</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>¹ Diagnóstico offline con la escala de sombreado calibrada <strong>con verdad</strong>; no es una
+capacidad disponible en inferencia.</p>
+<p><img alt="S3: puntuación actual de una y cuatro vistas frente al techo con verdad" src="assets/sem3d/s3_scores.png" /></p>
+<p><em>El techo se obtiene con una malla perfecta y se usa sólo para localizar el margen
+de la estrategia; no es una puntuación que el agente pueda producir hoy.</em></p>
+<p>El techo es una malla perfecta y demuestra que el enfoque tiene potencial; <strong>no es una
+capacidad actual</strong>. La razón de la caída está medida:</p>
+<ul>
+<li>el focus stack resuelve la altura con ~1 µm de error por el DOF;</li>
+<li>al mapear una vista de 60°, ese error se convierte en un error lateral de hasta
+  ~0,76 µm, muy por encima de tolerancias de 15–150 nm;</li>
+<li>falta registro multi-vista con rotación;</li>
+<li>el sombreado aBSD existe, pero su señal de pendiente es débil (|r| ≈ 0,2) y la
+  escala calibrada sin verdad todavía no mejora la fusión.</li>
+</ul>
+<p><strong>Decisión técnica:</strong> no seguir con S3 sin antes demostrar que una segunda vista
+reduce el error. Un timebox sólo tiene sentido con un criterio de salida medible.</p>
+<hr />
+<h2 id="4-lo-que-ya-esta-construido">4. Lo que ya está construido</h2>
+<h3 id="41-agente-y-reconstructores">4.1 Agente y reconstructores</h3>
+<pre><code class="language-text">planificar → adquirir → reconstruir → puntuar → registrar → aprender
+</code></pre>
+<ul>
+<li><code>collector.py</code>: SmartSEM, detector, exposición, alineación, DOF y focus stacks.</li>
+<li><code>probe.py</code>: estima el relieve con un barrido por imágenes, sin verdad por píxel.</li>
+<li><code>reconstruct.py</code>: nitidez isotrópica, registro, altura sub-paso y malla PLY.</li>
+<li><code>learned.py</code>: ridge multiescala de 260 características; usa verdad sólo al entrenar.</li>
+<li><code>dataset.py</code>: stacks etiquetados y reproducibles.</li>
+<li><code>agent.py</code>: ciclo completo, scorer oficial y persistencia.</li>
+<li><code>eval_stack.py</code>: re-puntúa un stack existente sin readquisir.</li>
+<li><code>s3.py</code>: tilt series, focus stack por vista, aBSD, fusión y <code>score_s3</code>.</li>
+</ul>
+<p>La salida incluye imagen fused, mapa de alturas, WD por píxel, stack, <code>run.json</code> y
+PLY. Los stacks de producción verificados son <code>1536 × 2048</code>, <code>uint8</code>, con apertura
+de 20 µm.</p>
+<h3 id="42-integracion-edmore">4.2 Integración EDMORE</h3>
+<p>Existe un kit autocontenido en <code>EDMORE/challenges/sem_3d_surface/</code>:</p>
+<ul>
+<li>herramienta Cordis <code>sem3d_run_cycle</code>;</li>
+<li>skill <code>sem3d-surface</code>;</li>
+<li>guard sobre herramientas MCP de verdad;</li>
+<li>panel y página de resultados;</li>
+<li>configuración por task y modelos específicos;</li>
+<li>el kit expone S2-a…d; <strong>S3 todavía no está registrado como task del plugin</strong> y se
+  ejecuta por su CLI <code>sem_agent.s3</code>.</li>
+</ul>
+<p>Verificación realizada:</p>
+<ul>
+<li><strong>8/8 pruebas unitarias</strong> del agente en verde;</li>
+<li><strong>14/14 comprobaciones de humo</strong> del plugin en verde;</li>
+<li>código fuente del agente sincronizado con el kit desplegado.</li>
+</ul>
+<h3 id="43-lo-que-todavia-no-es-una-entrega">4.3 Lo que todavía no es una entrega</h3>
+<ul>
+<li><code>agent_sem3d/</code> <strong>no es un repositorio Git</strong>.</li>
+<li><code>EDMORE/challenges/sem_3d_surface/</code> tiene <strong>0 archivos trackeados y 0 commits</strong>.</li>
+<li>No existe un repo propio <code>fznumber/...</code> para esta solución.</li>
+<li><code>data/last-run.json</code> del plugin conserva una corrida antigua (modelo v14, 8 frames,
+  score 0,0842), no la mejor configuración de producción.</li>
+<li>No hay <code>LICENSE</code>/<code>NOTICE</code> propios en el paquete standalone ni hashes de modelos.</li>
+<li>No existe un comando único que reproduzca desde limpio las cuatro tareas y
+  conserve modelo, detector, frames, score y artefactos.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Brecha de trazabilidad</th>
+<th>Detalle actual</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Configuración del plugin</strong></td>
+<td><code>challenge.json</code> declara S2-a…d, pero el plugin usa <code>tasks ?? ['S2-a']</code>; las otras tareas requieren configuración manual</td>
+</tr>
+<tr>
+<td><strong>Modelo identificado de forma ambigua</strong></td>
+<td>el panel guarda <code>learned-ridge-v4</code> como <code>model</code>, no la ruta ni la versión del NPZ; no distingue v14 de v15</td>
+</tr>
+<tr>
+<td><strong>Run no autocontenido</strong></td>
+<td><code>run.json</code> no fija commit, hash del modelo, <code>model_weight</code>, versión de features, apertura final ni configuración completa</td>
+</tr>
+<tr>
+<td><strong>Versiones desalineadas</strong></td>
+<td>agente 0.5, kit 1.3.0, plugin 1.0.0 y skill 1.2.0; ninguna correlación queda en el resultado</td>
+</tr>
+<tr>
+<td><strong>Portabilidad</strong></td>
+<td>rutas absolutas bajo <code>/home/fz/...</code>, requirements sin versiones y dependencia real de EDMORE no fijada</td>
+</tr>
+<tr>
+<td><strong>Volumen</strong></td>
+<td><code>agent_sem3d/</code> ocupa ~35,6 GiB y el kit ~0,8 GiB, sobre todo runs/PLY; no es publicable completo</td>
+</tr>
+<tr>
+<td><strong>Calibración S3</strong></td>
+<td><code>s3_calib.json</code> contiene constantes derivadas de verdad; su uso offline debe declararse</td>
+</tr>
+</tbody>
+</table></div>
+<p>Los modelos productivos sí tienen hashes estables, pero hoy no están incorporados
+a ningún manifiesto:</p>
+<pre><code class="language-text">s2a_ridge_v15.npz  c04ee35e718990a8c20887e6090d42fbbc8335d32086b781a8514cf75c18e034
+s2b_ridge_v1.npz   64290e207c0c32b7603513b999bb262a85997266735e16c8851b31c9266537ec
+s3_calib.json      ec597e5cca9c555c4a31a4735ada262f4d79b72084dc3fb960fd3df8f478e445
+</code></pre>
+<hr />
+<h2 id="5-cumplimiento-el-bloqueo-que-mas-puede-costar">5. Cumplimiento: el bloqueo que más puede costar</h2>
+<p>La documentación afirma que la verdad está fuera del camino de inferencia. Eso es
+<strong>parcialmente cierto</strong> y conviene decirlo con precisión antes de la entrega.</p>
+<h3 id="51-lo-que-si-esta-controlado">5.1 Lo que sí está controlado</h3>
+<ul>
+<li>El planificador no llama <code>TwinLastTruth</code> ni <code>TwinTruth</code> para medir el relieve.</li>
+<li><code>Collector.grab(truth=False)</code> es el default.</li>
+<li>La verdad por píxel sólo se usa al crear datasets y al evaluar offline.</li>
+<li>El plugin bloquea tres herramientas MCP de práctica.</li>
+</ul>
+<h3 id="52-lo-que-todavia-usa-estado-privilegiado">5.2 Lo que todavía usa estado privilegiado</h3>
+<p>El loop real de producción llama:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>API</th>
+<th>Uso</th>
+<th>Problema</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TwinStatus()['optics']</code></td>
+<td>leer astigmatismo y descentrado ocultos y anularlos</td>
+<td>un GEM real no entrega esas coordenadas ocultas</td>
+</tr>
+<tr>
+<td><code>TwinProbe([...])</code></td>
+<td>medir DOF con el criterio del scorer</td>
+<td>API sólo del gemelo/de práctica</td>
+</tr>
+<tr>
+<td><code>TwinColumn(...)</code></td>
+<td>fallback para la sonda</td>
+<td>API sólo del gemelo/de práctica</td>
+</tr>
+</tbody>
+</table></div>
+<p>Además:</p>
+<ul>
+<li>el test sin verdad monta un gemelo falso que bloquea <code>TwinTruth</code>, pero <strong>no
+  ejecuta <code>run_cycle()</code> completo</strong>;</li>
+<li>el guard del plugin intercepta nombres de herramientas MCP, pero no llamadas
+  Python directas;</li>
+<li>por ello la afirmación “totalmente sin verdad y transferible a un microscopio
+  real” <strong>todavía no está demostrada</strong>.</li>
+</ul>
+<p>Esto no significa que S2 esté descartada. Significa que, antes de la entrega, hay
+que confirmar con los organizadores si esas APIs están permitidas en la evaluación
+o construir un camino image-only equivalente.</p>
+<hr />
+<h2 id="6-estado-del-reto-upstream-y-de-los-datos">6. Estado del reto upstream y de los datos</h2>
+<p>Comprobado el <strong>15 de diciembre de 2026</strong> contra GitHub:</p>
+<ul>
+<li><code>MLM3_Challenges/main</code> y el clon local están en el mismo commit
+  <code>7043f1d</code> (11 dic 2026);</li>
+<li><code>sem_3d_surface/</code> contiene sólo <code>README.md</code>, <code>example.ipynb</code> y
+  <code>example_3d_model.ipynb</code>;</li>
+<li>no hay nuevos datasets estáticos, ramas, versiones publicadas, PRs ni issues;</li>
+<li>la documentación oficial sigue diciendo que los datos de entrenamiento se
+  <strong>generan en el microscopio virtual</strong>, con una semilla distinta por muestra.</li>
+</ul>
+<p>La explicación probable de la percepción de “datos nuevos” es el commit
+<code>a21845c</code> del 10 dic: añadir tres PLY de salida</p>
+<pre><code class="language-text">model_sfs.ply
+model_top_truth.ply
+model_views_truth.ply
+</code></pre>
+<p>y el commit <code>80f650e</code>, <strong>doce segundos después</strong>, eliminarlos y añadir
+<code>sem_3d_surface/model_*.ply</code> a <code>.gitignore</code>. Son salidas del notebook, no un dataset
+nuevo; permanecen en el historial Git si se necesitan como referencia.</p>
+<p>EDMORE local está un commit por detrás de <code>origin/main</code>: local <code>6559860</code>, remoto
+<code>82263a1</code> (release v0.4.2). El commit pendiente sólo mejora el live view/caché del
+SEM; no cambia semillas, especímenes, verdad ni datos de entrenamiento, por lo que
+<strong>no invalida las mediciones actuales</strong>. Aun así, cada resultado debe
+fijar el commit exacto con el que se obtuvo.</p>
+<hr />
+<h2 id="7-riesgos-y-decisiones-pendientes">7. Riesgos y decisiones pendientes</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: right;">#</th>
+<th>Riesgo</th>
+<th>Impacto</th>
+<th>Mitigación corta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">R1</td>
+<td>uso de APIs privilegiadas/de práctica</td>
+<td>posible incumplimiento o solución no transferible</td>
+<td>confirmar con los organizadores; test image-only de <code>run_cycle</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">R2</td>
+<td>no hay repo/commit propio</td>
+<td>no se puede entregar link reproducible ni preservar modelos</td>
+<td>repo nuevo, commits fijados, modelos pequeños versionados</td>
+</tr>
+<tr>
+<td style="text-align: right;">R3</td>
+<td>runs/configuración distintos; plugin usa S2-a por defecto y <code>run.json</code> no identifica modelo</td>
+<td>scores no comparables y relato confuso</td>
+<td>manifiesto con modelo+hash+commit+weight; config y comando canónicos</td>
+</tr>
+<tr>
+<td style="text-align: right;">R4</td>
+<td>S2-c/d multi-pico</td>
+<td>scores ≈0,004–0,005</td>
+<td>aBSD/SfS bien calibrado; no más frames</td>
+</tr>
+<tr>
+<td style="text-align: right;">R5</td>
+<td>S3 multi-vista peor que una vista</td>
+<td>perder tiempo sin mejorar score</td>
+<td>ICP/registro primero; gate de salida</td>
+</tr>
+<tr>
+<td style="text-align: right;">R6</td>
+<td>no validado en GEM real; rutas absolutas y deps sin fijar</td>
+<td>riesgo de transferencia y de reproducción</td>
+<td>prueba de humo en hardware; repo portable y commits fijados</td>
+</tr>
+<tr>
+<td style="text-align: right;">R7</td>
+<td>docs desactualizadas</td>
+<td>reunión y entrega con cifras contradictorias</td>
+<td>congelar README/AVANCES y usar este documento como instantánea</td>
+</tr>
+</tbody>
+</table></div>
+<p>Preguntas concretas para los organizadores:</p>
+<ol>
+<li>¿S2 y S3 se evalúan por separado? ¿Es válida una entrega S2-only?</li>
+<li>¿<code>TwinProbe</code>, <code>TwinColumn</code> y <code>TwinStatus</code> están permitidos durante la
+   evaluación, o sólo durante entrenamiento/diagnóstico?</li>
+<li>¿Se permite usar verdad de semillas de práctica offline para entrenar modelos?</li>
+<li>¿Cuál es el artefacto exacto de entrega y cómo se evalúan seeds secretas?</li>
+<li>¿Hay leaderboard/baselines oficiales para <code>sem_3d_surface</code>?</li>
+</ol>
+<hr />
+<h2 id="8-recomendacion-para-la-reunion">8. Recomendación para la reunión</h2>
+<h3 id="opcion-recomendada-convertir-s2-en-una-entrega-defendible">Opción recomendada: convertir S2 en una entrega defendible</h3>
+<p><strong>Mantener 3.23 como candidato sólo si pasa un gate corto de 60–90 minutos:</strong></p>
+<ol>
+<li>confirmar S2-only y APIs permitidas;</li>
+<li>congelar una configuración y un manifiesto (commit, modelo, hash, peso,
+   detector, apertura, frames, tiempo y score);</li>
+<li>crear el repo y versionar código/modelos con licencia y requirements;</li>
+<li>repetir S2-a seed 9 y S2-b seed 9 desde el comando canónico;</li>
+<li>guardar scorer, logs, hashes y artefactos;</li>
+<li>ejecutar de verdad el kit desplegado para actualizar <code>last-run.json</code>.</li>
+</ol>
+<p>Si el gate pasa, usar las siguientes ~6 horas en este orden:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Orden</th>
+<th>Trabajo</th>
+<th>Objetivo verificable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>image-only DOF/alineación o justificativa oficial</td>
+<td>cerrar R1</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>repo + configuración canónica + reproducibilidad</td>
+<td>cerrar R2/R3</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>repetir seeds 9–12 de S2-a/b</td>
+<td>confirmar media y peor caso</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>timebox S3 con ICP</td>
+<td>sólo si 2 vistas ya mejoran a 1</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>demo, README y entrega</td>
+<td>no tocar el scorer al final</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>No 추천aría ahora:</strong> entrenar una CNN/MLP grande, ampliar S2-c/d con más frames,
+o invertir un día completo en S3 sin resolver antes el registro multi-vista.</p>
+<h3 id="opcion-de-contingencia">Opción de contingencia</h3>
+<p>Si S2-only no es admisible o las APIs privilegiadas están prohibidas, pivotar a una
+opción con contrato y dataset más claros (SEM-FASTGym / 3.25 o alineación TEM /
+3.8), conservando <code>agent_sem3d</code> como activo open-source y demo del proyecto.</p>
+<hr />
+<h2 id="9-guion-de-cinco-minutos-para-explicar-el-estado">9. Guion de cinco minutos para explicar el estado</h2>
+<ol>
+<li><strong>Qué construimos:</strong> un agente que opera SmartSEM, hace focus stacks, estima la
+   profundidad por píxel, aprende del gemelo y entrega todos los artefactos S2.</li>
+<li><strong>Dónde estamos:</strong> S2-a/b funcionan y superan el notebook oficial; S2-c/d son
+   débiles; S3 tiene pipeline completo pero su fusión multi-vista aún no funciona.</li>
+<li><strong>Qué aprendimos:</strong> el score lo domina el RMS; la altura continua, el
+   log-gauss y mezclar dos estimadores dio más que un modelo grande.</li>
+<li><strong>Qué falta:</strong> cerrar el uso de APIs privilegiadas, crear un repositorio y una
+   configuración canónica, y no prometer S3 hasta que dos vistas superen una.</li>
+<li><strong>Decisión solicitada:</strong> confirmar hoy si 3.23 puede ser entrega S2-only; si sí,
+   cerrar S2 primero; si no, cambiar de reto con un gate de una hora.</li>
+</ol>
+<h3 id="agenda-sugerida-30-minutos">Agenda sugerida (30 minutos)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Minutos</th>
+<th>Punto</th>
+<th>Resultado esperado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0–5</td>
+<td>objetivo y requisitos</td>
+<td>todos comparten el alcance</td>
+</tr>
+<tr>
+<td style="text-align: right;">5–12</td>
+<td>demo S2-a/b y tabla de scores</td>
+<td>decisión sobre qué defender</td>
+</tr>
+<tr>
+<td style="text-align: right;">12–18</td>
+<td>auditoría de cumplimiento</td>
+<td>lista cerrada de APIs permitidas/prohibidas</td>
+</tr>
+<tr>
+<td style="text-align: right;">18–23</td>
+<td>S2-c/d y S3: qué no funciona</td>
+<td>evitar más exploración sin criterio</td>
+</tr>
+<tr>
+<td style="text-align: right;">23–30</td>
+<td>repo, configuración canónica, plan y responsables</td>
+<td>plan de 6–8 h con responsables</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="10-fuentes-y-artefactos">10. Fuentes y artefactos</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Ruta</th>
+<th>Qué contiene</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>agent_sem3d/README.md</code></td>
+<td>resumen operativo y resultados de producción</td>
+</tr>
+<tr>
+<td><code>agent_sem3d/AVANCES.md</code></td>
+<td>diario técnico, §§28–33: modelo, log-gauss, frames, S3</td>
+</tr>
+<tr>
+<td><code>agent_sem3d/sem_agent/</code></td>
+<td>agente completo</td>
+</tr>
+<tr>
+<td><code>agent_sem3d/runs/*/run.json</code></td>
+<td>métricas, detector, modelo, frames y score</td>
+</tr>
+<tr>
+<td><code>agent_sem3d/runs/s3*/s3.json</code></td>
+<td>vistas, W0, score S3 y configuración</td>
+</tr>
+<tr>
+<td><code>EDMORE/challenges/sem_3d_surface/</code></td>
+<td>kit local: agente, plugin, skill y modelos</td>
+</tr>
+<tr>
+<td><code>docs/27-reto-sem-3d-surface.md</code></td>
+<td>especificación, scoring y detalle técnico del reto</td>
+</tr>
+<tr>
+<td><code>docs/28-investigacion-reto-sem-3d.md</code></td>
+<td>investigación externa y plan por fases</td>
+</tr>
+<tr>
+<td><code>docs/29-analisis-factibilidad-retos-oficiales-2026.md</code></td>
+<td>factibilidad, riesgos y gates de reto</td>
+</tr>
+<tr>
+<td><code>docs/30-auditoria-reto-3-8-sem-3d-surface.md</code></td>
+<td>auditoría del camino privilegiado y del contrato</td>
+</tr>
+<tr>
+<td><code>MLM3_Challenges/sem_3d_surface/README.md</code></td>
+<td>especificación oficial</td>
+</tr>
+<tr>
+<td><code>EDMORE/vendor/sem-twin/</code></td>
+<td>gemelo SEM y verdad por píxel</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="documentos-relacionados">Documentos relacionados</h3>
+<ul>
+<li><a href="27-reto-sem-3d-surface.html">27 · Reto <code>sem_3d_surface</code></a></li>
+<li><a href="28-investigacion-reto-sem-3d.html">28 · Investigación externa sobre <code>sem_3d_surface</code></a></li>
+<li><a href="29-analisis-factibilidad-retos-oficiales-2026.html">29 · Retos oficiales MLM3 2026: inventario y factibilidad</a></li>
+<li><a href="30-auditoria-reto-3-8-sem-3d-surface.html">30 · Auditoría de compatibilidad con el reto 3.8</a></li>
+</ul>
+<nav class="pager">
+<a href="../docs/30-auditoria-reto-3-8-sem-3d-surface.html"><span class="dir">← Anterior</span><br><span class="ttl">Auditoría: compatibilidad con el reto 3.8</span></a>
+</nav>
+</article>
+<aside class="toc"><div class="toc-title">En esta página</div>
+<a class="lvl2" href="#0-resumen-para-cinco-minutos">0. Resumen para cinco minutos</a>
+<a class="lvl2" href="#1-que-pide-el-reto">1. Qué pide el reto</a>
+<a class="lvl2" href="#2-semaforo-de-estado">2. Semáforo de estado</a>
+<a class="lvl2" href="#3-resultados-medidos-de-produccion">3. Resultados medidos de producción</a>
+<a class="lvl3" href="#31-s2-foco-total-mapa-de-alturas">3.1 S2: foco total + mapa de alturas</a>
+<a class="lvl3" href="#32-por-que-s2-ab-ya-no-es-solo-un-baseline">3.2 Por qué S2-a/b ya no es sólo un baseline</a>
+<a class="lvl3" href="#33-s3-verticalmente-completo-algoritmicamente-bloqueado">3.3 S3: verticalmente completo, algorítmicamente bloqueado</a>
+<a class="lvl2" href="#4-lo-que-ya-esta-construido">4. Lo que ya está construido</a>
+<a class="lvl3" href="#41-agente-y-reconstructores">4.1 Agente y reconstructores</a>
+<a class="lvl3" href="#42-integracion-edmore">4.2 Integración EDMORE</a>
+<a class="lvl3" href="#43-lo-que-todavia-no-es-una-entrega">4.3 Lo que todavía no es una entrega</a>
+<a class="lvl2" href="#5-cumplimiento-el-bloqueo-que-mas-puede-costar">5. Cumplimiento: el bloqueo que más puede costar</a>
+<a class="lvl3" href="#51-lo-que-si-esta-controlado">5.1 Lo que sí está controlado</a>
+<a class="lvl3" href="#52-lo-que-todavia-usa-estado-privilegiado">5.2 Lo que todavía usa estado privilegiado</a>
+<a class="lvl2" href="#6-estado-del-reto-upstream-y-de-los-datos">6. Estado del reto upstream y de los datos</a>
+<a class="lvl2" href="#7-riesgos-y-decisiones-pendientes">7. Riesgos y decisiones pendientes</a>
+<a class="lvl2" href="#8-recomendacion-para-la-reunion">8. Recomendación para la reunión</a>
+<a class="lvl3" href="#opcion-recomendada-convertir-s2-en-una-entrega-defendible">Opción recomendada: convertir S2 en una entrega defendible</a>
+<a class="lvl3" href="#opcion-de-contingencia">Opción de contingencia</a>
+<a class="lvl2" href="#9-guion-de-cinco-minutos-para-explicar-el-estado">9. Guion de cinco minutos para explicar el estado</a>
+<a class="lvl3" href="#agenda-sugerida-30-minutos">Agenda sugerida (30 minutos)</a>
+<a class="lvl2" href="#10-fuentes-y-artefactos">10. Fuentes y artefactos</a>
+<a class="lvl3" href="#documentos-relacionados">Documentos relacionados</a>
+</aside>
+</div></div>
+<div class="search-overlay" id="search-overlay">
+  <div class="search-panel">
+    <input id="search-input" type="search" placeholder="Buscar conceptos, resultados, comandos…" autocomplete="off">
+    <div class="search-results" id="search-results"></div>
+    <div class="search-hint"><span><kbd>↵</kbd> abrir</span><span><kbd>↑</kbd><kbd>↓</kbd> navegar</span><span><kbd>Esc</kbd> cerrar</span></div>
+  </div>
+</div>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

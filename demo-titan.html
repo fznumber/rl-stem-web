@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo interactiva · titan_column_L1 · MLM3</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f5fa9'/%3E%3Ctext x='16' y='22' font-size='15' font-family='monospace' font-weight='bold' fill='white' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/demo.css">
+<link rel="stylesheet" href="assets/titan.css">
+</head>
+<body>
+
+<header class="tb">
+  <h1>🎬 Demo interactiva · <span style="color:var(--vlm)">titan_column_L1</span></h1>
+  <span class="sub">diseño → 37 adquisiciones → observables → ajuste → puntuación · datos reales</span>
+  <span class="spacer"></span>
+  <a href="index.html" style="text-decoration:none">← documentación</a>
+  <a href="demo.html" title="Demo del proyecto ganador del año pasado">demo ep15</a>
+  <span class="badge" id="badge">DISEÑO</span>
+</header>
+
+<div class="meta" id="meta">cargando traza…</div>
+
+<div class="ctl">
+  <button id="btnStart" title="Ir al principio (Home)">⏮</button>
+  <button id="btnPrev" title="Beat anterior (←)">◀</button>
+  <button id="btnPlay" class="primary" title="Play/Pausa (Espacio)">▶ Play</button>
+  <button id="btnNext" title="Beat siguiente (→)">▶</button>
+  <button id="btnEnd" title="Ir al final (End)">⏭</button>
+  <span class="mono" id="tlabel" style="color:var(--dim);font-size:.82rem">beat 0/0</span>
+  <input type="range" id="seek" min="0" max="0" value="0" step="1" title="Scrubbing">
+  <label>velocidad
+    <select id="speed">
+      <option value="0.5">0,5×</option>
+      <option value="1" selected>1×</option>
+      <option value="2">2×</option>
+      <option value="4">4×</option>
+      <option value="8">8×</option>
+    </select>
+  </label>
+  <label><input type="checkbox" id="compare" checked> ◆ comparar con el pipeline actual</label>
+</div>
+
+<div class="evt" id="events"></div>
+
+<div class="grid">
+  <!-- ------------------------------------------------ adquisición -->
+  <section class="panel pA">
+    <h2>ADQUISICIÓN · imagen real de la cámara</h2>
+    <div class="ron">
+      <img id="frame" alt="imagen de la cámara" width="256" height="256">
+      <div class="cap" id="frameCap">—</div>
+    </div>
+    <div class="detail" id="shotDetail">—</div>
+  </section>
+
+  <!-- ------------------------------------------------ estado de la columna -->
+  <section class="panel pB">
+    <h2>ESTADO DE LA COLUMNA · control libre</h2>
+    <div class="chips" id="lensChips"><span class="lbl">LENTES →</span></div>
+    <div class="chips" id="defChips"><span class="lbl">DEFLECTORES →</span></div>
+    <div class="readout" id="readout">
+      <div><span class="k">M</span><span class="v" id="rMag">—</span></div>
+      <div><span class="k">θ rejilla</span><span class="v" id="rAngle">—</span></div>
+      <div><span class="k">periodo</span><span class="v" id="rPeriod">—</span></div>
+      <div><span class="k">radio haz</span><span class="v" id="rRadius">—</span></div>
+    </div>
+    <div class="detail" id="budgetDetail">—</div>
+  </section>
+
+  <!-- ------------------------------------------------ observables -->
+  <section class="panel pC">
+    <h2>OBSERVABLES · magnificación medida en cada ajuste (eje log) · clic para saltar</h2>
+    <div class="canvaswrap"><canvas id="obs" height="300"></canvas>
+      <div class="ttip" id="obsTip" hidden></div></div>
+    <div class="legend">
+      <div class="it"><span class="gl gl-line"></span><span><b>gris</b> — predicción del modelo público</span></div>
+      <div class="it"><span class="gl gl-dot"></span><span><b>cian</b> — medido en la imagen real</span></div>
+      <div class="it"><span class="gl gl-cur"></span><span><b>blanco</b> — ajuste en curso</span></div>
+    </div>
+  </section>
+
+  <!-- ------------------------------------------------ estimación -->
+  <section class="panel pD">
+    <h2>ESTIMACIÓN · 18 parámetros en unidades de σ del prior</h2>
+    <div class="canvaswrap"><canvas id="fit" height="420"></canvas></div>
+    <div class="legend">
+      <div class="it"><span class="gl gl-arch"></span><span><b>verde</b> — θ archivado (0.538)</span></div>
+      <div class="it"><span class="gl gl-curr"></span><span><b>rojo</b> — pipeline actual</span></div>
+      <div class="it"><span class="gl gl-box"></span><span><b>línea discontinua</b> — borde del prior (±2,5σ)</span></div>
+    </div>
+  </section>
+
+  <!-- ------------------------------------------------ puntuación -->
+  <section class="panel pE">
+    <h2>PUNTUACIÓN · accuracy por parámetro (scorer oficial)</h2>
+    <div class="scores" id="scores"></div>
+    <div class="canvaswrap"><canvas id="score" height="260"></canvas></div>
+  </section>
+
+  <!-- ------------------------------------------------ log -->
+  <section class="panel pF">
+    <h2>REGISTRO</h2>
+    <div class="log" id="log"></div>
+    <div class="logfoot" id="logfoot"></div>
+  </section>
+</div>
+
+<section class="anat" id="anatomia">
+  <h2>Anatomía de la demo: qué se anima y con qué datos</h2>
+  <ol>
+    <li><b>Diseño</b> — los 37 ajustes del diseño oficial del organizador
+        (<code>default_design("L1")</code>), el mismo que usa el CRB.</li>
+    <li><b>Adquisición</b> — las 37 imágenes <em>reales</em> de la cámara
+        (BM-Ceta, 4096² px, binning 4, 10 ms) obtenidas por la API pública del
+        oráculo. Cada fotograma es un recorte de 256×256 px alrededor del haz:
+        la rejilla de calibración de 463 nm.</li>
+    <li><b>Observables</b> — de cada imagen se extraen, sin usar la verdad,
+        el centro del haz, la magnificación, el radio del envolvente y la
+        rotación de la rejilla. La curva se construye beat a beat.</li>
+    <li><b>Ajuste</b> — se ve el recorrido del estimador: primero el pipeline
+        actual (que se clava en el borde del prior) y después el θ archivado
+        (que con el mismo objetivo y los mismos datos es ~2400× más barato).</li>
+    <li><b>Puntuación</b> — accuracy e interval score por parámetro, calculados
+        por el <em>scorer oficial</em> del reto.</li>
+  </ol>
+  <p class="note">Todo lo que se reproduce aquí procede de una ejecución real
+  (semilla de práctica 3). La verdad oculta sólo aparece en el último panel, y
+  la calcula el scorer de los organizadores: el pipeline de producción nunca la
+  consulta. Fuentes: <code>research/diagnose_objective.py</code>,
+  <code>artifacts/</code> y la traza exportada por
+  <code>scripts/export_demo_assets.py</code>.</p>
+</section>
+
+<script src="assets/titan/trace.js"></script>
+<script src="assets/titan.js"></script>
+</body>
+</html>

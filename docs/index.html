@@ -58,8 +58,11 @@
 <a href="../docs/21-tem-view-telemetria.html"><span class="num">21</span><span>TEM-view: telemetría anónima y dataset</span></a>
 <a href="../docs/22-reto-dosis-crio.html"><span class="num">22</span><span>Reto: dosis mínima, resolución máxima</span></a>
 <div class="group">Hackathon 3</div>
+<a href="../docs/31-estado-solucion-sem-3d-surface.html"><span class="num">31</span><span>Estado actual de la solución SEM 3-D</span></a>
 <a href="../docs/27-reto-sem-3d-surface.html"><span class="num">27</span><span>Reto: superficies 3-D en SEM</span></a>
 <a href="../docs/28-investigacion-reto-sem-3d.html"><span class="num">28</span><span>Investigación externa: 6 agentes evaluados</span></a>
+<a href="../docs/29-analisis-factibilidad-retos-oficiales-2026.html"><span class="num">29</span><span>Inventario y factibilidad de los 62 retos</span></a>
+<a href="../docs/30-auditoria-reto-3-8-sem-3d-surface.html"><span class="num">30</span><span>Auditoría: compatibilidad con el reto 3.8</span></a>
 <a href="../docs/26-reto-2.4-ingenieria-inversa-columna.html"><span class="num">26</span><span>Reto 2.4: ingeniería inversa</span></a>
 <a href="../docs/25-edmore-analisis-retos.html"><span class="num">25</span><span>EDMORE: la app oficial</span></a>
 <a href="../docs/24-retos-probables-sponsors.html"><span class="num">24</span><span>Retos probables por sponsor</span></a>
@@ -184,6 +187,18 @@ Evento: 15–17 de diciembre de 2026 · Híbrido (Zoom + Slack + Miro)
 <td><a href="28-investigacion-reto-sem-3d.html">28-investigacion-reto-sem-3d.md</a></td>
 <td><strong>Investigación externa auditada (13 dic)</strong>: mismo prompt de <em>deep research</em> a <strong>6 LLMs</strong> sobre <code>sem_3d_surface</code>, con los hilos capturados por CDP — <strong>15 citas verificadas</strong> contra arXiv/DOI/GitHub, <strong>2 atribuciones erróneas</strong> de Claude, venue errónea de ChatGPT, consenso (5/6 → aBSD sin explotar; 4/4 → NFH-SEM), <strong>descomposición del score que muestra que el RMS es el 90 % del juego</strong>, tabla priorizada de 9 propuestas, 3 fricciones que nadie vio y plan por fases A–G con criterios de éxito</td>
 </tr>
+<tr>
+<td><a href="29-analisis-factibilidad-retos-oficiales-2026.html">29-analisis-factibilidad-retos-oficiales-2026.md</a></td>
+<td><strong>Análisis post-reveal de los 62 retos oficiales</strong> (14 dic): extracción del tablero Miro, matriz completa de factibilidad, auditoría de cumplimiento/licencias de 2.4 y 3.23, gates y plan de decisión; <strong>3.25 SEM-FASTGym</strong> es la apuesta ajustada al riesgo, <strong>3.8 alineación TEM</strong> la de mayor techo</td>
+</tr>
+<tr>
+<td><a href="30-auditoria-reto-3-8-sem-3d-surface.html">30-auditoria-reto-3-8-sem-3d-surface.md</a></td>
+<td><strong>Auditoría de cumplimiento del reto 3.8</strong> (14 dic): contraste ejecutable entre el contrato oficial <code>align(tem, task)</code> y <code>EDMORE/challenges/sem_3d_surface</code>; veredicto <strong>no compatible</strong>, tabla PASS/FAIL, auditoría de estado oculto, activos reutilizables y criterios de aceptación para una submission 3.8</td>
+</tr>
+<tr>
+<td><a href="31-estado-solucion-sem-3d-surface.html">31-estado-solucion-sem-3d-surface.md</a></td>
+<td><strong>Informe de estado para la reunión del equipo</strong> (15 dic): scores de producción por tarea, semáforo de madurez, auditoría de cumplimiento (<code>TwinStatus</code>/<code>TwinProbe</code>/<code>TwinColumn</code>), brechas de repo y reproducibilidad, plan recomendado, preguntas a los organizadores y guion de cinco minutos</td>
+</tr>
 </tbody>
 </table></div>
 <h2 id="repos-clonados-localmente">🗂️ Repos clonados localmente</h2>
@@ -199,6 +214,7 @@ Evento: 15–17 de diciembre de 2026 · Híbrido (Zoom + Slack + Miro)
 │   └── twinspec-unity/
 ├── RONIN/                    # 🥉 3er lugar ($2,000) — github.com/msunda17/RONIN
 ├── beat_rl_stem/             # 🔨 Nuestro proyecto: baseline reproducido + parser LLM + pipeline SINDy vivo
+├── SEM-FASTGym/              # 🎯 Solución del reto 3.25: AFAS SEM (github.com/fznumber/SEM-FASTGym)
 ├── web/                      # 🌐 Sitio web estático con esta documentación (web/build.py → HTML; web/publish.sh → GitHub Pages)
 ├── .site-repo/               # 📦 clon de trabajo del sitio publicado (github.com/fznumber/rl-stem-web; ignorado por git)
 └── docs/                     # esta documentación
@@ -251,6 +267,8 @@ Evento: 15–17 de diciembre de 2026 · Híbrido (Zoom + Slack + Miro)
 <li>[x] <strong>Reto <code>sem_3d_surface</code> descrito a fondo</strong> (<code>docs/27</code>, 13 dic): S2 (foco total + mapa de alturas) y S3 (modelo 3-D desde tilt series) — tareas, DOF vs relieve, scoring exacto, API SmartSEM/gemelo SEM, nuestro agente <code>agent_sem3d/</code> con números medidos frente al ejemplo oficial y el plan hasta S3; <strong>corregido el 13 dic por la tarde</strong>: S2-b/c/d sí se han ejecutado, la matriz seed × modelo con criterio de selección (§6.5) y el plan por bloques</li>
 <li>[x] <strong>Investigación externa evaluada y auditada</strong> (<code>docs/28</code>, 13 dic): mismo prompt a 6 LLMs sobre el reto <code>sem_3d_surface</code>, hilos capturados por CDP desde Chrome → <strong>15 de ~50 citas verificadas</strong> (arXiv/DOI/GitHub), 2 atribuciones erróneas detectadas, consenso 5/6 en aBSD y 4/4 en NFH-SEM, y el hallazgo de que <strong>el RMS es el 90 % del score</strong> → plan de fases A–G; <em>pendiente: fases A y B</em></li>
 <li>[x] <strong>Corrección de lo publicado + ejecución de los bloques 0, 1, 2 y 4 del plan</strong> (<code>docs/27</code> §6.1/6.3/6.4/6.5/9, <code>docs/28</code> §6.1/6.2/6.3/9, <code>AVANCES.md</code> §28-32, 13-14 dic): el mejor score medido <strong>no es 0,1247</strong> — con la <strong>altura sub-paso y ajuste log-gaussiano</strong> (la nitidez es gaussiana: su <em>log</em> es una parábola), la <strong>mezcla con el modelo</strong> y los <strong>frames adaptativos al relieve estimado</strong> (12/16/20, el score paga el tiempo instrumental), la producción de S2-a pasa a <strong>0,1196 / 0,1800 / 0,1988 / 0,1971</strong> (seeds 9-12, media <strong>+39 %</strong>) y la de S2-b a <strong>0,1367 / 0,2026 / 0,2967 / 0,3565</strong>; en <strong>S2-c/S2-d el modelo empeora</strong> y se retira; además se <strong>arranca S3</strong> (<code>sem_agent/s3.py</code>, con el techo medido por task: 0,86-0,93) y se mide por qué la fusión multi-vista todavía no funciona; el criterio de selección de modelo queda escrito; la hipótesis de cuantización se refuta (valía para el baseline antiguo) y los frames reales son <strong>20</strong> (no 7-9)</li>
+<li>[x] <strong>Inventario post-reveal y auditoría de cumplimiento</strong> (<code>docs/29</code> y <code>docs/30</code>, 14 dic): matriz de factibilidad de los 62 retos, recomendación ajustada al riesgo entre 3.25/3.8/3.23 y auditoría del path privileged del agente SEM</li>
+<li>[x] <strong>Informe de estado para la reunión del equipo</strong> (<code>docs/31</code>, 15 dic): semáforo de madurez, scores de producción, bloqueos de cumplimiento/reproducibilidad, plan recomendado, preguntas a los organizadores y guion de cinco minutos para presentar <code>sem_3d_surface</code></li>
 </ul>
 <nav class="pager">
 <span></span>

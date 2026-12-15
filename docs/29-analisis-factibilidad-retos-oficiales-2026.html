@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>29 · Inventario y factibilidad de los 62 retos — RL_STEM++</title>
+<meta name="description" content="Post-reveal del tablero: matriz de factibilidad de los 62 retos oficiales, auditoría de cumplimiento y licencias, gates de decisión y recomendación ajustada al riesgo entre 3.25, 3.8 y 3.23.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d9488'/%3E%3Ctext x='16' y='22' font-size='16' font-family='monospace' font-weight='bold' fill='white' text-anchor='middle'%3ER%2C%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css?v=1795545977">
+<script>(function(){try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+<script>window.__BASE__="../";</script>
+<header class="topbar">
+  <button class="icon-btn hamburger" id="hamburger" aria-label="Menú">☰</button>
+  <a class="brand" href="../index.html">
+    <span class="logo">R</span>
+    <span>RL_STEM<span style="color:var(--accent)">++</span> <span class="sub">· documentación</span></span>
+  </a>
+  <span class="spacer"></span>
+  <a class="icon-btn" href="../demo.html" title="Reproductor interactivo del episodio 15">🎬 <span class="label">Demo interactiva</span></a>
+  <a class="icon-btn" href="../temview/" title="TEM-view: microscopio electrónico interactivo (ES/EN)">🔬 <span class="label">Microscopio TEM</span></a>
+  <button class="icon-btn search-btn" id="search-button">
+    🔍 <span class="label">Buscar en la documentación</span> <kbd>Ctrl K</kbd>
+  </button>
+  <button class="icon-btn" id="theme-toggle" aria-label="Cambiar tema">🌙</button>
+</header>
+<div class="sidebar-backdrop"></div>
+<div class="layout">
+<nav class="sidebar">
+<div class="group">Portada</div>
+<a href="../docs/index.html"><span class="num">⌂</span><span>Índice</span></a>
+<div class="group">Curso</div>
+<a href="../docs/00-conceptos-microscopia.html"><span class="num">00</span><span>Conceptos de microscopía</span></a>
+<a href="../docs/10-glosario-acronimos.html"><span class="num">10</span><span>Glosario de acrónimos</span></a>
+<div class="group">Investigación</div>
+<a href="../docs/01-competicion.html"><span class="num">01</span><span>La competición</span></a>
+<a href="../docs/02-ganadores-2024-2025.html"><span class="num">02</span><span>Ganadores 2024-2025</span></a>
+<a href="../docs/03-analisis-proyectos.html"><span class="num">03</span><span>Análisis del podio 2025</span></a>
+<a href="../docs/04-patrones-y-estrategia.html"><span class="num">04</span><span>Patrones y estrategia</span></a>
+<a href="../docs/05-recursos-y-preparacion.html"><span class="num">05</span><span>Recursos y preparación</span></a>
+<a href="../docs/06-questions-slack.html"><span class="num">06</span><span>Cuestionario Slack</span></a>
+<a href="../docs/11-vanguardia-digital-twins-2026.html"><span class="num">11</span><span>Vanguardia 2026: digital twins</span></a>
+<a href="../docs/16-del-microscopio-al-modelo.html"><span class="num">16</span><span>Del microscopio al modelo</span></a>
+<a href="../docs/17-enlaces-de-interes.html"><span class="num">17</span><span>Enlaces de interés</span></a>
+<div class="group">RL_STEM++</div>
+<a href="../docs/07-auditoria-sindy-rl-stem.html"><span class="num">07</span><span>Auditoría SINDy a RL_STEM</span></a>
+<a href="../docs/08-fase3-agentes.html"><span class="num">08</span><span>Benchmark de agentes</span></a>
+<a href="../docs/09-plantilla-entrega.html"><span class="num">09</span><span>Plantilla de entrega</span></a>
+<a href="../docs/12-el-problema-exacto.html"><span class="num">12</span><span>El problema exacto</span></a>
+<a href="../docs/13-lecciones-diagnostico.html"><span class="num">13</span><span>Diagnóstico: techo y guardas</span></a>
+<a href="../docs/14-comparativa-solucion-vs-competencia.html"><span class="num">14</span><span>Nosotros vs. H-051</span></a>
+<a href="../docs/15-copiloto-conversacional.html"><span class="num">15</span><span>Copiloto conversacional</span></a>
+<div class="group">TEM-view</div>
+<a href="../docs/18-tem-view-proyecto.html"><span class="num">18</span><span>TEM-view: el microscopio interactivo</span></a>
+<a href="../docs/19-tem-view-python.html"><span class="num">19</span><span>TEM-view: Python por dentro</span></a>
+<a href="../docs/20-tem-view-realismo.html"><span class="num">20</span><span>TEM-view: ¿cuánta física hay?</span></a>
+<a href="../docs/21-tem-view-telemetria.html"><span class="num">21</span><span>TEM-view: telemetría anónima y dataset</span></a>
+<a href="../docs/22-reto-dosis-crio.html"><span class="num">22</span><span>Reto: dosis mínima, resolución máxima</span></a>
+<div class="group">Hackathon 3</div>
+<a href="../docs/31-estado-solucion-sem-3d-surface.html"><span class="num">31</span><span>Estado actual de la solución SEM 3-D</span></a>
+<a href="../docs/27-reto-sem-3d-surface.html"><span class="num">27</span><span>Reto: superficies 3-D en SEM</span></a>
+<a href="../docs/28-investigacion-reto-sem-3d.html"><span class="num">28</span><span>Investigación externa: 6 agentes evaluados</span></a>
+<a href="../docs/29-analisis-factibilidad-retos-oficiales-2026.html" class="active"><span class="num">29</span><span>Inventario y factibilidad de los 62 retos</span></a>
+<a href="../docs/30-auditoria-reto-3-8-sem-3d-surface.html"><span class="num">30</span><span>Auditoría: compatibilidad con el reto 3.8</span></a>
+<a href="../docs/26-reto-2.4-ingenieria-inversa-columna.html"><span class="num">26</span><span>Reto 2.4: ingeniería inversa</span></a>
+<a href="../docs/25-edmore-analisis-retos.html"><span class="num">25</span><span>EDMORE: la app oficial</span></a>
+<a href="../docs/24-retos-probables-sponsors.html"><span class="num">24</span><span>Retos probables por sponsor</span></a>
+<a href="../docs/23-sintesis-investigacion-llm.html"><span class="num">23</span><span>Síntesis multi-LLM</span></a>
+</nav>
+<div class="main"><article class="prose">
+<div class="doc-meta"><span class="badge blue">62 retos · factibilidad</span><span>docs/29-analisis-factibilidad-retos-oficiales-2026.md</span><span>·</span><span>ML for Microscopy Hackathon 3</span></div>
+<h1 id="29-retos-oficiales-mlm3-2026-inventario-y-factibilidad-para-tiksi">29 · Retos oficiales MLM3 2026: inventario y factibilidad para Tiksi</h1>
+<blockquote>
+<p><strong>Fecha del análisis:</strong> 14 de diciembre de 2026<br />
+<strong>Evento:</strong> 15–17 de diciembre de 2026<br />
+<strong>Tablero:</strong> <a href="https://miro.com/app/board/uXjVH5mMH78=/?share_link_id=878404743989">https://miro.com/app/board/uXjVH5mMH78=/?share_link_id=878404743989</a><br />
+<strong>Alcance:</strong> 62 retos oficiales del tablero, contrastados con el código y los resultados locales.</p>
+</blockquote>
+<hr />
+<h2 id="1-resumen-ejecutivo">1. Resumen ejecutivo</h2>
+<p>El tablero contiene <strong>62 retos oficiales</strong>, no 60:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Grupo</th>
+<th style="text-align: right;">IDs</th>
+<th style="text-align: right;">Retos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Data Analysis &amp; Reconstruction</strong></td>
+<td style="text-align: right;">1.1–1.26</td>
+<td style="text-align: right;">26</td>
+</tr>
+<tr>
+<td><strong>2. Physics Discovery</strong></td>
+<td style="text-align: right;">2.1–2.11</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr>
+<td><strong>3. Active Experiment</strong></td>
+<td style="text-align: right;">3.1–3.25</td>
+<td style="text-align: right;">25</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"><strong>62</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>MLM3_Challenges/</code> es sólo el subconjunto de uno de los proveedores (principalmente 2.4, 2.5 y 3.11–3.25). No contiene los 62 retos.</p>
+<h3 id="recomendacion-por-riesgo">Recomendación por riesgo</h3>
+<ol>
+<li><strong>Principal, ajustada al riesgo: 3.25 — SEM-FASTGym.</strong> Es el reto con el entorno oficial más completo: dataset real público, código MIT, datos CC BY 4.0, simulador Gymnasium, benchmark, folds y una política ONNX preentrenada. Permite una entrega completa y abierta en 15–17 dic sin depender de estados ocultos. Exige diferenciarse del baseline, no simplemente ejecutarlo.</li>
+<li><strong>Mayor techo, pero condicionado: 3.8 — Autonomous TEM/STEM Alignment.</strong> El baseline oficial da ~94 en foco/astigmatismo y <strong>0</strong> en el corrector; resolver sólo la mitad del corrector elevaría el promedio de ~47 a ~80–85. El encaje conceptual con RL_STEM++ es excelente, pero el 95 % actual <strong>no es transferible</strong>: hay que construir un observador/inversor Ronchigram→aberración para la API y budgets exactos de TEM-view.</li>
+<li><strong>No elegir 3.23 tal como está.</strong> Tenemos el mejor activo de código, pero su inferencia usa <code>TwinProbe</code>, <code>TwinColumn</code> y <code>TwinStatus</code>, APIs que el README oficial marca como <em>twin only (practice)</em>; además, <code>TwinStatus</code> revela astigmatismo y descentrado ocultos. Los scores actuales no deben presentarse como “truth-free” hasta sustituir esos atajos por información derivada de imágenes. Además, S2-c/d es débil y S3 no está resuelto.</li>
+</ol>
+<h3 id="dictamen-operativo">Dictamen operativo</h3>
+<p>No hay ningún reto “listo A” en sentido estricto: el plazo es de una noche más tres días, faltan repositorios limpios y hay problemas de cumplimiento y licencias. Sí hay varios <strong>B</strong>: son atacables si se hace una sola mejora focalizada y se abandona la exploración.</p>
+<hr />
+<h2 id="2-metodo-y-escala">2. Método y escala</h2>
+<h3 id="21-extraccion-del-tablero">2.1 Extracción del tablero</h3>
+<p>Se activó el modo accesible del Miro público y se parsearon los 62 objetos cuyo identificador sigue <code>^[123]\.\d+(?:\.|\s)</code>. El punto final después del número es importante: <code>1.19</code> y <code>2.6</code> no llevan punto, por lo que un regex ingenuo cuenta sólo 60.</p>
+<h3 id="22-escala-de-factibilidad">2.2 Escala de factibilidad</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Grado</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A</strong></td>
+<td>Entorno, scorer y baseline oficiales; camino completo con trabajo contenido.</td>
+</tr>
+<tr>
+<td><strong>B</strong></td>
+<td>Viable en 8–24 h concentradas; existe una ruta clara y reutilizable.</td>
+</tr>
+<tr>
+<td><strong>C</strong></td>
+<td>Parcial o muy condicional; falta modelo, dominio, datos o una adaptación grande.</td>
+</tr>
+<tr>
+<td><strong>D</strong></td>
+<td>Bloqueado: hardware/invitación, licencia incompatible o más de 2–3 días reales.</td>
+</tr>
+</tbody>
+</table></div>
+<p>La factibilidad técnica no equivale a probabilidad de premio. Para el top se consideran por separado <strong>entregar algo no trivial</strong> y <strong>tener techo competitivo</strong>.</p>
+<h3 id="23-evidencia-usada">2.3 Evidencia usada</h3>
+<ul>
+<li>Tablero Miro extraído el 14-dic.</li>
+<li><code>beat_rl_stem/</code>: PPO/SB3, observador Ronchigram, agente experto, híbrido VLM, guardas anti-muerte, techo teórico, taxonomía de fallos y evaluación reproducible.</li>
+<li><code>agent_sem3d/</code>: adquisición SmartSEM, focus stacking, profundidad desde foco, modelos ridge, plugin EDMORE y scorer real.</li>
+<li><code>EDMORE-run/solucion/</code> y <code>EDMORE/challenges/column-reverse-engineering/ult_sol/</code>: ingeniería inversa de la columna TEM.</li>
+<li><code>TEM-view/</code>: fork local con física, escenarios de alineación, API Python/MCP y know-how de calibración.</li>
+<li><code>MLM3_Challenges/</code>: starters y scorers oficiales del proveedor HU Berlin.</li>
+<li>Repos y kits oficiales recién publicados para 3.7–3.10, 3.18 y 3.25.</li>
+</ul>
+<hr />
+<h2 id="3-ranking-corto">3. Ranking corto</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Puesto</th>
+<th>Reto</th>
+<th style="text-align: right;">Factibilidad</th>
+<th style="text-align: right;">Entrega útil</th>
+<th style="text-align: right;">Techo competitivo</th>
+<th>Razón principal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td><strong>3.25 AFAS SEM</strong></td>
+<td style="text-align: right;"><strong>A</strong></td>
+<td style="text-align: right;">~80 %</td>
+<td style="text-align: right;">medio-alto</td>
+<td>Dataset, benchmark y política ONNX oficiales; encaje RL directo</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td><strong>3.8 alineación TEM/STEM</strong></td>
+<td style="text-align: right;"><strong>B</strong></td>
+<td style="text-align: right;">~60 %</td>
+<td style="text-align: right;"><strong>muy alto</strong></td>
+<td>Baseline del corrector = 0; salto potencial muy grande</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td><strong>3.7 calibración TEM/STEM</strong></td>
+<td style="text-align: right;"><strong>B</strong></td>
+<td style="text-align: right;">~70 %</td>
+<td style="text-align: right;">medio-alto</td>
+<td>Dataset de 0,5 MB y sólo 11 parámetros; system identification</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td><strong>1.9 análisis TEM/difracción</strong></td>
+<td style="text-align: right;"><strong>B</strong></td>
+<td style="text-align: right;">~65 %</td>
+<td style="text-align: right;">medio</td>
+<td><code>fit_ctf</code>, lattice analysis y datos oficiales ya disponibles</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td><strong>1.10 sample/instrument/beam</strong></td>
+<td style="text-align: right;"><strong>B</strong></td>
+<td style="text-align: right;">~65 %</td>
+<td style="text-align: right;">medio</td>
+<td>Física TEM-view, daño/drift y UQ encajan con el proyecto</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td><strong>3.18 RL para fabricación atómica</strong></td>
+<td style="text-align: right;"><strong>B</strong></td>
+<td style="text-align: right;">~75 %</td>
+<td style="text-align: right;">medio</td>
+<td>Gym y starter completos; se reutiliza el patrón RL, no el dominio</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td><strong>3.23 superficies SEM 3-D</strong></td>
+<td style="text-align: right;"><strong>B condicional</strong></td>
+<td style="text-align: right;">~55 % válida</td>
+<td style="text-align: right;">medio-alto</td>
+<td>Mucho código, pero APIs de práctica y S2-c/d/S3 débiles</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td><strong>3.24 resolución/dosis SEM</strong></td>
+<td style="text-align: right;"><strong>C</strong></td>
+<td style="text-align: right;">~55 %</td>
+<td style="text-align: right;">alto</td>
+<td>Mucho control reutilizable; <code>d50</code> image-only y scoring binario son el bloqueo</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td><strong>3.13 fábrica de skills</strong></td>
+<td style="text-align: right;"><strong>C</strong></td>
+<td style="text-align: right;">~50 %</td>
+<td style="text-align: right;">alto</td>
+<td>Encaje con agente y skills; cinco skills robustas son demasiado alcance</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td><strong>2.4 ingeniería inversa</strong></td>
+<td style="text-align: right;"><strong>B condicional</strong></td>
+<td style="text-align: right;">~50 %</td>
+<td style="text-align: right;">alto</td>
+<td>Solver exacto, pero score reproducible sólo en seed 3 y colapso en seed 5</td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td><strong>3.21 TwinLitho</strong></td>
+<td style="text-align: right;"><strong>B</strong></td>
+<td style="text-align: right;">~60 %</td>
+<td style="text-align: right;">medio</td>
+<td>Simulador, datos y baselines públicos; dominio nuevo</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td><strong>3.6 CNT autónomo</strong></td>
+<td style="text-align: right;"><strong>C</strong></td>
+<td style="text-align: right;">~50 %</td>
+<td style="text-align: right;">medio</td>
+<td>API y datos públicos; hay que construir medida y política activa</td>
+</tr>
+</tbody>
+</table></div>
+<p>También merecen una puerta de dos horas: <strong>1.3</strong> (forense de recompensa de un LLM; encaje conceptual excelente, pero hay que localizar el repo), <strong>3.19/3.20</strong> (cuándo parar y hologramas fiables; encaje con UQ) y <strong>1.18</strong> (confianza en posiciones atómicas).</p>
+<hr />
+<h2 id="4-reto-recomendado-325-fast-and-robust-afas-on-sem">4. Reto recomendado: 3.25 — Fast and Robust AFAS on SEM</h2>
+<h3 id="41-que-ofrece-el-reto">4.1 Qué ofrece el reto</h3>
+<ul>
+<li><strong>Repo:</strong> <a href="https://github.com/zzy-kevin/SEM-FASTGym">https://github.com/zzy-kevin/SEM-FASTGym</a> — MIT.</li>
+<li><strong>Dataset:</strong> <a href="https://doi.org/10.5281/zenodo.25042491">https://doi.org/10.5281/zenodo.25042491</a> — CC BY 4.0, 2,69 GB.</li>
+<li><strong>Contenido:</strong> 40 volúmenes, 25 346 micrografías reales de 388×388, 10 materiales, rejilla 3-D de foco/astigmatismo.</li>
+<li><strong>Entorno:</strong> <code>SEMSimulator</code>, <code>SEMFastGym-v1</code>, observaciones raw-image, 13 acciones discretas o control continuo.</li>
+<li><strong>Política incluida:</strong> PPO ONNX <code>plain47_64_64_32_all40</code>, inferencia CPU con NumPy/OpenCV/ONNX Runtime.</li>
+<li><strong>Benchmark:</strong> exact success, macro success, pasos, distancia residual, wrong-stop, truncado y desglose por volumen; budgets 5–100.</li>
+<li><strong>Compute:</strong> CPU; la CV completa (52,5 M timesteps) no cabe en tres días y no hace falta para una primera versión.</li>
+</ul>
+<h3 id="42-por-que-encaja-con-nosotros">4.2 Por qué encaja con nosotros</h3>
+<p>El <code>CorrectorPlayEnv</code> de RL_STEM++ <strong>no</strong> se reutiliza directamente: son siete aberraciones con estado vectorial, acoplamientos y ruido, no foco/estigma sobre una superficie SEM. Sí se reutilizan:</p>
+<ul>
+<li><code>train_ppo_v4.py</code> y <code>agents.py</code>: patrón Gymnasium + PPO + agente experto/híbrido.</li>
+<li><code>evaluate_agents.py</code>: seeds, métricas e intervalos Wilson.</li>
+<li><code>ronchigram.py</code> y las métricas de <code>agent_sem3d</code>: percepciones de nitidez, FFT, isotropía y astigmatismo.</li>
+<li><code>agent_sem3d/sem_agent/collector.py</code>: adaptador a SmartSEM, focus series, detector, exposición y stigmación.</li>
+<li><code>afas_rl_v2.py</code>: límites de seguridad, parada y despliegue independiente del hardware.</li>
+</ul>
+<h3 id="43-propuesta-diferenciada-no-repetir-el-onnx">4.3 Propuesta diferenciada: no repetir el ONNX</h3>
+<p><strong>“Controlador AFAS híbrido, con incertidumbre y capacidad de transferencia”</strong>:</p>
+<ol>
+<li><strong>Reproducir</strong> el ONNX oficial y el benchmark por fold/budget.</li>
+<li><strong>Propuesta de política + refinamiento local:</strong> PPO/ONNX propone; una búsqueda física/image-only refina foco y estigma con budgets de 5/10/15/25.</li>
+<li><strong>Stopping con confianza:</strong> no parar sólo por <code>argmax</code>; estimar meseta de nitidez, estabilidad local e incertidumbre de un ensemble.</li>
+<li><strong>Diagnóstico de fallos:</strong> por volumen, material, distancia inicial, budget y tipo de error (wrong-stop, truncado, left-area).</li>
+<li><strong>Generalización real:</strong> leave-one-specimen-out, augmentations de contraste/ruido y ajustes de magnitudes no documentadas de aumento/WD.</li>
+<li><strong>Stretch:</strong> adaptar la política Hitachi SU7000 → GeminiSEM 500 mediante la interfaz <code>SEMInterface</code> y <code>agent_sem3d</code>.</li>
+</ol>
+<p>Esto conserva la simplicidad que la rúbrica premia: observación → política → seguridad → evidencia, en vez de una red grande sin explicación física.</p>
+<h3 id="44-puerta-de-esta-noche-para-325">4.4 Puerta de esta noche para 3.25</h3>
+<ol>
+<li>Descargar el dataset y ejecutar <code>python scripts/download_dataset.py</code>.</li>
+<li>Ejecutar <code>python scripts/afas_rl_v2.py --self-check</code>.</li>
+<li>Evaluar la política oficial en fold 0 con budgets 5/10/15/25/50.</li>
+<li>Medir por volumen y por material; no sólo el promedio.</li>
+<li>Si el dataset falla o la instalación bloquea más de 2 h, abandonar 3.25 y pasar al fallback.</li>
+</ol>
+<hr />
+<h2 id="5-mayor-techo-38-autonomous-temstem-alignment">5. Mayor techo: 3.8 — Autonomous TEM/STEM Alignment</h2>
+<h3 id="51-hecho-verificado">5.1 Hecho verificado</h3>
+<p>El kit oficial se publicó el 14-dic. Ejecutando su baseline en seeds 1–3 se obtuvo:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Task</th>
+<th style="text-align: right;">Baseline</th>
+<th style="text-align: right;">Presupuesto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tem-focus-stig</code></td>
+<td style="text-align: right;"><strong>93,7</strong></td>
+<td style="text-align: right;">60 adquisiciones/analyses, 2 min</td>
+</tr>
+<tr>
+<td><code>corrector-ronch</code></td>
+<td style="text-align: right;"><strong>0</strong></td>
+<td style="text-align: right;">150, 5 min</td>
+</tr>
+<tr>
+<td>Promedio</td>
+<td style="text-align: right;"><strong>46,9</strong></td>
+<td style="text-align: right;">secret seeds para el final</td>
+</tr>
+</tbody>
+</table></div>
+<p>Si se conserva 94 y se consigue 75 en el corrector, el promedio sería <strong>84,5</strong>. Ése es el mayor salto de ROI visible en el tablero.</p>
+<h3 id="52-que-se-transfiere-y-que-no">5.2 Qué se transfiere y qué no</h3>
+<p>Se transfieren la interfaz de agente, el harness, las guardas, la experiencia en abortos/presupuestos y la idea de un observador físico. <strong>No</strong> se transfieren:</p>
+<ul>
+<li>el estado vectorial y las ecuaciones de <code>CorrectorPlayEnv</code>;</li>
+<li>el observador Ronchigram simplificado;</li>
+<li>los thresholds de éxito;</li>
+<li>las magnitudes/ángulos y las unidades de TEM-view;</li>
+<li>el 95 % actual.</li>
+</ul>
+<p>El <code>corrector-ronch</code> oculta C1, C3, A1, B2, A2 y A3. La adquisición entrega sólo un <code>pattern</code> 256×256, sin fase ni aberraciones verdaderas.</p>
+<h3 id="53-metodo-recomendado-no-ppo-generico">5.3 Método recomendado, no PPO genérico</h3>
+<p>Preferir un <strong>inverse model supervisado</strong>:</p>
+<ol>
+<li>Generar offline 500–2 000 episodios con <code>tem.challenge</code>/<code>tem.reveal</code>.</li>
+<li>Entrenar <code>(Ronchigram, knobs) → aberración residual</code> en 10 componentes cartesianos:
+   <code>C1, C3, A1x/y, B2x/y, A2x/y, A3x/y</code>.</li>
+<li>Features inexpensive: log-polar, momentos angulares 1–4, radio plano y energía residual; o CNN pequeño.</li>
+<li>Online: predecir residual, actualizar knobs con damping, repetir; reservar 20–40 imágenes para refinar C1/C3 y resolver signos.</li>
+<li>Parar sólo con confianza/meseta, no por una predicción puntual.</li>
+</ol>
+<h3 id="54-puerta-de-salida">5.4 Puerta de salida</h3>
+<p>Máximo 2–3 h esta noche para el spike. <strong>Continuar sólo si el corrector alcanza ≥60–70 en seeds de desarrollo</strong>. Si no, no_presentarlo como apuesta principal.</p>
+<h3 id="55-licencia">5.5 Licencia</h3>
+<p>El kit concede permiso para usar/modificar TEM-view en el commit fijado y publicar resultados propios, pero no redistribuir TEM-view entero. Nuestro fork local tiene licencia aún más restrictiva: <strong>no debe incluirse en la entrega</strong>. La solución debe ser código propio contra la API pública del kit.</p>
+<h2 id="6-auditoria-critica-de-los-activos-que-parecen-listos">6. Auditoría crítica de los activos que parecen “listos”</h2>
+<h3 id="61-323-superficies-sem-3-d">6.1 3.23 — superficies SEM 3-D</h3>
+<p>Lo que ya existe es valioso:</p>
+<ul>
+<li>S2-a: ~0,12–0,20 en seeds 9–12; el notebook oficial obtiene ~0,0746.</li>
+<li>S2-b: ~0,14–0,36; el oficial obtiene ~0,0016.</li>
+<li>S2-c/d: sólo ~0,0025–0,005, con RMS de 12–23 µm.</li>
+<li>S3: ~0,027–0,158; la fusión multivista suele empeorar la vista única.</li>
+<li>Plugin EDMORE, skill, modelos por task y tests.</li>
+</ul>
+<p>Pero hay tres bloqueos:</p>
+<ol>
+<li><strong>Cumplimiento:</strong> <code>collector.py</code> usa <code>TwinProbe</code>, <code>TwinColumn</code> y <code>TwinStatus</code> durante inferencia. El README de 3.23 lista esas APIs bajo <em>twin only (practice)</em>. <code>TwinStatus</code> entrega el astigmatismo y el descentrado de apertura ocultos; anularlos no es equivalente a corregirlos desde una imagen.</li>
+<li><strong>Reproducción:</strong> <code>agent_sem3d/runs/prod_S2-a_s11/run.json</code> da 0,1988; el kit desplegado en EDMORE da 0,1213 en otro run; <code>last-run.json</code> da 0,0842 con ocho frames. Hay que reconciliar modelo, frames, detector y commit.</li>
+<li><strong>Alcance:</strong> no está claro si S2 y S3 se puntúan por separado ni si S2-only es una entrega admisible.</li>
+</ol>
+<p><strong>Gate para promover 3.23:</strong></p>
+<ol>
+<li>Confirmar el alcance con los organizadores.</li>
+<li>Sustituir <code>TwinProbe/TwinStatus/TwinColumn</code> por un path image-only y auditarlo con un gemelo que lance excepción al pedirlos.</li>
+<li>Reproducir los cuatro S2 tasks desde un único comando y guardar el scorer oficial.</li>
+<li>Recalcular S2-c/d y S3; no prometer S3 hasta que multivista sea mejor que una vista.</li>
+</ol>
+<h3 id="62-24-ingenieria-inversa-de-la-columna">6.2 2.4 — ingeniería inversa de la columna</h3>
+<p>Existe una solución muy avanzada en <code>EDMORE/challenges/column-reverse-engineering/ult_sol/</code>:</p>
+<ul>
+<li>score almacenado 0,538 en L1/seed 3;</li>
+<li>nominal ~0,408;</li>
+<li>pero el solver actual produce ~0,426 y el 0,538 depende de una trayectoria guardada;</li>
+<li>en L1/seed 5, las salidas actuales tienen accuracy media ~0,165–0,170, por debajo del nominal esperado (~0,20), con parámetros pegados a límites del prior.</li>
+</ul>
+<p><strong>Gate para promover 2.4:</strong> desde cero, sin artefactos previos, superar al nominal en al menos 4/5 seeds de práctica, versionar el código y producir JSON válido. L2/L3 no son una apuesta responsable para el evento.</p>
+<h3 id="63-el-95-de-rl_stem-no-prueba-nada-sobre-38">6.3 El 95 % de RL_STEM++ no prueba nada sobre 3.8</h3>
+<p>El resultado pertenece al env 2025: siete valores observados directamente, threshold 50 y 200 pasos. 3.8 evalúa óptica oculta en TEM-view, 60/150 adquisiciones, unidades y métricas distintas. Sirve como <strong>evidencia de experiencia y método</strong>, no como resultado del reto.</p>
+<hr />
+<h2 id="7-matriz-completa-de-factibilidad">7. Matriz completa de factibilidad</h2>
+<h3 id="71-grupo-1-data-analysis-reconstruction">7.1 Grupo 1 — Data Analysis &amp; Reconstruction</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Reto</th>
+<th style="text-align: right;">Grado</th>
+<th>Reutilización</th>
+<th>Hueco principal</th>
+<th style="text-align: right;">Esfuerzo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.1</td>
+<td>Indexación de difracción electrónica</td>
+<td style="text-align: right;">C</td>
+<td>FFT, TEM-view</td>
+<td>Indexación monoclínica y validación cristalográfica</td>
+<td style="text-align: right;">30–50 h</td>
+</tr>
+<tr>
+<td>1.2</td>
+<td>Inpainting probabilista y skips</td>
+<td style="text-align: right;">C</td>
+<td>Stack de denoising/UQ</td>
+<td>Tres modalidades, frames dinámicos y stopping</td>
+<td style="text-align: right;">24–40 h</td>
+</tr>
+<tr>
+<td>1.3</td>
+<td>Forense de decisiones de un LLM</td>
+<td style="text-align: right;"><strong>B</strong></td>
+<td>Cliente LLM, reward interpretable, <code>beat_rl_stem</code></td>
+<td>Descubrir recompensa latente y predecir AFM no visto</td>
+<td style="text-align: right;">16–30 h</td>
+</tr>
+<tr>
+<td>1.4</td>
+<td>Estructura molecular desde NC-AFM</td>
+<td style="text-align: right;">D</td>
+<td>Sólo física superficial</td>
+<td>PPAFM, química, conectividad y confianza</td>
+<td style="text-align: right;">40 h+</td>
+</tr>
+<tr>
+<td>1.5</td>
+<td>PL sub-difracción desde AFM</td>
+<td style="text-align: right;">C</td>
+<td>Registro OpenCV</td>
+<td>Corregistro multimodal y superresolución físicamente válida</td>
+<td style="text-align: right;">40 h+</td>
+</tr>
+<tr>
+<td>1.6</td>
+<td>Registro multiescala de tomogramas</td>
+<td style="text-align: right;">C</td>
+<td>Tomografía/alineación</td>
+<td>cryoET MRC/MDOC y missing wedge</td>
+<td style="text-align: right;">24–40 h</td>
+</tr>
+<tr>
+<td>1.7</td>
+<td>Registro cryoSXT–cryoET</td>
+<td style="text-align: right;">D</td>
+<td>Registro/tomografía</td>
+<td>Contraste y deformación de preparación</td>
+<td style="text-align: right;">40 h+</td>
+</tr>
+<tr>
+<td>1.8</td>
+<td>Calidad de segmentación sin GT</td>
+<td style="text-align: right;">C</td>
+<td>UQ y mapas de error</td>
+<td>Ranking de hasta 10 predicciones en tres dominios</td>
+<td style="text-align: right;">24–40 h</td>
+</tr>
+<tr>
+<td>1.9</td>
+<td>Análisis de imagen y difracción TEM</td>
+<td style="text-align: right;"><strong>B</strong></td>
+<td><code>fit_ctf</code>, lattice analysis, headless</td>
+<td>Adaptar 92 casos al contrato y scorer exactos</td>
+<td style="text-align: right;">8–16 h</td>
+</tr>
+<tr>
+<td>1.10</td>
+<td>¿Muestra, instrumento o haz?</td>
+<td style="text-align: right;"><strong>B</strong></td>
+<td>Drift, daño, detectores, UQ</td>
+<td>Taxonomía con sólo 30 etiquetas de desarrollo</td>
+<td style="text-align: right;">10–20 h</td>
+</tr>
+<tr>
+<td>1.11</td>
+<td>Membranas basales</td>
+<td style="text-align: right;">C</td>
+<td>Segmentación/morfología</td>
+<td>Datos biológicos y membranas finísimas</td>
+<td style="text-align: right;">24–40 h</td>
+</tr>
+<tr>
+<td>1.12</td>
+<td>Calidad de imagen AFM</td>
+<td style="text-align: right;">D</td>
+<td>Métricas genéricas</td>
+<td>Dataset y acceso Nanosurf</td>
+<td style="text-align: right;">Bloqueado</td>
+</tr>
+<tr>
+<td>1.13</td>
+<td>Segmentación de espectroscopia de fuerzas</td>
+<td style="text-align: right;">D</td>
+<td>Clustering genérico</td>
+<td>Datos y microscopio Nanosurf reales</td>
+<td style="text-align: right;">Bloqueado</td>
+</tr>
+<tr>
+<td>1.14</td>
+<td>Reconstrucción de curvas de fuerza</td>
+<td style="text-align: right;">D</td>
+<td>Interpolación/UQ</td>
+<td>WaveMode y acceso Nanosurf</td>
+<td style="text-align: right;">Bloqueado</td>
+</tr>
+<tr>
+<td>1.15</td>
+<td>Punto de contacto en curvas</td>
+<td style="text-align: right;">C</td>
+<td>Baseline de curvas</td>
+<td>Dataset real y ambigüedad de materiales</td>
+<td style="text-align: right;">16–30 h + acceso</td>
+</tr>
+<tr>
+<td>1.16</td>
+<td>SPARE: SEM con exposición limitada</td>
+<td style="text-align: right;">C</td>
+<td>Denoising/UQ</td>
+<td>Detector de defectos y generalización</td>
+<td style="text-align: right;">20–32 h</td>
+</tr>
+<tr>
+<td>1.17</td>
+<td>Granos HfO₂ con SDM</td>
+<td style="text-align: right;">C</td>
+<td>Registro multicanal</td>
+<td>Dataset, física SDM y distribuciones</td>
+<td style="text-align: right;">20–32 h</td>
+</tr>
+<tr>
+<td>1.18</td>
+<td>¿Se puede confiar en los átomos?</td>
+<td style="text-align: right;"><strong>B</strong></td>
+<td>Local-max/centroid y UQ</td>
+<td>Starter, splits, detector fijo y separación real–sintética</td>
+<td style="text-align: right;">16–30 h</td>
+</tr>
+<tr>
+<td>1.19</td>
+<td>TileBac: integridad de membranas</td>
+<td style="text-align: right;">C</td>
+<td>Postprocesamiento/UQ</td>
+<td>Modelos y distinguir roturas de tiling</td>
+<td style="text-align: right;">20–32 h</td>
+</tr>
+<tr>
+<td>1.20</td>
+<td>Distancias interatómicas STEM</td>
+<td style="text-align: right;">C</td>
+<td>Atomic models, subpíxel</td>
+<td>U-Net, matching a 0,5 Å y transferencia</td>
+<td style="text-align: right;">16–30 h</td>
+</tr>
+<tr>
+<td>1.21</td>
+<td>Agente para segmentación de acero</td>
+<td style="text-align: right;"><strong>B</strong></td>
+<td>Agentes LLM/VLM, PPO, harness</td>
+<td>DP800 y protocolo B0/B1/B2/B3</td>
+<td style="text-align: right;">12–24 h</td>
+</tr>
+<tr>
+<td>1.22</td>
+<td>Correlativo SEM–BSD–EDS–AFM</td>
+<td style="text-align: right;">C</td>
+<td>Registro/UQ</td>
+<td>Tres datasets y semántica multimodal</td>
+<td style="text-align: right;">30–50 h</td>
+</tr>
+<tr>
+<td>1.23</td>
+<td>DIC rápido con IA</td>
+<td style="text-align: right;"><strong>B</strong></td>
+<td>PyTorch, OpenCV, optical flow</td>
+<td>DIC subpíxel, strain y comparación de tiempo</td>
+<td style="text-align: right;">8–16 h</td>
+</tr>
+<tr>
+<td>1.24</td>
+<td>Defectos MoS₂ por cAFM</td>
+<td style="text-align: right;">C</td>
+<td>Registro/tracking/UQ</td>
+<td>Bias, drift y respuesta I–V por defecto</td>
+<td style="text-align: right;">16–30 h</td>
+</tr>
+<tr>
+<td>1.25</td>
+<td>Defectos STEM con muestreo disperso</td>
+<td style="text-align: right;"><strong>B</strong></td>
+<td>Atomic models y sparse</td>
+<td>Detector directo y presupuesto de medición</td>
+<td style="text-align: right;">24–40 h</td>
+</tr>
+<tr>
+<td>1.26</td>
+<td>Fingerprinting de adhesión viral</td>
+<td style="text-align: right;">C</td>
+<td>Trayectorias/difusión</td>
+<td>Datos, eventos y estados de enlace</td>
+<td style="text-align: right;">12–24 h</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="72-grupo-2-physics-discovery">7.2 Grupo 2 — Physics Discovery</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Reto</th>
+<th style="text-align: right;">Grado</th>
+<th>Reutilización</th>
+<th>Hueco principal</th>
+<th style="text-align: right;">Esfuerzo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2.1</td>
+<td>Dinámica de dominios ferroeléctricos</td>
+<td style="text-align: right;">D</td>
+<td>Esqueleto SINDy</td>
+<td>PFM, paredes, pinning y validación</td>
+<td style="text-align: right;">40 h+</td>
+</tr>
+<tr>
+<td>2.2</td>
+<td>Descubrimiento de fuerza en grafeno</td>
+<td style="text-align: right;">C</td>
+<td>Modelos atómicos</td>
+<td>Potencial ML y validación independiente</td>
+<td style="text-align: right;">40 h+</td>
+</tr>
+<tr>
+<td>2.3</td>
+<td>Cascade hunters</td>
+<td style="text-align: right;"><strong>B</strong></td>
+<td>Simulación-based inference</td>
+<td>Magic-angle, 300 pseudo-experimentos y parametrización</td>
+<td style="text-align: right;">24–40 h</td>
+</tr>
+<tr>
+<td>2.4</td>
+<td>Ingeniería inversa de columna TEM</td>
+<td style="text-align: right;"><strong>B condicional</strong></td>
+<td>Solver exacto, CRB, tests</td>
+<td>Seed 5 colapsa; L2/L3 sin resolver</td>
+<td style="text-align: right;">10–20 h L1; 30–50 h completo</td>
+</tr>
+<tr>
+<td>2.5</td>
+<td>Surrogate HRTEM rápido</td>
+<td style="text-align: right;">C</td>
+<td>emtwin/abTEM</td>
+<td>17 tipos, costuras, FRC y memoria</td>
+<td style="text-align: right;">40 h+</td>
+</tr>
+<tr>
+<td>2.6</td>
+<td>Descriptores atómicos aprendidos</td>
+<td style="text-align: right;"><strong>B</strong></td>
+<td>Stack ML</td>
+<td>Simetría, nuevos términos y eficiencia</td>
+<td style="text-align: right;">20–35 h</td>
+</tr>
+<tr>
+<td>2.7</td>
+<td>Gemelo digital físico de AFM</td>
+<td style="text-align: right;">D</td>
+<td>Arquitectura de gemelos</td>
+<td>Modelo de fuerzas/PID/dinámica desde cero</td>
+<td style="text-align: right;">40 h+</td>
+</tr>
+<tr>
+<td>2.8</td>
+<td>Estructura atómica desde STEM</td>
+<td style="text-align: right;">C</td>
+<td>Modelos atómicos/ML</td>
+<td>3 507 pares y estructura completa</td>
+<td style="text-align: right;">40 h+</td>
+</tr>
+<tr>
+<td>2.9</td>
+<td>Pulso láser y calentamiento</td>
+<td style="text-align: right;">C</td>
+<td>Solver térmico</td>
+<td>Calibración de película/absorptancia e incertidumbre</td>
+<td style="text-align: right;">12–24 h</td>
+</tr>
+<tr>
+<td>2.10</td>
+<td>Drift térmico en AFM</td>
+<td style="text-align: right;">C</td>
+<td>Modelos de estado</td>
+<td>Modelo RC/inercia, sensores y raster temporal</td>
+<td style="text-align: right;">12–24 h</td>
+</tr>
+<tr>
+<td>2.11</td>
+<td>Cinética de un solo enlace</td>
+<td style="text-align: right;">C</td>
+<td>Trayectorias</td>
+<td>Número de enlaces y eventos discretos</td>
+<td style="text-align: right;">24–40 h</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="73-grupo-3-active-experiment">7.3 Grupo 3 — Active Experiment</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Reto</th>
+<th style="text-align: right;">Grado</th>
+<th>Reutilización</th>
+<th>Hueco principal</th>
+<th style="text-align: right;">Esfuerzo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3.1</td>
+<td>AC-mode AFM con gemelo</td>
+<td style="text-align: right;">D</td>
+<td>Control y curvas</td>
+<td>Acceso privado a <code>smartafm.com</code> y cinco subretos</td>
+<td style="text-align: right;">Bloqueado</td>
+</tr>
+<tr>
+<td>3.2</td>
+<td>Agente universal de defectos SEM</td>
+<td style="text-align: right;">C</td>
+<td>API SEM, collector, CV</td>
+<td>Gemelo INL, nueve tareas e intentos únicos</td>
+<td style="text-align: right;">30–50 h</td>
+</tr>
+<tr>
+<td>3.3</td>
+<td>Agente universal de metrología SEM</td>
+<td style="text-align: right;">C</td>
+<td>API SEM/agente</td>
+<td>Repo todavía no público y un intento por comando</td>
+<td style="text-align: right;">30–50 h</td>
+</tr>
+<tr>
+<td>3.4</td>
+<td>RAINBOT: color y receta</td>
+<td style="text-align: right;">D</td>
+<td>Colorimetría/BO</td>
+<td>Calificación, gemelo y corrida física</td>
+<td style="text-align: right;">Bloqueado</td>
+</tr>
+<tr>
+<td>3.5</td>
+<td>Mapa de potencial de interacción AFM</td>
+<td style="text-align: right;">C</td>
+<td>Inverse modeling</td>
+<td>3-D, dinámica y separación ápice–bulk</td>
+<td style="text-align: right;">40 h+</td>
+</tr>
+<tr>
+<td>3.6</td>
+<td>Caracterización autónoma de CNT</td>
+<td style="text-align: right;">C</td>
+<td>API TEM, segmentación, UQ</td>
+<td>Medir diámetro/longitud y selección activa</td>
+<td style="text-align: right;">24–40 h</td>
+</tr>
+<tr>
+<td>3.7</td>
+<td>Calibración de instrumento TEM/STEM</td>
+<td style="text-align: right;"><strong>B</strong></td>
+<td>Perfil, CTF, calibraciones, headless</td>
+<td>Ajustar 11 parámetros y discrepancias reales</td>
+<td style="text-align: right;">8–16 h</td>
+</tr>
+<tr>
+<td>3.8</td>
+<td>Alineación autónoma TEM/STEM</td>
+<td style="text-align: right;"><strong>B</strong></td>
+<td>Experto twin, Ronchigram, guardas</td>
+<td>Inversor Ronchigram→residual y budgets exactos</td>
+<td style="text-align: right;">12–24 h</td>
+</tr>
+<tr>
+<td>3.9</td>
+<td>Auditoría física de TEM-view</td>
+<td style="text-align: right;">C</td>
+<td>Código/docs/tests TEM-view</td>
+<td>Hallazgo reproducible y evidencia externa</td>
+<td style="text-align: right;">16–30 h</td>
+</tr>
+<tr>
+<td>3.10</td>
+<td>Degradación de punta SPM</td>
+<td style="text-align: right;">C</td>
+<td>Análisis de imagen/RL</td>
+<td>Dataset, onset y reconstrucción de damage</td>
+<td style="text-align: right;">24–40 h</td>
+</tr>
+<tr>
+<td>3.11</td>
+<td>Partícula y zone-axis autónomos</td>
+<td style="text-align: right;">C</td>
+<td>AutoAligner, APIs tilt/difracción</td>
+<td>Búsqueda, eucentricidad, backlash, seguridad</td>
+<td style="text-align: right;">30–50 h</td>
+</tr>
+<tr>
+<td>3.12</td>
+<td>Agente universal de control GUI</td>
+<td style="text-align: right;">C</td>
+<td>GUI, Playwright, VLM</td>
+<td>OCR/localización aleatoria, ventanas flotantes</td>
+<td style="text-align: right;">30–50 h</td>
+</tr>
+<tr>
+<td>3.13</td>
+<td>Fábrica de skills de microscopía</td>
+<td style="text-align: right;">C</td>
+<td>Skills, AutoAligner, agente</td>
+<td>Cinco skills robustas y loop de factory</td>
+<td style="text-align: right;">30–50 h</td>
+</tr>
+<tr>
+<td>3.14</td>
+<td>Novedad frente a calidad/artefacto</td>
+<td style="text-align: right;"><strong>B</strong></td>
+<td>Anomalías, OOD, SINDy</td>
+<td>Etiquetas de novedad física y decisión activa</td>
+<td style="text-align: right;">16–30 h</td>
+</tr>
+<tr>
+<td>3.15</td>
+<td>Optimización WaveMode</td>
+<td style="text-align: right;">D</td>
+<td>BO/control</td>
+<td>AFM real Nanosurf y criterios acordados</td>
+<td style="text-align: right;">Bloqueado</td>
+</tr>
+<tr>
+<td>3.16</td>
+<td>Posición real de punta</td>
+<td style="text-align: right;">D</td>
+<td>Registro/alineación</td>
+<td>AFM real y trade-off de contactos</td>
+<td style="text-align: right;">Bloqueado</td>
+</tr>
+<tr>
+<td>3.17</td>
+<td>Navegación 3D</td>
+<td style="text-align: right;">D</td>
+<td>Visor/point clouds</td>
+<td>Datos Nanosurf y coordenadas del sensor</td>
+<td style="text-align: right;">Bloqueado</td>
+</tr>
+<tr>
+<td>3.18</td>
+<td>RL para fabricación atómica</td>
+<td style="text-align: right;"><strong>B</strong></td>
+<td>PPO/Gym/harness</td>
+<td>Política de haz, daño y reliability</td>
+<td style="text-align: right;">24–40 h</td>
+</tr>
+<tr>
+<td>3.19</td>
+<td>Cuándo dejar de acquiring</td>
+<td style="text-align: right;"><strong>B</strong></td>
+<td>UQ, frames, trazas</td>
+<td>Dataset HCCI, stopping y proxy de coste</td>
+<td style="text-align: right;">16–30 h</td>
+</tr>
+<tr>
+<td>3.20</td>
+<td>Confianza en hologramas</td>
+<td style="text-align: right;"><strong>B</strong></td>
+<td>Holografía, denoising, CTF</td>
+<td>Fase, intervals, decisión y replay</td>
+<td style="text-align: right;">16–30 h</td>
+</tr>
+<tr>
+<td>3.21</td>
+<td>TwinLitho</td>
+<td style="text-align: right;"><strong>B</strong></td>
+<td>Optimización inversa/control</td>
+<td>Dose maps, robustez y receta instrument-aware</td>
+<td style="text-align: right;">16–30 h</td>
+</tr>
+<tr>
+<td>3.22</td>
+<td>TEM autónomo por navegador</td>
+<td style="text-align: right;">C</td>
+<td>Playwright, VLM, agente</td>
+<td>Simulador UCF, tarea concreta y feedback</td>
+<td style="text-align: right;">12–24 h</td>
+</tr>
+<tr>
+<td>3.23</td>
+<td>Superficies SEM 3-D</td>
+<td style="text-align: right;"><strong>B condicional</strong></td>
+<td><code>agent_sem3d</code>, scorer, plugin, modelos</td>
+<td>APIs de práctica, scores inconsistentes, S3 limitado</td>
+<td style="text-align: right;">8–16 h S2; 20–30 h + S3</td>
+</tr>
+<tr>
+<td>3.24</td>
+<td>Resolución y dosis SEM</td>
+<td style="text-align: right;">C</td>
+<td>Foco, estigma, exposición, SmartSEM</td>
+<td><code>d50</code> image-only, CNR y tiempo</td>
+<td style="text-align: right;">12–24 h</td>
+</tr>
+<tr>
+<td>3.25</td>
+<td>Autofocus–autostigmación SEM</td>
+<td style="text-align: right;"><strong>A</strong></td>
+<td>PPO, métricas, collector, safety</td>
+<td>Descargar 2,69 GB y superar al baseline</td>
+<td style="text-align: right;">20–35 h con una mejora</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="8-plan-de-decision-antes-de-medianoche">8. Plan de decisión antes de medianoche</h2>
+<h3 id="81-preguntas-obligatorias-en-slack">8.1 Preguntas obligatorias en Slack</h3>
+<ol>
+<li><strong>3.23:</strong> ¿S2 y S3 se evalúan por separado? ¿S2-only es una entrega válida? ¿Se permite <code>TwinStatus/TwinProbe/TwinColumn</code> en inferencia?</li>
+<li><strong>3.25:</strong> ¿el resultado se evalúa con el benchmark público 5-fold/budgets? ¿Se permite entrenar con los 40 volúmenes y evaluar leave-one-specimen-out? ¿Qué artefacto exacto se entrega?</li>
+<li><strong>3.8:</strong> ¿la política/ONNX de los organizadores cuenta como baseline? ¿Se permite usar código y modelo ONNX públicos como referencia? Confirmar que el solver propio puede depender del kit.</li>
+<li>General: ¿un equipo entrega un reto o puede presentar más de uno? ¿Los datos y checkpoints del proveedor pueden redistribuirse con la licencia correspondiente?</li>
+</ol>
+<h3 id="82-gates-en-paralelo-maximo-dos-horas-por-candidato">8.2 Gates en paralelo, máximo dos horas por candidato</h3>
+<p><strong>Candidato A — 3.25</strong></p>
+<ul>
+<li>Dataset descargado y checksum correcto.</li>
+<li><code>self-check</code> ONNX verde.</li>
+<li>Fold 0 evaluado en budgets 5/10/15/25/50.</li>
+<li>Tabla por volumen/material y lista de fallos.</li>
+</ul>
+<p><strong>Candidato B — 3.8</strong></p>
+<ul>
+<li>Baseline oficial reproducido: ~94/0.</li>
+<li>500–1 000 episodes y un inverse model mínimo.</li>
+<li>Corrector ≥60–70 en seeds 1–10; si no, cerrar.</li>
+</ul>
+<p><strong>Candidato C — 3.23</strong></p>
+<ul>
+<li>Confirmación de alcance.</li>
+<li>Test que haga fallar cualquier llamada a <code>TwinProbe/TwinStatus/TwinColumn</code> en inferencia.</li>
+<li>Reproducción única de S2-a/b con el kit desplegado.</li>
+</ul>
+<h3 id="83-decision">8.3 Decisión</h3>
+<ul>
+<li>Si <strong>3.23</strong> supera el gate de cumplimiento y la entrega S2 es válida: elegir 3.23 por máxima ventaja ya acumulada.</li>
+<li>Si S2-only no vale o el path image-only exige más de 6 h: elegir <strong>3.25</strong>.</li>
+<li>Si el spike de <strong>3.8</strong> alcanza ≥60–70 en corrector: 3.8 pasa a ser la apuesta principal por su techo superior.</li>
+<li>No continuar dos retos principales a la vez después de medianoche.</li>
+</ul>
+<hr />
+<h2 id="9-plan-si-se-elige-325">9. Plan si se elige 3.25</h2>
+<h3 id="15-de-diciembre">15 de diciembre</h3>
+<ul>
+<li>Congelar protocolo, folds y budgets.</li>
+<li>Reproducir ONNX y classical baselines.</li>
+<li>Implementar local refinement image-only y stopping con confianza.</li>
+<li>Evaluar en fold 0; corregir sólo bugs de protocolo.</li>
+</ul>
+<h3 id="16-de-diciembre">16 de diciembre</h3>
+<ul>
+<li>Una mejora focalizada: refinement/uncertainty, no una arquitectura nueva.</li>
+<li>Leave-one-specimen-out, augmentations y ablation por componente.</li>
+<li>Tablas, curvas budget–success y taxonomy de fallos.</li>
+<li>Stretch: adaptador SU7000 → GeminiSEM.</li>
+</ul>
+<h3 id="17-de-diciembre">17 de diciembre</h3>
+<ul>
+<li>Congelar modelo y regenerar resultados desde cero.</li>
+<li>README, vídeo de 2 min, documento de 2 páginas, licencia y hashes.</li>
+<li>No seguir optimizando después de generar la entrega final reproducible.</li>
+</ul>
+<hr />
+<h2 id="10-riesgos-transversales-y-remedies">10. Riesgos transversales y remedies</h2>
+<h3 id="101-empaquetado-y-reproducibilidad">10.1 Empaquetado y reproducibilidad</h3>
+<ul>
+<li>La raíz <code>/home/fz/proyectos/microscopia</code> <strong>no es un repositorio Git</strong>.</li>
+<li><code>beat_rl_stem/</code> y <code>agent_sem3d/</code> tampoco son repositorios Git.</li>
+<li>En EDMORE, <code>challenges/column-reverse-engineering/ult_sol/</code> y <code>challenges/sem_3d_surface/</code> están sin versionar.</li>
+<li><code>agent_sem3d/</code> ocupa ~36 GB, sobre todo runs/datasets.</li>
+</ul>
+<p><strong>Remedy:</strong> crear un repositorio nuevo y limpio con sólo código propio, modelos pequeños, scripts, requirements y figuras. No publicar runs de 36 GB ni venvs. Fijar commits de dependencias.</p>
+<h3 id="102-licencias">10.2 Licencias</h3>
+<ul>
+<li><code>beat_rl_stem/</code> y la raíz: MIT.</li>
+<li>EDMORE/MLM3_Challenges: Apache-2.0, con <code>NOTICE</code>.</li>
+<li>SEM-FASTGym: MIT; dataset CC BY 4.0.</li>
+<li>AtomFab: MIT más notices de LAMMPS/GPL-2.0 y fórmulas Apache-2.0.</li>
+<li>TEM-view local: All Rights Reserved; no copiar ni redistribuir.</li>
+<li>Kit TEM-view hackathon: permite usar el commit fijado y publicar resultados propios, pero no redistribuir TEM-view entero.</li>
+</ul>
+<p><strong>Remedy:</strong> un <code>THIRD_PARTY_NOTICES.md</code>; código propio bajo MIT/Apache según el reto; datasets derivados con CC BY; no incluir código TEM-view.</p>
+<h3 id="103-el-riesgo-de-hacer-el-reto-equivocado">10.3 El riesgo de “hacer el reto equivocado”</h3>
+<p>El error más caro no es fallar un método: es gastar las tres horas en un reto que luego no admite entrega parcial, usa truth/practice-only o exige hardware. Por eso los gates y las preguntas de Slack van antes del entrenamiento.</p>
+<hr />
+<h2 id="11-retos-que-no-conviene-atacar-en-1517-de-diciembre">11. Retos que no conviene atacar en 15–17 de diciembre</h2>
+<ul>
+<li><strong>2.5, 2.7, 2.8, 3.11, 3.12, 3.13:</strong> varios subproblemas o adaptación grande.</li>
+<li><strong>3.1, 3.15–3.17, 3.4:</strong> acceso a hardware/invitación.</li>
+<li><strong>3.2/3.3:</strong> repositorio INL aún no público y muchas tareas.</li>
+<li><strong>1.4, 1.5, 1.7, 2.1, 2.11:</strong> dominio y datos fuera del perfil del equipo.</li>
+</ul>
+<p>Se pueden presentar como “future work”, pero no deben ser la entrega principal.</p>
+<hr />
+<h2 id="12-conclusion">12. Conclusión</h2>
+<p>El tablero confirma que el mercado de este año apunta claramente a <strong>control autónomo, gemelos digitales, UQ y decisión de cuándo parar</strong>. El equipo tiene activos reales en casi todas esas áreas, pero también dos trampas: medir “95 %” en un entorno que no es el reto y usar atajos del gemelo que no existen en un microscopio real.</p>
+<p>La decisión más sólida para el evento es:</p>
+<ul>
+<li><strong>3.25 si se prioriza completar y repetir una entrega limpia</strong>;</li>
+<li><strong>3.8 si el spike demuestra que el corrector Ronchigram es resoluble y se acepta el riesgo</strong>;</li>
+<li><strong>3.23 sólo después de corregir el path de inferencia y confirmar S2/S3</strong>.</li>
+</ul>
+<p>En los tres casos, la narrativa común es la misma y encaja con la rúbrica: <strong>observación física → decisión con presupuesto → control seguro → evaluación honesta en condiciones no vistas</strong>.</p>
+<hr />
+<h2 id="13-fuentes">13. Fuentes</h2>
+<ul>
+<li>Miro: <a href="https://miro.com/app/board/uXjVH5mMH78=/?share_link_id=878404743989">https://miro.com/app/board/uXjVH5mMH78=/?share_link_id=878404743989</a></li>
+<li>MLM3 Challenges: <a href="https://github.com/christophys/MLM3_Challenges">https://github.com/christophys/MLM3_Challenges</a></li>
+<li>TEM-view challenge kit: <a href="https://github.com/Advanced-EM/TEM-view-hackathon-2026">https://github.com/Advanced-EM/TEM-view-hackathon-2026</a></li>
+<li>SEM-FASTGym: <a href="https://github.com/zzy-kevin/SEM-FASTGym">https://github.com/zzy-kevin/SEM-FASTGym</a> y <a href="https://doi.org/10.5281/zenodo.25042491">https://doi.org/10.5281/zenodo.25042491</a></li>
+<li>AtomFab Gym: <a href="https://github.com/glorenz1/atomfab-gym">https://github.com/glorenz1/atomfab-gym</a></li>
+<li>Documentos internos: <code>docs/24-retos-probables-sponsors.md</code>, <code>docs/25-edmore-analisis-retos.md</code>, <code>docs/26-reto-2.4-ingenieria-inversa-columna.md</code>, <code>docs/27-reto-sem-3d-surface.md</code>, <code>docs/28-investigacion-reto-sem-3d.md</code>.</li>
+</ul>
+<nav class="pager">
+<a href="../docs/28-investigacion-reto-sem-3d.html"><span class="dir">← Anterior</span><br><span class="ttl">Investigación externa: 6 agentes evaluados</span></a>
+<a class="next" href="../docs/30-auditoria-reto-3-8-sem-3d-surface.html"><span class="dir">Siguiente →</span><br><span class="ttl">Auditoría: compatibilidad con el reto 3.8</span></a>
+</nav>
+</article>
+<aside class="toc"><div class="toc-title">En esta página</div>
+<a class="lvl2" href="#1-resumen-ejecutivo">1. Resumen ejecutivo</a>
+<a class="lvl3" href="#recomendacion-por-riesgo">Recomendación por riesgo</a>
+<a class="lvl3" href="#dictamen-operativo">Dictamen operativo</a>
+<a class="lvl2" href="#2-metodo-y-escala">2. Método y escala</a>
+<a class="lvl3" href="#21-extraccion-del-tablero">2.1 Extracción del tablero</a>
+<a class="lvl3" href="#22-escala-de-factibilidad">2.2 Escala de factibilidad</a>
+<a class="lvl3" href="#23-evidencia-usada">2.3 Evidencia usada</a>
+<a class="lvl2" href="#3-ranking-corto">3. Ranking corto</a>
+<a class="lvl2" href="#4-reto-recomendado-325-fast-and-robust-afas-on-sem">4. Reto recomendado: 3.25 — Fast and Robust AFAS on SEM</a>
+<a class="lvl3" href="#41-que-ofrece-el-reto">4.1 Qué ofrece el reto</a>
+<a class="lvl3" href="#42-por-que-encaja-con-nosotros">4.2 Por qué encaja con nosotros</a>
+<a class="lvl3" href="#43-propuesta-diferenciada-no-repetir-el-onnx">4.3 Propuesta diferenciada: no repetir el ONNX</a>
+<a class="lvl3" href="#44-puerta-de-esta-noche-para-325">4.4 Puerta de esta noche para 3.25</a>
+<a class="lvl2" href="#5-mayor-techo-38-autonomous-temstem-alignment">5. Mayor techo: 3.8 — Autonomous TEM/STEM Alignment</a>
+<a class="lvl3" href="#51-hecho-verificado">5.1 Hecho verificado</a>
+<a class="lvl3" href="#52-que-se-transfiere-y-que-no">5.2 Qué se transfiere y qué no</a>
+<a class="lvl3" href="#53-metodo-recomendado-no-ppo-generico">5.3 Método recomendado, no PPO genérico</a>
+<a class="lvl3" href="#54-puerta-de-salida">5.4 Puerta de salida</a>
+<a class="lvl3" href="#55-licencia">5.5 Licencia</a>
+<a class="lvl2" href="#6-auditoria-critica-de-los-activos-que-parecen-listos">6. Auditoría crítica de los activos que parecen “listos”</a>
+<a class="lvl3" href="#61-323-superficies-sem-3-d">6.1 3.23 — superficies SEM 3-D</a>
+<a class="lvl3" href="#62-24-ingenieria-inversa-de-la-columna">6.2 2.4 — ingeniería inversa de la columna</a>
+<a class="lvl3" href="#63-el-95-de-rl_stem-no-prueba-nada-sobre-38">6.3 El 95 % de RL_STEM++ no prueba nada sobre 3.8</a>
+<a class="lvl2" href="#7-matriz-completa-de-factibilidad">7. Matriz completa de factibilidad</a>
+<a class="lvl3" href="#71-grupo-1-data-analysis-reconstruction">7.1 Grupo 1 — Data Analysis &amp; Reconstruction</a>
+<a class="lvl3" href="#72-grupo-2-physics-discovery">7.2 Grupo 2 — Physics Discovery</a>
+<a class="lvl3" href="#73-grupo-3-active-experiment">7.3 Grupo 3 — Active Experiment</a>
+<a class="lvl2" href="#8-plan-de-decision-antes-de-medianoche">8. Plan de decisión antes de medianoche</a>
+<a class="lvl3" href="#81-preguntas-obligatorias-en-slack">8.1 Preguntas obligatorias en Slack</a>
+<a class="lvl3" href="#82-gates-en-paralelo-maximo-dos-horas-por-candidato">8.2 Gates en paralelo, máximo dos horas por candidato</a>
+<a class="lvl3" href="#83-decision">8.3 Decisión</a>
+<a class="lvl2" href="#9-plan-si-se-elige-325">9. Plan si se elige 3.25</a>
+<a class="lvl3" href="#15-de-diciembre">15 de diciembre</a>
+<a class="lvl3" href="#16-de-diciembre">16 de diciembre</a>
+<a class="lvl3" href="#17-de-diciembre">17 de diciembre</a>
+<a class="lvl2" href="#10-riesgos-transversales-y-remedies">10. Riesgos transversales y remedies</a>
+<a class="lvl3" href="#101-empaquetado-y-reproducibilidad">10.1 Empaquetado y reproducibilidad</a>
+<a class="lvl3" href="#102-licencias">10.2 Licencias</a>
+<a class="lvl3" href="#103-el-riesgo-de-hacer-el-reto-equivocado">10.3 El riesgo de “hacer el reto equivocado”</a>
+<a class="lvl2" href="#11-retos-que-no-conviene-atacar-en-1517-de-diciembre">11. Retos que no conviene atacar en 15–17 de diciembre</a>
+<a class="lvl2" href="#12-conclusion">12. Conclusión</a>
+<a class="lvl2" href="#13-fuentes">13. Fuentes</a>
+</aside>
+</div></div>
+<div class="search-overlay" id="search-overlay">
+  <div class="search-panel">
+    <input id="search-input" type="search" placeholder="Buscar conceptos, resultados, comandos…" autocomplete="off">
+    <div class="search-results" id="search-results"></div>
+    <div class="search-hint"><span><kbd>↵</kbd> abrir</span><span><kbd>↑</kbd><kbd>↓</kbd> navegar</span><span><kbd>Esc</kbd> cerrar</span></div>
+  </div>
+</div>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

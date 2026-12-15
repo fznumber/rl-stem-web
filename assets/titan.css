@@ -1,0 +1,54 @@
+/* demo-titan.html — estilos propios (la base viene de assets/demo.css) */
+
+.grid{
+  display:grid;
+  grid-template-columns:340px minmax(0,1fr) 420px;
+  grid-template-areas:
+    "acq obs fit"
+    "acq score fit"
+    "log log log";
+  gap:12px;padding:0 18px 14px;
+}
+.pA{grid-area:acq} .pC{grid-area:obs} .pD{grid-area:fit}
+.pE{grid-area:score} .pF{grid-area:log}
+.panel{background:var(--panel);border:1px solid var(--grid);border-radius:10px;
+       padding:10px 12px 12px;min-width:0}
+.panel h2{font-size:.84rem;margin:0 0 8px;color:var(--fg);font-weight:600;text-align:center}
+.pD{background:var(--panel2);display:flex;flex-direction:column}
+.pF{background:var(--panel2)}
+.pA .ron img{width:100%;max-width:320px;margin:0 auto;display:block}
+.canvaswrap{position:relative}
+.canvaswrap canvas{width:100%;display:block}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.readout div{background:#21262d;border:1px solid var(--grid);border-radius:7px;padding:6px 8px;
+             display:flex;justify-content:space-between;align-items:baseline}
+.readout .k{color:var(--dim);font-size:.78rem}
+.readout .v{color:var(--fg);font-weight:700;font-size:.95rem;font-family:"SF Mono",monospace}
+.scores{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.scores .box{flex:1 1 120px;border:1px solid var(--grid);border-radius:8px;padding:7px 9px;
+             background:#21262d}
+.scores .box .lab{font-size:.72rem;color:var(--dim);text-transform:uppercase;letter-spacing:.03em}
+.scores .box .val{font-size:1.25rem;font-weight:700;font-family:"SF Mono",monospace}
+.scores .box.good .val{color:var(--good)} .scores .box.bad .val{color:var(--bad)}
+.scores .box.warn .val{color:var(--warn)}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;font-size:.76rem;color:var(--dim)}
+.legend .it{display:flex;align-items:center;gap:5px}
+.gl{display:inline-block;width:16px;height:0;border-top-width:2px;border-top-style:solid}
+.gl-line{border-color:#8b949e} .gl-dot{border-color:#4dd0e1;border-top-style:dotted;border-top-width:3px}
+.gl-cur{border-color:#fff} .gl-arch{border-color:#2ecc71} .gl-curr{border-color:#ff5555}
+.gl-box{border-color:#f1c40f;border-top-style:dashed}
+.log{height:220px;overflow:auto;font-family:"SF Mono",DejaVu Sans Mono,monospace;font-size:.76rem;
+     line-height:1.5;color:var(--log)}
+.log .l-good{color:var(--good)} .log .l-bad{color:var(--bad)} .log .l-warn{color:var(--warn)}
+.log .l-head{color:var(--vlm);font-weight:700}
+.anat{max-width:1080px;margin:6px auto 50px;padding:18px 22px;background:var(--panel);
+      border:1px solid var(--grid);border-radius:10px}
+.anat h2{font-size:1.02rem;margin:0 0 8px}
+.anat ol{margin:8px 0 8px 20px;padding:0}
+.anat li{margin:6px 0;font-size:.9rem}
+.anat .note{color:var(--dim);font-size:.85rem;margin-top:12px}
+.ttip{position:absolute;pointer-events:none;background:#000000dd;color:#fff;padding:4px 8px;
+      border-radius:6px;font-size:.76rem;z-index:5;white-space:nowrap}
+@media (max-width:1100px){
+  .grid{grid-template-columns:1fr;grid-template-areas:"acq" "obs" "fit" "score" "log"}
+}

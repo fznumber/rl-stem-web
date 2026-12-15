@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>30 · Auditoría: compatibilidad con el reto 3.8 — RL_STEM++</title>
+<meta name="description" content="Contraste ejecutable entre el contrato oficial align(tem, task) y el kit SEM: veredicto no compatible, tabla PASS/FAIL, auditoría del estado oculto y criterios de aceptación.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d9488'/%3E%3Ctext x='16' y='22' font-size='16' font-family='monospace' font-weight='bold' fill='white' text-anchor='middle'%3ER%2C%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css?v=1795545977">
+<script>(function(){try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+<script>window.__BASE__="../";</script>
+<header class="topbar">
+  <button class="icon-btn hamburger" id="hamburger" aria-label="Menú">☰</button>
+  <a class="brand" href="../index.html">
+    <span class="logo">R</span>
+    <span>RL_STEM<span style="color:var(--accent)">++</span> <span class="sub">· documentación</span></span>
+  </a>
+  <span class="spacer"></span>
+  <a class="icon-btn" href="../demo.html" title="Reproductor interactivo del episodio 15">🎬 <span class="label">Demo interactiva</span></a>
+  <a class="icon-btn" href="../temview/" title="TEM-view: microscopio electrónico interactivo (ES/EN)">🔬 <span class="label">Microscopio TEM</span></a>
+  <button class="icon-btn search-btn" id="search-button">
+    🔍 <span class="label">Buscar en la documentación</span> <kbd>Ctrl K</kbd>
+  </button>
+  <button class="icon-btn" id="theme-toggle" aria-label="Cambiar tema">🌙</button>
+</header>
+<div class="sidebar-backdrop"></div>
+<div class="layout">
+<nav class="sidebar">
+<div class="group">Portada</div>
+<a href="../docs/index.html"><span class="num">⌂</span><span>Índice</span></a>
+<div class="group">Curso</div>
+<a href="../docs/00-conceptos-microscopia.html"><span class="num">00</span><span>Conceptos de microscopía</span></a>
+<a href="../docs/10-glosario-acronimos.html"><span class="num">10</span><span>Glosario de acrónimos</span></a>
+<div class="group">Investigación</div>
+<a href="../docs/01-competicion.html"><span class="num">01</span><span>La competición</span></a>
+<a href="../docs/02-ganadores-2024-2025.html"><span class="num">02</span><span>Ganadores 2024-2025</span></a>
+<a href="../docs/03-analisis-proyectos.html"><span class="num">03</span><span>Análisis del podio 2025</span></a>
+<a href="../docs/04-patrones-y-estrategia.html"><span class="num">04</span><span>Patrones y estrategia</span></a>
+<a href="../docs/05-recursos-y-preparacion.html"><span class="num">05</span><span>Recursos y preparación</span></a>
+<a href="../docs/06-questions-slack.html"><span class="num">06</span><span>Cuestionario Slack</span></a>
+<a href="../docs/11-vanguardia-digital-twins-2026.html"><span class="num">11</span><span>Vanguardia 2026: digital twins</span></a>
+<a href="../docs/16-del-microscopio-al-modelo.html"><span class="num">16</span><span>Del microscopio al modelo</span></a>
+<a href="../docs/17-enlaces-de-interes.html"><span class="num">17</span><span>Enlaces de interés</span></a>
+<div class="group">RL_STEM++</div>
+<a href="../docs/07-auditoria-sindy-rl-stem.html"><span class="num">07</span><span>Auditoría SINDy a RL_STEM</span></a>
+<a href="../docs/08-fase3-agentes.html"><span class="num">08</span><span>Benchmark de agentes</span></a>
+<a href="../docs/09-plantilla-entrega.html"><span class="num">09</span><span>Plantilla de entrega</span></a>
+<a href="../docs/12-el-problema-exacto.html"><span class="num">12</span><span>El problema exacto</span></a>
+<a href="../docs/13-lecciones-diagnostico.html"><span class="num">13</span><span>Diagnóstico: techo y guardas</span></a>
+<a href="../docs/14-comparativa-solucion-vs-competencia.html"><span class="num">14</span><span>Nosotros vs. H-051</span></a>
+<a href="../docs/15-copiloto-conversacional.html"><span class="num">15</span><span>Copiloto conversacional</span></a>
+<div class="group">TEM-view</div>
+<a href="../docs/18-tem-view-proyecto.html"><span class="num">18</span><span>TEM-view: el microscopio interactivo</span></a>
+<a href="../docs/19-tem-view-python.html"><span class="num">19</span><span>TEM-view: Python por dentro</span></a>
+<a href="../docs/20-tem-view-realismo.html"><span class="num">20</span><span>TEM-view: ¿cuánta física hay?</span></a>
+<a href="../docs/21-tem-view-telemetria.html"><span class="num">21</span><span>TEM-view: telemetría anónima y dataset</span></a>
+<a href="../docs/22-reto-dosis-crio.html"><span class="num">22</span><span>Reto: dosis mínima, resolución máxima</span></a>
+<div class="group">Hackathon 3</div>
+<a href="../docs/31-estado-solucion-sem-3d-surface.html"><span class="num">31</span><span>Estado actual de la solución SEM 3-D</span></a>
+<a href="../docs/27-reto-sem-3d-surface.html"><span class="num">27</span><span>Reto: superficies 3-D en SEM</span></a>
+<a href="../docs/28-investigacion-reto-sem-3d.html"><span class="num">28</span><span>Investigación externa: 6 agentes evaluados</span></a>
+<a href="../docs/29-analisis-factibilidad-retos-oficiales-2026.html"><span class="num">29</span><span>Inventario y factibilidad de los 62 retos</span></a>
+<a href="../docs/30-auditoria-reto-3-8-sem-3d-surface.html" class="active"><span class="num">30</span><span>Auditoría: compatibilidad con el reto 3.8</span></a>
+<a href="../docs/26-reto-2.4-ingenieria-inversa-columna.html"><span class="num">26</span><span>Reto 2.4: ingeniería inversa</span></a>
+<a href="../docs/25-edmore-analisis-retos.html"><span class="num">25</span><span>EDMORE: la app oficial</span></a>
+<a href="../docs/24-retos-probables-sponsors.html"><span class="num">24</span><span>Retos probables por sponsor</span></a>
+<a href="../docs/23-sintesis-investigacion-llm.html"><span class="num">23</span><span>Síntesis multi-LLM</span></a>
+</nav>
+<div class="main"><article class="prose">
+<div class="doc-meta"><span class="badge amber">Auditoría de cumplimiento</span><span>docs/30-auditoria-reto-3-8-sem-3d-surface.md</span><span>·</span><span>ML for Microscopy Hackathon 3</span></div>
+<h1 id="30-auditoria-de-compatibilidad-con-el-reto-38-autonomous-temstem-alignment">30 · Auditoría de compatibilidad con el reto 3.8 — Autonomous TEM/STEM Alignment</h1>
+<blockquote>
+<p><strong>Fecha:</strong> 14 de diciembre de 2026<br />
+<strong>Reto auditado:</strong> <code>Advanced-EM/TEM-view-hackathon-2026/challenges/02-auto-alignment</code><br />
+<strong>Implementación auditada:</strong> <code>EDMORE/challenges/sem_3d_surface/</code></p>
+</blockquote>
+<h2 id="1-veredicto">1. Veredicto</h2>
+<p><strong>La implementación auditada no puede presentarse como solución del reto 3.8.</strong></p>
+<p>No es un problema de ajustar parámetros: el código auditado pertenece al reto <strong>3.23 — SEM: 3-D Surfaces</strong>, tiene otra física, otra API, otro objetivo, otro scorer y otro formato de entrega. En el evaluador oficial del 3.8 falla antes de ejecutar el agente porque no existe la función requerida <code>align(tem, task)</code>.</p>
+<p>Además, aunque se quisiera readaptar, el camino de producción usa <code>TwinStatus</code>, <code>TwinProbe</code> y <code>TwinColumn</code>; el proxy oficial del 3.8 sólo permite <code>set</code>, <code>command</code>, <code>aberrations</code>, <code>acquire</code>, <code>analyze</code>, <code>state</code> y <code>step</code>, y elimina información que permite reconstruir el estado óptico oculto.</p>
+<p>Por tanto:</p>
+<ul>
+<li><strong>Para 3.23:</strong> es la base de trabajo, pero requiere corregir el uso de APIs de práctica y canonicalizar el paquete.</li>
+<li><strong>Para 3.8:</strong> requiere una implementación nueva contra el kit oficial de TEM-view. La reutilización útil es conceptual —búsqueda de foco, nitidez, FFT, sub-paso y parada por confianza—, no el flujo EDMORE/SmartSEM actual.</li>
+</ul>
+<hr />
+<h2 id="2-contrato-ejecutable-del-reto-38">2. Contrato ejecutable del reto 3.8</h2>
+<p>El README y el evaluador oficiales fijan el contrato:</p>
+<ol>
+<li>Entregar un fichero Python con:</li>
+</ol>
+<pre><code class="language-python">def align(tem, task):
+    ...
+</code></pre>
+<ol start="2">
+<li><code>task</code> contiene <code>id</code>, <code>target</code>, <code>task</code> y <code>budget</code>.</li>
+<li><code>tem</code> es un proxy sellado; sólo se permiten:</li>
+</ol>
+<pre><code class="language-text">set, command, aberrations, acquire, analyze, state, step
+</code></pre>
+<ol start="4">
+<li>El proxy bloquea <code>score</code>, <code>reveal</code>, <code>challenge</code> y el acceso interno.</li>
+<li><code>acquire()</code> entrega arrays y calibración, sin estado oculto.</li>
+<li><code>analyze()</code> elimina <code>truth</code> y <code>summary</code>.</li>
+<li><code>state()</code> y <code>aberrations()</code> eliminan el <code>Cs</code> verdadero.</li>
+<li>Cada <code>acquire()</code> o <code>analyze()</code> consume presupuesto.</li>
+<li>Hay dos tareas:</li>
+</ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Task</th>
+<th style="text-align: right;">Presupuesto</th>
+<th style="text-align: right;">Tiempo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tem-focus-stig</code></td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">120 s</td>
+</tr>
+<tr>
+<td><code>corrector-ronch</code></td>
+<td style="text-align: right;">150</td>
+<td style="text-align: right;">300 s</td>
+</tr>
+</tbody>
+</table></div>
+<ol start="10">
+<li>El estado final se puntúa con la óptica verdadera y las seeds finales son secretas.</li>
+<li>La submission debe ser autocontenida salvo NumPy, SciPy, scikit-image, Torch y JAX.</li>
+</ol>
+<p><strong>Fuentes:</strong> <code>challenges/02-auto-alignment/README.md</code> líneas 15–54; <code>evaluate.py</code> líneas 37–46, 68–113 y 126–140; <code>kit/temview_kit/__init__.py</code> líneas 154–209.</p>
+<hr />
+<h2 id="3-que-es-realmente-la-carpeta-auditada">3. Qué es realmente la carpeta auditada</h2>
+<p><code>EDMORE/challenges/sem_3d_surface/</code> se identifica explícitamente como:</p>
+<pre><code class="language-json">{
+  &quot;id&quot;: &quot;sem_3d_surface&quot;,
+  &quot;source&quot;: &quot;MLM3_Challenges/sem_3d_surface&quot;,
+  &quot;tasks&quot;: [&quot;S2-a&quot;, &quot;S2-b&quot;, &quot;S2-c&quot;, &quot;S2-d&quot;],
+  &quot;python&quot;: {
+    &quot;module&quot;: &quot;sem_agent.agent&quot;,
+    &quot;entrypoint&quot;: &quot;python -m sem_agent.agent --task &lt;TASK&gt; --seed &lt;SEED&gt; ...&quot;
+  }
+}
+</code></pre>
+<p>Su objetivo es reconstruir una superficie SEM 3-D mediante focus stacking: imagen a foco total, WD por píxel y mapa de alturas. No es una función de alineación TEM.</p>
+<p>La búsqueda en sus 18 ficheros Python no encuentra <code>def align(tem, task)</code>. La única coincidencia es <code>Collector.align_instrument()</code>, un método distinto que anula astigmatismo y apertura en el gemelo SEM.</p>
+<p>Al ejecutar el evaluador oficial con esa carpeta como submission, el resultado es:</p>
+<pre><code class="language-text">AttributeError: 'NoneType' object has no attribute 'loader'
+</code></pre>
+<p>El evaluador espera un fichero Python, no un directorio, y después exige <code>align</code>.</p>
+<p>Añadir un wrapper simple tampoco funcionaría: el proxy oficial entrega <code>task["id"]</code> con valores <code>tem-focus-stig</code>/<code>corrector-ronch</code>, un <code>budget</code> de 60/150 y un <code>target</code> TEM/STEM. El código auditado espera una <code>Session</code> SEM, tareas <code>S2-a</code>–<code>S2-d</code> y un <code>max_frames</code>. Además, <code>Collector</code> accede a <code>session.twin</code>, atributo que el proxy no expone y bloquea por el prefijo <code>_</code>.</p>
+<hr />
+<h2 id="4-tabla-pass-fail-parcial">4. Tabla PASS / FAIL / PARCIAL</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Regla oficial 3.8</th>
+<th>Implementación auditada</th>
+<th style="text-align: right;">Estado</th>
+<th>Evidencia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Un fichero Python con <code>align(tem, task)</code></td>
+<td>Sólo existe <code>run_cycle()</code> y <code>Collector.align_instrument()</code></td>
+<td style="text-align: right;"><strong>FAIL</strong></td>
+<td><code>agent/sem_agent/agent.py:100</code>; <code>collector.py:143</code></td>
+</tr>
+<tr>
+<td>Entorno oficial TEM-view + kit</td>
+<td>Usa <code>mlm3.sem.open_session()</code> y SmartSEM/EDMORE</td>
+<td style="text-align: right;"><strong>FAIL</strong></td>
+<td><code>agent.py:22,112</code>; <code>collector.py</code></td>
+</tr>
+<tr>
+<td>Sólo API pública del proxy</td>
+<td>Usa <code>Get</code>, <code>Set</code>, <code>TwinStatus</code>, <code>TwinProbe</code>, <code>TwinColumn</code></td>
+<td style="text-align: right;"><strong>FAIL</strong></td>
+<td><code>collector.py:41,52,66,70,122,129,165,335,339</code></td>
+</tr>
+<tr>
+<td>Sin lectura de estado oculto</td>
+<td><code>TwinStatus</code> devuelve astigmatismo y descentrado ocultos</td>
+<td style="text-align: right;"><strong>FAIL</strong></td>
+<td><code>collector.py:143–189</code></td>
+</tr>
+<tr>
+<td><code>tem-focus-stig</code></td>
+<td>No implementada</td>
+<td style="text-align: right;"><strong>FAIL</strong></td>
+<td>No existe <code>align</code></td>
+</tr>
+<tr>
+<td><code>corrector-ronch</code></td>
+<td>No implementada</td>
+<td style="text-align: right;"><strong>FAIL</strong></td>
+<td>No existe <code>align</code></td>
+</tr>
+<tr>
+<td>Budget 60/150 y contador</td>
+<td>No hay contador compatible con <code>Sealed</code></td>
+<td style="text-align: right;"><strong>FAIL</strong></td>
+<td><code>run_cycle()</code> no recibe <code>budget</code></td>
+</tr>
+<tr>
+<td>Timeouts 120/300 s</td>
+<td>No hay timeout del submission</td>
+<td style="text-align: right;"><strong>FAIL</strong></td>
+<td><code>run_cycle()</code> no recibe límite de tiempo</td>
+</tr>
+<tr>
+<td>Scorer/secret seeds 3.8</td>
+<td>Usa <code>mlm3.sem.score.score_s2()</code></td>
+<td style="text-align: right;"><strong>FAIL</strong></td>
+<td><code>agent.py:23,163</code></td>
+</tr>
+<tr>
+<td>Resultado esperado</td>
+<td>Devuelve imagen fused, mapa de alturas y PLY</td>
+<td style="text-align: right;"><strong>FAIL</strong></td>
+<td><code>agent.py:160–188</code></td>
+</tr>
+<tr>
+<td>Self-contained con librerías permitidas</td>
+<td>Depende de EDMORE, <code>mlm3.sem</code>, Pillow y NPZ propios</td>
+<td style="text-align: right;"><strong>FAIL</strong></td>
+<td>imports y <code>challenge.json:19–27</code></td>
+</tr>
+<tr>
+<td>Entrada independiente</td>
+<td>Vive dentro de EDMORE y el plugin ejecuta otro entrypoint</td>
+<td style="text-align: right;"><strong>FAIL</strong></td>
+<td><code>plugin/index.js:55–83</code></td>
+</tr>
+<tr>
+<td>Uso offline de truth para entrenamiento</td>
+<td>En parte sí, pero para etiquetas de superficie, no de aberraciones</td>
+<td style="text-align: right;"><strong>PARCIAL/NO APLICABLE</strong></td>
+<td><code>dataset.py:67</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="5-auditoria-detallada-del-estado-oculto">5. Auditoría detallada del estado oculto</h2>
+<h3 id="51-twinstatus-revela-desalineaciones">5.1 <code>TwinStatus</code> revela desalineaciones</h3>
+<p><code>Collector.align_instrument()</code> obtiene:</p>
+<pre><code class="language-python">optics = self.twin.TwinStatus()[&quot;optics&quot;]
+</code></pre>
+<p>y de ahí usa <code>astig_xy_um</code> y <code>aperture_offset_pct</code> para anularlos offsets:</p>
+<pre><code class="language-python">self.twin.Set(stig_param, current - 2.0 * float(xy[index]))
+self.twin.Set(align_param, current - float(offset[index]))
+</code></pre>
+<p>El comentario lo presenta como “column report”, pero esos valores corresponden a la desalineación oculta del gemelo. En un microscopio real no se obtiene el error real de astigmatismo o de centrado de apertura como una coordenada oculta lista para restar.</p>
+<p>Para 3.8, la corrección debe salir de la imagen: anillos de Thon, simetría de la Ronchigram, movimiento de la imagen o deriva de foco.</p>
+<h3 id="52-twinprobe-y-twincolumn-son-atajos-de-simulacion">5.2 <code>TwinProbe</code> y <code>TwinColumn</code> son atajos de simulación</h3>
+<p><code>measure_dof()</code> usa <code>TwinProbe</code> para obtener <code>d50</code> y <code>TwinColumn</code> como fallback. Estas APIs no están en la lista permitido por <code>evaluate.py</code>. En el proxy 3.8 una llamada como <code>tem.TwinProbe(...)</code> produciría <code>PermissionError</code>.</p>
+<h3 id="53-el-test-truth-free-no-cubre-el-path-de-produccion">5.3 El test “truth-free” no cubre el path de producción</h3>
+<p><code>test_planner_truth_free.py</code> bloquea <code>TwinLastTruth</code> y <code>TwinTruth</code>, pero:</p>
+<ul>
+<li>el <code>FakeTwin</code> implementa y permite <code>TwinColumn</code> (<code>líneas 60–61</code>);</li>
+<li>no implementa <code>TwinStatus</code>;</li>
+<li>prueba <code>Planner.wd_ladder()</code> y <code>probe_relief()</code>, pero no <code>run_cycle()</code>;</li>
+<li><code>run_cycle()</code> sí llama <code>align_instrument()</code> y <code>measure_dof()</code> (<code>agent.py:131,140</code>).</li>
+</ul>
+<p>El test puede pasar aunque el loop real use información privilegiada. De hecho, los <strong>8 tests del paquete pasan</strong> (<code>Ran 8 tests ... OK</code>), pero no demuestran cumplimiento del 3.8 porque no ejercitan el loop de producción ni el proxy oficial. Para 3.8 hace falta un test sobre <code>align(tem, task)</code> completo y un proxy que lance excepción ante cualquier método no permitido.</p>
+<h3 id="54-el-guard-del-plugin-no-protege-las-llamadas-python-directas">5.4 El guard del plugin no protege las llamadas Python directas</h3>
+<p><code>plugin/index.js</code> bloquea herramientas MCP por nombre (<code>ground_truth</code>, <code>new_misalignment</code>, <code>last_truth</code>). Sin embargo, el plugin lanza un proceso Python que recibe el objeto gemelo y ese proceso llama directamente a <code>TwinStatus</code>, <code>TwinProbe</code> y <code>TwinColumn</code>. Un guard de <code>ctx.tools</code> no intercepta esas llamadas Python.</p>
+<p>Por eso la declaración <code>truthOnInferencePath: false</code> de <code>challenge.json</code> no está garantizada por la implementación actual. Para 3.8 el bloqueo debe estar en el propio proxy/scorer y verificarse sobre <code>align()</code>.</p>
+<h3 id="55-last_truth-en-entrenamiento-no-es-el-problema-principal">5.5 <code>last_truth</code> en entrenamiento no es el problema principal</h3>
+<p>El reto 3.8 permite generar datos localmente con <code>tem.challenge()</code>/<code>tem.reveal()</code> y entrenar un modelo. Por tanto, usar truth <strong>offline</strong> para crear etiquetas no está prohibido.</p>
+<p>El problema es que las etiquetas actuales son <code>wd_true_m</code>, <code>height_nm</code> y <code>material</code> para superficies SEM. No describen las aberraciones ocultas que 3.8 necesita estimar. El modelo ridge actual no se puede reutilizar para <code>tem-focus-stig</code> ni <code>corrector-ronch</code>.</p>
+<hr />
+<h2 id="6-que-se-puede-reutilizar-y-que-no">6. Qué se puede reutilizar y qué no</h2>
+<h3 id="reutilizable-como-idea-o-componente-pequeno">Reutilizable como idea o componente pequeño</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Activo</th>
+<th>Uso posible en 3.8</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>probe.py</code></td>
+<td>Patrón de búsqueda grueso → fino por nitidez, adaptado a defocus/knobs de TEM-view</td>
+</tr>
+<tr>
+<td><code>reconstruct.py: sharpness_stack</code>, FFT y sub-paso</td>
+<td>Features de foco y refinado de pico para CTF/Ronchigram</td>
+</tr>
+<tr>
+<td><code>beat_rl_stem/ronchigram.py</code></td>
+<td>Base física y normalización; requiere reescritura para magnitudes/ángulos y n-fold de TEM-view</td>
+</tr>
+<tr>
+<td><code>beat_rl_stem/agents.py</code></td>
+<td>Interfaz de agente, fallback, historial y guardas</td>
+</tr>
+<tr>
+<td><code>beat_rl_stem/evaluate_agents.py</code></td>
+<td>Seeds, métricas e intervalos</td>
+</tr>
+<tr>
+<td><code>agent_sem3d</code></td>
+<td>Patrón general de evaluación instrument-time y ablations; no la API ni el modelo</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="no-reutilizable-directamente">No reutilizable directamente</h3>
+<ul>
+<li><code>collector.py</code>: está construido sobre SmartSEM/EDMORE.</li>
+<li><code>align_instrument()</code>: consume el error oculto.</li>
+<li><code>measure_dof()</code>: consume <code>TwinProbe/TwinColumn</code>.</li>
+<li><code>RidgeDepthModel</code>: estima profundidad de superficie, no aberraciones.</li>
+<li><code>plugin/index.js</code>: implementa una herramienta EDMORE, no el entrypoint del evaluador oficial.</li>
+<li><code>challenge.json</code>: describe S2-a…d y <code>score_s2</code>, no las dos tasks de 3.8.</li>
+</ul>
+<p><strong>Estimación de reutilización:</strong> aproximadamente 10–20 % conceptual; muy poco código ejecutable. No es una adaptación pequeña, sino un wrapper nuevo alrededor de un observador Ronchigram/CTF.</p>
+<hr />
+<h2 id="7-como-deberia-construirse-una-solucion-38-compatible">7. Cómo debería construirse una solución 3.8 compatible</h2>
+<h3 id="71-estructura-minima">7.1 Estructura mínima</h3>
+<pre><code class="language-text">TEM-view-challenge-3.8/
+├── submission.py          # def align(tem, task)
+├── requirements.txt       # sólo dependencias permitidas
+├── README.md
+├── models/                # sólo pesos propios, con licencia
+├── tests/
+│   ├── test_contract.py
+│   └── test_forbidden_api.py
+└── results/
+</code></pre>
+<p>El submission debe ser un único fichero importable por <code>evaluate.py</code>; el resto puede estar en paquetes instalados desde el mismo repositorio si el entrypoint carga el código propio.</p>
+<h3 id="72-tem-focus-stig">7.2 <code>tem-focus-stig</code></h3>
+<p>Punto de partida:</p>
+<ol>
+<li>Reproducir el baseline oficial (~94).</li>
+<li>Medir CTF/Thon rings desde <code>acquire()</code>.</li>
+<li>Corregir astigmatismo y defocus mediante <code>aberrations()</code>/<code>set()</code>.</li>
+<li>Usar <code>state()</code> sólo para conocer los knobs, nunca como verdad óptica.</li>
+<li>Reducir adquisiciones manteniendo score.</li>
+</ol>
+<h3 id="73-corrector-ronch">7.3 <code>corrector-ronch</code></h3>
+<p>Requiere una nueva observación→estado:</p>
+<ol>
+<li>Generar offline 500–2 000 episodios con el TEM-view fijado.</li>
+<li>Entrenar un inverse model <code>(Ronchigram, knobs) → aberración residual</code>.</li>
+<li>Usar componentes cartesianos para A1/B2/A2/A3 y C1/C3.</li>
+<li>Aplicar updates damped y verificar con una nueva imagen.</li>
+<li>Detener por confianza/meseta, no por una predicción puntual.</li>
+</ol>
+<p>Alternativa de menor riesgo: coordinate search image-only sobre C1/C3/A1/B2/A2/A3, con un budget de 30–120 imágenes.</p>
+<h3 id="74-contrato-de-seguridad">7.4 Contrato de seguridad</h3>
+<p>El test de integración debería:</p>
+<ul>
+<li>ejecutar <code>align()</code> con el <code>Proxy</code> oficial;</li>
+<li>permitir sólo los siete métodos documentados;</li>
+<li>lanzar excepción ante <code>TwinProbe</code>, <code>TwinStatus</code>, <code>TwinColumn</code>, <code>last_truth</code>, <code>reveal</code>, <code>score</code>, <code>challenge</code> y <code>_t</code>;</li>
+<li>contar cada adquisición/analysis;</li>
+<li>abortar a los 120/300 s;</li>
+<li>comprobar que ninguna seed de desarrollo se usa como prueba final.</li>
+</ul>
+<hr />
+<h2 id="8-criterios-de-aceptacion">8. Criterios de aceptación</h2>
+<p>Una futura solución 3.8 sólo debe considerarse válida si:</p>
+<ul>
+<li>[ ] <code>evaluate.py submission.py --seeds 1-10</code> ejecuta sin errores.</li>
+<li>[ ] El resultado medio de ambas tasks supera el baseline oficial.</li>
+<li>[ ] <code>used &lt;= 60</code> para TEM y <code>&lt;= 150</code> para corrector.</li>
+<li>[ ] Cada episodio termina dentro de 120/300 s.</li>
+<li>[ ] El test de API prohibida pasa.</li>
+<li>[ ] <code>state()</code> y <code>aberrations()</code> no contienen truth.</li>
+<li>[ ] No se llama a EDMORE, SmartSEM, <code>mlm3.sem</code> ni TEM-view fuera del kit fijado.</li>
+<li>[ ] La solución corre en un proceso limpio con las dependencias permitidas.</li>
+<li>[ ] El informe explica la física y los fallos, no sólo el score.</li>
+</ul>
+<hr />
+<h2 id="9-licencia-y-procedencia">9. Licencia y procedencia</h2>
+<ul>
+<li>EDMORE es Apache-2.0 y <code>MLM3_Challenges</code> también es Apache-2.0; deben conservarse sus <code>LICENSE</code> y <code>NOTICE</code> si se reutiliza código.</li>
+<li><code>challenges/sem_3d_surface/</code> figura actualmente como <strong>no versionado</strong> dentro de EDMORE (<code>??</code> en <code>git status</code>). Si se extrae como submission independiente, necesita incluir explícitamente licencia, atribución, autores y notices.</li>
+<li>El kit oficial de 3.8 usa una concesión específica del hackathon: permite usar y modificar TEM-view en el commit fijado y publicar resultados propios, pero prohíbe redistribuir TEM-view completo y uso comercial.</li>
+<li>No se encontró evidencia de que la carpeta auditada copie código de TEM-view; por tanto, el activo no queda automáticamente sujeto a la licencia PolyForm de TEM-view. Si se reutiliza código EDMORE/MLM3, deben respetarse sus atribuciones.</li>
+<li>La carpeta no incluye <code>LICENSE</code>, <code>COPYING</code>, <code>NOTICE</code> local ni cabecera de licencia; el estado de empaquetado standalone es <strong>parcial</strong>.</li>
+</ul>
+<hr />
+<h2 id="10-conclusion">10. Conclusión</h2>
+<p>La preocupación expresada es correcta: <strong>EDMORE no es el entorno oficial del reto 3.8</strong>. La carpeta <code>sem_3d_surface</code> es una solución del reto 3.23 y no una solución de alineación TEM.</p>
+<p>No obstante, corregir sólo el nombre del reto o cambiar los parámetros de EDMORE no es suficiente. Para 3.8 hay que escribir un <code>align(tem, task)</code> nuevo, trabajar exclusivamente contra el proxy sellado y resolver la estimación de aberraciones desde la imagen. El trabajo actual de 3.23 no reduce de forma importante ese plazo técnico.</p>
+<p>Esta auditoría no invalida el trabajo de 3.23: permite conservarlo como activo separado, pero evita presentarlo accidentalmente como una submission de 3.8.</p>
+<nav class="pager">
+<a href="../docs/29-analisis-factibilidad-retos-oficiales-2026.html"><span class="dir">← Anterior</span><br><span class="ttl">Inventario y factibilidad de los 62 retos</span></a>
+<a class="next" href="../docs/31-estado-solucion-sem-3d-surface.html"><span class="dir">Siguiente →</span><br><span class="ttl">Estado actual de la solución SEM 3-D</span></a>
+</nav>
+</article>
+<aside class="toc"><div class="toc-title">En esta página</div>
+<a class="lvl2" href="#1-veredicto">1. Veredicto</a>
+<a class="lvl2" href="#2-contrato-ejecutable-del-reto-38">2. Contrato ejecutable del reto 3.8</a>
+<a class="lvl2" href="#3-que-es-realmente-la-carpeta-auditada">3. Qué es realmente la carpeta auditada</a>
+<a class="lvl2" href="#4-tabla-pass-fail-parcial">4. Tabla PASS / FAIL / PARCIAL</a>
+<a class="lvl2" href="#5-auditoria-detallada-del-estado-oculto">5. Auditoría detallada del estado oculto</a>
+<a class="lvl3" href="#51-twinstatus-revela-desalineaciones">5.1 TwinStatus revela desalineaciones</a>
+<a class="lvl3" href="#52-twinprobe-y-twincolumn-son-atajos-de-simulacion">5.2 TwinProbe y TwinColumn son atajos de simulación</a>
+<a class="lvl3" href="#53-el-test-truth-free-no-cubre-el-path-de-produccion">5.3 El test “truth-free” no cubre el path de producción</a>
+<a class="lvl3" href="#54-el-guard-del-plugin-no-protege-las-llamadas-python-directas">5.4 El guard del plugin no protege las llamadas Python directas</a>
+<a class="lvl3" href="#55-last_truth-en-entrenamiento-no-es-el-problema-principal">5.5 last_truth en entrenamiento no es el problema principal</a>
+<a class="lvl2" href="#6-que-se-puede-reutilizar-y-que-no">6. Qué se puede reutilizar y qué no</a>
+<a class="lvl3" href="#reutilizable-como-idea-o-componente-pequeno">Reutilizable como idea o componente pequeño</a>
+<a class="lvl3" href="#no-reutilizable-directamente">No reutilizable directamente</a>
+<a class="lvl2" href="#7-como-deberia-construirse-una-solucion-38-compatible">7. Cómo debería construirse una solución 3.8 compatible</a>
+<a class="lvl3" href="#71-estructura-minima">7.1 Estructura mínima</a>
+<a class="lvl3" href="#72-tem-focus-stig">7.2 tem-focus-stig</a>
+<a class="lvl3" href="#73-corrector-ronch">7.3 corrector-ronch</a>
+<a class="lvl3" href="#74-contrato-de-seguridad">7.4 Contrato de seguridad</a>
+<a class="lvl2" href="#8-criterios-de-aceptacion">8. Criterios de aceptación</a>
+<a class="lvl2" href="#9-licencia-y-procedencia">9. Licencia y procedencia</a>
+<a class="lvl2" href="#10-conclusion">10. Conclusión</a>
+</aside>
+</div></div>
+<div class="search-overlay" id="search-overlay">
+  <div class="search-panel">
+    <input id="search-input" type="search" placeholder="Buscar conceptos, resultados, comandos…" autocomplete="off">
+    <div class="search-results" id="search-results"></div>
+    <div class="search-hint"><span><kbd>↵</kbd> abrir</span><span><kbd>↑</kbd><kbd>↓</kbd> navegar</span><span><kbd>Esc</kbd> cerrar</span></div>
+  </div>
+</div>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>
