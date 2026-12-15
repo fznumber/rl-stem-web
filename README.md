@@ -1,7 +1,7 @@
 # web/ — sitio estático de la documentación
 
 Página web **HTML/CSS/JS a medida** (sin frameworks, sin dependencias de ejecución)
-que presenta los documentos `docs/00..32` y su índice con:
+que presenta los 33 documentos `docs/00..32` y su índice con:
 
 - portada con métricas clave del benchmark y tarjetas de cada documento
 - menú lateral agrupado + índice de anclas por página (scrollspy)
@@ -10,6 +10,8 @@ que presenta los documentos `docs/00..32` y su índice con:
 - navegación previo/siguiente, tablas responsivas sin desbordamiento, botón "copiar" en código
 - presentación navegable **🧠 ¿Qué es un LLM?** (`slides.html`, 14 diapositivas, ←/→, pantalla completa)
 - responsive (menú hamburguesa ≤980 px) e impresión
+- entrega descargable del reto 1.18: PDF de 2 páginas, MP4 de 110,8 s y SRT
+  enlazados desde el documento 32
 
 **Publicado en:** <https://fznumber.github.io/rl-stem-web/> — ver
 [§ Publicar](#publicar) (`./publish.sh`).
