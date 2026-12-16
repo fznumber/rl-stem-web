@@ -405,7 +405,7 @@
 <p><strong>Actualización del 15-dic</strong> (ver <code>docs/26-reto-2.4-ingenieria-inversa-columna.md</code>):
 hemos reimplementado el reto contra el <strong>contrato oficial</strong> (<code>mlm3.column_oracle</code>) y
 medido que el problema no era de datos sino de <strong>búsqueda</strong>: el coste directo no
-correlaciona con la accuracy (Spearman −0,140 sobre 128 muestras del prior), así
+correlaciona con la accuracy (Spearman −0,107 sobre 128 muestras del prior), así
 que la estrategia ganadora ya no es <em>seleccionar</em> un candidato sino <strong>combinar</strong>
 varios por mediana componente a componente, con una <strong>contracción al prior</strong> que
 corrige el sobre-disparo del ajuste por modelo.</p>
@@ -465,7 +465,7 @@ prior lo recupera (0,357), lo que sugiere que el mecanismo se sostiene pero que
 una corrida sola no es suficiente.</p>
 <p><strong>Gate para promover 2.4:</strong> el de arriba (2 de 3 semillas) más: versión del código
 publicada, JSON válido del scorer oficial y auditoría de cumplimiento
-(155 tests, incluido análisis del AST que garantiza que ninguna ruta de producción
+(167 tests, incluido análisis del AST que garantiza que ninguna ruta de producción
 lee <code>truth()</code>). L2/L3 no son una apuesta responsable para el evento.</p>
 <h3 id="63-el-95-de-rl_stem-no-prueba-nada-sobre-38">6.3 El 95 % de RL_STEM++ no prueba nada sobre 3.8</h3>
 <p>El resultado pertenece al env 2025: siete valores observados directamente, threshold 50 y 200 pasos. 3.8 evalúa óptica oculta en TEM-view, 60/150 adquisiciones, unidades y métricas distintas. Sirve como <strong>evidencia de experiencia y método</strong>, no como resultado del reto.</p>

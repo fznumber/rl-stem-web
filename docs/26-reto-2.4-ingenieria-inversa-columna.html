@@ -77,13 +77,17 @@
 entender el reto <strong>oficial</strong> 2.4 sin perderse en la física. Se explican qué se
 esconde, qué se puede medir, qué se puede demostrar que <strong>no</strong> se puede determinar,
 cómo se gana el score y <strong>qué hemos construido y medido hasta ahora</strong>.</p>
-<p><strong>Estado</strong>: <strong>15 de diciembre de 2026</strong>. El reto vive en el repositorio oficial
+<p><strong>Estado</strong>: <strong>16 de diciembre de 2026</strong>. El reto vive en el repositorio oficial
 <a href="https://github.com/christophys/MLM3_Challenges/tree/main/titan_column_L1"><code>christophys/MLM3_Challenges</code></a>
 (<code>titan_column_L1</code>), no en el kit de EDMORE. Nuestra implementación vive en
 <code>automatic_alignment/</code> y está <strong>medida</strong>: score oficial <strong>0,569</strong> en la semilla 3
 con el protocolo de mediana, y <strong>0,4805 de media en tres semillas de práctica</strong>
 frente a los 0,4274 del nominal. El gate de validación multiseed está <strong>cerrado</strong>
-(§8.12).</p>
+(§8.12). <strong>Aviso de honestidad (16-dic):</strong> al ejecutar el pipeline completo de
+punta a punta, el resultado reproducible baja a <strong>0,388</strong> —por debajo del
+nominal— porque dos de sus cinco miembros son malos y un solo miembro malo le
+cuesta ~0,05 de total a la mediana. La causa está medida y el arreglo en
+marcha (§8.13).</p>
 <p><strong>Idea en una frase</strong>: no es un reto de <em>machine learning</em> clásico; es un problema
 de <strong>identificación de sistemas</strong> —diseñar experimentos, medir imágenes, estimar
 18–52 parámetros y, sobre todo, decir con honestidad <strong>cuáles no se pueden saber</strong>.</p>
@@ -181,11 +185,25 @@ además emitir un <strong>mapa de identificabilidad</strong> (<code>well</code> 
 <td>sí</td>
 </tr>
 <tr>
+<td><strong>+ miembro de descenso directo recortado (5)</strong></td>
+<td style="text-align: right;"><strong>0,5545</strong></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;"><strong>0,5773</strong></td>
+<td>sí</td>
+</tr>
+<tr>
 <td>Artefacto archivado de EDMORE (histórico)</td>
 <td style="text-align: right;">0,5203</td>
 <td style="text-align: right;">0,565</td>
 <td style="text-align: right;">0,538</td>
 <td><strong>no</strong></td>
+</tr>
+<tr>
+<td><strong>Pipeline completo de punta a punta (5 miembros)</strong></td>
+<td style="text-align: right;">0,325</td>
+<td style="text-align: right;">0,483</td>
+<td style="text-align: right;"><strong>0,388</strong></td>
+<td>sí — <strong>por debajo del nominal</strong> (§8.13)</td>
 </tr>
 </tbody>
 </table></div>
@@ -237,12 +255,12 @@ además emitir un <strong>mapa de identificabilidad</strong> (<code>well</code> 
 </tbody>
 </table></div>
 <p>El scorer oficial del reto confirma <code>score 0.569 (accuracy 0.530, interval 0.628)</code>
-sobre nuestra entrega de la semilla 3. <strong>Primera vez que el pipeline vigente supera
+sobre la mediana de la semilla 3. <strong>Primera vez que el pipeline vigente supera
 al artefacto histórico</strong>, y lo hace sin que ninguna parte de la inferencia lea la
 verdad oculta.</p>
 <h3 id="02-la-estrategia-ganadora-en-tres-frases">0.2. La estrategia ganadora, en tres frases</h3>
 <ol>
-<li><strong>El coste directo no mide la accuracy</strong> (Spearman −0,140 sobre 128 muestras del
+<li><strong>El coste directo no mide la accuracy</strong> (Spearman −0,107 sobre 128 muestras del
    prior), así que <strong>no se selecciona</strong> un candidato: se <strong>combinan</strong> varios.</li>
 <li>Varias corridas independientes caen en cuencas distintas y fallan en
    <em>parámetros distintos</em>; la <strong>mediana componente a componente</strong> conserva, para cada
@@ -440,7 +458,7 @@ ponderada, con unidades de σ. La tentación es enorme.</p>
 <tbody>
 <tr>
 <td>128 muestras del prior (semilla 3)</td>
-<td>Spearman(coste, accuracy) = <strong>−0,140</strong>; ninguna de las 128 quedó por debajo del archivado</td>
+<td>Spearman(log₁₀ coste, accuracy) = <strong>−0,107</strong>; ninguna de las 128 quedó por debajo del archivado</td>
 </tr>
 <tr>
 <td>Descenso directo desde el mejor <code>θ</code> conocido</td>
@@ -694,7 +712,7 @@ el código vigente. Nuestra posición:</p>
 <tr>
 <td>Auditoría de cumplimiento</td>
 <td>no automatizada</td>
-<td><strong>155 tests</strong>, incluido análisis del AST</td>
+<td><strong>167 tests</strong>, incluido análisis del AST</td>
 </tr>
 </tbody>
 </table></div>
@@ -1672,7 +1690,7 @@ residual ponderada del ajuste:</p>
 <tbody>
 <tr>
 <td>Barrido de 128 muestras del prior (semilla 3)</td>
-<td>Spearman(coste, accuracy) = <strong>−0,140</strong>; <strong>ninguna</strong> de las 128 quedó por debajo del archivado; mejor accuracy del prior: 0,4611</td>
+<td>Spearman(log₁₀ coste, accuracy) = <strong>−0,107</strong>; <strong>ninguna</strong> de las 128 quedó por debajo del archivado; mejor accuracy del prior: 0,4611 (coste 20.249.000, diez veces el del mejor por coste)</td>
 </tr>
 <tr>
 <td>Descenso directo desde el θ archivado</td>
@@ -2252,6 +2270,176 @@ scoring <strong>validada contra el scorer oficial</strong> — reproduce
 <code>score 0.569 (accuracy 0.530, interval 0.628)</code> exactamente — y todos los
 diagnósticos pasan por ella. La moraleja para cualquier reto con scorer: <strong>no
 reimplementes la métrica; úsala</strong>.</p>
+<h3 id="813-el-pipeline-completo-ejecutado-y-por-que-da-0388">8.13. El pipeline completo, ejecutado — y por qué da 0,388</h3>
+<p>El 16 de diciembre se ejecutó <code>./run_pipeline.sh L1 3</code> por primera vez con el
+protocolo nuevo: cinco miembros generados de forma homogénea → mediana →
+contracción → envío. El scorer oficial da:</p>
+<pre><code>score 0.388  (accuracy 0.325, interval 0.483)
+</code></pre>
+<p>Frente a los <strong>0,568</strong> del gate y los <strong>0,414</strong> del nominal de esa semilla. <strong>El
+pipeline reproducible no reproduce el protocolo validado</strong>, y la causa está
+medida, no supuesta:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Miembro que genera el pipeline</th>
+<th style="text-align: right;">Coste final</th>
+<th style="text-align: right;"><code>max\|dev\|</code></th>
+<th style="text-align: right;">Accuracy</th>
+<th>¿Estaba en el gate?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ensemble:core:s3:fast</code></td>
+<td style="text-align: right;">425,714</td>
+<td style="text-align: right;">2,331</td>
+<td style="text-align: right;">0,4098</td>
+<td>sí</td>
+</tr>
+<tr>
+<td><code>fast:core:s3:fast</code></td>
+<td style="text-align: right;">193.163</td>
+<td style="text-align: right;">2,500</td>
+<td style="text-align: right;">0,3288</td>
+<td>sí</td>
+</tr>
+<tr>
+<td><code>fast:full:s3:fast</code></td>
+<td style="text-align: right;">1,47286·10⁷</td>
+<td style="text-align: right;">2,500</td>
+<td style="text-align: right;">0,2926</td>
+<td>sí</td>
+</tr>
+<tr>
+<td><code>ensemble:full:s3:fast</code></td>
+<td style="text-align: right;">1,45974·10⁷</td>
+<td style="text-align: right;">2,500</td>
+<td style="text-align: right;">0,2268</td>
+<td><strong>no</strong></td>
+</tr>
+<tr>
+<td><code>ensemble:core:s2:fast</code></td>
+<td style="text-align: right;">244.731</td>
+<td style="text-align: right;">2,500</td>
+<td style="text-align: right;">0,1620</td>
+<td><strong>no</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>El gate de la semilla 3 usó tres de esos cuatro buenos <strong>más</strong> una continuación
+de 6 iteraciones que el pipeline no sabe generar (todos sus miembros comparten
+presupuesto de iteraciones), y el pipeline añade dos miembros que el gate no
+tenía. El coste de un solo miembro malo en una mediana de cinco está medido:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Conjunto de 5</th>
+<th style="text-align: right;">Total contraído</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Los 4 del gate + un miembro <strong>malo</strong> (<code>ensemble:full</code>)</td>
+<td style="text-align: right;">0,5199</td>
+</tr>
+<tr>
+<td>Los 4 del gate + un miembro <strong>malo</strong> (<code>ensemble:core:s2</code>)</td>
+<td style="text-align: right;">0,5218</td>
+</tr>
+<tr>
+<td>Los 4 del gate + un miembro <strong>bueno y diverso</strong> (directo recortado)</td>
+<td style="text-align: right;"><strong>0,5773</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Un miembro malo cuesta <strong>0,05 de total</strong>; uno bueno y diverso sube la accuracy
+contraída de 0,5200 a <strong>0,5545</strong>. Por eso el arreglo no es un filtro de calidad,
+sino <strong>generar miembros mejores y más diversos</strong>.</p>
+<h4 id="dos-filtros-ciegos-que-no-funcionan">Dos filtros ciegos que no funcionan</h4>
+<p>Se probaron los filtros ciegos disponibles (coste final y <code>max|dev|</code>):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Filtor</th>
+<th>Semilla 3</th>
+<th>Semilla 777</th>
+<th>Semilla 5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>coste &lt; 10⁶</td>
+<td>6 miembros → 0,5441</td>
+<td>2 miembros → insuficiente</td>
+<td>2 miembros → insuficiente</td>
+</tr>
+<tr>
+<td><code>max\|dev\|</code> &lt; 2,5</td>
+<td>3 miembros → 0,5179</td>
+<td>0 miembros</td>
+<td>0 miembros</td>
+</tr>
+</tbody>
+</table></div>
+<p>Los costes de los miembros «buenos» y «malos» <strong>se solapan</strong> en las semillas 777
+y 5 (571.807, 617.815, 1,1·10⁶, 4,79·10⁶, 27.867, 590.623), y fuera de la
+semilla 3 todos los miembros quedan clavados en <code>max|dev| = 2,500</code>. <strong>Ningún
+filtor ciego de calidad es portable</strong> entre semillas: la calidad hay que
+conseguirla generando mejores miembros, no filtrando a posteriori.</p>
+<h4 id="la-otra-via-el-descenso-directo-con-perdida-robusta">La otra vía: el descenso directo con pérdida robusta</h4>
+<p>Con la guarda de máscara corregida (§8.6), el descenso directo <strong>vuelve a
+funcionar</strong>, y si además se acota la influencia de la fila de la barrera
+(recortando el residuo a ±3 σ antes de elevarlo al cuadrado, <code>fit.py
+--residual-clip 3</code>) llega a <strong>accuracy 0,4991</strong> en la semilla 3: el <strong>mejor
+estimador individual</strong> que hemos producido, y solo con una corrida.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Estimador (semilla 3)</th>
+<th style="text-align: right;">Accuracy</th>
+<th style="text-align: right;">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Etapa de modelo (mejor miembro)</td>
+<td style="text-align: right;">0,4098</td>
+<td style="text-align: right;">0,4712</td>
+</tr>
+<tr>
+<td>Descenso directo sin recorte</td>
+<td style="text-align: right;">0,4363</td>
+<td style="text-align: right;">0,4877</td>
+</tr>
+<tr>
+<td><strong>Descenso directo con recorte a 3 σ</strong></td>
+<td style="text-align: right;"><strong>0,4991</strong></td>
+<td style="text-align: right;"><strong>0,5314</strong></td>
+</tr>
+<tr>
+<td>θ archivado (referencia, no regenerable)</td>
+<td style="text-align: right;">0,5203</td>
+<td style="text-align: right;">0,5335</td>
+</tr>
+<tr>
+<td>Mediana de 4 miembros (gate)</td>
+<td style="text-align: right;">0,5302</td>
+<td style="text-align: right;">0,5692</td>
+</tr>
+<tr>
+<td><strong>Mediana de 5, con el directo recortado</strong></td>
+<td style="text-align: right;"><strong>0,5545</strong></td>
+<td style="text-align: right;"><strong>0,5773</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>El gate de este recorte es <strong>1 de 3</strong>: en las semillas 777 y 5 el descenso no da
+ni un paso. Pero el control muestra que <strong>no es culpa del recorte</strong>: el punto de
+partida (un ajuste de modelo clavado en la caja del prior) ya es un mínimo local
+del objetivo directo, también sin recortar. Arrancando desde el <em>mejor</em> miembro
+de la semilla 5, el mismo recorte sí desciende. La pregunta que queda abierta es,
+por tanto, <strong>dónde empieza la búsqueda</strong>, no cómo se recorta.</p>
 <hr />
 <h2 id="9-la-estrategia-ganadora-operativa">9. La estrategia ganadora, operativa</h2>
 <h3 id="91-la-receta">9.1. La receta</h3>
@@ -2339,7 +2527,7 @@ da 0,3840, <strong>peor</strong> que la mediana de los 4 finales (0,5302).</p>
 <tbody>
 <tr>
 <td>Búsqueda aleatoria desde el prior</td>
-<td>128 muestras, <strong>ninguna</strong> por debajo del archivado; Spearman(coste, accuracy) = −0,140</td>
+<td>128 muestras, <strong>ninguna</strong> por debajo del archivado; Spearman(log₁₀ coste, accuracy) = −0,107</td>
 </tr>
 <tr>
 <td>Multistart desde el posterior local nominal</td>
@@ -2351,7 +2539,7 @@ da 0,3840, <strong>peor</strong> que la mediana de los 4 finales (0,5302).</p>
 </tr>
 <tr>
 <td>Usar el coste como criterio de selección</td>
-<td>Spearman −0,140; la vía es combinar, no seleccionar</td>
+<td>Spearman −0,107; la vía es combinar, no seleccionar</td>
 </tr>
 <tr>
 <td>Borrar la fila de <code>L1-ref-016-a0</code></td>
@@ -2360,6 +2548,10 @@ da 0,3840, <strong>peor</strong> que la mediana de los 4 finales (0,5302).</p>
 <tr>
 <td>Emparejar los dos operadores de extracción</td>
 <td>el par coherente da el coste más bajo y la peor accuracy (§8.6)</td>
+</tr>
+<tr>
+<td>Filtrar miembros por coste final o por <code>max\|dev\|</code></td>
+<td>los umbrales que limpian la semilla 3 dejan menos de tres miembros en las 777 y 5, y sus costes se solapan entre «bueno» y «malo» (§8.13)</td>
 </tr>
 <tr>
 <td>Usar <code>truth()</code> para elegir candidatos de producción</td>
@@ -2374,6 +2566,7 @@ da 0,3840, <strong>peor</strong> que la mediana de los 4 finales (0,5302).</p>
 <th>Prioridad</th>
 <th>Tarea</th>
 <th>Gate</th>
+<th>Estado (16-dic)</th>
 </tr>
 </thead>
 <tbody>
@@ -2381,36 +2574,55 @@ da 0,3840, <strong>peor</strong> que la mediana de los 4 finales (0,5302).</p>
 <td><strong>P0</strong></td>
 <td>Validar el protocolo en las semillas 777 y 5</td>
 <td>la mediana gana en 2 de 3; la contracción mejora en 3 de 3</td>
+<td><strong>cerrado</strong> ✓</td>
+</tr>
+<tr>
+<td><strong>P0.1</strong></td>
+<td>Que el pipeline reproduzca el protocolo validado</td>
+<td>el pipeline completo da ≥ 0,568 en la semilla 3</td>
+<td><strong>fallo: da 0,388</strong> (§8.13) — el conjunto de miembros es el problema</td>
 </tr>
 <tr>
 <td><strong>P0.2</strong></td>
 <td>Entender por qué el par coherente de extractores es el peor</td>
 <td>comparar, disparo a disparo, la variante de lattice ganadora en la imagen real y en la simulada</td>
+<td>abierto</td>
 </tr>
 <tr>
 <td><strong>P0.3</strong></td>
-<td>Escalar a 7 y 9 miembros</td>
+<td>Escalar a 7 y 9 miembros, con <strong>número impar</strong></td>
 <td>mejora marginal en accuracy <strong>y</strong> en estabilidad</td>
+<td>la mediana mejora con N (0,4659 → 0,5036 → 0,5054 en la semilla 3)</td>
 </tr>
 <tr>
 <td><strong>P0.5</strong></td>
 <td>Atacar la barrera de una sola fila</td>
 <td>σ inflado o pérdida robusta: el coste baja de 228.683 hacia 114.188 <strong>sin</strong> que la accuracy caiga</td>
+<td><strong>parcial</strong>: con recorte a 3 σ el coste baja a 196,14 y la accuracy sube a 0,4991 (semilla 3), pero el gate es 1 de 3 si el descenso <em>sustituye</em> al modelo, y 2 de 3 (nunca peor) si se <strong>añade</strong> como miembro</td>
+</tr>
+<tr>
+<td><strong>P0.6</strong></td>
+<td>Dónde empieza la búsqueda</td>
+<td>el descenso directo debe dar pasos desde un punto razonable en 3 de 3</td>
+<td>abierto: en las semillas 777 y 5 el punto de partida ya es un mínimo local</td>
 </tr>
 <tr>
 <td><strong>P0.8</strong></td>
 <td>Cobrar el margen del interval score</td>
 <td>hace falta un indicador de error ciego con más señal que <code>nominal_gap</code></td>
+<td>la regla <code>gap</code> se descartó (1 de 3)</td>
 </tr>
 <tr>
 <td><strong>P1</strong></td>
 <td>Banco sintético para separar paisaje de optimización</td>
 <td>≥50 casos, acierto de cuenca ≥80 %</td>
+<td>abierto</td>
 </tr>
 <tr>
 <td><strong>P2</strong></td>
 <td>L2 y L3</td>
 <td>no antes de cerrar L1</td>
+<td>fuera de alcance</td>
 </tr>
 </tbody>
 </table></div>
@@ -2465,7 +2677,7 @@ el <strong>AST</strong> de los diez módulos de producción y falla si aparece a
 </tr>
 </tbody>
 </table></div>
-<p><strong>155 tests</strong> en total, <strong>los 155 verdes</strong> (16-dic). Los tres que fallaban eran
+<p><strong>167 tests</strong> en total, <strong>los 167 verdes</strong> (16-dic). Los tres que fallaban eran
 exclusivamente de <em>provenance</em> (comparaban el SHA-256 de <code>fit.py</code> con el guardado
 en un artefacto); se regeneraron los artefactos con el código vigente y se
 corrigió el esquema del diagnóstico del objetivo, que había perdido su bloque de
@@ -2570,6 +2782,13 @@ candidatos con <code>truth()</code>.</p>
 </thead>
 <tbody>
 <tr>
+<td><strong>El pipeline reproducible da 0,388, no 0,568</strong></td>
+<td><strong>Alta</strong></td>
+<td><strong>Muy alto</strong></td>
+<td>el conjunto de miembros del pipeline incluye dos miembros malos; un solo miembro malo cuesta ~0,05 de total a la mediana</td>
+<td><strong>medido y en arreglo</strong>: generar miembros mejores y más diversos; el conjunto tiene que volver a pasar el gate (§8.13)</td>
+</tr>
+<tr>
 <td><strong>El protocolo solo funciona en una semilla</strong></td>
 <td>Media</td>
 <td><strong>Muy alto</strong></td>
@@ -2585,10 +2804,10 @@ candidatos con <code>truth()</code>.</p>
 </tr>
 <tr>
 <td>Un miembro degradado hunde la mediana</td>
-<td>Media</td>
+<td><strong>Alta</strong></td>
 <td>Alto</td>
-<td>los cinco miembros salen de la misma configuración de solver</td>
-<td>mitigado</td>
+<td>más miembros y de tipos distintos; número <strong>impar</strong> de miembros</td>
+<td>parcial: medido (−0,05 de total por miembro malo), sin filtro ciego portable (§8.13)</td>
 </tr>
 <tr>
 <td>Sobrepasar el presupuesto de 3000</td>
@@ -2883,6 +3102,7 @@ presenta</strong>.</p>
 <a class="lvl3" href="#810-la-regla-de-sigma-que-usamos">8.10. La regla de sigma que usamos</a>
 <a class="lvl3" href="#811-el-protocolo-de-mediana-y-por-que-funciona">8.11. El protocolo de mediana, y por qué funciona</a>
 <a class="lvl3" href="#812-estado-de-la-validacion-multiseed-el-gate-cerrado">8.12. Estado de la validación multiseed — el gate, cerrado</a>
+<a class="lvl3" href="#813-el-pipeline-completo-ejecutado-y-por-que-da-0388">8.13. El pipeline completo, ejecutado — y por qué da 0,388</a>
 <a class="lvl2" href="#9-la-estrategia-ganadora-operativa">9. La estrategia ganadora, operativa</a>
 <a class="lvl3" href="#91-la-receta">9.1. La receta</a>
 <a class="lvl3" href="#92-por-que-cinco-miembros-y-no-uno">9.2. Por qué cinco miembros y no uno</a>
