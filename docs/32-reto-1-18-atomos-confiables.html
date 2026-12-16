@@ -73,7 +73,7 @@
 <div class="doc-meta"><span class="badge green">Reto principal · 1.18</span><span>docs/32-reto-1-18-atomos-confiables.md</span><span>·</span><span>ML for Microscopy Hackathon 3</span></div>
 <h1 id="32-reto-118-elegido-se-puede-confiar-en-los-atomos">32 · Reto 1.18 elegido: «¿Se puede confiar en los átomos?»</h1>
 <blockquote>
-<p><strong>Decisión del equipo Tilcayos (15 dic 2026):</strong> el reto principal es <strong>1.18</strong>, implementado en <code>michack3-trustworthy-atoms/</code>.<br />
+<p><strong>Decisión del equipo Tilcayos (15 dic 2026):</strong> el reto principal es <strong>1.18</strong>, implementado en <code>tilcayos-trustworthy-atoms/</code>.<br />
 <strong>Pregunta científica:</strong> ¿el suavizado mejora la posición y detección de columnas atómicas, o crea/borra mediciones? ¿podemos identificar las mediciones poco fiables?</p>
 </blockquote>
 <h2 id="por-que-este-reto">Por qué este reto</h2>
@@ -198,7 +198,7 @@
 <li>La confianza se ajusta con etiquetas F1 de validación sintética, no con una probabilidad física de que un átomo exista.</li>
 </ul>
 <h2 id="reproduccion">Reproducción</h2>
-<pre><code class="language-bash">cd michack3-trustworthy-atoms
+<pre><code class="language-bash">cd tilcayos-trustworthy-atoms
 python -m pip install -e '.[confidence]'
 python -m atoms_challenge.cli download --kind ladder --allow-large
 python -m atoms_challenge.cli prepare --kind ladder --allow-large \
@@ -213,8 +213,8 @@ python -m atoms_challenge.cli trustworthy \
 </code></pre>
 <p>Documentación técnica completa:</p>
 <ul>
-<li><code>michack3-trustworthy-atoms/docs/team-method.md</code> — protocolo congelado.</li>
-<li><code>michack3-trustworthy-atoms/docs/team-results.md</code> — resultados e interpretación científica.</li>
+<li><code>tilcayos-trustworthy-atoms/docs/team-method.md</code> — protocolo congelado.</li>
+<li><code>tilcayos-trustworthy-atoms/docs/team-results.md</code> — resultados e interpretación científica.</li>
 </ul>
 <h2 id="entrega-cerrada">Entrega cerrada</h2>
 <div class="table-wrap"><table>
@@ -227,7 +227,7 @@ python -m atoms_challenge.cli trustworthy \
 <tbody>
 <tr>
 <td>Paquete completo</td>
-<td><code>michack3-trustworthy-atoms/submissions/reto-1-18/</code></td>
+<td><code>tilcayos-trustworthy-atoms/submissions/reto-1-18/</code></td>
 </tr>
 <tr>
 <td>Predicciones experimentales</td>
@@ -263,7 +263,7 @@ python -m atoms_challenge.cli trustworthy \
 subtítulos y cifras tomadas de los artefactos congelados. Los nombres, licencias
 y citas están documentados en <code>THIRD_PARTY_NOTICES.md</code> y en el README del
 paquete. La verificación local del paquete se hace con:</p>
-<pre><code class="language-bash">cd michack3-trustworthy-atoms/submissions/reto-1-18
+<pre><code class="language-bash">cd tilcayos-trustworthy-atoms/submissions/reto-1-18
 sha256sum -c MANIFEST.sha256
 </code></pre>
 <nav class="pager">
