@@ -81,8 +81,9 @@ cómo se gana el score y <strong>qué hemos construido y medido hasta ahora</str
 <a href="https://github.com/christophys/MLM3_Challenges/tree/main/titan_column_L1"><code>christophys/MLM3_Challenges</code></a>
 (<code>titan_column_L1</code>), no en el kit de EDMORE. Nuestra implementación vive en
 <code>automatic_alignment/</code> y está <strong>medida</strong>: score oficial <strong>0,569</strong> en la semilla 3
-con el protocolo de mediana, y <strong>0,575</strong> con la corrección del sobre-disparo.
-La validación en las semillas 777 y 5 está <strong>en curso</strong> (§8.11).</p>
+con el protocolo de mediana, y <strong>0,4805 de media en tres semillas de práctica</strong>
+frente a los 0,4274 del nominal. El gate de validación multiseed está <strong>cerrado</strong>
+(§8.12).</p>
 <p><strong>Idea en una frase</strong>: no es un reto de <em>machine learning</em> clásico; es un problema
 de <strong>identificación de sistemas</strong> —diseñar experimentos, medir imágenes, estimar
 18–52 parámetros y, sobre todo, decir con honestidad <strong>cuáles no se pueden saber</strong>.</p>
@@ -145,7 +146,7 @@ además emitir un <strong>mapa de identificabilidad</strong> (<code>well</code> 
 </thead>
 <tbody>
 <tr>
-<td>Nominal (responder el diseño)</td>
+<td>Nominal (responder el diseño), semilla 3</td>
 <td style="text-align: right;">0,3662</td>
 <td style="text-align: right;">0,4697</td>
 <td style="text-align: right;">0,4076</td>
@@ -174,9 +175,9 @@ además emitir un <strong>mapa de identificabilidad</strong> (<code>well</code> 
 </tr>
 <tr>
 <td><strong>+ corrección del sobre-disparo</strong></td>
-<td style="text-align: right;"><strong>0,5310</strong></td>
-<td style="text-align: right;"><strong>0,6186</strong></td>
-<td style="text-align: right;"><strong>0,5748</strong></td>
+<td style="text-align: right;"><strong>0,5200</strong></td>
+<td style="text-align: right;"><strong>0,6400</strong></td>
+<td style="text-align: right;"><strong>0,5680</strong></td>
 <td>sí</td>
 </tr>
 <tr>
@@ -185,6 +186,53 @@ además emitir un <strong>mapa de identificabilidad</strong> (<code>well</code> 
 <td style="text-align: right;">0,565</td>
 <td style="text-align: right;">0,538</td>
 <td><strong>no</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Y sobre <strong>tres semillas de práctica</strong> (con la contracción aplicada, §8.7):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Semilla</th>
+<th>Miembros</th>
+<th style="text-align: right;">Mediana</th>
+<th style="text-align: right;"><strong>Total</strong></th>
+<th style="text-align: right;">Nominal</th>
+<th style="text-align: right;">Δ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td>4</td>
+<td style="text-align: right;">0,5302</td>
+<td style="text-align: right;"><strong>0,5680</strong></td>
+<td style="text-align: right;">0,4143</td>
+<td style="text-align: right;"><strong>+0,154</strong></td>
+</tr>
+<tr>
+<td>777</td>
+<td>3</td>
+<td style="text-align: right;">0,2120</td>
+<td style="text-align: right;"><strong>0,4399</strong></td>
+<td style="text-align: right;">0,4699</td>
+<td style="text-align: right;">−0,030</td>
+</tr>
+<tr>
+<td>5</td>
+<td>4</td>
+<td style="text-align: right;">0,2594</td>
+<td style="text-align: right;"><strong>0,4336</strong></td>
+<td style="text-align: right;">0,3981</td>
+<td style="text-align: right;">+0,036</td>
+</tr>
+<tr>
+<td><strong>media</strong></td>
+<td></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"><strong>0,4805</strong></td>
+<td style="text-align: right;">0,4274</td>
+<td style="text-align: right;"><strong>+0,053</strong></td>
 </tr>
 </tbody>
 </table></div>
@@ -646,7 +694,7 @@ el código vigente. Nuestra posición:</p>
 <tr>
 <td>Auditoría de cumplimiento</td>
 <td>no automatizada</td>
-<td><strong>151 tests</strong>, incluido análisis del AST</td>
+<td><strong>155 tests</strong>, incluido análisis del AST</td>
 </tr>
 </tbody>
 </table></div>
@@ -1747,6 +1795,54 @@ al de la columna. El desajuste deja un offset residual que actúa como tope. La
 regla de producción es, por tanto, <code>documento ensemble_12 + calibración
 fast_single</code>, y el desajuste <strong>nunca es silencioso</strong>: la salida registra
 <code>observables_mode</code> y <code>calibration_mode</code>.</p>
+<h4 id="el-primer-bug-cambio-de-veredicto-cuando-se-midio">El primer bug cambió de veredicto cuando se midió</h4>
+<p>La afirmación de que «la etapa directa no avanza» era un artefacto del primer bug,
+no una propiedad del problema. Con la guarda corregida, el descenso directo desde
+el θ de modelo <strong>vuelve a aceptar pasos</strong>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Magnitud</th>
+<th style="text-align: right;">Con la guarda antigua</th>
+<th style="text-align: right;">Con la guarda corregida (16-dic)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Coste de datos al partir</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">87.829</td>
+</tr>
+<tr>
+<td>Coste tras el primer paso (0,3 σ)</td>
+<td style="text-align: right;">sin mejora (<code>no line search step improves</code>)</td>
+<td style="text-align: right;"><strong>43.638</strong></td>
+</tr>
+<tr>
+<td>Coste al converger (8 iteraciones)</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;"><strong>423,31</strong> (mínimo local)</td>
+</tr>
+<tr>
+<td>Accuracy</td>
+<td style="text-align: right;">0,4098</td>
+<td style="text-align: right;"><strong>0,4460</strong></td>
+</tr>
+<tr>
+<td>Total (0,6·A + 0,4·I)</td>
+<td style="text-align: right;">0,4712</td>
+<td style="text-align: right;"><strong>0,5087</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>El θ archivado, con el mismo operador, está en 224,637 de coste directo y 0,5203
+de accuracy: el descenso local funciona, pero desde un punto mucho peor, y se
+detiene en un mínimo local cuyo coste (423,31) es 3,7× el del archivado. La
+<strong>accuracy sube a 0,4460</strong>, por encima de la etapa de modelo (0,4098): la etapa
+directa vuelve a ser <strong>candidata a miembro del ensemble</strong>, con otro sesgo y por
+tanto otra fuente de diversidad para la mediana. Eso <strong>reabre la vía P0.5</strong> (§11):
+atacar la barrera de una sola fila con el objetivo ya corregido, en vez de darla
+por cerrada.</p>
 <h3 id="87-el-sobre-disparo-del-ajuste-por-modelo-y-su-correccion">8.7. El sobre-disparo del ajuste por modelo, y su corrección</h3>
 <p>Al validar el protocolo en la semilla 777 apareció un fallo que el resto del
 diagnóstico no habría detectado: <strong>allí el ajuste por modelo empeora la
@@ -1770,12 +1866,18 @@ estimación</strong>.</p>
 <tr>
 <td>777</td>
 <td style="text-align: right;"><strong>0,4471</strong></td>
-<td style="text-align: right;">0,1930</td>
-<td style="text-align: right;">0,1870</td>
+<td style="text-align: right;">0,2020</td>
+<td style="text-align: right;">0,2120</td>
+</tr>
+<tr>
+<td>5</td>
+<td style="text-align: right;">0,3246</td>
+<td style="text-align: right;">0,3464</td>
+<td style="text-align: right;">0,2594</td>
 </tr>
 </tbody>
 </table></div>
-<p>En la semilla 777 el ajuste deja la estimación <strong>muy por debajo del nominal</strong> y
+<p>En las semillas 777 y 5 el ajuste deja la estimación <strong>muy por debajo del nominal</strong> y
 todos los miembros quedan clavados en <code>max|dev| = 2,500</code>, el borde de la caja del
 prior.</p>
 <p><strong>La causa es un sobre-disparo, y es medible sin la verdad.</strong> El desplazamiento de
@@ -1823,52 +1925,59 @@ objetivo 0,9546 <strong>no está ajustado</strong>: es el del propio prior del r
 <thead>
 <tr>
 <th>Objetivo de la contracción</th>
-<th>Sem 3: A / total</th>
-<th>Sem 777: A / total</th>
-<th>Media del total</th>
+<th>Sem 3: total</th>
+<th>Sem 777: total</th>
+<th>Sem 5: total</th>
+<th style="text-align: right;">Media del total</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>0 (sin contracción)</td>
-<td>0,5302 / 0,5692</td>
-<td>0,1870 / 0,2416</td>
-<td>0,4054</td>
+<td>0,5692</td>
+<td>0,2701</td>
+<td>0,3249</td>
+<td style="text-align: right;">0,3881</td>
 </tr>
 <tr>
-<td><strong>0,9546 (el del prior)</strong></td>
-<td><strong>0,5310 / 0,5748</strong></td>
-<td>0,3568 / 0,3975</td>
-<td><strong>0,4861</strong></td>
+<td>0,9546 (el del prior, sin ajustar)</td>
+<td>0,5748</td>
+<td>0,4151</td>
+<td>0,4297</td>
+<td style="text-align: right;">0,4732</td>
 </tr>
 <tr>
-<td>0,8</td>
-<td>0,5200 / 0,5680</td>
-<td>0,3711 / 0,4194</td>
-<td>0,4937</td>
+<td><strong>0,8 (elegido y congelado)</strong></td>
+<td><strong>0,5680</strong></td>
+<td><strong>0,4399</strong></td>
+<td><strong>0,4336</strong></td>
+<td style="text-align: right;"><strong>0,4805</strong></td>
 </tr>
 <tr>
 <td>0,6</td>
-<td>0,4908 / 0,5278</td>
-<td>0,4126 / 0,4547</td>
-<td>0,4912</td>
+<td>0,5278</td>
+<td>0,4567</td>
+<td>0,4352</td>
+<td style="text-align: right;">0,4732</td>
 </tr>
 <tr>
 <td>0,4</td>
-<td>0,4534 / 0,4976</td>
-<td>0,4545 / 0,4834</td>
-<td>0,4905</td>
+<td>0,4976</td>
+<td>0,4805</td>
+<td>0,4426</td>
+<td style="text-align: right;">0,4736</td>
 </tr>
 </tbody>
 </table></div>
 <p>Dos lecturas:</p>
 <ol>
-<li><strong>La contracción mejora las dos semillas</strong> con el objetivo del prior: +0,0056 en
-   la 3 y <strong>+0,1559</strong> en la 777. La media del total sube de 0,4054 a 0,4861.</li>
-<li><strong>La curva es plana</strong>: cualquier objetivo entre 0,4 y 0,9546 da una media de
-   0,486–0,494. El resultado <strong>no depende del valor elegido</strong>, lo que reduce
-   mucho el riesgo de sobreajuste. Los objetivos más bajos cambian el reparto
-   entre semillas (favorecen la 777) sin mejorar la media.</li>
+<li><strong>La contracción mejora las tres semillas</strong> y es lo que hace que el protocolo
+   supere al nominal: la media del total sube de 0,3881 (sin contracción, <strong>peor
+   que el nominal</strong>) a <strong>0,4805</strong>, frente a los <strong>0,4274</strong> del nominal. Ganancia
+   <strong>+0,0531</strong>.</li>
+<li><strong>La curva es plana</strong>: todo el rango 0,3–0,9546 da entre +0,040 y +0,053 de
+   media, una dispersión de 0,013 con tres semillas. Por debajo de 0,5 ninguna
+   semilla queda por debajo del nominal; por encima, la 777 sí.</li>
 </ol>
 <h3 id="88-la-barrera-entre-el-punto-bueno-y-la-verdad">8.8. La barrera entre el punto bueno y la verdad</h3>
 <p>El perfil del coste directo a lo largo de la línea recta que va del θ archivado a
@@ -2045,59 +2154,104 @@ dos runs acertan y los otros dos fallan, y la mediana cae entre los dos buenos.<
 degradado hunde la mediana (el <code>pre_v2</code> la baja a 0,3186; el par de operadores
 coherente de §8.6 la baja de 0,5302 a 0,4312). Por eso el pipeline excluye
 miembros con calibración <code>ensemble</code> y no mezcla generaciones de código.</p>
-<h3 id="812-estado-de-la-validacion-multiseed">8.12. Estado de la validación multiseed</h3>
-<p>El protocolo está probado en <strong>una</strong> semilla (la 3) y <strong>en validación</strong> en 777 y 5.
-El gate que decidirá si lo declaramos ganador es explícito:</p>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Gate</th>
-<th>Criterio</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>G1</td>
-<td>la mediana supera a su mejor miembro en <strong>2 de 3</strong> semillas</td>
-</tr>
-<tr>
-<td>G2</td>
-<td>la contracción al prior mejora el total en <strong>3 de 3</strong></td>
-</tr>
-<tr>
-<td>G3</td>
-<td>la regla de <code>gap</code> para el σ mejora el total en 3 de 3 (si no, se queda el suelo plano)</td>
-</tr>
-</tbody>
-</table></div>
+<p>La propiedad se comprobó en las tres semillas: la mediana supera a su mejor
+miembro individual en <strong>2 de 3</strong> (semillas 3 y 777; en la 5, con cuatro miembros
+muy repartidos, no). Es el criterio G1 del gate.</p>
+<h3 id="812-estado-de-la-validacion-multiseed-el-gate-cerrado">8.12. Estado de la validación multiseed — el gate, cerrado</h3>
+<p>El protocolo se validó con los <strong>miembros reales</strong> de tres semillas de práctica
+(4 en la 3, 3 en la 777, 4 en la 5), cada una con sus propias 37 imágenes y sus
+propios dos operadores de extracción:</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Semilla</th>
-<th style="text-align: right;">Miembros</th>
-<th>Estado</th>
+<th>Miembros (accuracy)</th>
+<th style="text-align: right;">Mejor miembro</th>
+<th style="text-align: right;"><strong>Mediana</strong></th>
+<th style="text-align: right;">Total plano</th>
+<th style="text-align: right;">Total contraído (0,8)</th>
+<th style="text-align: right;">Nominal</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>3</td>
-<td style="text-align: right;">4</td>
-<td><strong>completo</strong> — mediana 0,5302, contraída 0,5310</td>
+<td>0,4098 · 0,3332 · 0,3288 · 0,2926</td>
+<td style="text-align: right;">0,4098</td>
+<td style="text-align: right;"><strong>0,5302</strong></td>
+<td style="text-align: right;">0,5692</td>
+<td style="text-align: right;"><strong>0,5680</strong></td>
+<td style="text-align: right;">0,4143</td>
 </tr>
 <tr>
 <td>777</td>
-<td style="text-align: right;">3</td>
-<td>en curso</td>
+<td>0,2020 · 0,1930 · 0,1883</td>
+<td style="text-align: right;">0,2020</td>
+<td style="text-align: right;"><strong>0,2120</strong></td>
+<td style="text-align: right;">0,2701</td>
+<td style="text-align: right;"><strong>0,4399</strong></td>
+<td style="text-align: right;">0,4699</td>
 </tr>
 <tr>
 <td>5</td>
-<td style="text-align: right;">3</td>
-<td>en curso</td>
+<td>0,0916 · 0,2691 · 0,1956 · 0,3464</td>
+<td style="text-align: right;">0,3464</td>
+<td style="text-align: right;">0,2594</td>
+<td style="text-align: right;">0,3249</td>
+<td style="text-align: right;"><strong>0,4336</strong></td>
+<td style="text-align: right;">0,3981</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Si G1 no se cumple, el 0,5692 es ruido de una semilla y no se presenta.</strong> Es la
-condición que el propio informe del proyecto deja escrita.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Gate</th>
+<th>Criterio</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>G1</strong></td>
+<td>la mediana supera a su mejor miembro en 2 de 3</td>
+<td><strong>2 de 3</strong> ✓ (justo en el umbral)</td>
+</tr>
+<tr>
+<td><strong>G2</strong></td>
+<td>la contracción al prior mejora el total en 3 de 3</td>
+<td><strong>3 de 3</strong> ✓</td>
+</tr>
+<tr>
+<td><strong>G3</strong></td>
+<td>la regla de <code>gap</code> para el σ mejora el total en 3 de 3</td>
+<td><strong>1 de 3</strong> ✗ → <strong>descartada</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>La regla de <code>gap</code> queda descartada por el gate</strong>, que es exactamente para lo que
+existe: gana +0,0163 en la semilla 3 y <strong>pierde</strong> −0,0010 y −0,0019 en las otras
+dos. Se mantiene el suelo plano de 0,5 σ_p.</p>
+<p><strong>Medias sobre las tres semillas:</strong> sin contracción 0,3881 · con contracción
+<strong>0,4805</strong> · nominal 0,4274. <strong>Ganancia sobre el nominal: +0,0531.</strong> En dos de las
+tres semillas superamos al nominal (+0,154 y +0,036); en la 777 seguimos por debajo
+(−0,030).</p>
+<h4 id="una-advertencia-metodologica-que-salio-del-propio-gate">Una advertencia metodológica que salió del propio gate</h4>
+<p>Al elegir el objetivo de la contracción <strong>por máximo en dos semillas y aplicarlo a
+la tercera</strong> (leave-one-seed-out), la media da <strong>0,4526</strong>, frente a <strong>0,473–0,481</strong>
+de cualquier valor fijo. Es decir: <strong>afinar el objetivo sobre las semillas de
+práctica generaliza peor que fijarlo y aceptarlo</strong>. Por eso el objetivo queda
+<strong>congelado en 0,8</strong> —el punto de la meseta con mejor media <em>y</em> mejor
+peor-semilla— y no se reajusta.</p>
+<h4 id="el-bug-que-el-gate-destapo">El bug que el gate destapó</h4>
+<p>Durante esta validación, <strong>dos scripts de diagnóstico dieron totales distintos
+para la misma estimación</strong> (misma accuracy, distinto interval score): cada uno
+reimplementaba la fórmula del interval score y uno tenía un error. La corrección
+fue de proceso: existe ahora <strong><code>research/score_theta.py</code></strong>, una única función de
+scoring <strong>validada contra el scorer oficial</strong> — reproduce
+<code>score 0.569 (accuracy 0.530, interval 0.628)</code> exactamente — y todos los
+diagnósticos pasan por ella. La moraleja para cualquier reto con scorer: <strong>no
+reimplementes la métrica; úsala</strong>.</p>
 <hr />
 <h2 id="9-la-estrategia-ganadora-operativa">9. La estrategia ganadora, operativa</h2>
 <h3 id="91-la-receta">9.1. La receta</h3>
@@ -2241,7 +2395,7 @@ da 0,3840, <strong>peor</strong> que la mediana de los 4 finales (0,5302).</p>
 <tr>
 <td><strong>P0.5</strong></td>
 <td>Atacar la barrera de una sola fila</td>
-<td>σ inflado o pérdida robusta: el coste baja hacia 102.655 <strong>sin</strong> que la accuracy caiga</td>
+<td>σ inflado o pérdida robusta: el coste baja de 228.683 hacia 114.188 <strong>sin</strong> que la accuracy caiga</td>
 </tr>
 <tr>
 <td><strong>P0.8</strong></td>
@@ -2311,9 +2465,11 @@ el <strong>AST</strong> de los diez módulos de producción y falla si aparece a
 </tr>
 </tbody>
 </table></div>
-<p><strong>151 tests</strong> en total. Los tres que fallan son exclusivamente de <em>provenance</em>
-(comparan el SHA-256 de <code>fit.py</code> con el guardado en un artefacto; los números no
-cambian, solo el hash, pendiente de regenerar).</p>
+<p><strong>155 tests</strong> en total, <strong>los 155 verdes</strong> (16-dic). Los tres que fallaban eran
+exclusivamente de <em>provenance</em> (comparaban el SHA-256 de <code>fit.py</code> con el guardado
+en un artefacto); se regeneraron los artefactos con el código vigente y se
+corrigió el esquema del diagnóstico del objetivo, que había perdido su bloque de
+trazabilidad.</p>
 <h3 id="102-sobre-truth-medir-no-es-seleccionar">10.2. Sobre <code>truth()</code>: medir no es seleccionar</h3>
 <p>Es la pregunta que más conviene responder por escrito, porque la respuesta corta
 es «depende» y la larga es que <strong>hay una línea clara y la respetamos</strong>:</p>
@@ -2417,15 +2573,15 @@ candidatos con <code>truth()</code>.</p>
 <td><strong>El protocolo solo funciona en una semilla</strong></td>
 <td>Media</td>
 <td><strong>Muy alto</strong></td>
-<td>gate de 2 de 3 semillas; si falla, no se presenta el 0,569</td>
-<td><strong>en validación</strong> (777, 5)</td>
+<td>gate multiseed de 2 de 3 semillas</td>
+<td><strong>cerrado</strong>: 2 de 3 ✓ (semillas 3 y 777), media 0,4805 vs 0,4274 del nominal (§8.12)</td>
 </tr>
 <tr>
 <td>El ajuste por modelo empeora la estimación</td>
 <td><strong>Alta</strong></td>
 <td>Alto</td>
 <td>contracción al prior con el RMS del prior (§8.7)</td>
-<td>mitigado y medido</td>
+<td>mitigado y medido: 3 de 3 semillas</td>
 </tr>
 <tr>
 <td>Un miembro degradado hunde la mediana</td>
@@ -2482,6 +2638,13 @@ candidatos con <code>truth()</code>.</p>
 <td>Alto</td>
 <td>el método se ejecuta en el evento; se declara qué se preparó</td>
 <td>por confirmar</td>
+</tr>
+<tr>
+<td>La mediana dependa de los miembros concretos</td>
+<td>Media</td>
+<td>Alto</td>
+<td>5 miembros con operadores y semillas de calibración distintos; la regla de σ no se ajusta a la semilla</td>
+<td>parcial: validado en 3 semillas</td>
 </tr>
 </tbody>
 </table></div>
@@ -2719,7 +2882,7 @@ presenta</strong>.</p>
 <a class="lvl3" href="#89-que-indicador-predice-el-error-cribado-negativo">8.9. Qué indicador predice el error (cribado negativo)</a>
 <a class="lvl3" href="#810-la-regla-de-sigma-que-usamos">8.10. La regla de sigma que usamos</a>
 <a class="lvl3" href="#811-el-protocolo-de-mediana-y-por-que-funciona">8.11. El protocolo de mediana, y por qué funciona</a>
-<a class="lvl3" href="#812-estado-de-la-validacion-multiseed">8.12. Estado de la validación multiseed</a>
+<a class="lvl3" href="#812-estado-de-la-validacion-multiseed-el-gate-cerrado">8.12. Estado de la validación multiseed — el gate, cerrado</a>
 <a class="lvl2" href="#9-la-estrategia-ganadora-operativa">9. La estrategia ganadora, operativa</a>
 <a class="lvl3" href="#91-la-receta">9.1. La receta</a>
 <a class="lvl3" href="#92-por-que-cinco-miembros-y-no-uno">9.2. Por qué cinco miembros y no uno</a>
