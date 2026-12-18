@@ -73,219 +73,173 @@
 <div class="doc-meta"><span class="badge green">Reto principal · 1.18</span><span>docs/32-reto-1-18-atomos-confiables.md</span><span>·</span><span>ML for Microscopy Hackathon 3</span></div>
 <h1 id="32-reto-118-elegido-se-puede-confiar-en-los-atomos">32 · Reto 1.18 elegido: «¿Se puede confiar en los átomos?»</h1>
 <blockquote>
-<p><strong>Decisión del equipo Tilcayos (15 dic 2026):</strong> el reto principal es <strong>1.18</strong>, implementado en <code>tilcayos-trustworthy-atoms/</code>.<br />
-<strong>Pregunta científica:</strong> ¿el suavizado mejora la posición y detección de columnas atómicas, o crea/borra mediciones? ¿podemos identificar las mediciones poco fiables?</p>
+<p><strong>Decisión del equipo Tilcayos (15 dic 2026):</strong> el reto principal es <strong>1.18</strong>. La entrega final es el repositorio público <a href="https://github.com/fznumber/reto-trustworthy-atoms"><code>fznumber/reto-trustworthy-atoms</code></a> (rama <code>main</code>), con el método <strong>AtomDuo</strong>.
+<strong>Pregunta científica:</strong> ¿limpiar una imagen STEM mejora la posición medida de las columnas atómicas, y podemos saber cuándo falla?</p>
 </blockquote>
 <h2 id="por-que-este-reto">Por qué este reto</h2>
-<p>El starter oficial proporciona detector, scorer, datos públicos y un baseline reproducible. Es atacable en el plazo del hackathon y encaja con nuestra experiencia en UQ, evaluación honesta y diagnóstico de fallos. La hipótesis de trabajo es:</p>
+<p>El starter oficial (<a href="https://github.com/DL4EM/michack3-trustworthy-atoms"><code>DL4EM/michack3-trustworthy-atoms</code></a>) proporciona el detector, el evaluador, los datos públicos y un baseline reproducible. Es atacable en el plazo del hackathon y encaja con nuestra experiencia en cuantificación de incertidumbre, evaluación honesta y diagnóstico de fallos. La hipótesis de trabajo:</p>
 <blockquote>
-<p>una imagen más nítida no implica una medición más fiable; la concordancia entre la vista original y la mejorada es evidencia adicional que puede usarse para ordenar y revisar imágenes.</p>
+<p>una imagen más nítida no implica una medición más fiable; limpiar puede perder una columna, moverla o dibujar una que nunca existió.</p>
 </blockquote>
-<p>No reutilizamos el resultado 95 % de RL_STEM++: pertenece a otro problema y no es transferible.</p>
-<h2 id="metodo-implementado">Método implementado</h2>
-<p>El repositorio independiente <code>fznumber/tilcayos-trustworthy-atoms</code> (rama <code>main</code>) añade:</p>
+<h2 id="metodo-atomduo">Método: AtomDuo</h2>
 <ol>
-<li><strong>Comparación controlada</strong> del mismo detector antes/después de Gaussian.</li>
-<li><strong>Detector mejorado congelado</strong> (<code>sigma=1.5</code>, distancia mínima 3 px, umbral 0.15), seleccionado sólo con validación sintética.</li>
-<li><strong>Auditoría de cambios</strong> por columna: <code>stable</code>, <code>moved</code>, <code>gained</code>, <code>lost</code>.</li>
-<li><strong>Fiabilidad espacial</strong>: prominencia local combinada con concordancia raw/enhanced; las detecciones enhancement-only reciben baja fiabilidad.</li>
-<li><strong>Ranking de riesgo por imagen</strong>: regresión logística de 25 features image-only, ajustada sólo con los 96 escenarios de validación (1152 variantes), con CV agrupada por escena.</li>
-<li><strong>Salidas reproducibles</strong>: CSV standalone de coordenadas compatible con scorer (<code>predictions_enhanced.csv</code>), CSV multi-método y de cambios, métricas full-coverage, curvas de cobertura, figura con overlays y regiones señaladas.</li>
+<li><strong>Primero, el ruido real.</strong> En las series reales sin etiquetar de los autores, cada píxel ruidoso se parece al de al lado (correlación 0,34–0,53) pero apenas al de abajo (0,00–0,11): es la huella de una sonda que barre línea a línea. Las imágenes sintéticas del reto no la tienen (0,03).</li>
+<li><strong>Entrenamiento con ese ruido</strong> y comparación de seis redes con la misma receta (mismos datos, mismo ruido simulado, misma pérdida que penaliza columnas perdidas, inventadas y movidas). En sintético casi empatan; en series reales ruidosas gana Restormer. <strong>La receta importó más que la red.</strong></li>
+<li><strong>AtomDuo.</strong> Dos Restormer pequeños (3,0 M parámetros cada uno) ven la misma imagen: uno la limpia y el otro dibuja un punto por columna; se promedian. Después se ajustan sobre fotogramas reales <strong>sin etiquetas</strong> en los que se borraron columnas a mano, penalizando que las vuelvan a dibujar.</li>
+<li><strong>El buscador oficial de átomos, sin modificar</strong>, para que cualquier diferencia venga de la imagen que recibe.</li>
+<li><strong>Dudar de cada átomo.</strong> ¿Está en la imagen original? ¿Lo ven filtros más simples? ¿Sobrevive a un poco más de ruido o a usar la mitad de las filas? Veinte señales alimentan árboles de decisión pequeños: <strong>verde</strong> si pasa, <strong>rojo</strong> si hay que mirarlo otra vez. Ningún átomo se borra.</li>
 </ol>
-<p>El runtime es CPU-only y no usa coordenadas de referencia en inferencia. El modelo JSON está incluido; <code>scikit-learn</code> sólo hace falta para volver a ajustarlo.</p>
-<h2 id="resultados-finales">Resultados finales</h2>
-<h3 id="test-sintetico-completo-404-escenas-4848-variantes">Test sintético completo (404 escenas, 4848 variantes)</h3>
+<h2 id="resultados">Resultados</h2>
+<p>Validación <code>ladder</code> (1152 imágenes sintéticas), mismo buscador oficial para cada entrada:</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Método</th>
-<th style="text-align: right;">F1</th>
-<th style="text-align: right;">Error medio emparejado (px)</th>
+<th>Entrada al buscador</th>
+<th style="text-align: right;">F1 (IC 95 %)</th>
+<th style="text-align: right;">Error de posición</th>
+<th style="text-align: right;">Inventadas</th>
+<th style="text-align: right;">Perdidas</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Raw starter</td>
-<td style="text-align: right;">0.8288</td>
-<td style="text-align: right;">0.7384</td>
+<td>Original</td>
+<td style="text-align: right;">0,830 (0,807–0,850)</td>
+<td style="text-align: right;">0,737 px</td>
+<td style="text-align: right;">21 836</td>
+<td style="text-align: right;">4899</td>
 </tr>
 <tr>
-<td>Gaussian starter</td>
-<td style="text-align: right;">0.9558</td>
-<td style="text-align: right;">0.4609</td>
+<td>Desenfoque gaussiano (baseline oficial)</td>
+<td style="text-align: right;">0,960 (0,950–0,968)</td>
+<td style="text-align: right;">0,459 px</td>
+<td style="text-align: right;">716</td>
+<td style="text-align: right;">4775</td>
 </tr>
 <tr>
-<td><strong>Propuesto</strong></td>
-<td style="text-align: right;"><strong>0.9742</strong></td>
-<td style="text-align: right;"><strong>0.4013</strong></td>
+<td><strong>AtomDuo</strong></td>
+<td style="text-align: right;"><strong>0,992 (0,988–0,996)</strong></td>
+<td style="text-align: right;"><strong>0,273 px</strong></td>
+<td style="text-align: right;"><strong>386</strong></td>
+<td style="text-align: right;"><strong>721</strong></td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="transferencia-experimental-10-imagenes">Transferencia experimental (10 imágenes)</h3>
+<p><strong>Evaluación final, ejecutada una sola vez con el método congelado</strong> (F1 / error de posición):</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Método</th>
-<th style="text-align: right;">F1</th>
-<th style="text-align: right;">Error medio emparejado (px)</th>
+<th>Conjunto</th>
+<th style="text-align: right;">Original</th>
+<th style="text-align: right;">Desenfoque gaussiano</th>
+<th style="text-align: right;"><strong>AtomDuo</strong></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Raw starter</td>
-<td style="text-align: right;">0.9436</td>
-<td style="text-align: right;">0.4103</td>
+<td>10 imágenes experimentales</td>
+<td style="text-align: right;">0,944 / 0,410 px</td>
+<td style="text-align: right;">0,927 / 0,261 px</td>
+<td style="text-align: right;"><strong>0,964 / 0,210 px</strong></td>
 </tr>
 <tr>
-<td>Gaussian starter</td>
-<td style="text-align: right;">0.9274</td>
-<td style="text-align: right;">0.2609</td>
+<td>Test sintético, 4848 imágenes</td>
+<td style="text-align: right;">0,829 / 0,738 px</td>
+<td style="text-align: right;">0,956 / 0,461 px</td>
+<td style="text-align: right;"><strong>0,992 / 0,275 px</strong></td>
 </tr>
 <tr>
-<td><strong>Propuesto</strong></td>
-<td style="text-align: right;"><strong>0.9521</strong></td>
-<td style="text-align: right;"><strong>0.2581</strong></td>
+<td>Wei, 94 imágenes de otros materiales</td>
+<td style="text-align: right;">0,286 / 0,993 px</td>
+<td style="text-align: right;">0,583 / 0,762 px</td>
+<td style="text-align: right;"><strong>0,858 / 0,466 px</strong></td>
 </tr>
 </tbody>
 </table></div>
-<p>En experimental, el método propuesto detecta 35 columnas más que Gaussian starter, con sólo 2 detecciones extra y menor error emparejado. La auditoría encuentra <strong>725 estables, 14 movidas, 0 ganadas y 26 perdidas</strong> (un máximo raw perdido no demuestra que falte un átomo).</p>
-<h3 id="fiabilidad-selectiva-test-sintetico">Fiabilidad selectiva (test sintético)</h3>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th style="text-align: right;">Cobertura</th>
-<th style="text-align: right;">Tasa de fallo del propuesto</th>
-<th style="text-align: right;">Reliable yield</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: right;">25 %</td>
-<td style="text-align: right;">0.165 %</td>
-<td style="text-align: right;">24.959 %</td>
-</tr>
-<tr>
-<td style="text-align: right;">50 %</td>
-<td style="text-align: right;">0.124 %</td>
-<td style="text-align: right;">49.938 %</td>
-</tr>
-<tr>
-<td style="text-align: right;">75 %</td>
-<td style="text-align: right;">0.220 %</td>
-<td style="text-align: right;">74.835 %</td>
-</tr>
-<tr>
-<td style="text-align: right;">100 %</td>
-<td style="text-align: right;">1.300 %</td>
-<td style="text-align: right;">98.700 %</td>
-</tr>
-</tbody>
-</table></div>
-<p>El baseline Gaussian falla en 6.848 % de las imágenes aceptadas al 25 % de cobertura. El modelo aprendido coloca los peores fallos sintéticos al final del ranking. En experimental todos los casos pasan F1 ≥ 0.8 y las confianzas quedan casi saturadas: por eso la calibración sintética→real queda explícitamente <strong>no demostrada</strong>.</p>
-<p><img alt="F1 full-coverage, tasa de fallo selectiva y error de localización en el test sintético" src="assets/reto-1-18/synthetic-results.png" /></p>
-<h2 id="fallo-discutido">Fallo discutido</h2>
-<p><img alt="Auditoría del peor fallo sintético: original, mejorada, cambios por columna y mapa de fiabilidad" src="assets/reto-1-18/synthetic-worst-failure.png" /></p>
-<p>El peor caso por F1, <code>particlelocseg-ladder-00203-noise-11</code>, obtiene F1 0.1887 y confianza 0.00631: el detector lo coloca correctamente entre los casos de mayor riesgo. <code>particlelocseg-ladder-00325-noise-10</code> es casi igual de malo (F1 0.1892) y recibe confianza 0.0000078. Sin embargo, <code>particlelocseg-ladder-00010-noise-11</code> conserva F1 0.505 con confianza 0.142; no todos los fallos son separables.</p>
-<p>En la imagen experimental peor (<code>00007</code>, F1 0.9067), el problema es precision 0.8395 con recall 0.9855. Es decir, casi no se pierde ninguna referencia, pero se proponen máximos extra. Como las anotaciones experimentales son aproximadas, un overlay es indispensable para decidir si son ruido, estructura real no anotada o un artefacto de referencia.</p>
-<p><img alt="Auditoría raw/enhanced en una imagen experimental" src="assets/reto-1-18/experimental-audit.png" /></p>
+<p>En las diez imágenes experimentales AtomDuo es la única entrada que mejora a la vez detección y posición frente a la original y al desenfoque: las columnas perdidas bajan de 51 a 6 y las inventadas no suben.</p>
+<p><strong>¿Sabemos cuándo falla?</strong> En escenas sintéticas fuera del entrenamiento, la confianza por átomo separa columnas inventadas de reales con AUC 0,991 (confianza oficial: 0,780) y el 91 % de las inventadas salen en rojo. <strong>En imágenes reales es mucho más débil</strong>: AUC 0,72–0,96, no claramente mejor que la oficial, y las banderas capturan solo el 24–58 % de las columnas sospechosas.</p>
+<p><img alt="Un acierto y un fallo en validación: original, limpia, referencia frente a predicción y qué creer" src="assets/reto-1-18/atomduo-validation.png" /></p>
+<p><em>Arriba: las 26 columnas encontradas, todas en verde. Abajo, el peor caso: unos dos píxeles encendidos por columna y 41 inventadas; ahí ni siquiera se puede medir el ruido, así que todos los átomos salen en rojo por defecto.</em></p>
+<p><img alt="Imagen experimental con AtomDuo y las banderas por átomo" src="assets/reto-1-18/atomduo-experimental.png" /></p>
+<h2 id="lo-que-significa-fisicamente">Lo que significa físicamente</h2>
+<ul>
+<li><strong>Los electrones ponen un límite.</strong> Con ruido fuerte, el error de posición de la red de limpieza queda <strong>por debajo</strong> de una cota de Cramér–Rao aproximada para un ajuste insesgado (0,56 frente a 0,84 px). No rompe la física: la red añade lo que aprendió sobre cómo se ordenan los cristales, así que <strong>parte de la posición viene del hábito, no de los electrones</strong>. Es justo donde un defecto merece más duda.</li>
+<li><strong>Un punto es una columna proyectada, no un átomo.</strong> La prueba de columnas borradas quita una columna entera; una sola vacante dentro de una columna cambia la intensidad en ≈1/<em>n</em> y no afirmamos detectarla.</li>
+<li><strong>Las columnas muy débiles son el punto flojo</strong>: con ruido añadido, AtomDuo encuentra solo el 7–40 % de las columnas débiles de hierro en BiFeO3.</li>
+</ul>
 <h2 id="limites-que-debemos-decir">Límites que debemos decir</h2>
 <ul>
-<li>Las escenas sintéticas son redes Gaussianas procedurales, no simulaciones multislice/dosis.</li>
-<li>Un pico es una columna proyectada, no necesariamente un único átomo.</li>
-<li>Una detección ausente no demuestra una vacancia.</li>
-<li>Los errores en píxeles de datasets con escalas/calibraciones diferentes no son una resolución física común.</li>
-<li>Diez imágenes reales no demuestran robustez universal.</li>
-<li>La confianza se ajusta con etiquetas F1 de validación sintética, no con una probabilidad física de que un átomo exista.</li>
+<li>Las imágenes sintéticas están dibujadas, no simuladas físicamente, y AtomDuo se entrenó una sola vez.</li>
+<li>La evaluación final se ejecutó una vez con el método congelado; los baselines y algunos modelos exploratorios sí se habían ejecutado antes sobre esos conjuntos, AtomDuo no.</li>
+<li>No se demuestran posiciones atómicas verdaderas, otros microscopios ni una probabilidad válida en imágenes reales.</li>
 </ul>
 <h2 id="reproduccion">Reproducción</h2>
-<pre><code class="language-bash">cd tilcayos-trustworthy-atoms
-python -m pip install -e '.[confidence]'
+<p>Desde la raíz de <a href="https://github.com/fznumber/reto-trustworthy-atoms"><code>fznumber/reto-trustworthy-atoms</code></a>, con Python 3.10 o superior:</p>
+<pre><code class="language-bash">pip install -r requirements.txt
 python -m atoms_challenge.cli download --kind ladder --allow-large
 python -m atoms_challenge.cli prepare --kind ladder --allow-large \
-  --source data/raw/simulated_SSIM_test_set.pkl \
-  --out data/prepared/ladder-all
-python -m atoms_challenge.cli trustworthy \
-  --data data/prepared/ladder-all --split test \
-  --out outputs/trustworthy-ladder-all-test
-python -m atoms_challenge.cli trustworthy \
-  --data data/prepared/experimental --split test \
-  --out outputs/trustworthy-experimental
+  --source data/raw/simulated_SSIM_test_set.pkl --max-scenes 30 \
+  --out data/prepared/ladder-30
+python -m method --data data/prepared/ladder-30 --split validation --out outputs/validation
+python -m atoms_challenge.cli evaluate --data data/prepared/ladder-30 --split validation \
+  --predictions outputs/validation/predictions_ours.csv --out outputs/rescored
 </code></pre>
-<p>Documentación técnica completa:</p>
-<ul>
-<li><code>tilcayos-trustworthy-atoms/docs/team-method.md</code> — protocolo congelado.</li>
-<li><code>tilcayos-trustworthy-atoms/docs/team-results.md</code> — resultados e interpretación científica.</li>
-</ul>
-<h2 id="entrega-cerrada">Entrega cerrada</h2>
+<p>También se puede ejecutar todo con <code>submission.ipynb</code> (Google Colab o local, <em>Run all</em>).</p>
+<h2 id="entrega">Entrega</h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Artefacto</th>
-<th>Ruta</th>
+<th>Dónde</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Paquete completo</td>
-<td><code>tilcayos-trustworthy-atoms/submissions/reto-1-18/</code> · <a href="https://github.com/fznumber/tilcayos-trustworthy-atoms/releases/download/v1.0-submission/tilcayos-reto-1-18-submission.zip">ZIP</a></td>
+<td>Repositorio público</td>
+<td><a href="https://github.com/fznumber/reto-trustworthy-atoms"><code>fznumber/reto-trustworthy-atoms</code></a> · rama <code>main</code></td>
 </tr>
 <tr>
-<td>Predicciones experimentales</td>
-<td><code>submissions/reto-1-18/experimental/predictions.csv</code></td>
+<td>Resumen de 1–2 páginas</td>
+<td><a href="https://github.com/fznumber/reto-trustworthy-atoms/blob/main/SUMMARY.html"><code>SUMMARY.md</code></a></td>
 </tr>
 <tr>
-<td>Documento científico de 2 páginas</td>
-<td><a href="assets/reto-1-18/tilcayos-reto-1-18.pdf">Abrir PDF A4</a> · <a href="https://github.com/fznumber/tilcayos-trustworthy-atoms/releases/download/v1.0-submission/tilcayos-reto-1-18.pdf">descarga directa</a></td>
+<td>Informe completo</td>
+<td><a href="https://github.com/fznumber/reto-trustworthy-atoms/blob/main/WRITEUP.html"><code>WRITEUP.md</code></a></td>
 </tr>
 <tr>
-<td>Vídeo final de 111,0 s</td>
-<td><a href="assets/reto-1-18/tilcayos-reto-1-18.mp4">MP4 1080p</a> · <a href="https://github.com/fznumber/tilcayos-trustworthy-atoms/releases/download/v1.0-submission/tilcayos-reto-1-18.mp4">descarga directa</a></td>
+<td>Guion del vídeo</td>
+<td><a href="https://github.com/fznumber/reto-trustworthy-atoms/blob/main/VIDEO_SCRIPT.html"><code>VIDEO_SCRIPT.md</code></a></td>
 </tr>
 <tr>
-<td>Subtítulos SRT</td>
-<td><a href="assets/reto-1-18/tilcayos-reto-1-18.srt">SRT</a> · <a href="https://github.com/fznumber/tilcayos-trustworthy-atoms/releases/download/v1.0-submission/tilcayos-reto-1-18.srt">descarga directa</a></td>
+<td>Cuaderno completo</td>
+<td><a href="https://github.com/fznumber/reto-trustworthy-atoms/blob/main/submission.ipynb"><code>submission.ipynb</code></a></td>
 </tr>
 <tr>
-<td>Storyboard y guion</td>
-<td><code>docs/team-video-storyboard.md</code> y <code>submissions/reto-1-18/video/voiceover.txt</code></td>
+<td>Predicciones finales</td>
+<td><a href="https://github.com/fznumber/reto-trustworthy-atoms/tree/main/submissions/predictions"><code>submissions/predictions/</code></a></td>
 </tr>
 <tr>
-<td>Manifiesto SHA-256</td>
-<td><code>submissions/reto-1-18/MANIFEST.sha256</code></td>
+<td>Evaluación final</td>
+<td><a href="https://github.com/fznumber/reto-trustworthy-atoms/tree/main/final_results"><code>final_results/</code></a> (tablas, figuras, salida del evaluador oficial y <code>record.json</code> con el hash de cada archivo usado)</td>
 </tr>
 <tr>
-<td>Repositorio público de GitHub</td>
-<td><a href="https://github.com/fznumber/tilcayos-trustworthy-atoms"><code>fznumber/tilcayos-trustworthy-atoms</code></a> · rama <code>main</code></td>
+<td>Requisitos del formulario</td>
+<td><a href="index.html"><code>submissions/README.md</code></a></td>
 </tr>
 </tbody>
 </table></div>
-<p>El documento tiene exactamente dos páginas A4 y el vídeo tiene voz en inglés,
-subtítulos y cifras tomadas de los artefactos congelados. El PDF es completo,
-no está cifrado y supera las comprobaciones de <code>pdfinfo</code>, Ghostscript y
-extracción de texto; su SHA-256 es
-<code>92dbb2563f0b41097c2071f39814ad50dbdfc847b6ee23eb8d32a7ec5caeaac6</code>.
-Si el visor incrustado de GitHub no abre el archivo, se debe usar <strong>Abrir PDF</strong>
-o <strong>descarga directa</strong>. Los nombres, licencias y citas están documentados en
-<code>THIRD_PARTY_NOTICES.md</code> y en el README del paquete. La verificación local del
-paquete se hace con:</p>
-<pre><code class="language-bash">cd tilcayos-trustworthy-atoms/submissions/reto-1-18
-sha256sum -c MANIFEST.sha256
-</code></pre>
 <nav class="pager">
 <a href="../docs/31-estado-solucion-sem-3d-surface.html"><span class="dir">← Anterior</span><br><span class="ttl">Estado actual de la solución SEM 3-D</span></a>
 </nav>
 </article>
 <aside class="toc"><div class="toc-title">En esta página</div>
 <a class="lvl2" href="#por-que-este-reto">Por qué este reto</a>
-<a class="lvl2" href="#metodo-implementado">Método implementado</a>
-<a class="lvl2" href="#resultados-finales">Resultados finales</a>
-<a class="lvl3" href="#test-sintetico-completo-404-escenas-4848-variantes">Test sintético completo (404 escenas, 4848 variantes)</a>
-<a class="lvl3" href="#transferencia-experimental-10-imagenes">Transferencia experimental (10 imágenes)</a>
-<a class="lvl3" href="#fiabilidad-selectiva-test-sintetico">Fiabilidad selectiva (test sintético)</a>
-<a class="lvl2" href="#fallo-discutido">Fallo discutido</a>
+<a class="lvl2" href="#metodo-atomduo">Método: AtomDuo</a>
+<a class="lvl2" href="#resultados">Resultados</a>
+<a class="lvl2" href="#lo-que-significa-fisicamente">Lo que significa físicamente</a>
 <a class="lvl2" href="#limites-que-debemos-decir">Límites que debemos decir</a>
 <a class="lvl2" href="#reproduccion">Reproducción</a>
-<a class="lvl2" href="#entrega-cerrada">Entrega cerrada</a>
+<a class="lvl2" href="#entrega">Entrega</a>
 </aside>
 </div></div>
 <div class="search-overlay" id="search-overlay">
